@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en"><!-- prod: app.vue lang="en" (bug a11y, se replica) -->
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-ATR-C · Atributos de Clientes (/clients) · prod 10530e8</title>
+<link rel="stylesheet" href="assets/moni-prod.css">
+<link rel="stylesheet" href="assets/atr-qa.css">
+</head>
+<!-- Título del topbar: activePageTitle en app/layouts/default.vue:245-271 para /clients -->
+<body data-screen="p-atr-c" data-title="Atributos de Clientes" data-espacio="clients">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></symbol>
+<symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g></symbol>
+<symbol id="i-phone-forwarded" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6h8m-4-4l4 4l-4 4m-4.168 6.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-shield-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zm-8-5v4m0 4h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol>
+<symbol id="i-chevrons-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 17l-5-5l5-5m7 10l-5-5l5-5"/></symbol>
+<symbol id="i-chevrons-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 17l5-5l-5-5m7 10l5-5l-5-5"/></symbol>
+<symbol id="i-chevrons-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m17 11l-5-5l-5 5m10 7l-5-5l-5 5"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-panel-left-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m7-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m5-12l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18M8 9l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18m-5-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></g></symbol>
+<symbol id="i-bot-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.67 8H18a2 2 0 0 1 2 2v4.33M2 14h2m16 0h2m0 8L2 2m6 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 1.414-.586M9 13v2m.67-11H12v2.33"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-phone-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 2a9 9 0 0 1 9 9m-9-5a5 5 0 0 1 5 5m-4.168 5.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-send-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904zM6 12h16"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></g></symbol>
+<symbol id="i-user-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 15H6a4 4 0 0 0-4 4v2m12.305-4.47l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924m1.624-3.92l.924-.383m-.924 2.679l.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-check-circle-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-list-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4"/><rect width="6" height="6" x="3" y="4" rx="1"/></g></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></g></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 18V5m3 8a4.17 4.17 0 0 1-3-4a4.17 4.17 0 0 1-3 4m8.598-6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+<symbol id="i-message-square-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM12 8v6m-3-3h6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></g></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9l-6 6m0-6l6 6"/></g></symbol>
+<symbol id="i-pie-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></g></symbol>
+<symbol id="i-loader-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="i-corner-down-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10l-5 5l5 5"/></g></symbol>
+<symbol id="si-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
+<symbol id="si-hubspot" viewBox="0 0 24 24"><path fill="currentColor" d="M18.164 7.93V5.084a2.2 2.2 0 0 0 1.267-1.978v-.067A2.2 2.2 0 0 0 17.238.845h-.067a2.2 2.2 0 0 0-2.193 2.193v.067a2.2 2.2 0 0 0 1.252 1.973l.013.006v2.852a6.2 6.2 0 0 0-2.969 1.31l.012-.01l-7.828-6.095A2.497 2.497 0 1 0 4.3 4.656l-.012.006l7.697 5.991a6.2 6.2 0 0 0-1.038 3.446a6.2 6.2 0 0 0 1.147 3.607l-.013-.02l-2.342 2.343a2 2 0 0 0-.58-.095h-.002a2.033 2.033 0 1 0 2.033 2.033a2 2 0 0 0-.1-.595l.005.014l2.317-2.317a6.247 6.247 0 1 0 4.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 1 1 3.215-3.207v.002a3.206 3.206 0 0 1-3.207 3.207z"/></symbol>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" id="mm-sprite-atr-qa">
+<symbol id="i-share-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51l6.83 3.98m-.01-10.98l-6.82 3.98"/></g></symbol>
+<symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M8 13h2m4 0h2m-8 4h2m4 0h2"/></g></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5m-10 4.5L8 15l2 2.5m4-5l2 2.5l-2 2.5"/></g></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></symbol>
+<symbol id="i-plus-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8m-4-4v8"/></g></symbol>
+<symbol id="i-pencil-line" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 21h8M15 5l4 4m2.174-2.188a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></g></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 19v3m7-12v2a7 7 0 0 1-14 0v-2"/><rect width="6" height="13" x="9" y="2" rx="3"/></g></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01M6 18h.01"/></g></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m12 19l-7-7l7-7m7 7H5"/></symbol>
+<symbol id="i-user-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 11l2 2l4-4m-6 12v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-badge-percent" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76M15 9l-6 6m0-6h.01M15 15h.01"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5m4-1v5l4 2"/></g></symbol>
+<symbol id="i-phone-incoming" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 2v6h6m0-6l-6 6m-2.168 8.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="i-phone-missed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 2l6 6m0-6l-6 6m-2.168 8.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-circle-dashed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.1 2.182a10 10 0 0 1 3.8 0m0 19.636a10 10 0 0 1-3.8 0m7.509-18.097a10 10 0 0 1 2.69 2.7M2.182 13.9a10 10 0 0 1 0-3.8m18.097 7.509a10 10 0 0 1-2.7 2.69M21.818 10.1a10 10 0 0 1 0 3.8M3.721 6.391a10 10 0 0 1 2.7-2.69m-.03 16.578a10 10 0 0 1-2.69-2.7"/></symbol>
+<symbol id="i-play-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-flag-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528M2 2l20 20M4 22V4m3.656-2H8c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10.347"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4.929 4.929L19.07 19.071"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-loader" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4m4.2 1.8l2.9-2.9M18 12h4m-5.8 4.2l2.9 2.9M12 18v4m-7.1-2.9l2.9-2.9M2 12h4M4.9 4.9l2.9 2.9"/></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-check-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L7 17l-5-5m20-2l-7.5 7.5L13 16"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol id="si-slack" viewBox="0 0 24 24"><path fill="currentColor" d="M5.042 15.165a2.53 2.53 0 0 1-2.52 2.523A2.53 2.53 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52a2.527 2.527 0 0 1 2.521 2.52v6.313A2.53 2.53 0 0 1 8.834 24a2.53 2.53 0 0 1-2.521-2.522zM8.834 5.042a2.53 2.53 0 0 1-2.521-2.52A2.53 2.53 0 0 1 8.834 0a2.53 2.53 0 0 1 2.521 2.522v2.52zm0 1.271a2.53 2.53 0 0 1 2.521 2.521a2.53 2.53 0 0 1-2.521 2.521H2.522A2.53 2.53 0 0 1 0 8.834a2.53 2.53 0 0 1 2.522-2.521zm10.122 2.521a2.53 2.53 0 0 1 2.522-2.521A2.53 2.53 0 0 1 24 8.834a2.53 2.53 0 0 1-2.522 2.521h-2.522zm-1.268 0a2.53 2.53 0 0 1-2.523 2.521a2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.53 2.53 0 0 1 2.523 2.522zm-2.523 10.122a2.53 2.53 0 0 1 2.523 2.522A2.53 2.53 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522zm0-1.268a2.527 2.527 0 0 1-2.52-2.523a2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.53 2.53 0 0 1-2.522 2.523z"/></symbol>
+</svg>
+<div class="mm-proto-app"><aside id="mm-shell-sidebar"></aside><div id="mm-shell-main"><header id="mm-shell-topbar"></header><main id="mm-shell-content">
+<!-- Fuente: app/pages/clients/index.vue (template :366-1192). Clases copiadas tal cual. -->
+<div class="space-y-6">
+  <!-- Selector de Pestañas y Barra de Acciones (Sin títulos duplicados) :368 -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 dark:border-zinc-800/80 pb-3">
+    <div class="bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl flex flex-wrap items-center gap-1 border border-slate-200/60 dark:border-zinc-800" data-seg="tab"
+      data-on="bg-white dark:bg-zinc-800 text-emerald-600 dark:text-emerald-400 shadow-xs"
+      data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+      <button type="button" data-val="data_moni" class="px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer">
+        <svg class="mm-icon w-4 h-4"><use href="#i-database"/></svg>
+        <span>Data Moni Clientes</span>
+        <span id="cols-badge" class="mm-badge mm-badge--xs mm-badge--subtle-success font-mono text-[10px]">+2 cols</span>
+      </button>
+      <button type="button" data-val="crm" class="px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer">
+        <svg class="mm-icon w-4 h-4"><use href="#i-briefcase"/></svg>
+        <span>CRM MultiMoney</span>
+      </button>
+      <button type="button" data-val="hubspot" class="px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer">
+        <svg class="mm-icon w-4 h-4"><use href="#i-share-2"/></svg>
+        <span>HubSpot CRM</span>
+      </button>
+    </div>
+
+    <!-- Barra de Acciones :417 -->
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <button type="button" id="btn-add" class="mm-btn mm-btn--primary font-extrabold px-3.5 py-1.5 rounded-xl shadow-xs cursor-pointer text-xs"><svg class="mm-icon"><use href="#i-plus-circle"/></svg><span>Agregar Atributo</span></button>
+      <button type="button" id="btn-update" class="mm-btn mm-btn--secondary font-extrabold px-3.5 py-1.5 rounded-xl shadow-xs cursor-pointer border-slate-200 dark:border-zinc-800 text-xs"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Actualizar</span></button>
+    </div>
+  </div>
+
+  <!-- Barra de Filtros, Búsqueda y Paginación (System Design Rules) :443 -->
+  <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-zinc-950 p-4 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-xs">
+    <div class="w-full sm:w-96 relative">
+      <div class="mm-field mm-field--block mm-field--lead w-full"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input id="q" class="mm-input mm-input--sm" autocomplete="off" placeholder="Buscar cliente, cuenta, contrato o teléfono..."></div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
+      <select id="f-status" class="mm-select mm-input--sm w-44">
+        <option value="all">Todas las Llamadas</option>
+        <option value="completed">Completada</option>
+        <option value="pending">Pendiente</option>
+        <option value="failed">Fallida</option>
+        <option value="no_answer">Sin Respuesta</option>
+      </select>
+      <select id="f-limit" class="mm-select mm-input--sm w-36">
+        <option value="10">10 por página</option>
+        <option value="25" selected>25 por página</option>
+        <option value="50">50 por página</option>
+      </select>
+      <button type="button" id="btn-reload" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square rounded-full cursor-pointer" title="Recargar tabla"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg></button>
+    </div>
+  </div>
+
+  <!-- TABLA 1/2/3 :481 · :683 · :890 -->
+  <div id="card" class="bg-white dark:bg-zinc-950 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-xs overflow-hidden"></div>
+</div>
+
+<!-- Modal para Agregar Atributo (Columna Nueva) en Data Moni Clientes :1072 (max-w-md) -->
+</main></div></div>
+<script src="assets/atr-qa.js"></script>
+<div class="mm-overlay" id="m-add" hidden data-dismissible role="dialog" aria-modal="true" aria-labelledby="m-add-t">
+  <div class="mm-modal mm-atr-modal max-w-md">
+    <div class="p-6 space-y-5">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-zinc-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40">
+            <svg class="mm-icon w-5 h-5"><use href="#i-plus-circle"/></svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-black text-slate-900 dark:text-white" id="m-add-t">Agregar Atributo de Cliente</h3>
+            <p class="text-[11px] text-slate-500 dark:text-zinc-400">Crea una nueva columna personalizada para Data Moni Clientes</p>
+          </div>
+        </div>
+        <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square rounded-full cursor-pointer" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">Etiqueta de la Columna / Atributo *</label>
+          <input class="mm-input mm-input--sm w-full" id="a-label" placeholder="Ej. No. de Pagaré, Folio Notaría, Sucursal..." autofocus>
+          <span class="text-[10px] text-slate-400 mt-1 block">Nombre visual que aparecerá en el encabezado de la tabla.</span>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">Identificador de Columna en BD (snake_case)</label>
+          <input class="mm-input mm-input--sm w-full font-mono text-xs" id="a-key" placeholder="Ej. no_pagare, folio_notaria">
+          <span class="text-[10px] text-slate-400 mt-1 block">Se crea físicamente como columna en la tabla de clientes.</span>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">Tipo de Dato</label>
+          <select class="mm-select mm-input--sm w-full" id="a-type">
+            <option value="text">Texto (alfanumérico)</option>
+            <option value="number">Número / Monto financiero</option>
+            <option value="date">Fecha</option>
+            <option value="boolean">Booleano (Sí / No)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">Nombre en Ficha de Detalle (Opcional)</label>
+          <input class="mm-input mm-input--sm w-full" id="a-display" placeholder="Título descriptivo en ficha">
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-zinc-800">
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost cursor-pointer" data-close>Cancelar</button>
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--primary font-bold px-4 rounded-xl cursor-pointer" id="a-save"><span>Crear Atributo</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var M = window.MMATR, $ = M.$, esc = M.esc;
+  var FICHA = 'p-ficha-c.html';
+
+  /* ---------- Datos ficticios ---------- */
+  var NOM = ['Rosa María','Javier','Leticia','Armando','Silvia','Enrique','Patricia','Roberto','Martha','Alberto','Yolanda','Manuel','Laura','Antonio','Beatriz','Ernesto','Elena','Felipe','Irma','Gustavo','Carmen','Ramón','Susana','Pedro','Lorena'];
+  var APE = ['Martínez Soto','Pérez Ibarra','Luna Cabrera','Vega Montes','Rangel Pineda','Cervantes Ochoa','Zamora Lara','Fuentes Arias','Bautista León','Escobar Rosales','Nava Trejo','Padilla Mejía'];
+  var ASE = ['Karina Solís','Diego Paredes','Mónica Ávila','','Tomás Herrera'];
+  var WS = ['completed','pending','failed','no_answer','not_applicable','completed','pending'];
+  function pick(a, i) { return a[i % a.length]; }
+  function tel(i) { return '+52' + pick(['55','33','81','442'], i) + String(40000000 + (i * 6113) % 59999999).slice(0, 8); }
+  var custom = [ // atributos personalizados (is_system=false) de Data Moni Clientes
+    { attribute_key: 'no_pagare', label: 'No. de Pagaré', data_type: 'text' },
+    { attribute_key: 'sucursal', label: 'Sucursal', data_type: 'text' }
+  ];
+  var dm = [], crm = [], hs = [];
+  for (var i = 0; i < 58; i++) {
+    var ws = pick(WS, i);
+    dm.push({ id: 1042 + i, firstname: pick(NOM, i), lastname: pick(APE, i * 2 + 1), phone: i % 9 === 8 ? '' : tel(i), account_number: i % 7 === 6 ? '' : 'MXC-' + String(200310 + i * 13), metadata: { contract_number: 'CT-' + (5100 + i) },
+      fecha_venta: i % 8 === 7 ? '' : '2026-' + String(9 + i % 3).padStart(2, '0') + '-' + String(1 + (i * 3) % 28).padStart(2, '0'), approved_amount: 15000 + (i * 7500) % 285000, monthly_payment: i % 10 === 9 ? 0 : Math.round((15000 + (i * 7500) % 285000) / 18),
+      term_months: i % 6 === 5 ? null : pick([12, 18, 24, 36], i), welcome_call_status: ws, has_welcome_call: ws === 'completed', executive_name: pick(ASE, i), no_pagare: i % 4 === 3 ? '' : 'PG-' + (78000 + i), sucursal: pick(['Polanco','Zapopan','San Pedro','Juriquilla',''], i) });
+  }
+  for (var j = 0; j < 31; j++) {
+    var w2 = pick(WS, j + 2);
+    crm.push({ id: 2100 + j, first_name: pick(NOM, j + 4), last_name: pick(APE, j + 3), phone: tel(j + 30), metadata: { crm_bid: String(137100 + j * 9), crm_substatus_name: j % 5 === 4 ? '' : pick(['Venta Creada','Formalizado','Desembolsado'], j), crm_substatus_id: j % 5 === 4 ? (j % 2 ? '' : '80') : '' },
+      fecha_venta: j % 6 === 5 ? '' : '2026-11-' + String(1 + j % 28).padStart(2, '0'), approved_amount: 20000 + (j * 9100) % 240000, monthly_payment: j % 4 === 3 ? 0 : Math.round((20000 + (j * 9100) % 240000) / 24), term_months: j % 3 === 2 ? null : pick([12, 24, 36], j),
+      welcome_call_status: w2, has_welcome_call: w2 === 'completed', executive_name: pick(ASE, j + 1) });
+  }
+  for (var k = 0; k < 19; k++) {
+    var w3 = pick(WS, k + 4);
+    hs.push({ id: 3200 + k, firstname: pick(NOM, k + 9), lastname: pick(APE, k + 6), phone: tel(k + 70), hubspot_deal_id: k % 8 === 7 ? '' : String(48211000 + k * 31), hubspot_contact_id: String(91200000 + k), account_number: k % 5 === 4 ? '' : 'MXC-' + (210400 + k * 7),
+      fecha_venta: k % 4 === 3 ? '' : '2026-10-' + String(1 + k).padStart(2, '0'), approved_amount: 30000 + (k * 11000) % 200000, monthly_payment: Math.round((30000 + (k * 11000) % 200000) / 24), term_months: pick([24, 36, null], k),
+      welcome_call_status: w3, has_welcome_call: w3 === 'completed', executive_name: pick(ASE, k + 2) });
+  }
+
+  var state = { tab: 'data_moni', q: '', status: 'all', limit: 25, page: 1, loading: false };
+  var hp = M.hashParams();
+  if (hp.tab && /^(data_moni|crm|hubspot)$/.test(hp.tab)) state.tab = hp.tab;
+
+  function rowsAll() {
+    if (hp.estado === 'vacio') return [];
+    var src = state.tab === 'crm' ? crm : state.tab === 'hubspot' ? hs : dm, q = state.q.trim().toLowerCase();
+    return src.filter(function (c) {
+      if (state.status !== 'all' && c.welcome_call_status !== state.status) return false;
+      return !q || JSON.stringify(c).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  function wsColor(s) { return s === 'completed' ? 'success' : s === 'pending' ? 'warning' : s === 'failed' ? 'error' : 'neutral'; }
+  function wsLabel(s) { return { completed: 'Completada', pending: 'Pendiente', failed: 'Fallida', no_answer: 'Sin Respuesta', not_applicable: 'No Aplica' }[s] || 'No Aplica'; }
+  function wsBadge(c) {
+    return '<span class="mm-badge mm-badge--soft-' + wsColor(c.welcome_call_status) + ' font-extrabold text-[10px] px-2.5 py-0.5 rounded-full"><svg class="mm-icon w-3 h-3 mr-1"><use href="#' + (c.has_welcome_call ? 'i-mic' : c.welcome_call_status === 'pending' ? 'i-clock' : 'i-minus') + '"/></svg>' + wsLabel(c.welcome_call_status) + '</span>';
+  }
+  function fmtAttr(v, t) {
+    if (v === undefined || v === null || v === '') return '-';
+    if (t === 'number') return isNaN(Number(v)) ? String(v) : Number(v).toLocaleString('es-MX');
+    if (t === 'date') return M.dateShort(v);
+    if (t === 'boolean') return (v === true || v === 'true' || v === 1) ? 'Sí' : 'No';
+    return String(v);
+  }
+  var SKEL = '<div class="p-6 space-y-4">' + Array(6).join('<div class="flex items-center gap-4 animate-pulse"><div class="w-9 h-9 rounded-full bg-slate-200 dark:bg-zinc-800 shrink-0"></div><div class="space-y-2 flex-1"><div class="h-3.5 bg-slate-200 dark:bg-zinc-800 rounded-md w-1/4"></div><div class="h-2.5 bg-slate-100 dark:bg-zinc-900 rounded-md w-1/6"></div></div><div class="h-3.5 bg-slate-200 dark:bg-zinc-800 rounded-md w-24"></div><div class="h-3.5 bg-slate-200 dark:bg-zinc-800 rounded-md w-20"></div><div class="h-6 bg-slate-200 dark:bg-zinc-800 rounded-full w-24"></div></div>') + '</div>';
+  var EMPTY = {
+    data_moni: ['bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400', 'i-database', 'No se encontraron clientes en Data Moni', 'No hay registros coincidentes con los filtros. Los clientes de Data Moni suelen cargarse mediante archivos CSV o creados con número de cuenta, contrato o pagaré.'],
+    crm: ['bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400', 'i-server', 'No se encontraron aplicantes o clientes del CRM', 'No se registran aplicantes vinculados al CRM Channel API con los filtros aplicados. Haz clic en "Actualizar" para refrescar el listado desde el CRM.'],
+    hubspot: ['bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400', 'i-layers', 'No se encontraron clientes formalizados de HubSpot', 'No hay registros coincidentes de clientes formalizados de HubSpot con los filtros seleccionados.']
+  };
+  var TONE = { data_moni: 'emerald', crm: 'blue', hubspot: 'orange' };
+  var FOOT = { data_moni: 'clientes en Data Moni', crm: 'clientes en CRM', hubspot: 'clientes en HubSpot' };
+
+  function cliCell(c, tone, fallback) {
+    var fn = c.firstname || c.first_name || '', ln = c.lastname || c.last_name || '';
+    return '<td class="py-3.5 px-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-' + tone + '-100 dark:bg-' + tone + '-950/60 text-' + tone + '-800 dark:text-' + tone + '-300 font-bold text-[11px] flex items-center justify-center border border-' + tone + '-200 dark:border-' + tone + '-800/50 shrink-0">' + esc(M.initials(fn + ' ' + ln, 'C')) + '</div>' +
+      '<div class="flex flex-col min-w-0"><span class="font-bold text-slate-900 dark:text-white truncate group-hover:text-' + tone + '-600 dark:group-hover:text-' + tone + '-400 transition-colors">' + esc(fn || fallback) + ' ' + esc(ln) + '</span><span class="text-[11px] font-mono text-slate-400 dark:text-zinc-500">' + esc(c.phone || 'Sin teléfono') + '</span></div></div></td>';
+  }
+  function dateCell(v) {
+    return '<td class="py-3.5 px-4"><div class="flex items-center gap-1.5 font-medium text-slate-700 dark:text-zinc-300"><svg class="mm-icon w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 shrink-0"><use href="#i-calendar"/></svg>' + (v ? '<span>' + M.dateShort(v) + '</span>' : '<span class="text-slate-400 dark:text-zinc-600 font-normal">Sin fecha</span>') + '</div></td>';
+  }
+  function tail(c, tone) {
+    return '<td class="py-3.5 px-4">' + (c.executive_name ? '<span class="font-medium text-slate-700 dark:text-zinc-300">' + esc(c.executive_name) + '</span>' : '<span class="text-[11px] italic text-slate-400 dark:text-zinc-600">Sin asignar</span>') + '</td>' +
+      '<td class="py-3.5 px-4 text-right" data-stop><a href="' + FICHA + '" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square rounded-lg cursor-pointer hover:bg-' + tone + '-50 dark:hover:bg-' + tone + '-950/30 hover:text-' + tone + '-600"><svg class="mm-icon"><use href="#i-arrow-right"/></svg></a></td>';
+  }
+  var BADGE = 'font-mono text-[11px] font-bold px-2 py-0.5 rounded-lg';
+
+  function render() {
+    var card = $('#card'), all = rowsAll(), tone = TONE[state.tab];
+    var totalPages = Math.max(1, Math.ceil(all.length / state.limit));
+    if (state.page > totalPages) state.page = totalPages;
+    var rows = all.slice((state.page - 1) * state.limit, state.page * state.limit);
+    $('#btn-add').hidden = state.tab !== 'data_moni';
+    $('#cols-badge').hidden = !custom.length; $('#cols-badge').textContent = '+' + custom.length + ' cols';
+    $('#q').placeholder = state.tab === 'data_moni' ? 'Buscar cliente, cuenta, contrato o teléfono...' : state.tab === 'crm' ? 'Buscar por BID, nombre o teléfono...' : 'Buscar por Deal, cliente o cuenta...';
+    var h = '';
+    if (state.loading) h = SKEL;
+    else if (!rows.length) {
+      var e = EMPTY[state.tab];
+      h = '<div class="text-center py-20 px-4"><div class="h-16 w-16 mx-auto rounded-2xl ' + e[0] + ' flex items-center justify-center mb-3"><svg class="mm-icon w-8 h-8 opacity-75"><use href="#' + e[1] + '"/></svg></div><h3 class="font-black text-sm text-slate-900 dark:text-white">' + e[2] + '</h3><p class="text-xs text-slate-500 dark:text-zinc-400 max-w-sm mx-auto mt-1">' + esc(e[3]) + '</p></div>';
+    } else {
+      h = '<div class="overflow-x-auto"><table class="w-full text-left text-xs border-collapse"><thead><tr class="border-b border-slate-200/80 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/30 text-slate-500 dark:text-zinc-400 font-semibold">';
+      if (state.tab === 'data_moni') {
+        h += '<th class="py-3.5 px-4">Cliente</th><th class="py-3.5 px-4">No. Cuenta / Contrato</th><th class="py-3.5 px-4">Fecha Venta</th><th class="py-3.5 px-4 text-right">Límite Aprobado</th><th class="py-3.5 px-4 text-right">Cuota Mensual</th><th class="py-3.5 px-4 text-center">Plazo</th><th class="py-3.5 px-4 text-center">Llamada de Voz</th>';
+        custom.forEach(function (a) { h += '<th class="py-3.5 px-4 font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50/30 dark:bg-emerald-950/20"><div class="flex items-center gap-1.5 justify-between"><span>' + esc(a.label) + '</span><button type="button" class="opacity-40 hover:opacity-100 text-slate-400 hover:text-red-500 transition-opacity p-0.5" title="Eliminar este atributo" data-del="' + a.attribute_key + '"><svg class="mm-icon w-3 h-3"><use href="#i-x"/></svg></button></div></th>'; });
+        h += '<th class="py-3.5 px-4">Asesor Asignado</th><th class="py-3.5 px-4 text-right">Acciones</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-zinc-900">';
+        rows.forEach(function (c) {
+          h += '<tr class="hover:bg-slate-50/80 dark:hover:bg-zinc-900/50 transition-colors group cursor-pointer" data-row>' + cliCell(c, 'emerald', 'Cliente') +
+            '<td class="py-3.5 px-4"><span class="mm-badge mm-badge--subtle-neutral ' + BADGE + '">' + esc(c.account_number || (c.metadata && c.metadata.contract_number) || 'N/A') + '</span></td>' + dateCell(c.fecha_venta) +
+            '<td class="py-3.5 px-4 text-right font-mono font-bold text-slate-800 dark:text-zinc-200">' + M.money(c.approved_amount) + '</td>' +
+            '<td class="py-3.5 px-4 text-right font-mono font-semibold text-emerald-600 dark:text-emerald-400">' + M.money(c.monthly_payment) + '</td>' +
+            '<td class="py-3.5 px-4 text-center"><span class="font-bold text-slate-700 dark:text-zinc-300">' + (c.term_months ? c.term_months + ' m' : 'N/A') + '</span></td>' +
+            '<td class="py-3.5 px-4 text-center">' + wsBadge(c) + '</td>';
+          custom.forEach(function (a) { h += '<td class="py-3.5 px-4 font-mono text-[11px] font-medium text-slate-700 dark:text-zinc-300 bg-emerald-50/10 dark:bg-emerald-950/10">' + esc(fmtAttr(c[a.attribute_key], a.data_type)) + '</td>'; });
+          h += tail(c, 'emerald') + '</tr>';
+        });
+      } else if (state.tab === 'crm') {
+        h += '<th class="py-3.5 px-4">Cliente</th><th class="py-3.5 px-4">BID CRM</th><th class="py-3.5 px-4">Subestatus CRM</th><th class="py-3.5 px-4">Fecha Formalización</th><th class="py-3.5 px-4 text-right">Límite Aprobado</th><th class="py-3.5 px-4 text-right">Cuota Mensual</th><th class="py-3.5 px-4 text-center">Plazo</th><th class="py-3.5 px-4 text-center">Llamada de Voz</th><th class="py-3.5 px-4">Asesor Asignado</th><th class="py-3.5 px-4 text-right">Acciones</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-zinc-900">';
+        rows.forEach(function (c) {
+          var md = c.metadata || {}, sub = md.crm_substatus_name || c.substatus_name || ((md.crm_substatus_id || c.substatus_id) ? 'Subestatus ' + (md.crm_substatus_id || c.substatus_id) : 'Formalizado CRM');
+          h += '<tr class="hover:bg-slate-50/80 dark:hover:bg-zinc-900/50 transition-colors group cursor-pointer" data-row>' + cliCell(c, 'blue', 'Cliente CRM') +
+            '<td class="py-3.5 px-4"><span class="mm-badge mm-badge--subtle-primary ' + BADGE + '">' + esc(md.crm_bid || 'N/A') + '</span></td>' +
+            '<td class="py-3.5 px-4"><span class="mm-badge mm-badge--subtle-success font-extrabold text-[10px] px-2 py-0.5 rounded-lg">' + esc(sub) + '</span></td>' + dateCell(c.fecha_venta) +
+            '<td class="py-3.5 px-4 text-right font-mono font-bold text-slate-800 dark:text-zinc-200">' + M.money(c.approved_amount) + '</td>' +
+            '<td class="py-3.5 px-4 text-right font-mono font-semibold text-emerald-600 dark:text-emerald-400">' + M.money(c.monthly_payment || Math.round((c.approved_amount || 0) / 24)) + '</td>' +
+            '<td class="py-3.5 px-4 text-center"><span class="font-bold text-slate-700 dark:text-zinc-300">' + (c.term_months ? c.term_months + ' m' : '24 m') + '</span></td>' +
+            '<td class="py-3.5 px-4 text-center">' + wsBadge(c) + '</td>' + tail(c, 'blue') + '</tr>';
+        });
+      } else {
+        h += '<th class="py-3.5 px-4">Cliente</th><th class="py-3.5 px-4">Deal ID</th><th class="py-3.5 px-4">No. de Cuenta</th><th class="py-3.5 px-4">Fecha Venta</th><th class="py-3.5 px-4 text-right">Límite Aprobado</th><th class="py-3.5 px-4 text-right">Cuota Mensual</th><th class="py-3.5 px-4 text-center">Plazo</th><th class="py-3.5 px-4 text-center">Llamada de Voz</th><th class="py-3.5 px-4">Asesor Asignado</th><th class="py-3.5 px-4 text-right">Acciones</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-zinc-900">';
+        rows.forEach(function (c) {
+          h += '<tr class="hover:bg-slate-50/80 dark:hover:bg-zinc-900/50 transition-colors group cursor-pointer" data-row>' + cliCell(c, 'orange', 'Cliente') +
+            '<td class="py-3.5 px-4"><span class="mm-badge mm-badge--subtle-warning ' + BADGE + '">' + esc(c.hubspot_deal_id || c.hubspot_contact_id || 'N/A') + '</span></td>' +
+            '<td class="py-3.5 px-4"><span class="mm-badge mm-badge--subtle-neutral ' + BADGE + '">' + esc(c.account_number || 'N/A') + '</span></td>' + dateCell(c.fecha_venta) +
+            '<td class="py-3.5 px-4 text-right font-mono font-bold text-slate-800 dark:text-zinc-200">' + M.money(c.approved_amount) + '</td>' +
+            '<td class="py-3.5 px-4 text-right font-mono font-semibold text-emerald-600 dark:text-emerald-400">' + M.money(c.monthly_payment) + '</td>' +
+            '<td class="py-3.5 px-4 text-center"><span class="font-bold text-slate-700 dark:text-zinc-300">' + (c.term_months ? c.term_months + ' m' : 'N/A') + '</span></td>' +
+            '<td class="py-3.5 px-4 text-center">' + wsBadge(c) + '</td>' + tail(c, 'orange') + '</tr>';
+        });
+      }
+      h += '</tbody></table></div>';
+    }
+    // Footer paginador: v-if pagination.total > 0
+    if (all.length > 0 && !state.loading) {
+      var from = Math.min((state.page - 1) * state.limit + 1, all.length), to = Math.min(state.page * state.limit, all.length);
+      h += '<div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-slate-200/80 dark:border-zinc-800 bg-slate-50/30 dark:bg-zinc-950"><p class="text-xs text-slate-500 dark:text-zinc-400 font-mono">Mostrando <strong>' + from + '</strong> a <strong>' + to + '</strong> de <strong>' + all.length + '</strong> ' + FOOT[state.tab] + '</p>' +
+        '<div class="flex items-center gap-2"><button type="button" class="mm-btn mm-btn--xs mm-btn--secondary mm-btn--square rounded-lg cursor-pointer" data-pg="-1"' + (state.page <= 1 ? ' disabled' : '') + '><svg class="mm-icon"><use href="#i-chevron-left"/></svg></button>' +
+        '<span class="text-xs font-bold text-slate-700 dark:text-zinc-300 px-2 font-mono">Pág. ' + state.page + ' de ' + totalPages + '</span>' +
+        '<button type="button" class="mm-btn mm-btn--xs mm-btn--secondary mm-btn--square rounded-lg cursor-pointer" data-pg="1"' + (state.page >= totalPages ? ' disabled' : '') + '><svg class="mm-icon"><use href="#i-chevron-right"/></svg></button></div></div>';
+    }
+    card.innerHTML = h;
+  }
+  function fetchClients(ms) { state.loading = true; render(); setTimeout(function () { state.loading = false; render(); }, ms || 400); }
+
+  M.seg('tab', function (v) { state.tab = v; state.page = 1; fetchClients(); }).set(state.tab, true);
+  $('#q').addEventListener('input', M.debounce(function () { state.q = this.value; state.page = 1; fetchClients(250); }, 350));
+  $('#f-status').addEventListener('change', function () { state.status = this.value; state.page = 1; fetchClients(); });
+  $('#f-limit').addEventListener('change', function () { state.limit = Number(this.value); state.page = 1; fetchClients(); });
+  $('#btn-reload').addEventListener('click', function () { M.loading(this, 400); fetchClients(); });
+  $('#btn-update').addEventListener('click', function () {
+    M.loading(this, 500, function () { M.toast('Datos actualizados', 'La lista de clientes formalizados se ha actualizado correctamente.', 'success', 'i-check-circle'); });
+    fetchClients(500);
+  });
+  $('#card').addEventListener('click', function (e) {
+    var pg = e.target.closest('[data-pg]'); if (pg) { state.page += Number(pg.getAttribute('data-pg')); fetchClients(250); return; }
+    var del = e.target.closest('[data-del]');
+    if (del) {
+      e.stopPropagation();
+      var a = custom.find(function (x) { return x.attribute_key === del.getAttribute('data-del'); });
+      // clients/index.vue:174 usa window.confirm nativo
+      if (!window.confirm('¿Estás seguro de eliminar el atributo "' + a.label + '" (' + a.attribute_key + ') de las definiciones?')) return;
+      custom = custom.filter(function (x) { return x !== a; });
+      M.toast('Atributo Eliminado', 'Se eliminó el atributo "' + a.label + '".', 'success');
+      fetchClients(); return;
+    }
+    if (e.target.closest('[data-stop]')) return;
+    if (e.target.closest('[data-row]')) location.href = FICHA;
+  });
+
+  /* ---------- Modal Agregar Atributo ---------- */
+  function snake(v) { return v.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]/g, '_').replace(/_+/g, '_'); }
+  $('#btn-add').addEventListener('click', function () {
+    $('#a-label').value = ''; $('#a-key').value = ''; $('#a-type').value = 'text'; $('#a-display').value = ''; $('#a-display').placeholder = 'Título descriptivo en ficha';
+    M.openModal('m-add');
+  });
+  $('#a-label').addEventListener('input', function () {
+    if (this.value && !$('#a-key').value) $('#a-key').value = snake(this.value); // solo si la clave está vacía (clients/index.vue:72)
+    $('#a-display').placeholder = this.value || 'Título descriptivo en ficha';
+  });
+  $('#a-save').addEventListener('click', function () {
+    var label = $('#a-label').value;
+    if (!label.trim()) { M.toast('Campo requerido', 'Por favor ingresa una etiqueta para el nuevo atributo.', 'warning'); return; }
+    if (!$('#a-key').value.trim()) $('#a-key').value = snake(label);
+    var key = $('#a-key').value, type = $('#a-type').value;
+    M.loading(this, 500, function () {
+      custom.push({ attribute_key: key, label: label, data_type: type });
+      M.toast('Atributo Creado', 'La columna "' + label + '" se agregó exitosamente a Data Moni Clientes.', 'success', 'i-check-circle');
+      M.closeModal('m-add'); fetchClients();
+    });
+  });
+
+  if (hp.modal === 'm-add') $('#btn-add').click();
+  if (hp.estado === 'cargando') { state.loading = true; render(); } else fetchClients(450);
+})();
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>

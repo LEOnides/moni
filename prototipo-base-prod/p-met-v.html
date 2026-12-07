@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en"><!-- prod: app.vue declara lang="en" (bug a11y, se replica) -->
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Métricas y Prospectos · Moni BO (prod base)</title>
+<link rel="stylesheet" href="assets/moni-prod.css">
+<link rel="stylesheet" href="assets/mc-utilidades.css">
+</head>
+<body data-screen="p-met-v" data-title="Métricas y Prospectos" data-espacio="leads">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></symbol>
+<symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g></symbol>
+<symbol id="i-phone-forwarded" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6h8m-4-4l4 4l-4 4m-4.168 6.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-shield-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zm-8-5v4m0 4h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol>
+<symbol id="i-chevrons-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 17l-5-5l5-5m7 10l-5-5l5-5"/></symbol>
+<symbol id="i-chevrons-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 17l5-5l-5-5m7 10l5-5l-5-5"/></symbol>
+<symbol id="i-chevrons-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m17 11l-5-5l-5 5m10 7l-5-5l-5 5"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-panel-left-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m7-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m5-12l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18M8 9l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18m-5-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></g></symbol>
+<symbol id="i-bot-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.67 8H18a2 2 0 0 1 2 2v4.33M2 14h2m16 0h2m0 8L2 2m6 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 1.414-.586M9 13v2m.67-11H12v2.33"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-phone-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 2a9 9 0 0 1 9 9m-9-5a5 5 0 0 1 5 5m-4.168 5.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-send-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904zM6 12h16"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></g></symbol>
+<symbol id="i-user-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 15H6a4 4 0 0 0-4 4v2m12.305-4.47l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924m1.624-3.92l.924-.383m-.924 2.679l.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-check-circle-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-list-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4"/><rect width="6" height="6" x="3" y="4" rx="1"/></g></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></g></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 18V5m3 8a4.17 4.17 0 0 1-3-4a4.17 4.17 0 0 1-3 4m8.598-6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+<symbol id="i-message-square-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM12 8v6m-3-3h6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></g></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9l-6 6m0-6l6 6"/></g></symbol>
+<symbol id="i-pie-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></g></symbol>
+<symbol id="i-loader-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="i-corner-down-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10l-5 5l5 5"/></g></symbol>
+<symbol id="si-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
+<symbol id="si-hubspot" viewBox="0 0 24 24"><path fill="currentColor" d="M18.164 7.93V5.084a2.2 2.2 0 0 0 1.267-1.978v-.067A2.2 2.2 0 0 0 17.238.845h-.067a2.2 2.2 0 0 0-2.193 2.193v.067a2.2 2.2 0 0 0 1.252 1.973l.013.006v2.852a6.2 6.2 0 0 0-2.969 1.31l.012-.01l-7.828-6.095A2.497 2.497 0 1 0 4.3 4.656l-.012.006l7.697 5.991a6.2 6.2 0 0 0-1.038 3.446a6.2 6.2 0 0 0 1.147 3.607l-.013-.02l-2.342 2.343a2 2 0 0 0-.58-.095h-.002a2.033 2.033 0 1 0 2.033 2.033a2 2 0 0 0-.1-.595l.005.014l2.317-2.317a6.247 6.247 0 1 0 4.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 1 1 3.215-3.207v.002a3.206 3.206 0 0 1-3.207 3.207z"/></symbol>
+<!-- iconos extra (lucide, mismo paquete) -->
+<symbol id="i-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-clock-3" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6h4"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5m-10 4.5L8 15l2 2.5m4-5l2 2.5l-2 2.5"/></g></symbol>
+<symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M8 13h2m4 0h2m-8 4h2m4 0h2"/></g></symbol>
+<symbol id="i-loader" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4m4.2 1.8l2.9-2.9M18 12h4m-5.8 4.2l2.9 2.9M12 18v4m-7.1-2.9l2.9-2.9M2 12h4M4.9 4.9l2.9 2.9"/></symbol>
+<symbol id="i-message-square-reply" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="m10 8l-3 3l3 3"/><path d="M17 14v-1a2 2 0 0 0-2-2H7"/></g></symbol>
+<symbol id="i-messages-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2zm4-1a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></symbol>
+<symbol id="i-phone-incoming" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 2v6h6m0-6l-6 6m-2.168 8.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+</svg>
+<div class="mm-proto-app"><aside id="mm-shell-sidebar"></aside><div id="mm-shell-main"><header id="mm-shell-topbar"></header><main id="mm-shell-content">
+<style>
+/* Solo para p-met-v / p-met-c: piezas de @nuxt/ui que no están en moni-prod.css */
+:root { --ui-container: 80rem; } /* @nuxt/ui runtime/index.css; moni-prod.css no la define */
+.mc-tip { position: relative; display: inline-flex; }
+.mc-tip > .mm-tooltip { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .1s; }
+.mc-tip:hover > .mm-tooltip { opacity: 1; }
+/* UProgress size=sm (ui.DegC4tw1.mjs Progress: base h-2 rounded-full bg-accented; indicator bg-success / bg-inverted) */
+.mc-progress { position: relative; overflow: hidden; border-radius: 9999px; background: var(--ui-bg-accented); height: .5rem; width: 100%; }
+.mc-progress > span { display: block; height: 100%; border-radius: 9999px; }
+.mc-progress--success > span { background: var(--ui-success); }
+.mc-progress--neutral > span { background: var(--ui-bg-inverted); }
+/* UBadge soft (success / neutral / info / warning / error / secondary) */
+.mc-badge-soft-success { background: color-mix(in oklab, var(--ui-success) 10%, transparent); color: var(--ui-success); }
+.mc-badge-soft-neutral { background: var(--ui-bg-elevated); color: var(--ui-text); }
+.mc-badge-soft-info { background: color-mix(in oklab, var(--ui-info) 10%, transparent); color: var(--ui-info); }
+.mc-badge-soft-warning { background: color-mix(in oklab, var(--ui-warning) 10%, transparent); color: var(--ui-warning); }
+.mc-badge-soft-error { background: color-mix(in oklab, var(--ui-error) 10%, transparent); color: var(--ui-error); }
+.mc-badge-soft-secondary { background: color-mix(in oklab, var(--ui-secondary) 10%, transparent); color: var(--ui-secondary); }
+/* UButton color=success variant=subtle */
+.mc-btn-subtle-success { color: var(--ui-success); background: color-mix(in oklab, var(--ui-success) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-success) 25%, transparent); }
+.mc-btn-subtle-success:hover { background: color-mix(in oklab, var(--ui-success) 15%, transparent); }
+/* Colores de ECharts (DashboardCharts.vue:80-103, 230-235, 250-254) con su variante oscura */
+.mc-chart text { font-family: system-ui; }
+.mc-c-approved { fill: #00b100; } .mc-c-contacted { fill: #38bdf8; } .mc-c-rejected { fill: #ef4444; } .mc-c-idle { fill: #94a3b8; } .mc-c-others { fill: #94a3b8; } .mc-c-empty { fill: #e5e7eb; }
+.dark .mc-c-contacted { fill: #0284c7; } .dark .mc-c-rejected { fill: #dc2626; } .dark .mc-c-idle { fill: #52525b; } .dark .mc-c-others { fill: #3f3f46; } .dark .mc-c-empty { fill: #27272a; }
+.mc-c-bar { fill: #00b100; } .mc-c-bar:hover { fill: #44cf44; } .dark .mc-c-bar:hover { fill: #007f00; }
+.mc-c-border { stroke: #ffffff; } .dark .mc-c-border { stroke: #000000; }
+.mc-c-text { fill: #4b5563; } .dark .mc-c-text { fill: #a1a1aa; }
+.mc-c-line { stroke: #f1f5f9; } .dark .mc-c-line { stroke: #27272a; }
+.mc-c-title { fill: #0f172a; } .dark .mc-c-title { fill: #ffffff; }
+.mc-chart path.mc-slice:hover { filter: drop-shadow(0 0 5px rgba(0,0,0,.15)); }
+/* Menú del UDropdownMenu de MultiMoneyExportButton */
+.mc-dd { position: relative; display: inline-flex; }
+.mc-dd > .mm-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 45; min-width: 13rem; }
+.mm-menu__item { cursor: pointer; }
+@keyframes pulse-subtle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .85; transform: scale(1.02); } }
+.animate-pulse-subtle { animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.mc-proto-note { font-size: 11px; line-height: 1.4; border: 1px dashed #d97706; background: #fffbeb; color: #78350f; border-radius: .5rem; padding: .5rem .75rem; margin-bottom: 1rem; }
+.dark .mc-proto-note { background: #1c1917; color: #fcd34d; }
+</style>
+
+<!-- pages/index.vue · <UContainer> -->
+<div class="w-full max-w-(--ui-container) mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="mc-proto-note" data-mc-role-note hidden></div>
+  <!-- Selector de período (index.vue:4-17) -->
+  <div class="flex items-center justify-end mb-6">
+    <div class="flex items-center gap-2 bg-elevated border border-default rounded-xl p-1" data-mc-period data-on="bg-[#b9f2a7] text-slate-950 font-extrabold shadow-sm" data-off="text-muted-foreground hover:text-foreground hover:bg-background/60" data-mc-main-period>
+<button type="button" class="px-4 py-2 rounded-lg text-sm font-bold transition-all duration-200 cursor-pointer text-muted-foreground hover:text-foreground hover:bg-background/60" data-value="1d">Hoy</button>
+<button type="button" class="px-4 py-2 rounded-lg text-sm font-bold transition-all duration-200 cursor-pointer text-muted-foreground hover:text-foreground hover:bg-background/60" data-value="1w">Semana</button>
+<button type="button" class="px-4 py-2 rounded-lg text-sm font-bold transition-all duration-200 cursor-pointer bg-[#b9f2a7] text-slate-950 font-extrabold shadow-sm" data-value="all">Total</button>
+    </div>
+  </div>
+  <!-- KPIs (index.vue:18-116) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden premium-panel mb-8">
+    <div class="group relative p-6 border-b lg:border-b-0 border-r sm:border-r border-slate-200 dark:border-[#1e1e24] transition-colors hover:bg-slate-50/20 dark:hover:bg-white/5">
+      <div class="flex items-center justify-between mb-4 relative z-10">
+        <span class="mc-tip"><h3 class="font-semibold text-xs text-slate-400 dark:text-zinc-500 tracking-wider cursor-help border-b border-dotted border-slate-300 dark:border-zinc-850">Prospectos</h3><span class="mm-tooltip" role="tooltip">Cantidad total de leads únicos registrados en el sistema</span></span>
+        <div class="w-8 h-8 rounded-lg bg-slate-50 dark:bg-zinc-900 flex items-center justify-center border border-slate-200/40 dark:border-zinc-800/40 group-hover:bg-brand-cta/10 transition-colors">
+          <svg class="mm-icon text-slate-400 dark:text-zinc-500 group-hover:text-brand-cta text-base transition-colors duration-300" aria-hidden="true"><use href="#i-users"/></svg>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-2 relative z-10">
+        <span class="text-3xl font-black text-slate-800 dark:text-zinc-100 group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300"><span data-mc-s="total">1284</span></span>
+      </div>
+    </div>
+    <div class="group relative p-6 border-b lg:border-b-0 border-r sm:border-r border-slate-200 dark:border-[#1e1e24] transition-colors hover:bg-slate-50/20 dark:hover:bg-white/5">
+      <div class="flex items-center justify-between mb-4 relative z-10">
+        <span class="mc-tip"><h3 class="font-semibold text-xs text-slate-400 dark:text-zinc-500 tracking-wider cursor-help border-b border-dotted border-slate-300 dark:border-zinc-850">Contactados / En curso</h3><span class="mm-tooltip" role="tooltip">Leads que han recibido mensajes o llamadas y están en seguimiento activo</span></span>
+        <div class="w-8 h-8 rounded-lg bg-slate-50 dark:bg-zinc-900 flex items-center justify-center border border-slate-200/40 dark:border-zinc-800/40 group-hover:bg-brand-cta/10 transition-colors">
+          <svg class="mm-icon text-slate-400 dark:text-zinc-500 group-hover:text-brand-cta text-base transition-colors duration-300" aria-hidden="true"><use href="#i-message-circle"/></svg>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-2 relative z-10">
+        <span class="text-3xl font-black text-slate-800 dark:text-zinc-100 group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300"><span data-mc-s="contacted">516</span></span>
+        <span class="text-xs font-bold text-brand-success bg-brand-success-bg/60 dark:bg-brand-success-bg/10 dark:text-brand-cta px-2 py-0.5 rounded-full transition-all duration-300"><span data-mc-s="contactedPct">40</span>%</span>
+      </div>
+    </div>
+    <div class="group relative p-6 border-b sm:border-b-0 border-r sm:border-r border-slate-200 dark:border-[#1e1e24] transition-colors hover:bg-slate-50/20 dark:hover:bg-white/5">
+      <div class="flex items-center justify-between mb-4 relative z-10">
+        <span class="mc-tip"><h3 class="font-semibold text-xs text-slate-400 dark:text-zinc-500 tracking-wider cursor-help border-b border-dotted border-slate-300 dark:border-zinc-850">Aprobados / Perfilados</h3><span class="mm-tooltip" role="tooltip">Prospectos precalificados y aprobados tras completar validación crediticia</span></span>
+        <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center border border-emerald-200/40 dark:border-emerald-800/40 transition-colors">
+          <svg class="mm-icon text-emerald-600 dark:text-emerald-400 text-base" aria-hidden="true"><use href="#i-check-circle-2"/></svg>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-2 relative z-10">
+        <span class="text-3xl font-black text-emerald-600 dark:text-emerald-400 transition-colors duration-300"><span data-mc-s="approved">213</span></span>
+        <span class="text-xs font-bold text-emerald-700 bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 px-2 py-0.5 rounded-full transition-all duration-300"><span data-mc-s="approvedPct">17</span>%</span>
+      </div>
+    </div>
+    <div class="group relative p-6 transition-colors hover:bg-slate-50/20 dark:hover:bg-white/5">
+      <div class="flex items-center justify-between mb-4 relative z-10">
+        <span class="mc-tip"><h3 class="font-semibold text-xs text-slate-400 dark:text-zinc-500 tracking-wider cursor-help border-b border-dotted border-slate-300 dark:border-zinc-850">Rechazados / No elegibles</h3><span class="mm-tooltip" role="tooltip">Prospectos no viables por buró, riesgo o descarte explícito</span></span>
+        <div class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/40 flex items-center justify-center border border-rose-200/40 dark:border-rose-800/40 transition-colors">
+          <svg class="mm-icon text-rose-600 dark:text-rose-400 text-base" aria-hidden="true"><use href="#i-x-circle"/></svg>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-2 relative z-10">
+        <span class="text-3xl font-black text-slate-800 dark:text-zinc-100 group-hover:text-slate-900 dark:group-hover:text-rose-500 transition-colors duration-300"><span data-mc-s="rejected">97</span></span>
+        <span class="text-xs font-bold text-rose-700 bg-rose-100 dark:bg-rose-950/60 dark:text-rose-300 px-2 py-0.5 rounded-full transition-all duration-300"><span data-mc-s="rejectedPct">8</span>%</span>
+      </div>
+    </div>
+  </div>
+  <!-- Franja de interacción (index.vue:118-130) -->
+  <div class="mb-8 flex flex-wrap items-center justify-between gap-4 px-5 py-3 rounded-xl bg-slate-50/80 dark:bg-zinc-900/60 border border-slate-200/70 dark:border-zinc-800 text-xs">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+      <span class="text-slate-500 dark:text-zinc-400">Prospectos sin interactuar / Sin respuesta:</span>
+      <strong class="text-slate-800 dark:text-zinc-100 font-mono"><span data-mc-s="noint">458</span></strong>
+      <span class="text-[11px] font-bold text-slate-600 dark:text-zinc-400">(<span data-mc-s="nointPct">36</span>%)</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+      <span class="text-slate-500 dark:text-zinc-400">Tasa de respuesta efectiva:</span>
+      <strong class="text-emerald-600 dark:text-emerald-400 font-mono"><span data-mc-s="effective">64</span>%</strong>
+    </div>
+  </div>
+  <!-- components/voice/VoiceMetricsDashboard.vue (scope="prospects") -->
+<div class="mb-10" id="vm-prospects" data-mc-voice='{"today": {"totalCalls": 86, "uniqueContacts": 61, "exchangeCalls": 19, "exchangePct": 22, "avgDurationSeconds": 72, "voicemailCalls": 21, "voicemailPct": 24, "unansweredCalls": 33, "unansweredPct": 38, "failedCalls": 13, "failedPct": 15, "effectiveContactRate": 31}, "week": {"totalCalls": 534, "uniqueContacts": 288, "exchangeCalls": 142, "exchangePct": 27, "avgDurationSeconds": 101, "voicemailCalls": 118, "voicemailPct": 22, "unansweredCalls": 190, "unansweredPct": 36, "failedCalls": 84, "failedPct": 16, "effectiveContactRate": 49}, "month": {"totalCalls": 1620, "uniqueContacts": 802, "exchangeCalls": 417, "exchangePct": 26, "avgDurationSeconds": 97, "voicemailCalls": 356, "voicemailPct": 22, "unansweredCalls": 601, "unansweredPct": 37, "failedCalls": 246, "failedPct": 15, "effectiveContactRate": 52}, "all": {"totalCalls": 2418, "uniqueContacts": 1032, "exchangeCalls": 611, "exchangePct": 25, "avgDurationSeconds": 94, "voicemailCalls": 538, "voicemailPct": 22, "unansweredCalls": 905, "unansweredPct": 37, "failedCalls": 364, "failedPct": 15, "effectiveContactRate": 59}, "custom": {"totalCalls": 1620, "uniqueContacts": 802, "exchangeCalls": 417, "exchangePct": 26, "avgDurationSeconds": 97, "voicemailCalls": 356, "voicemailPct": 22, "unansweredCalls": 601, "unansweredPct": 37, "failedCalls": 246, "failedPct": 15, "effectiveContactRate": 52}}' data-mc-scope="prospects">
+  <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h2 class="text-lg font-black text-slate-800 dark:text-zinc-100 tracking-tight leading-none">Canal de Voz IA (Moni Voice Bot)</h2>
+      <p class="text-xs text-slate-500 dark:text-zinc-400 font-normal mt-1 flex items-center gap-1.5">
+        <span>Métricas operativas y conversión de llamadas salientes (Prospectos)</span>
+        <span class="text-slate-300 dark:text-zinc-700">•</span>
+        <span class="text-slate-400 dark:text-zinc-500" data-mc-lastsync>Última sincronización: 09:42</span>
+      </p>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+      <div class="flex items-center bg-slate-100/80 dark:bg-zinc-900/80 p-1 rounded-xl border border-slate-200/50 dark:border-zinc-800 text-xs" data-mc-period data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs" data-off="text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white">
+<button type="button" class="px-2.5 py-1 rounded-lg font-bold transition-all duration-200 text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white" data-value="today">Hoy</button>
+<button type="button" class="px-2.5 py-1 rounded-lg font-bold transition-all duration-200 text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white" data-value="week">7 días</button>
+<button type="button" class="px-2.5 py-1 rounded-lg font-bold transition-all duration-200 text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white" data-value="month">Mes</button>
+<button type="button" class="px-2.5 py-1 rounded-lg font-bold transition-all duration-200 bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs" data-value="all">Total</button>
+<button type="button" class="px-2.5 py-1 rounded-lg font-bold transition-all duration-200 text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white" data-value="custom">Personalizado</button>
+      </div>
+      <div class="flex items-center gap-1.5 bg-slate-100/80 dark:bg-zinc-900/80 border border-slate-200/50 dark:border-zinc-800 rounded-xl px-2.5 py-1 text-xs" data-mc-custom hidden>
+        <input type="date" class="bg-transparent text-xs text-slate-700 dark:text-zinc-200 focus:outline-hidden">
+        <span class="text-slate-400 font-bold">-</span>
+        <input type="date" class="bg-transparent text-xs text-slate-700 dark:text-zinc-200 focus:outline-hidden">
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary rounded-xl font-bold transition-all duration-200 shrink-0" data-mc-sync><svg class="mm-icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span class="hidden sm:inline">Sincronizar</span></button>
+        <div class="shrink-0"><div class="mc-dd" data-mc-export="voice" data-mc-scope="prospects">
+  <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary font-bold cursor-pointer rounded-xl" data-proto-toggle="vm-prospects-dd" aria-haspopup="menu"><svg class="mm-icon" aria-hidden="true"><use href="#i-download"/></svg><span>Reporte</span><svg class="mm-icon ms-auto" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+  <div class="mm-menu" id="vm-prospects-dd" data-proto-dropdown hidden role="menu">
+    <div class="mm-menu__group">
+      <button type="button" class="mm-menu__item" data-format="xls"><svg class="mm-icon" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg><span>Excel (.xlsx)</span></button>
+      <button type="button" class="mm-menu__item" data-format="html"><svg class="mm-icon" aria-hidden="true"><use href="#i-file-code"/></svg><span>HTML Interactivo (.html)</span></button>
+      <button type="button" class="mm-menu__item" data-format="pdf"><svg class="mm-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span>Documento PDF (.pdf)</span></button>
+    </div>
+  </div>
+</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4" data-mc-skeleton hidden>
+    <div class="p-6 rounded-2xl bg-slate-50/50 dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 animate-pulse h-28"></div>
+    <div class="p-6 rounded-2xl bg-slate-50/50 dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 animate-pulse h-28"></div>
+    <div class="p-6 rounded-2xl bg-slate-50/50 dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 animate-pulse h-28"></div>
+    <div class="p-6 rounded-2xl bg-slate-50/50 dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 animate-pulse h-28"></div>
+  </div>
+  <div class="space-y-4" data-mc-body>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden premium-panel border border-slate-200/80 dark:border-zinc-800/80">
+      <div class="group relative p-6 border-b sm:border-b-0 border-r border-slate-200 dark:border-[#1e1e24] transition-colors hover:bg-slate-50/20 dark:hover:bg-white/5">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-semibold text-xs text-slate-400 dark:text-zinc-500 tracking-wider">Llamadas realizadas</span>
+          <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-900 flex items-center justify-center border border-slate-200/40 dark:border-zinc-800 group-hover:bg-brand-cta/10 transition-colors">
+            <svg class="mm-icon text-slate-400 dark:text-zinc-500 group-hover:text-brand-cta text-base transition-colors" aria-hidden="true"><use href="#i-phone-call"/></svg>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-black text-slate-800 dark:text-zinc-100 group-hover:text-brand-cta transition-colors"><span data-mc-v="totalCalls">2418</span></span>
+          <span class="text-xs font-normal text-slate-400 dark:text-zinc-500 font-mono">intentos</span>
+        </div>
+      </div>
+      <div class="group relative p-6 border-b sm:border-b-0 border-r border-slate-200 dark:border-[#1e1e24] transition-colors hover:bg-slate-50/20 dark:hover:bg-white/5">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-semibold text-xs text-slate-400 dark:text-zinc-500 tracking-wider">Prospectos marcados</span>
+          <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 flex items-center justify-center border border-indigo-200/40 dark:border-indigo-800/40 transition-colors">
+            <svg class="mm-icon text-indigo-600 dark:text-indigo-400 text-base" aria-hidden="true"><use href="#i-users"/></svg>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-black text-indigo-600 dark:text-indigo-400 transition-colors"><span data-mc-v="uniqueContacts">1032</span></span>
+          <span class="text-xs font-normal text-slate-400 dark:text-zinc-500 font-mono">contactos</span>
+        </div>
+      </div>
+      <div class="group relative p-6 border-b lg:border-b-0 border-r border-slate-200 dark:border-[#1e1e24] transition-colors hover:bg-slate-50/20 dark:hover:bg-white/5">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-semibold text-xs text-emerald-600 dark:text-emerald-400 tracking-wider">Conversación efectiva</span>
+          <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center border border-emerald-200/40 dark:border-emerald-800/40 transition-colors">
+            <svg class="mm-icon text-emerald-600 dark:text-emerald-400 text-base" aria-hidden="true"><use href="#i-phone-incoming"/></svg>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-black text-emerald-600 dark:text-emerald-400 transition-colors"><span data-mc-v="exchangeCalls">611</span></span>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 px-2 py-0.5 rounded-full"><span data-mc-v="exchangePct">25</span>%</span>
+        </div>
+      </div>
+      <div class="group relative p-6 transition-colors hover:bg-slate-50/20 dark:hover:bg-white/5">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-semibold text-xs text-slate-400 dark:text-zinc-500 tracking-wider">Duración promedio</span>
+          <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-900 flex items-center justify-center border border-slate-200/40 dark:border-zinc-800 group-hover:bg-brand-cta/10 transition-colors">
+            <svg class="mm-icon text-slate-400 dark:text-zinc-500 group-hover:text-brand-cta text-base transition-colors" aria-hidden="true"><use href="#i-clock"/></svg>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-black text-slate-800 dark:text-zinc-100 group-hover:text-brand-cta transition-colors"><span data-mc-v="dur">1m 34s</span></span>
+          <span class="text-xs font-normal text-slate-400 dark:text-zinc-500 font-mono">efectivo</span>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-3 rounded-xl bg-slate-50/80 dark:bg-zinc-900/60 border border-slate-200/70 dark:border-zinc-800 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span class="text-slate-500 dark:text-zinc-400">Buzón de voz:</span>
+        <strong class="text-slate-800 dark:text-zinc-100 font-mono"><span data-mc-v="voicemailCalls">538</span></strong>
+        <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400">(<span data-mc-v="voicemailPct">22</span>%)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <span class="text-slate-500 dark:text-zinc-400">No respondidas:</span>
+        <strong class="text-slate-800 dark:text-zinc-100 font-mono"><span data-mc-v="unansweredCalls">905</span></strong>
+        <span class="text-[11px] font-bold text-slate-600 dark:text-zinc-400">(<span data-mc-v="unansweredPct">37</span>%)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+        <span class="text-slate-500 dark:text-zinc-400">Llamadas fallidas:</span>
+        <strong class="text-slate-800 dark:text-zinc-100 font-mono"><span data-mc-v="failedCalls">364</span></strong>
+        <span class="text-[11px] font-bold text-rose-600 dark:text-rose-400">(<span data-mc-v="failedPct">15</span>%)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="text-slate-500 dark:text-zinc-400">Tasa de conversación efectiva:</span>
+        <strong class="text-emerald-600 dark:text-emerald-400 font-mono"><span data-mc-v="effectiveContactRate">59</span>%</strong>
+      </div>
+    </div>
+  </div>
+</div>
+  <!-- components/DashboardCharts.vue (ECharts → SVG estático) -->
+  <div class="grid grid-cols-1 md:grid-cols-3 rounded-2xl overflow-hidden premium-panel mb-12">
+    <div class="group relative p-6 border-b md:border-b-0 md:border-r border-slate-200 dark:border-[#1e1e24] transition-colors hover:bg-slate-50/20 dark:hover:bg-white/5">
+      <div class="flex items-center justify-between mb-6">
+        <div><h3 class="font-bold text-xs text-slate-800 dark:text-zinc-200 tracking-tight leading-none">Distribución por Estado</h3></div>
+        <svg class="mm-icon text-slate-400 dark:text-zinc-500 group-hover:text-brand-cta w-4 h-4 transition-colors" aria-hidden="true"><use href="#i-pie-chart"/></svg>
+      </div>
+      <div class="h-72"><div data-mc-pp="1d" hidden class="h-full"><svg class="mc-chart" viewBox="0 0 310 288" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Estado"><path class="mc-slice mc-c-approved mc-c-border" stroke-width="2" stroke-linejoin="round" d="M155.00,27.36 A93.60000000000001,93.60000000000001 0 0 1 212.49,47.10 L185.96,81.19 A50.4,50.4 0 0 0 155.00,70.56 Z"><title>Aprobados / Perfilados: 4 (10.53%)</title></path><path class="mc-slice mc-c-contacted mc-c-border" stroke-width="2" stroke-linejoin="round" d="M212.49,47.10 A93.60000000000001,93.60000000000001 0 0 1 124.61,209.49 L138.64,168.63 A50.4,50.4 0 0 0 185.96,81.19 Z"><title>En seguimiento / Contactados: 17 (44.74%)</title></path><path class="mc-slice mc-c-rejected mc-c-border" stroke-width="2" stroke-linejoin="round" d="M124.61,209.49 A93.60000000000001,93.60000000000001 0 0 1 97.51,194.82 L124.04,160.73 A50.4,50.4 0 0 0 138.64,168.63 Z"><title>Rechazados / No elegibles: 2 (5.26%)</title></path><path class="mc-slice mc-c-idle mc-c-border" stroke-width="2" stroke-linejoin="round" d="M97.51,194.82 A93.60000000000001,93.60000000000001 0 0 1 155.00,27.36 L155.00,70.56 A50.4,50.4 0 0 0 124.04,160.73 Z"><title>Sin interactuar: 15 (39.47%)</title></path><rect x="85.9" y="223.0" width="10" height="10" rx="2" class="mc-c-approved"/><text x="100.9" y="231.5" font-size="10" class="mc-c-text">Aprobados / Perfilados</text><rect x="69.1" y="247.0" width="10" height="10" rx="2" class="mc-c-contacted"/><text x="84.1" y="255.5" font-size="10" class="mc-c-text">En seguimiento / Contactados</text><rect x="23.0" y="271.0" width="10" height="10" rx="2" class="mc-c-rejected"/><text x="38.0" y="279.5" font-size="10" class="mc-c-text">Rechazados / No elegibles</text><rect x="188.0" y="271.0" width="10" height="10" rx="2" class="mc-c-idle"/><text x="203.0" y="279.5" font-size="10" class="mc-c-text">Sin interactuar</text></svg></div><div data-mc-pp="1w" hidden class="h-full"><svg class="mc-chart" viewBox="0 0 310 288" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Estado"><path class="mc-slice mc-c-approved mc-c-border" stroke-width="2" stroke-linejoin="round" d="M155.00,27.36 A93.60000000000001,93.60000000000001 0 0 1 228.91,63.53 L194.80,90.03 A50.4,50.4 0 0 0 155.00,70.56 Z"><title>Aprobados / Perfilados: 31 (14.49%)</title></path><path class="mc-slice mc-c-contacted mc-c-border" stroke-width="2" stroke-linejoin="round" d="M228.91,63.53 A93.60000000000001,93.60000000000001 0 0 1 112.63,204.42 L132.18,165.90 A50.4,50.4 0 0 0 194.80,90.03 Z"><title>En seguimiento / Contactados: 92 (42.99%)</title></path><path class="mc-slice mc-c-rejected mc-c-border" stroke-width="2" stroke-linejoin="round" d="M112.63,204.42 A93.60000000000001,93.60000000000001 0 0 1 86.43,184.67 L118.08,155.27 A50.4,50.4 0 0 0 132.18,165.90 Z"><title>Rechazados / No elegibles: 12 (5.61%)</title></path><path class="mc-slice mc-c-idle mc-c-border" stroke-width="2" stroke-linejoin="round" d="M86.43,184.67 A93.60000000000001,93.60000000000001 0 0 1 155.00,27.36 L155.00,70.56 A50.4,50.4 0 0 0 118.08,155.27 Z"><title>Sin interactuar: 79 (36.92%)</title></path><rect x="85.9" y="223.0" width="10" height="10" rx="2" class="mc-c-approved"/><text x="100.9" y="231.5" font-size="10" class="mc-c-text">Aprobados / Perfilados</text><rect x="69.1" y="247.0" width="10" height="10" rx="2" class="mc-c-contacted"/><text x="84.1" y="255.5" font-size="10" class="mc-c-text">En seguimiento / Contactados</text><rect x="23.0" y="271.0" width="10" height="10" rx="2" class="mc-c-rejected"/><text x="38.0" y="279.5" font-size="10" class="mc-c-text">Rechazados / No elegibles</text><rect x="188.0" y="271.0" width="10" height="10" rx="2" class="mc-c-idle"/><text x="203.0" y="279.5" font-size="10" class="mc-c-text">Sin interactuar</text></svg></div><div data-mc-pp="all" class="h-full"><svg class="mc-chart" viewBox="0 0 310 288" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Estado"><path class="mc-slice mc-c-approved mc-c-border" stroke-width="2" stroke-linejoin="round" d="M155.00,27.36 A93.60000000000001,93.60000000000001 0 0 1 235.83,73.76 L198.52,95.55 A50.4,50.4 0 0 0 155.00,70.56 Z"><title>Aprobados / Perfilados: 213 (16.59%)</title></path><path class="mc-slice mc-c-contacted mc-c-border" stroke-width="2" stroke-linejoin="round" d="M235.83,73.76 A93.60000000000001,93.60000000000001 0 0 1 116.34,206.21 L134.19,166.86 A50.4,50.4 0 0 0 198.52,95.55 Z"><title>En seguimiento / Contactados: 516 (40.19%)</title></path><path class="mc-slice mc-c-rejected mc-c-border" stroke-width="2" stroke-linejoin="round" d="M116.34,206.21 A93.60000000000001,93.60000000000001 0 0 1 81.66,179.11 L115.51,152.27 A50.4,50.4 0 0 0 134.19,166.86 Z"><title>Rechazados / No elegibles: 97 (7.55%)</title></path><path class="mc-slice mc-c-idle mc-c-border" stroke-width="2" stroke-linejoin="round" d="M81.66,179.11 A93.60000000000001,93.60000000000001 0 0 1 155.00,27.36 L155.00,70.56 A50.4,50.4 0 0 0 115.51,152.27 Z"><title>Sin interactuar: 458 (35.67%)</title></path><rect x="85.9" y="223.0" width="10" height="10" rx="2" class="mc-c-approved"/><text x="100.9" y="231.5" font-size="10" class="mc-c-text">Aprobados / Perfilados</text><rect x="69.1" y="247.0" width="10" height="10" rx="2" class="mc-c-contacted"/><text x="84.1" y="255.5" font-size="10" class="mc-c-text">En seguimiento / Contactados</text><rect x="23.0" y="271.0" width="10" height="10" rx="2" class="mc-c-rejected"/><text x="38.0" y="279.5" font-size="10" class="mc-c-text">Rechazados / No elegibles</text><rect x="188.0" y="271.0" width="10" height="10" rx="2" class="mc-c-idle"/><text x="203.0" y="279.5" font-size="10" class="mc-c-text">Sin interactuar</text></svg></div></div>
+    </div>
+    <div class="group relative p-6 border-b md:border-b-0 md:border-r border-slate-200 dark:border-[#1e1e24] transition-colors hover:bg-slate-50/20 dark:hover:bg-white/5">
+      <div class="flex items-center justify-between mb-6">
+        <div><h3 class="font-bold text-xs text-slate-800 dark:text-zinc-200 tracking-tight leading-none">Clientes por segmento</h3></div>
+        <svg class="mm-icon text-slate-400 dark:text-zinc-500 group-hover:text-brand-cta w-4 h-4 transition-colors" aria-hidden="true"><use href="#i-pie-chart"/></svg>
+      </div>
+      <div class="h-72"><svg class="mc-chart" viewBox="0 0 310 288" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Clientes por segmento"><line x1="90.1" x2="90.1" y1="14.4" y2="255.6" class="mc-c-line"/><text x="90.1" y="269.6" text-anchor="middle" font-size="10" class="mc-c-text">0</text><line x1="129.1" x2="129.1" y1="14.4" y2="255.6" class="mc-c-line"/><text x="129.1" y="269.6" text-anchor="middle" font-size="10" class="mc-c-text">10</text><line x1="168.1" x2="168.1" y1="14.4" y2="255.6" class="mc-c-line"/><text x="168.1" y="269.6" text-anchor="middle" font-size="10" class="mc-c-text">20</text><line x1="207.2" x2="207.2" y1="14.4" y2="255.6" class="mc-c-line"/><text x="207.2" y="269.6" text-anchor="middle" font-size="10" class="mc-c-text">30</text><line x1="246.2" x2="246.2" y1="14.4" y2="255.6" class="mc-c-line"/><text x="246.2" y="269.6" text-anchor="middle" font-size="10" class="mc-c-text">40</text><line x1="285.2" x2="285.2" y1="14.4" y2="255.6" class="mc-c-line"/><text x="285.2" y="269.6" text-anchor="middle" font-size="10" class="mc-c-text">50</text><line x1="90.1" x2="90.1" y1="14.4" y2="255.6" class="mc-c-line"/><path class="mc-c-bar" d="M90.1,26.5 H246.1 Q250.1,26.5 250.1,30.5 V46.6 Q250.1,50.6 246.1,50.6 H90.1 Z"><title>Asalariado: 41</title></path><text x="82.1" y="42.0" text-anchor="end" font-size="10" class="mc-c-text">Asalariado</text><path class="mc-c-bar" d="M90.1,74.7 H191.5 Q195.5,74.7 195.5,78.7 V94.8 Q195.5,98.8 191.5,98.8 H90.1 Z"><title>Independiente: 27</title></path><text x="82.1" y="90.3" text-anchor="end" font-size="10" class="mc-c-text">Independiente</text><path class="mc-c-bar" d="M90.1,122.9 H140.7 Q144.7,122.9 144.7,126.9 V143.1 Q144.7,147.1 140.7,147.1 H90.1 Z"><title>Empresario: 14</title></path><text x="82.1" y="138.5" text-anchor="end" font-size="10" class="mc-c-text">Empresario</text><path class="mc-c-bar" d="M90.1,171.2 H121.2 Q125.2,171.2 125.2,175.2 V191.3 Q125.2,195.3 121.2,195.3 H90.1 Z"><title>Perfilado: 9</title></path><text x="82.1" y="186.7" text-anchor="end" font-size="10" class="mc-c-text">Perfilado</text><path class="mc-c-bar" d="M90.1,219.4 H109.5 Q113.5,219.4 113.5,223.4 V239.5 Q113.5,243.5 109.5,243.5 H90.1 Z"><title>Pensionado: 6</title></path><text x="82.1" y="235.0" text-anchor="end" font-size="10" class="mc-c-text">Pensionado</text></svg></div>
+    </div>
+    <div class="group relative p-6 transition-colors hover:bg-slate-50/20 dark:hover:bg-white/5">
+      <div class="flex items-center justify-between mb-6">
+        <div><h3 class="font-bold text-xs text-slate-800 dark:text-zinc-200 tracking-tight leading-none">Conversión de prospectos</h3></div>
+        <svg class="mm-icon text-slate-400 dark:text-zinc-500 group-hover:text-brand-cta w-4 h-4 transition-colors" aria-hidden="true"><use href="#i-trending-up"/></svg>
+      </div>
+      <div class="h-72"><div data-mc-pp="1d" hidden class="h-full"><svg class="mc-chart" viewBox="0 0 310 288" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Conversión"><path class="mc-slice mc-c-approved mc-c-border" stroke-width="2" stroke-linejoin="round" d="M155.00,28.80 A100.8,100.8 0 0 1 216.91,50.05 L194.80,78.46 A64.8,64.8 0 0 0 155.00,64.80 Z"><title>Perfilados: 4 (10.53%)</title></path><path class="mc-slice mc-c-others mc-c-border" stroke-width="2" stroke-linejoin="round" d="M216.91,50.05 A100.8,100.8 0 1 1 155.00,28.80 L155.00,64.80 A64.8,64.8 0 1 0 194.80,78.46 Z"><title>En Proceso: 34 (89.47%)</title></path><text x="155.0" y="131" text-anchor="middle" font-size="22" font-weight="bold" class="mc-c-title">11%</text><text x="155.0" y="147" text-anchor="middle" font-size="10" class="mc-c-text">Eficiencia</text><rect x="79.0" y="271.0" width="10" height="10" rx="2" class="mc-c-approved"/><text x="94.0" y="279.5" font-size="10" class="mc-c-text">Perfilados</text><rect x="160.0" y="271.0" width="10" height="10" rx="2" class="mc-c-others"/><text x="175.0" y="279.5" font-size="10" class="mc-c-text">En Proceso</text></svg></div><div data-mc-pp="1w" hidden class="h-full"><svg class="mc-chart" viewBox="0 0 310 288" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Conversión"><path class="mc-slice mc-c-approved mc-c-border" stroke-width="2" stroke-linejoin="round" d="M155.00,28.80 A100.8,100.8 0 0 1 234.59,67.75 L206.17,89.84 A64.8,64.8 0 0 0 155.00,64.80 Z"><title>Perfilados: 31 (14.49%)</title></path><path class="mc-slice mc-c-others mc-c-border" stroke-width="2" stroke-linejoin="round" d="M234.59,67.75 A100.8,100.8 0 1 1 155.00,28.80 L155.00,64.80 A64.8,64.8 0 1 0 206.17,89.84 Z"><title>En Proceso: 183 (85.51%)</title></path><text x="155.0" y="131" text-anchor="middle" font-size="22" font-weight="bold" class="mc-c-title">14%</text><text x="155.0" y="147" text-anchor="middle" font-size="10" class="mc-c-text">Eficiencia</text><rect x="79.0" y="271.0" width="10" height="10" rx="2" class="mc-c-approved"/><text x="94.0" y="279.5" font-size="10" class="mc-c-text">Perfilados</text><rect x="160.0" y="271.0" width="10" height="10" rx="2" class="mc-c-others"/><text x="175.0" y="279.5" font-size="10" class="mc-c-text">En Proceso</text></svg></div><div data-mc-pp="all" class="h-full"><svg class="mc-chart" viewBox="0 0 310 288" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Conversión"><path class="mc-slice mc-c-approved mc-c-border" stroke-width="2" stroke-linejoin="round" d="M155.00,28.80 A100.8,100.8 0 0 1 242.05,78.77 L210.96,96.93 A64.8,64.8 0 0 0 155.00,64.80 Z"><title>Perfilados: 213 (16.59%)</title></path><path class="mc-slice mc-c-others mc-c-border" stroke-width="2" stroke-linejoin="round" d="M242.05,78.77 A100.8,100.8 0 1 1 155.00,28.80 L155.00,64.80 A64.8,64.8 0 1 0 210.96,96.93 Z"><title>En Proceso: 1071 (83.41%)</title></path><text x="155.0" y="131" text-anchor="middle" font-size="22" font-weight="bold" class="mc-c-title">17%</text><text x="155.0" y="147" text-anchor="middle" font-size="10" class="mc-c-text">Eficiencia</text><rect x="79.0" y="271.0" width="10" height="10" rx="2" class="mc-c-approved"/><text x="94.0" y="279.5" font-size="10" class="mc-c-text">Perfilados</text><rect x="160.0" y="271.0" width="10" height="10" rx="2" class="mc-c-others"/><text x="175.0" y="279.5" font-size="10" class="mc-c-text">En Proceso</text></svg></div></div>
+    </div>
+  </div>
+  <!-- components/AdminPerformanceTable.vue (v-if="store.isAdmin": admin, superadmin, leads) -->
+<div class="mt-8 mb-12" data-mc-admin-only>
+  <div class="mb-5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div>
+        <h2 class="text-base font-extrabold text-slate-800 dark:text-zinc-100 tracking-tight leading-none">Rendimiento Comercial</h2>
+        <p class="text-xs text-slate-400 dark:text-zinc-500 font-normal mt-1">Auditoría y Seguimiento de Agentes</p>
+      </div>
+    </div>
+    <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost mm-btn--square" data-mc-perf-refresh><svg class="mm-icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button>
+  </div>
+  <div class="rounded-2xl overflow-hidden premium-panel divide-y divide-slate-100 dark:divide-zinc-900/60" data-mc-perf>
+    <div class="p-8 flex justify-center text-brand-cta" data-mc-perf-loading hidden><svg class="mm-icon w-8 h-8 animate-spin" aria-hidden="true"><use href="#i-loader"/></svg></div>
+    <div class="p-8 text-center text-muted-foreground italic" data-mc-perf-empty hidden>No hay métricas comerciales disponibles en este momento.</div>
+<div class="p-6">
+  <div class="mb-4 flex items-center justify-between">
+    <h3 class="text-sm font-bold text-slate-800 dark:text-zinc-200 tracking-wide flex items-center gap-2"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-3.5 h-3.5" aria-hidden="true"><use href="#i-user"/></svg> Andrea Salinas</h3>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-01" data-mc-cat="perfilados">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta"><svg class="mm-icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-check-circle"/></svg> Perfilados</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">14</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-01" data-mc-cat="rechazados">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta"><svg class="mm-icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-x-circle"/></svg> Rechazados</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">6</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-01" data-mc-cat="conRespuestaAgente">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta" title="Leads donde el agente ha enviado al menos un msj"><svg class="mm-icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-message-square-reply"/></svg> Con Respuesta</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">38</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-01" data-mc-cat="perfiladosSinSeguimiento">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta" title="Perfilado pero NO se ha enviado ningún mensaje manual"><svg class="mm-icon w-3.5 h-3.5 shrink-0" aria-hidden="true"><use href="#i-alert-triangle"/></svg> Sin Seguimiento</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">3</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-01" data-mc-cat="fueraVentana24h">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta" title="Más de 24h desde el último mensaje del lead"><svg class="mm-icon w-3.5 h-3.5 shrink-0" aria-hidden="true"><use href="#i-clock-3"/></svg> Fuera de 24h</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">11</span>
+</div>
+  </div>
+</div>
+<div class="p-6">
+  <div class="mb-4 flex items-center justify-between">
+    <h3 class="text-sm font-bold text-slate-800 dark:text-zinc-200 tracking-wide flex items-center gap-2"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-3.5 h-3.5" aria-hidden="true"><use href="#i-user"/></svg> Rodrigo Méndez</h3>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-02" data-mc-cat="perfilados">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta"><svg class="mm-icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-check-circle"/></svg> Perfilados</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">9</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-02" data-mc-cat="rechazados">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta"><svg class="mm-icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-x-circle"/></svg> Rechazados</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">4</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-02" data-mc-cat="conRespuestaAgente">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta" title="Leads donde el agente ha enviado al menos un msj"><svg class="mm-icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-message-square-reply"/></svg> Con Respuesta</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">27</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-02" data-mc-cat="perfiladosSinSeguimiento">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta" title="Perfilado pero NO se ha enviado ningún mensaje manual"><svg class="mm-icon w-3.5 h-3.5 shrink-0" aria-hidden="true"><use href="#i-alert-triangle"/></svg> Sin Seguimiento</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">5</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-02" data-mc-cat="fueraVentana24h">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta" title="Más de 24h desde el último mensaje del lead"><svg class="mm-icon w-3.5 h-3.5 shrink-0" aria-hidden="true"><use href="#i-clock-3"/></svg> Fuera de 24h</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">17</span>
+</div>
+  </div>
+</div>
+<div class="p-6">
+  <div class="mb-4 flex items-center justify-between">
+    <h3 class="text-sm font-bold text-slate-800 dark:text-zinc-200 tracking-wide flex items-center gap-2"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-3.5 h-3.5" aria-hidden="true"><use href="#i-user"/></svg> karla.dominguez@ejemplo.mx</h3>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-03" data-mc-cat="perfilados">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta"><svg class="mm-icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-check-circle"/></svg> Perfilados</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">6</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-03" data-mc-cat="rechazados">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta"><svg class="mm-icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-x-circle"/></svg> Rechazados</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">2</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-03" data-mc-cat="conRespuestaAgente">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta" title="Leads donde el agente ha enviado al menos un msj"><svg class="mm-icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-message-square-reply"/></svg> Con Respuesta</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">15</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-03" data-mc-cat="perfiladosSinSeguimiento">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta" title="Perfilado pero NO se ha enviado ningún mensaje manual"><svg class="mm-icon w-3.5 h-3.5 shrink-0" aria-hidden="true"><use href="#i-alert-triangle"/></svg> Sin Seguimiento</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">1</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="u-03" data-mc-cat="fueraVentana24h">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta" title="Más de 24h desde el último mensaje del lead"><svg class="mm-icon w-3.5 h-3.5 shrink-0" aria-hidden="true"><use href="#i-clock-3"/></svg> Fuera de 24h</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">8</span>
+</div>
+  </div>
+</div>
+<div class="p-6">
+  <div class="mb-4 flex items-center justify-between">
+    <h3 class="text-sm font-bold text-slate-800 dark:text-zinc-200 tracking-wide flex items-center gap-2"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-3.5 h-3.5" aria-hidden="true"><use href="#i-user"/></svg> Sin Asignar</h3>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="unassigned" data-mc-cat="perfilados">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta"><svg class="mm-icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-check-circle"/></svg> Perfilados</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">21</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="unassigned" data-mc-cat="rechazados">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta"><svg class="mm-icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-x-circle"/></svg> Rechazados</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">18</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="unassigned" data-mc-cat="conRespuestaAgente">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta" title="Leads donde el agente ha enviado al menos un msj"><svg class="mm-icon w-3.5 h-3.5" aria-hidden="true"><use href="#i-message-square-reply"/></svg> Con Respuesta</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">0</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="unassigned" data-mc-cat="perfiladosSinSeguimiento">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta" title="Perfilado pero NO se ha enviado ningún mensaje manual"><svg class="mm-icon w-3.5 h-3.5 shrink-0" aria-hidden="true"><use href="#i-alert-triangle"/></svg> Sin Seguimiento</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">21</span>
+</div>
+<div class="group bg-slate-50/50 dark:bg-zinc-950/20 rounded-xl p-4 border border-slate-200/60 dark:border-zinc-800/40 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-950/40 hover:-translate-y-0.5 hover:border-brand-cta/30 dark:hover:border-brand-cta/40 hover:shadow-md transition-all duration-300" data-mc-seller="unassigned" data-mc-cat="fueraVentana24h">
+  <div class="text-[11px] text-slate-400 dark:text-zinc-500 font-bold tracking-wide mb-1.5 flex items-center gap-1.5 transition-colors group-hover:text-brand-cta" title="Más de 24h desde el último mensaje del lead"><svg class="mm-icon w-3.5 h-3.5 shrink-0" aria-hidden="true"><use href="#i-clock-3"/></svg> Fuera de 24h</div>
+  <span class="text-2xl font-black text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-brand-cta transition-colors duration-300">64</span>
+</div>
+  </div>
+</div>
+  </div>
+</div>
+  <!-- Oportunidades prioritarias (index.vue:154-333) -->
+  <div class="mb-12">
+    <div class="mb-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-800 dark:text-zinc-100 tracking-tight leading-none">Oportunidades prioritarias</h2>
+          <p class="text-xs text-slate-400 dark:text-zinc-500 font-normal mt-1">Top 10 leads con mayor temperatura de conversión</p>
+        </div>
+      </div>
+      <div class="mc-dd" data-mc-export="crm" data-mc-scope="">
+  <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary font-bold cursor-pointer rounded-xl" data-proto-toggle="mc-top-dd" aria-haspopup="menu"><svg class="mm-icon" aria-hidden="true"><use href="#i-download"/></svg><span>Exportar Reporte</span><svg class="mm-icon ms-auto" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+  <div class="mm-menu" id="mc-top-dd" data-proto-dropdown hidden role="menu">
+    <div class="mm-menu__group">
+      <button type="button" class="mm-menu__item" data-format="xls"><svg class="mm-icon" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg><span>Excel (.xlsx)</span></button>
+      <button type="button" class="mm-menu__item" data-format="html"><svg class="mm-icon" aria-hidden="true"><use href="#i-file-code"/></svg><span>HTML Interactivo (.html)</span></button>
+      <button type="button" class="mm-menu__item" data-format="pdf"><svg class="mm-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span>Documento PDF (.pdf)</span></button>
+    </div>
+  </div>
+</div>
+    </div>
+    <div class="rounded-2xl overflow-hidden premium-panel">
+      <div class="divide-y divide-slate-100 dark:divide-zinc-900/60" data-mc-top>
+<div class="group p-6 hover:bg-slate-50/50 dark:hover:bg-zinc-900/40 transition-all cursor-pointer relative">
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="flex flex-1 gap-4">
+      <div class="flex flex-col items-center">
+        <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-500 dark:text-zinc-400 font-black text-sm border border-slate-200/40 dark:border-zinc-700/40 group-hover:bg-brand-cta group-hover:text-[#002e1c] group-hover:border-brand-cta transition-all duration-300">1</div>
+        <div class="w-[1px] h-full bg-gradient-to-b from-slate-200 dark:from-zinc-800 to-transparent mt-2"></div>
+      </div>
+      <div class="flex-1 space-y-1">
+        <div class="flex items-center gap-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">Mariana Ortiz Cervantes</h3>
+          <span class="mm-badge mm-badge--xs mc-badge-soft-success font-extrabold px-2 py-0.5">PERFILADO</span>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-phone"/></svg> +52 55 4187 2210</span>
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-mail"/></svg> mariana.ortiz@correo.mx</span>
+        </div>
+        <div class="pt-3">
+          <div class="bg-slate-50/40 dark:bg-zinc-950/30 rounded-xl p-4 border border-slate-100 dark:border-zinc-900/60 relative group/summary">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <svg class="mm-icon text-brand-cta w-4 h-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <span class="text-[10px] font-extrabold tracking-wide text-[#002e1c] dark:text-brand-cta">Resumen IA</span>
+              </div>
+              <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost opacity-0 group-hover/summary:opacity-100 transition-opacity" data-mc-copy="Hola Mariana, ya tenemos tu preaprobación lista. ¿Te marco hoy para confirmar el monto?"><svg class="mm-icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar Sugerencia</span></button>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed min-h-[3rem]">Comerciante con negocio de abarrotes en Iztapalapa. Busca $80,000 para surtir inventario antes de diciembre; ingresos comprobables por estados de cuenta.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-row lg:flex-col justify-between lg:justify-center items-center gap-6 lg:min-w-[200px] border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-zinc-900/60 pt-4 lg:pt-0 lg:pl-6">
+      <div class="flex flex-col gap-2 w-32">
+        <div class="flex justify-between items-center">
+          <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Calidez</span>
+          <span class="text-sm font-black text-[#00b100]">92%</span>
+        </div>
+        <div class="mc-progress mc-progress--success" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"><span style="width:92%"></span></div>
+      </div>
+      <div class="flex flex-col gap-1 w-32"><span class="mm-badge mm-badge--sm mm-badge--solid-success font-extrabold tracking-tight justify-center py-1 shadow-sm animate-pulse-subtle"><svg class="mm-icon w-4 h-4" aria-hidden="true"><use href="#i-check-circle-2"/></svg>Perfilado</span></div>
+      <div class="flex flex-col gap-1 w-32">
+        <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Segmento</span>
+        <span class="mm-badge mm-badge--sm mc-badge-soft-success font-extrabold tracking-tight justify-center py-1">PERFILADO</span>
+      </div>
+      <div class="hidden lg:block">
+        <a href="p-bandeja-v.html" class="mm-btn mc-btn-subtle-success rounded-full hover:scale-105 transition-transform font-bold" data-mc-conversar><svg class="mm-icon" aria-hidden="true"><use href="#i-messages-square"/></svg><span>Conversar</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="group p-6 hover:bg-slate-50/50 dark:hover:bg-zinc-900/40 transition-all cursor-pointer relative">
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="flex flex-1 gap-4">
+      <div class="flex flex-col items-center">
+        <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-500 dark:text-zinc-400 font-black text-sm border border-slate-200/40 dark:border-zinc-700/40 group-hover:bg-brand-cta group-hover:text-[#002e1c] group-hover:border-brand-cta transition-all duration-300">2</div>
+        <div class="w-[1px] h-full bg-gradient-to-b from-slate-200 dark:from-zinc-800 to-transparent mt-2"></div>
+      </div>
+      <div class="flex-1 space-y-1">
+        <div class="flex items-center gap-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">Luis Alberto Pacheco Ríos</h3>
+          <span class="mm-badge mm-badge--xs mc-badge-soft-success font-extrabold px-2 py-0.5">CONTACTADO</span>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-phone"/></svg> +52 33 2290 1174</span>
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-mail"/></svg> lpacheco@correo.mx</span>
+        </div>
+        <div class="pt-3">
+          <div class="bg-slate-50/40 dark:bg-zinc-950/30 rounded-xl p-4 border border-slate-100 dark:border-zinc-900/60 relative group/summary">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <svg class="mm-icon text-brand-cta w-4 h-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <span class="text-[10px] font-extrabold tracking-wide text-[#002e1c] dark:text-brand-cta">Resumen IA</span>
+              </div>
+              
+            </div>
+            <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed min-h-[3rem]">Ingeniero independiente en Zapopan. Pidió comparar tasa contra su tarjeta actual; muestra urgencia para consolidar deudas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-row lg:flex-col justify-between lg:justify-center items-center gap-6 lg:min-w-[200px] border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-zinc-900/60 pt-4 lg:pt-0 lg:pl-6">
+      <div class="flex flex-col gap-2 w-32">
+        <div class="flex justify-between items-center">
+          <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Calidez</span>
+          <span class="text-sm font-black text-[#00b100]">88%</span>
+        </div>
+        <div class="mc-progress mc-progress--success" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"><span style="width:88%"></span></div>
+      </div>
+      
+      <div class="flex flex-col gap-1 w-32">
+        <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Segmento</span>
+        <span class="mm-badge mm-badge--sm mc-badge-soft-success font-extrabold tracking-tight justify-center py-1">CONTACTADO</span>
+      </div>
+      <div class="hidden lg:block">
+        <a href="p-bandeja-v.html" class="mm-btn mc-btn-subtle-success rounded-full hover:scale-105 transition-transform font-bold" data-mc-conversar><svg class="mm-icon" aria-hidden="true"><use href="#i-messages-square"/></svg><span>Conversar</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="group p-6 hover:bg-slate-50/50 dark:hover:bg-zinc-900/40 transition-all cursor-pointer relative">
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="flex flex-1 gap-4">
+      <div class="flex flex-col items-center">
+        <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-500 dark:text-zinc-400 font-black text-sm border border-slate-200/40 dark:border-zinc-700/40 group-hover:bg-brand-cta group-hover:text-[#002e1c] group-hover:border-brand-cta transition-all duration-300">3</div>
+        <div class="w-[1px] h-full bg-gradient-to-b from-slate-200 dark:from-zinc-800 to-transparent mt-2"></div>
+      </div>
+      <div class="flex-1 space-y-1">
+        <div class="flex items-center gap-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">Fernanda Ibarra Soto</h3>
+          <span class="mm-badge mm-badge--xs mc-badge-soft-neutral font-extrabold px-2 py-0.5">ASALARIADO</span>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-phone"/></svg> +52 81 3345 9087</span>
+          
+        </div>
+        <div class="pt-3">
+          <div class="bg-slate-50/40 dark:bg-zinc-950/30 rounded-xl p-4 border border-slate-100 dark:border-zinc-900/60 relative group/summary">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <svg class="mm-icon text-brand-cta w-4 h-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <span class="text-[10px] font-extrabold tracking-wide text-[#002e1c] dark:text-brand-cta">Resumen IA</span>
+              </div>
+              <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost opacity-0 group-hover/summary:opacity-100 transition-opacity" data-mc-copy="Fernanda, ¿te comparto los requisitos para tu línea de crédito por WhatsApp?"><svg class="mm-icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar Sugerencia</span></button>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed min-h-[3rem]">Empleada de manufactura en Apodaca con 4 años de antigüedad. Interesada en línea de $35,000 para gastos médicos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-row lg:flex-col justify-between lg:justify-center items-center gap-6 lg:min-w-[200px] border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-zinc-900/60 pt-4 lg:pt-0 lg:pl-6">
+      <div class="flex flex-col gap-2 w-32">
+        <div class="flex justify-between items-center">
+          <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Calidez</span>
+          <span class="text-sm font-black text-[#00b100]">85%</span>
+        </div>
+        <div class="mc-progress mc-progress--success" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><span style="width:85%"></span></div>
+      </div>
+      
+      <div class="flex flex-col gap-1 w-32">
+        <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Segmento</span>
+        <span class="mm-badge mm-badge--sm mc-badge-soft-neutral font-extrabold tracking-tight justify-center py-1">ASALARIADO</span>
+      </div>
+      <div class="hidden lg:block">
+        <a href="p-bandeja-v.html" class="mm-btn mc-btn-subtle-success rounded-full hover:scale-105 transition-transform font-bold" data-mc-conversar><svg class="mm-icon" aria-hidden="true"><use href="#i-messages-square"/></svg><span>Conversar</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="group p-6 hover:bg-slate-50/50 dark:hover:bg-zinc-900/40 transition-all cursor-pointer relative">
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="flex flex-1 gap-4">
+      <div class="flex flex-col items-center">
+        <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-500 dark:text-zinc-400 font-black text-sm border border-slate-200/40 dark:border-zinc-700/40 group-hover:bg-brand-cta group-hover:text-[#002e1c] group-hover:border-brand-cta transition-all duration-300">4</div>
+        <div class="w-[1px] h-full bg-gradient-to-b from-slate-200 dark:from-zinc-800 to-transparent mt-2"></div>
+      </div>
+      <div class="flex-1 space-y-1">
+        <div class="flex items-center gap-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">Jorge Villanueva Peña</h3>
+          <span class="mm-badge mm-badge--xs mc-badge-soft-success font-extrabold px-2 py-0.5">PERFILADO</span>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-phone"/></svg> +52 55 7712 0045</span>
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-mail"/></svg> jorge.vp@correo.mx</span>
+        </div>
+        <div class="pt-3">
+          <div class="bg-slate-50/40 dark:bg-zinc-950/30 rounded-xl p-4 border border-slate-100 dark:border-zinc-900/60 relative group/summary">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <svg class="mm-icon text-brand-cta w-4 h-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <span class="text-[10px] font-extrabold tracking-wide text-[#002e1c] dark:text-brand-cta">Resumen IA</span>
+              </div>
+              
+            </div>
+            <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed min-h-[3rem]">Dueño de taller mecánico. Completó perfilamiento; requiere capital de trabajo de $120,000.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-row lg:flex-col justify-between lg:justify-center items-center gap-6 lg:min-w-[200px] border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-zinc-900/60 pt-4 lg:pt-0 lg:pl-6">
+      <div class="flex flex-col gap-2 w-32">
+        <div class="flex justify-between items-center">
+          <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Calidez</span>
+          <span class="text-sm font-black text-[#00b100]">81%</span>
+        </div>
+        <div class="mc-progress mc-progress--success" role="progressbar" aria-valuenow="81" aria-valuemin="0" aria-valuemax="100"><span style="width:81%"></span></div>
+      </div>
+      <div class="flex flex-col gap-1 w-32"><span class="mm-badge mm-badge--sm mm-badge--solid-success font-extrabold tracking-tight justify-center py-1 shadow-sm animate-pulse-subtle"><svg class="mm-icon w-4 h-4" aria-hidden="true"><use href="#i-check-circle-2"/></svg>Perfilado</span></div>
+      <div class="flex flex-col gap-1 w-32">
+        <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Segmento</span>
+        <span class="mm-badge mm-badge--sm mc-badge-soft-success font-extrabold tracking-tight justify-center py-1">PERFILADO</span>
+      </div>
+      <div class="hidden lg:block">
+        <a href="p-bandeja-v.html" class="mm-btn mc-btn-subtle-success rounded-full hover:scale-105 transition-transform font-bold" data-mc-conversar><svg class="mm-icon" aria-hidden="true"><use href="#i-messages-square"/></svg><span>Conversar</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="group p-6 hover:bg-slate-50/50 dark:hover:bg-zinc-900/40 transition-all cursor-pointer relative">
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="flex flex-1 gap-4">
+      <div class="flex flex-col items-center">
+        <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-500 dark:text-zinc-400 font-black text-sm border border-slate-200/40 dark:border-zinc-700/40 group-hover:bg-brand-cta group-hover:text-[#002e1c] group-hover:border-brand-cta transition-all duration-300">5</div>
+        <div class="w-[1px] h-full bg-gradient-to-b from-slate-200 dark:from-zinc-800 to-transparent mt-2"></div>
+      </div>
+      <div class="flex-1 space-y-1">
+        <div class="flex items-center gap-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">Ana Sofía Treviño Luna</h3>
+          <span class="mm-badge mm-badge--xs mc-badge-soft-neutral font-extrabold px-2 py-0.5">INDEPENDIENTE</span>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-phone"/></svg> +52 442 190 3381</span>
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-mail"/></svg> anasofia.tl@correo.mx</span>
+        </div>
+        <div class="pt-3">
+          <div class="bg-slate-50/40 dark:bg-zinc-950/30 rounded-xl p-4 border border-slate-100 dark:border-zinc-900/60 relative group/summary">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <svg class="mm-icon text-brand-cta w-4 h-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <span class="text-[10px] font-extrabold tracking-wide text-[#002e1c] dark:text-brand-cta">Resumen IA</span>
+              </div>
+              
+            </div>
+            <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed min-h-[3rem]">Diseñadora freelance en Querétaro. Pregunta si se aceptan ingresos en plataformas digitales.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-row lg:flex-col justify-between lg:justify-center items-center gap-6 lg:min-w-[200px] border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-zinc-900/60 pt-4 lg:pt-0 lg:pl-6">
+      <div class="flex flex-col gap-2 w-32">
+        <div class="flex justify-between items-center">
+          <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Calidez</span>
+          <span class="text-sm font-black text-[#00b100]">77%</span>
+        </div>
+        <div class="mc-progress mc-progress--success" role="progressbar" aria-valuenow="77" aria-valuemin="0" aria-valuemax="100"><span style="width:77%"></span></div>
+      </div>
+      
+      <div class="flex flex-col gap-1 w-32">
+        <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Segmento</span>
+        <span class="mm-badge mm-badge--sm mc-badge-soft-neutral font-extrabold tracking-tight justify-center py-1">INDEPENDIENTE</span>
+      </div>
+      <div class="hidden lg:block">
+        <a href="p-bandeja-v.html" class="mm-btn mc-btn-subtle-success rounded-full hover:scale-105 transition-transform font-bold" data-mc-conversar><svg class="mm-icon" aria-hidden="true"><use href="#i-messages-square"/></svg><span>Conversar</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="group p-6 hover:bg-slate-50/50 dark:hover:bg-zinc-900/40 transition-all cursor-pointer relative">
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="flex flex-1 gap-4">
+      <div class="flex flex-col items-center">
+        <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-500 dark:text-zinc-400 font-black text-sm border border-slate-200/40 dark:border-zinc-700/40 group-hover:bg-brand-cta group-hover:text-[#002e1c] group-hover:border-brand-cta transition-all duration-300">6</div>
+        <div class="w-[1px] h-full bg-gradient-to-b from-slate-200 dark:from-zinc-800 to-transparent mt-2"></div>
+      </div>
+      <div class="flex-1 space-y-1">
+        <div class="flex items-center gap-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">Ricardo Mendoza Aguilar</h3>
+          <span class="mm-badge mm-badge--xs mc-badge-soft-neutral font-extrabold px-2 py-0.5">EMPRESARIO</span>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-phone"/></svg> +52 222 418 7760</span>
+          
+        </div>
+        <div class="pt-3">
+          <div class="bg-slate-50/40 dark:bg-zinc-950/30 rounded-xl p-4 border border-slate-100 dark:border-zinc-900/60 relative group/summary">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <svg class="mm-icon text-brand-cta w-4 h-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <span class="text-[10px] font-extrabold tracking-wide text-[#002e1c] dark:text-brand-cta">Resumen IA</span>
+              </div>
+              
+            </div>
+            <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed min-h-[3rem]">Distribuidor de material eléctrico en Puebla. Solicita ampliar a $250,000 para un pedido grande.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-row lg:flex-col justify-between lg:justify-center items-center gap-6 lg:min-w-[200px] border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-zinc-900/60 pt-4 lg:pt-0 lg:pl-6">
+      <div class="flex flex-col gap-2 w-32">
+        <div class="flex justify-between items-center">
+          <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Calidez</span>
+          <span class="text-sm font-black text-[#00b100]">74%</span>
+        </div>
+        <div class="mc-progress mc-progress--success" role="progressbar" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100"><span style="width:74%"></span></div>
+      </div>
+      
+      <div class="flex flex-col gap-1 w-32">
+        <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Segmento</span>
+        <span class="mm-badge mm-badge--sm mc-badge-soft-neutral font-extrabold tracking-tight justify-center py-1">EMPRESARIO</span>
+      </div>
+      <div class="hidden lg:block">
+        <a href="p-bandeja-v.html" class="mm-btn mc-btn-subtle-success rounded-full hover:scale-105 transition-transform font-bold" data-mc-conversar><svg class="mm-icon" aria-hidden="true"><use href="#i-messages-square"/></svg><span>Conversar</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="group p-6 hover:bg-slate-50/50 dark:hover:bg-zinc-900/40 transition-all cursor-pointer relative">
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="flex flex-1 gap-4">
+      <div class="flex flex-col items-center">
+        <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-500 dark:text-zinc-400 font-black text-sm border border-slate-200/40 dark:border-zinc-700/40 group-hover:bg-brand-cta group-hover:text-[#002e1c] group-hover:border-brand-cta transition-all duration-300">7</div>
+        <div class="w-[1px] h-full bg-gradient-to-b from-slate-200 dark:from-zinc-800 to-transparent mt-2"></div>
+      </div>
+      <div class="flex-1 space-y-1">
+        <div class="flex items-center gap-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">Paola Castañeda Ruiz</h3>
+          <span class="mm-badge mm-badge--xs mc-badge-soft-success font-extrabold px-2 py-0.5">CONTACTADO</span>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-phone"/></svg> +52 55 6023 1198</span>
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-mail"/></svg> paola.cr@correo.mx</span>
+        </div>
+        <div class="pt-3">
+          <div class="bg-slate-50/40 dark:bg-zinc-950/30 rounded-xl p-4 border border-slate-100 dark:border-zinc-900/60 relative group/summary">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <svg class="mm-icon text-brand-cta w-4 h-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <span class="text-[10px] font-extrabold tracking-wide text-[#002e1c] dark:text-brand-cta">Resumen IA</span>
+              </div>
+              
+            </div>
+            <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed min-h-[3rem]">Analizando perfil para detectar mejores puntos de cierre...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-row lg:flex-col justify-between lg:justify-center items-center gap-6 lg:min-w-[200px] border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-zinc-900/60 pt-4 lg:pt-0 lg:pl-6">
+      <div class="flex flex-col gap-2 w-32">
+        <div class="flex justify-between items-center">
+          <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Calidez</span>
+          <span class="text-sm font-black text-[#00b100]">71%</span>
+        </div>
+        <div class="mc-progress mc-progress--success" role="progressbar" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100"><span style="width:71%"></span></div>
+      </div>
+      
+      <div class="flex flex-col gap-1 w-32">
+        <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Segmento</span>
+        <span class="mm-badge mm-badge--sm mc-badge-soft-success font-extrabold tracking-tight justify-center py-1">CONTACTADO</span>
+      </div>
+      <div class="hidden lg:block">
+        <a href="p-bandeja-v.html" class="mm-btn mc-btn-subtle-success rounded-full hover:scale-105 transition-transform font-bold" data-mc-conversar><svg class="mm-icon" aria-hidden="true"><use href="#i-messages-square"/></svg><span>Conversar</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="group p-6 hover:bg-slate-50/50 dark:hover:bg-zinc-900/40 transition-all cursor-pointer relative">
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="flex flex-1 gap-4">
+      <div class="flex flex-col items-center">
+        <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-500 dark:text-zinc-400 font-black text-sm border border-slate-200/40 dark:border-zinc-700/40 group-hover:bg-brand-cta group-hover:text-[#002e1c] group-hover:border-brand-cta transition-all duration-300">8</div>
+        <div class="w-[1px] h-full bg-gradient-to-b from-slate-200 dark:from-zinc-800 to-transparent mt-2"></div>
+      </div>
+      <div class="flex-1 space-y-1">
+        <div class="flex items-center gap-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">Héctor Salgado Lira</h3>
+          <span class="mm-badge mm-badge--xs mc-badge-soft-neutral font-extrabold px-2 py-0.5">ASALARIADO</span>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-phone"/></svg> +52 664 301 5522</span>
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-mail"/></svg> hsalgado@correo.mx</span>
+        </div>
+        <div class="pt-3">
+          <div class="bg-slate-50/40 dark:bg-zinc-950/30 rounded-xl p-4 border border-slate-100 dark:border-zinc-900/60 relative group/summary">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <svg class="mm-icon text-brand-cta w-4 h-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <span class="text-[10px] font-extrabold tracking-wide text-[#002e1c] dark:text-brand-cta">Resumen IA</span>
+              </div>
+              
+            </div>
+            <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed min-h-[3rem]">Supervisor de logística en Tijuana. Interés moderado; pidió que lo contacten después de quincena.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-row lg:flex-col justify-between lg:justify-center items-center gap-6 lg:min-w-[200px] border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-zinc-900/60 pt-4 lg:pt-0 lg:pl-6">
+      <div class="flex flex-col gap-2 w-32">
+        <div class="flex justify-between items-center">
+          <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Calidez</span>
+          <span class="text-sm font-black text-slate-600 dark:text-zinc-400">63%</span>
+        </div>
+        <div class="mc-progress mc-progress--neutral" role="progressbar" aria-valuenow="63" aria-valuemin="0" aria-valuemax="100"><span style="width:63%"></span></div>
+      </div>
+      
+      <div class="flex flex-col gap-1 w-32">
+        <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Segmento</span>
+        <span class="mm-badge mm-badge--sm mc-badge-soft-neutral font-extrabold tracking-tight justify-center py-1">ASALARIADO</span>
+      </div>
+      <div class="hidden lg:block">
+        <a href="p-bandeja-v.html" class="mm-btn mc-btn-subtle-success rounded-full hover:scale-105 transition-transform font-bold" data-mc-conversar><svg class="mm-icon" aria-hidden="true"><use href="#i-messages-square"/></svg><span>Conversar</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="group p-6 hover:bg-slate-50/50 dark:hover:bg-zinc-900/40 transition-all cursor-pointer relative">
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="flex flex-1 gap-4">
+      <div class="flex flex-col items-center">
+        <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-500 dark:text-zinc-400 font-black text-sm border border-slate-200/40 dark:border-zinc-700/40 group-hover:bg-brand-cta group-hover:text-[#002e1c] group-hover:border-brand-cta transition-all duration-300">9</div>
+        <div class="w-[1px] h-full bg-gradient-to-b from-slate-200 dark:from-zinc-800 to-transparent mt-2"></div>
+      </div>
+      <div class="flex-1 space-y-1">
+        <div class="flex items-center gap-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">Gabriela Fuentes Ochoa</h3>
+          <span class="mm-badge mm-badge--xs mc-badge-soft-neutral font-extrabold px-2 py-0.5">PENSIONADO</span>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-phone"/></svg> +52 999 245 6610</span>
+          
+        </div>
+        <div class="pt-3">
+          <div class="bg-slate-50/40 dark:bg-zinc-950/30 rounded-xl p-4 border border-slate-100 dark:border-zinc-900/60 relative group/summary">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <svg class="mm-icon text-brand-cta w-4 h-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <span class="text-[10px] font-extrabold tracking-wide text-[#002e1c] dark:text-brand-cta">Resumen IA</span>
+              </div>
+              
+            </div>
+            <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed min-h-[3rem]">Pensionada del IMSS en Mérida. Duda sobre la edad máxima para la línea revolvente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-row lg:flex-col justify-between lg:justify-center items-center gap-6 lg:min-w-[200px] border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-zinc-900/60 pt-4 lg:pt-0 lg:pl-6">
+      <div class="flex flex-col gap-2 w-32">
+        <div class="flex justify-between items-center">
+          <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Calidez</span>
+          <span class="text-sm font-black text-slate-600 dark:text-zinc-400">52%</span>
+        </div>
+        <div class="mc-progress mc-progress--neutral" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100"><span style="width:52%"></span></div>
+      </div>
+      
+      <div class="flex flex-col gap-1 w-32">
+        <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Segmento</span>
+        <span class="mm-badge mm-badge--sm mc-badge-soft-neutral font-extrabold tracking-tight justify-center py-1">PENSIONADO</span>
+      </div>
+      <div class="hidden lg:block">
+        <a href="p-bandeja-v.html" class="mm-btn mc-btn-subtle-success rounded-full hover:scale-105 transition-transform font-bold" data-mc-conversar><svg class="mm-icon" aria-hidden="true"><use href="#i-messages-square"/></svg><span>Conversar</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="group p-6 hover:bg-slate-50/50 dark:hover:bg-zinc-900/40 transition-all cursor-pointer relative">
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="flex flex-1 gap-4">
+      <div class="flex flex-col items-center">
+        <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-500 dark:text-zinc-400 font-black text-sm border border-slate-200/40 dark:border-zinc-700/40 group-hover:bg-brand-cta group-hover:text-[#002e1c] group-hover:border-brand-cta transition-all duration-300">10</div>
+        
+      </div>
+      <div class="flex-1 space-y-1">
+        <div class="flex items-center gap-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">Octavio Rangel Durán</h3>
+          
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-phone"/></svg> +52 477 118 9034</span>
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300"><svg class="mm-icon text-slate-400 dark:text-zinc-500 w-4 h-4" aria-hidden="true"><use href="#i-mail"/></svg> orangel@correo.mx</span>
+        </div>
+        <div class="pt-3">
+          <div class="bg-slate-50/40 dark:bg-zinc-950/30 rounded-xl p-4 border border-slate-100 dark:border-zinc-900/60 relative group/summary">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <svg class="mm-icon text-brand-cta w-4 h-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <span class="text-[10px] font-extrabold tracking-wide text-[#002e1c] dark:text-brand-cta">Resumen IA</span>
+              </div>
+              
+            </div>
+            <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed min-h-[3rem]">Analizando perfil para detectar mejores puntos de cierre...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-row lg:flex-col justify-between lg:justify-center items-center gap-6 lg:min-w-[200px] border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-zinc-900/60 pt-4 lg:pt-0 lg:pl-6">
+      <div class="flex flex-col gap-2 w-32">
+        <div class="flex justify-between items-center">
+          <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Calidez</span>
+          <span class="text-sm font-black text-slate-400 dark:text-zinc-500">38%</span>
+        </div>
+        <div class="mc-progress mc-progress--neutral" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"><span style="width:38%"></span></div>
+      </div>
+      
+      <div class="flex flex-col gap-1 w-32">
+        <span class="text-[11px] font-bold text-muted-foreground tracking-wide">Segmento</span>
+        <span class="mm-badge mm-badge--sm mc-badge-soft-neutral font-extrabold tracking-tight justify-center py-1">POR DEFINIR</span>
+      </div>
+      <div class="hidden lg:block">
+        <a href="p-bandeja-v.html" class="mm-btn mc-btn-subtle-success rounded-full hover:scale-105 transition-transform font-bold" data-mc-conversar><svg class="mm-icon" aria-hidden="true"><use href="#i-messages-square"/></svg><span>Conversar</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+        <div class="text-center text-muted-foreground py-20 italic bg-gray-50/30" data-mc-top-empty hidden>No hay leads calientes suficientes para mostrar el TOP 10.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</main></div></div>
+<!-- UModal de AdminPerformanceTable.vue:269-320 -->
+<div class="mm-overlay" id="mc-perf-modal" data-proto-modal hidden>
+  <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="mc-perf-title">
+    <div class="mm-modal__header">
+      <div><h2 class="mm-modal__title" id="mc-perf-title">Detalle Comercial - </h2><p class="mm-modal__desc" id="mc-perf-desc">Filtro: </p></div>
+      <button type="button" class="mm-btn mm-btn--ghost mm-btn--square mm-modal__close" aria-label="Close" data-proto-close><svg class="mm-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="mm-modal__body">
+      <div class="max-h-[60vh] overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800 -mx-4 -my-4 sm:-mx-6 sm:-my-6" id="mc-perf-list"></div>
+    </div>
+    <div class="mm-modal__footer">
+      <div class="flex justify-end"><button type="button" class="mm-btn mm-btn--ghost" data-proto-close><span>Cerrar</span></button></div>
+    </div>
+  </div>
+</div>
+<script>
+window.MC_STATS = {"1d": {"total": 38, "contacted": 17, "approved": 4, "rejected": 2, "noint": 15, "contactedPct": 45, "approvedPct": 11, "rejectedPct": 5, "nointPct": 39}, "1w": {"total": 214, "contacted": 92, "approved": 31, "rejected": 12, "noint": 79, "contactedPct": 43, "approvedPct": 14, "rejectedPct": 6, "nointPct": 37}, "all": {"total": 1284, "contacted": 516, "approved": 213, "rejected": 97, "noint": 458, "contactedPct": 40, "approvedPct": 17, "rejectedPct": 8, "nointPct": 36}};
+window.MC_SELLERS = [{"seller_id": "u-01", "seller_name": "Andrea Salinas", "perfiladosCount": 14, "rechazadosCount": 6, "conRespuestaAgenteCount": 38, "perfiladosSinSeguimientoCount": 3, "fueraVentana24hCount": 11, "customers": [{"id": "u-01-0", "name": "Ximena Duarte", "phone": "+52 55 1791 2186", "categories": ["rechazados", "perfiladosSinSeguimiento"]}, {"id": "u-01-1", "name": "Tomás Zamora", "phone": "+52 55 1950 9313", "categories": ["conRespuestaAgente"]}, {"id": "u-01-2", "name": "Carlos Navarro", "phone": "+52 55 8104 7851", "categories": ["perfilados"]}, {"id": "u-01-3", "name": "Carlos Navarro", "phone": "+52 55 7955 1968", "categories": ["rechazados"]}, {"id": "u-01-4", "name": "Ximena Duarte", "phone": "+52 55 2013 7499", "categories": ["rechazados"]}, {"id": "u-01-5", "name": "María José Herrera", "phone": "+52 55 3181 5744", "categories": ["rechazados"]}, {"id": "u-01-6", "name": "Tomás Zamora", "phone": "+52 55 6054 3961", "categories": ["perfilados"]}]}, {"seller_id": "u-02", "seller_name": "Rodrigo Méndez", "perfiladosCount": 9, "rechazadosCount": 4, "conRespuestaAgenteCount": 27, "perfiladosSinSeguimientoCount": 5, "fueraVentana24hCount": 17, "customers": [{"id": "u-02-0", "name": "Tomás Zamora", "phone": "+52 55 4078 7101", "categories": ["fueraVentana24h"]}, {"id": "u-02-1", "name": "Raúl Espinoza", "phone": "+52 55 2028 1976", "categories": ["fueraVentana24h"]}, {"id": "u-02-2", "name": "Ximena Duarte", "phone": "+52 55 9711 8005", "categories": ["perfiladosSinSeguimiento"]}, {"id": "u-02-3", "name": "Emilio Bautista", "phone": "+52 55 5911 5070", "categories": ["perfiladosSinSeguimiento", "fueraVentana24h"]}, {"id": "u-02-4", "name": "Carlos Navarro", "phone": "+52 55 5919 9604", "categories": ["rechazados"]}, {"id": "u-02-5", "name": "Sofía Medina", "phone": "+52 55 2199 2934", "categories": ["conRespuestaAgente", "perfiladosSinSeguimiento"]}, {"id": "u-02-6", "name": "Daniela Robles", "phone": "+52 55 9011 7909", "categories": ["rechazados", "conRespuestaAgente"]}]}, {"seller_id": "u-03", "seller_name": null, "seller_email": "karla.dominguez@ejemplo.mx", "perfiladosCount": 6, "rechazadosCount": 2, "conRespuestaAgenteCount": 15, "perfiladosSinSeguimientoCount": 1, "fueraVentana24hCount": 8, "customers": [{"id": "u-03-0", "name": "Regina Olvera", "phone": "+52 55 6140 6572", "categories": ["perfilados"]}, {"id": "u-03-1", "name": "Tomás Zamora", "phone": "+52 55 8474 2126", "categories": ["fueraVentana24h", "perfiladosSinSeguimiento"]}, {"id": "u-03-2", "name": "Arturo Lozano", "phone": "+52 55 2064 1994", "categories": ["conRespuestaAgente"]}, {"id": "u-03-3", "name": "Sofía Medina", "phone": "+52 55 7320 6685", "categories": ["fueraVentana24h", "perfiladosSinSeguimiento"]}, {"id": "u-03-4", "name": "Emilio Bautista", "phone": "+52 55 3753 2918", "categories": ["perfiladosSinSeguimiento"]}, {"id": "u-03-5", "name": "Sofía Medina", "phone": "+52 55 3119 5056", "categories": ["perfilados"]}, {"id": "u-03-6", "name": "Carlos Navarro", "phone": "+52 55 3725 8359", "categories": ["perfiladosSinSeguimiento", "fueraVentana24h"]}]}, {"seller_id": "unassigned", "seller_name": null, "perfiladosCount": 21, "rechazadosCount": 18, "conRespuestaAgenteCount": 0, "perfiladosSinSeguimientoCount": 21, "fueraVentana24hCount": 64, "customers": [{"id": "unassigned-0", "name": "Daniela Robles", "phone": "+52 55 8053 5561", "categories": ["fueraVentana24h", "conRespuestaAgente"]}, {"id": "unassigned-1", "name": "Iván Cortés", "phone": "+52 55 3472 2359", "categories": ["conRespuestaAgente", "perfiladosSinSeguimiento"]}, {"id": "unassigned-2", "name": "Iván Cortés", "phone": "+52 55 4822 1197", "categories": ["rechazados"]}, {"id": "unassigned-3", "name": "Sofía Medina", "phone": "+52 55 5619 1067", "categories": ["fueraVentana24h", "rechazados"]}, {"id": "unassigned-4", "name": "Regina Olvera", "phone": "+52 55 7049 6220", "categories": ["perfiladosSinSeguimiento"]}, {"id": "unassigned-5", "name": "Tomás Zamora", "phone": "+52 55 1884 8481", "categories": ["fueraVentana24h"]}, {"id": "unassigned-6", "name": "Valeria Campos", "phone": "+52 55 2696 8889", "categories": ["perfiladosSinSeguimiento", "fueraVentana24h"]}]}];
+</script>
+<script>
+/* JS mínimo del prototipo (p-met-v / p-met-c). No es código de prod. */
+(function () {
+  var MP = function () { return window.MMProto; };
+  function toast(o) { if (MP() && MP().toast) MP().toast(o); }
+  function setActive(group, val) {
+    var on = group.dataset.on.split(' '), off = group.dataset.off.split(' ');
+    group.querySelectorAll('button[data-value]').forEach(function (b) {
+      var act = b.dataset.value === val;
+      on.forEach(function (c) { b.classList.toggle(c, act); });
+      off.forEach(function (c) { b.classList.toggle(c, !act); });
+    });
+  }
+  // Selector de período principal (index.vue:381 / clients/metrics.vue:145): cambia KPIs, franja y gráficas de estado/conversión.
+  document.querySelectorAll('[data-mc-main-period]').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-value]'); if (!b) return;
+      var p = b.dataset.value; setActive(g, p);
+      var s = window.MC_STATS[p];
+      document.querySelectorAll('[data-mc-s]').forEach(function (el) {
+        var k = el.dataset.mcS;
+        el.textContent = k === 'effective' ? (100 - s.nointPct) : s[k];
+      });
+      document.querySelectorAll('[data-mc-pp]').forEach(function (el) { el.hidden = el.dataset.mcPp !== p; });
+    });
+  });
+  // VoiceMetricsDashboard: período propio (Hoy/7 días/Mes/Total/Personalizado) con skeleton de carga.
+  document.querySelectorAll('[data-mc-voice]').forEach(function (root) {
+    var data = JSON.parse(root.dataset.mcVoice);
+    var g = root.querySelector('[data-mc-period]');
+    var scope = root.dataset.mcScope;
+    function render(p) {
+      var d = data[p];
+      root.querySelectorAll('[data-mc-v]').forEach(function (el) {
+        var k = el.dataset.mcV;
+        el.textContent = k === 'dur' ? (Math.floor(d.avgDurationSeconds / 60) + 'm ' + (d.avgDurationSeconds % 60) + 's') : d[k];
+      });
+    }
+    function loading(p) {
+      var sk = root.querySelector('[data-mc-skeleton]'), body = root.querySelector('[data-mc-body]');
+      sk.hidden = false; body.hidden = true;
+      setTimeout(function () { render(p); sk.hidden = true; body.hidden = false; }, 450);
+    }
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-value]'); if (!b) return;
+      var p = b.dataset.value; setActive(g, p);
+      root.querySelector('[data-mc-custom]').hidden = p !== 'custom';
+      if (p !== 'custom') loading(p);   // watch(selectedPeriod): con "custom" no recarga hasta elegir fecha
+    });
+    root.querySelectorAll('[data-mc-custom] input').forEach(function (i) {
+      i.addEventListener('change', function () { loading('custom'); });
+    });
+    var sync = root.querySelector('[data-mc-sync]');
+    sync.addEventListener('click', function () {
+      var who = scope === 'clients' ? 'clientes' : 'prospectos';
+      toast({ title: 'Sincronizando con ElevenLabs...', description: 'Consultando llamadas y clasificaciones del agente de ' + who + '.', color: 'neutral', icon: 'refresh-cw' });
+      sync.disabled = true; sync.querySelector('svg').classList.add('animate-spin');
+      setTimeout(function () {
+        sync.disabled = false; sync.querySelector('svg').classList.remove('animate-spin');
+        var t = new Date(); var hh = String(t.getHours()).padStart(2, '0'), mm = String(t.getMinutes()).padStart(2, '0');
+        root.querySelector('[data-mc-lastsync]').textContent = 'Última sincronización: ' + hh + ':' + mm;
+        toast({ title: 'Sincronización Completada', description: 'Métricas de voz actualizadas con éxito.', color: 'success', icon: 'check-circle' });
+      }, 1200);
+    });
+  });
+  // MultiMoneyExportButton (UDropdownMenu): xls | html | pdf
+  document.querySelectorAll('[data-mc-export]').forEach(function (dd) {
+    dd.querySelectorAll('[data-format]').forEach(function (it) {
+      it.addEventListener('click', function () {
+        var f = it.dataset.format; if (MP()) MP().closeDropdowns();
+        if (dd.dataset.mcExport === 'voice') {
+          var who = dd.dataset.mcScope === 'clients' ? 'clientes' : 'prospectos';
+          toast({ title: 'Generando Reporte...', description: 'Preparando datos de llamadas de ' + who + ' en formato ' + f.toUpperCase() + '.', color: 'neutral', icon: 'file-text' });
+        } else {
+          var n = document.querySelectorAll('[data-mc-top] > .group').length;
+          if (!n) return; // index.vue:571: si no hay top leads no hace nada
+          toast({ title: 'Reporte ' + f.toUpperCase() + ' Generado', description: 'Se exportaron ' + n + ' prospectos con sus atributos configurados.', color: 'success', icon: 'check-circle' });
+        }
+      });
+    });
+  });
+  // Copiar sugerencia (index.vue:567: alert nativo)
+  document.querySelectorAll('[data-mc-copy]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      try { navigator.clipboard.writeText(b.dataset.mcCopy); } catch (err) {}
+      alert('Mensaje sugerido copiado al portapapeles ✨');
+    });
+  });
+  // AdminPerformanceTable: modal de detalle por ejecutivo y categoría
+  var CAT = { perfilados: ['Perfilados', 'success'], rechazados: ['Rechazados', 'error'], conRespuestaAgente: ['Con Respuesta Propia', 'info'], perfiladosSinSeguimiento: ['Perfilados Sin Seguimiento', 'warning'], fueraVentana24h: ['Fuera de 24h', 'secondary'] };
+  function sellerName(s) { return s.seller_id === 'unassigned' ? 'Sin Asignar' : (s.seller_name || s.seller_email || 'Desconocido'); }
+  document.querySelectorAll('[data-mc-seller]').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var s = (window.MC_SELLERS || []).find(function (x) { return x.seller_id === card.dataset.mcSeller; });
+      var cat = card.dataset.mcCat;
+      var list = s.customers.filter(function (c) { return c.categories.indexOf(cat) >= 0; });
+      document.getElementById('mc-perf-title').textContent = 'Detalle Comercial - ' + sellerName(s);
+      document.getElementById('mc-perf-desc').textContent = 'Filtro: ' + ((CAT[cat] || [])[0] || 'Todos');
+      var box = document.getElementById('mc-perf-list');
+      box.innerHTML = list.length ? list.map(function (c) {
+        return '<div onclick="location.href=\'p-bandeja-v.html\'" class="p-4 px-6 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer transition">' +
+          '<div><div class="font-bold text-sm text-gray-900 dark:text-white">' + c.name + '</div>' +
+          '<div class="text-xs text-muted-foreground flex gap-3"><span class="flex items-center gap-1"><svg class="mm-icon w-3 h-3"><use href="#i-phone"/></svg> ' + c.phone + '</span></div>' +
+          '<div class="flex gap-1 mt-2 flex-wrap">' + c.categories.map(function (k) { var m = CAT[k]; return '<span class="mm-badge mm-badge--xs mc-badge-soft-' + m[1] + '">' + m[0] + '</span>'; }).join('') + '</div></div>' +
+          '<svg class="mm-icon text-muted-foreground"><use href="#i-chevron-right"/></svg></div>';
+      }).join('') : '<div class="p-8 text-center text-muted-foreground italic">No hay clientes bajo esta métrica.</div>';
+      if (MP()) MP().openModal('mc-perf-modal'); else document.getElementById('mc-perf-modal').hidden = false;
+    });
+  });
+  var rf = document.querySelector('[data-mc-perf-refresh]');
+  if (rf) rf.addEventListener('click', function () {
+    var ld = document.querySelector('[data-mc-perf-loading]'), rows = document.querySelectorAll('[data-mc-perf] > .p-6');
+    ld.hidden = false; rows.forEach(function (r) { r.hidden = true; }); rf.querySelector('svg').classList.add('animate-spin'); rf.disabled = true;
+    setTimeout(function () { ld.hidden = true; rows.forEach(function (r) { r.hidden = false; }); rf.querySelector('svg').classList.remove('animate-spin'); rf.disabled = false; }, 700);
+  });
+  // Tabla de clientes formalizados (clients/metrics.vue): búsqueda local + paginación simulada
+  var q = document.querySelector('[data-mc-search]');
+  if (q) q.addEventListener('input', function () {
+    var v = q.value.trim().toLowerCase(), n = 0;
+    document.querySelectorAll('[data-mc-rows] tr[data-mc-q]').forEach(function (tr) { var ok = !v || tr.dataset.mcQ.toLowerCase().indexOf(v) >= 0; tr.hidden = !ok; if (ok) n++; });
+    document.querySelector('[data-mc-empty]').hidden = n > 0;
+    document.querySelector('[data-mc-pager]').hidden = !!v && n <= 10; // v-if="totalPages > 1"
+  });
+  var pg = 1, prev = document.querySelector('[data-mc-prev]'), next = document.querySelector('[data-mc-next]');
+  function goPage(d) { pg = Math.max(1, Math.min(147, pg + d)); document.querySelector('[data-mc-page]').textContent = pg; prev.disabled = pg <= 1; next.disabled = pg >= 147; }
+  if (prev) { prev.addEventListener('click', function () { goPage(-1); }); next.addEventListener('click', function () { goPage(1); }); }
+  // Rol activo (proto.js): AdminPerformanceTable solo con store.isAdmin (admin, superadmin, leads)
+  function applyRole() {
+    var m = MP(); if (!m) return;
+    var adm = document.querySelector('[data-mc-admin-only]');
+    if (adm) adm.hidden = !m.isLeadsAdmin;
+    var note = document.querySelector('[data-mc-role-note]');
+    if (note && document.body.dataset.screen === 'p-met-v') {
+      if (m.role === 'ejecutivo_lead') {
+        note.hidden = false;
+        note.textContent = 'Nota del prototipo (no existe en prod): vista del Ejecutivo de Ventas ("Mis Prospectos"). Sin "Rendimiento Comercial" (store.isAdmin = false). Los KPIs y el Top 10 NO se filtran a sus leads: /api/messages/stats solo restringe seller/saler/vendedor/comercial/agente (server/api/messages/stats.get.ts:76), no "ejecutivo_lead".';
+      } else if (!m.isLeadsAdmin) {
+        note.hidden = false;
+        note.textContent = 'Nota del prototipo (no existe en prod): con este rol "Rendimiento Comercial" no se muestra (store.isAdmin = false).';
+      } else { note.hidden = true; }
+    }
+  }
+  if (window.MMProto) applyRole(); else document.addEventListener('mmproto:ready', applyRole);
+})();
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>

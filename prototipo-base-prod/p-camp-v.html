@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en"><!-- prod: app.vue declara lang="en" (bug a11y, se replica) -->
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campañas Comerciales · Moni BO (prod base)</title>
+<link rel="stylesheet" href="assets/moni-prod.css">
+<link rel="stylesheet" href="assets/mc-utilidades.css">
+</head>
+<body data-screen="p-camp-v" data-title="Campañas Comerciales" data-espacio="leads">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></symbol>
+<symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g></symbol>
+<symbol id="i-phone-forwarded" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6h8m-4-4l4 4l-4 4m-4.168 6.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-shield-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zm-8-5v4m0 4h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol>
+<symbol id="i-chevrons-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 17l-5-5l5-5m7 10l-5-5l5-5"/></symbol>
+<symbol id="i-chevrons-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 17l5-5l-5-5m7 10l5-5l-5-5"/></symbol>
+<symbol id="i-chevrons-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m17 11l-5-5l-5 5m10 7l-5-5l-5 5"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-panel-left-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m7-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m5-12l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18M8 9l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18m-5-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></g></symbol>
+<symbol id="i-bot-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.67 8H18a2 2 0 0 1 2 2v4.33M2 14h2m16 0h2m0 8L2 2m6 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 1.414-.586M9 13v2m.67-11H12v2.33"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-phone-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 2a9 9 0 0 1 9 9m-9-5a5 5 0 0 1 5 5m-4.168 5.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-send-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904zM6 12h16"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></g></symbol>
+<symbol id="i-user-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 15H6a4 4 0 0 0-4 4v2m12.305-4.47l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924m1.624-3.92l.924-.383m-.924 2.679l.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-check-circle-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-list-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4"/><rect width="6" height="6" x="3" y="4" rx="1"/></g></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></g></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 18V5m3 8a4.17 4.17 0 0 1-3-4a4.17 4.17 0 0 1-3 4m8.598-6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+<symbol id="i-message-square-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM12 8v6m-3-3h6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></g></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9l-6 6m0-6l6 6"/></g></symbol>
+<symbol id="i-pie-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></g></symbol>
+<symbol id="i-loader-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="i-corner-down-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10l-5 5l5 5"/></g></symbol>
+<symbol id="si-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
+<symbol id="si-hubspot" viewBox="0 0 24 24"><path fill="currentColor" d="M18.164 7.93V5.084a2.2 2.2 0 0 0 1.267-1.978v-.067A2.2 2.2 0 0 0 17.238.845h-.067a2.2 2.2 0 0 0-2.193 2.193v.067a2.2 2.2 0 0 0 1.252 1.973l.013.006v2.852a6.2 6.2 0 0 0-2.969 1.31l.012-.01l-7.828-6.095A2.497 2.497 0 1 0 4.3 4.656l-.012.006l7.697 5.991a6.2 6.2 0 0 0-1.038 3.446a6.2 6.2 0 0 0 1.147 3.607l-.013-.02l-2.342 2.343a2 2 0 0 0-.58-.095h-.002a2.033 2.033 0 1 0 2.033 2.033a2 2 0 0 0-.1-.595l.005.014l2.317-2.317a6.247 6.247 0 1 0 4.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 1 1 3.215-3.207v.002a3.206 3.206 0 0 1-3.207 3.207z"/></symbol>
+<!-- iconos extra (lucide, mismo paquete) -->
+<symbol id="i-activity" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4.929 4.929L19.07 19.071"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-calendar-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18M21 15.5V6a2 2 0 0 0-2-2H9.5M16 2v4M3 10h7m11 0h-5.5M2 2l20 20"/></symbol>
+<symbol id="i-check-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L7 17l-5-5m20-2l-7.5 7.5L13 16"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5m-10 4.5L8 15l2 2.5m4-5l2 2.5l-2 2.5"/></g></symbol>
+<symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M8 13h2m4 0h2m-8 4h2m4 0h2"/></g></symbol>
+<symbol id="i-file-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5m-8 4v6m3-3l-3-3l-3 3"/></g></symbol>
+<symbol id="i-git-merge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></g></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 9h16M4 15h16M10 3L8 21m8-18l-2 18"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5m4-1v5l4 2"/></g></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g></symbol>
+<symbol id="i-list-ordered" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5h10m-10 7h10m-10 7h10M4 4h1v5M4 9h2m.5 11H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></symbol>
+<symbol id="i-loader" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4m4.2 1.8l2.9-2.9M18 12h4m-5.8 4.2l2.9 2.9M12 18v4m-7.1-2.9l2.9-2.9M2 12h4M4.9 4.9l2.9 2.9"/></symbol>
+<symbol id="i-mouse-pointer-click" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 4.1L12 6M5.1 8l-2.9-.8M6 12l-1.9 2M7.2 2.2L8 5.1m1.037 4.59a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="5" height="18" x="14" y="3" rx="1"/><rect width="5" height="18" x="5" y="3" rx="1"/></g></symbol>
+<symbol id="i-phone-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.1 13.9a14 14 0 0 0 3.732 2.668a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2a18 18 0 0 1-12.728-5.272M22 2L2 22m2.76-8.418A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 .244.473"/></symbol>
+<symbol id="i-phone-outgoing" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 8l6-6m0 6V2h-6m-2.168 14.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="i-play-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-radio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16.247 7.761a6 6 0 0 1 0 8.478m2.828-11.306a10 10 0 0 1 0 14.134m-14.15 0a10 10 0 0 1 0-14.134m2.828 11.306a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></g></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0m1 7v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></g></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></g></symbol>
+<symbol id="i-rotate-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></g></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 8h4m-2 13v-9m0-4V3m5 13h4m-2-4V3m0 18v-5M3 14h4m-2-4V3m0 18v-7"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></g></symbol>
+<symbol id="i-upload-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 13v8m-8-6.101A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17l4-4l4 4"/></g></symbol>
+</svg>
+<div class="mm-proto-app"><aside id="mm-shell-sidebar"></aside><div id="mm-shell-main"><header id="mm-shell-topbar"></header><main id="mm-shell-content">
+<!-- P-CAMP-V · /campaigns · pages/campaigns/index.vue (template :1-2056) · prod 10530e8 v1.8.7 -->
+<!-- Estados vacíos: abre esta página con #vacio en la URL (p-camp-v.html#vacio) para ver los empty states de prod. -->
+<div class="py-6 space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+  <!-- Barra Superior de Acciones (index.vue:4-21) -->
+  <div class="flex items-center justify-end gap-2">
+    <button type="button" class="mm-btn mm-btn--primary font-extrabold text-sm bg-brand-cta text-slate-950 hover:bg-brand-cta/90 shadow-md cursor-pointer" data-open="m-launch"><svg class="mm-icon"><use href="#i-play-circle"/></svg><span>Crear Campaña</span></button>
+    <button type="button" class="mm-btn mm-btn--secondary font-semibold text-sm cursor-pointer" data-toast="Sincronizado|success"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Sincronizar</span></button>
+  </div>
+
+  <!-- Alerta de Calendario Oficial / Estado del Servicio en CDMX (index.vue:24-40). Variante !isBusinessDay -->
+  <div class="p-4 rounded-2xl border flex items-center gap-3 transition-all bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200">
+    <svg class="mm-icon w-6 h-6 shrink-0"><use href="#i-calendar-off"/></svg>
+    <div class="text-xs">
+      <span class="font-bold block">Marcación Automatizada en Pausa Legal</span>
+      <span class="opacity-90">Domingo: día no hábil para marcación comercial. Las llamadas se programarán automáticamente para el siguiente día hábil en horario CDMX.</span>
+    </div>
+  </div>
+  <!-- Variante fuera de horario (isBusinessDay && !isWithinHours), oculta en este estado:
+  <div class="p-4 rounded-2xl border flex items-center gap-3 transition-all bg-blue-500/10 border-blue-500/30 text-blue-900 dark:text-blue-200"> ... 'Fuera de Ventana Horaria Permitida' ... </div> -->
+
+  <!-- KPI Cards Superiores (index.vue:43-115) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/60 dark:border-zinc-800/80 shadow-xs flex items-center justify-between relative overflow-hidden group">
+      <div class="absolute -right-4 -bottom-4 text-brand-cta/5 dark:text-brand-cta/10 group-hover:scale-110 transition-transform duration-300 pointer-events-none"><svg class="mm-icon w-20 h-20"><use href="#i-radio"/></svg></div>
+      <div class="space-y-1.5 z-10 flex-1">
+        <span class="text-xs font-semibold text-slate-500 block">Campañas en Ejecución</span>
+        <div class="text-xl font-bold text-brand-cta" data-kpi="active">2 Activas</div>
+        <p class="text-xs text-slate-400">Monitoreo en vivo de prospectos</p>
+      </div>
+    </div>
+    <div class="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/60 dark:border-zinc-800/80 shadow-xs flex items-center justify-between relative overflow-hidden group">
+      <div class="absolute -right-4 -bottom-4 text-amber-500/5 dark:text-amber-500/10 group-hover:scale-110 transition-transform duration-300 pointer-events-none"><svg class="mm-icon w-20 h-20"><use href="#i-list-ordered"/></svg></div>
+      <div class="space-y-1.5 z-10 flex-1">
+        <span class="text-xs font-semibold text-slate-500 block">En Cola de Espera</span>
+        <div class="text-xl font-bold text-slate-900 dark:text-white">1,248 Prospectos</div>
+        <p class="text-xs text-slate-400">HubSpot + Lotes CSV pendientes</p>
+      </div>
+    </div>
+    <div class="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/60 dark:border-zinc-800/80 shadow-xs flex items-center justify-between relative overflow-hidden group">
+      <div class="absolute -right-4 -bottom-4 text-emerald-500/5 dark:text-emerald-500/10 group-hover:scale-110 transition-transform duration-300 pointer-events-none"><svg class="mm-icon w-20 h-20"><use href="#i-check-circle"/></svg></div>
+      <div class="space-y-1.5 z-10 flex-1">
+        <span class="text-xs font-semibold text-slate-500 block">Prospectos Contactados</span>
+        <div class="text-xl font-bold text-emerald-600 dark:text-emerald-400">0 Perfilados</div>
+        <p class="text-xs text-slate-400">Listos para cierre comercial</p>
+      </div>
+    </div>
+    <div class="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/60 dark:border-zinc-800/80 shadow-xs flex items-center justify-between relative overflow-hidden group">
+      <div class="absolute -right-4 -bottom-4 text-blue-500/5 dark:text-blue-500/10 group-hover:scale-110 transition-transform duration-300 pointer-events-none"><svg class="mm-icon w-20 h-20"><use href="#i-activity"/></svg></div>
+      <div class="space-y-1.5 z-10 flex-1">
+        <span class="text-xs font-semibold text-slate-500 block">Troncal SIP Telnyx</span>
+        <div class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+          <span class="text-sm font-semibold">Conectado</span>
+        </div>
+        <p class="text-xs text-slate-400">Ruta ElevenLabs SIP GW</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación de Pestañas (index.vue:118-133; tabs :2077-2081) -->
+  <div class="border-b border-slate-200/60 dark:border-zinc-800/80 flex gap-8" role="tablist">
+    <button type="button" role="tab" data-tab="campaigns_live" class="cv-tab pb-3 text-sm font-semibold relative transition-colors focus:outline-none flex items-center gap-2 cursor-pointer text-brand-cta font-bold"><svg class="mm-icon w-4 h-4"><use href="#i-radio"/></svg>Campañas (Activas &amp; Historial)<span class="cv-tab-line absolute bottom-0 left-0 right-0 h-0.5 bg-[#005a2b] dark:bg-brand-cta rounded-full"></span></button>
+    <button type="button" role="tab" data-tab="manual" class="cv-tab pb-3 text-sm font-semibold relative transition-colors focus:outline-none flex items-center gap-2 cursor-pointer text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><svg class="mm-icon w-4 h-4"><use href="#i-file-spreadsheet"/></svg>Cola por importación (CSV)</button>
+    <button type="button" role="tab" data-tab="history" class="cv-tab pb-3 text-sm font-semibold relative transition-colors focus:outline-none flex items-center gap-2 cursor-pointer text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><svg class="mm-icon w-4 h-4"><use href="#i-history"/></svg>Historial de Llamadas</button>
+  </div>
+
+  <div class="space-y-6">
+    <!-- ── TAB 1: Campañas (Activas & Historial) (index.vue:135-403) ── -->
+    <div data-panel="campaigns_live" class="space-y-10">
+      <div class="space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Campañas Activas</h3>
+          <p class="text-xs text-slate-500">Campañas de prospectos en ejecución activa o en pausa (manual, fuera de horario CDMX o fin de semana legal)</p>
+        </div>
+        <div data-empty class="p-8 text-center rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/60 dark:border-zinc-800/80 space-y-2" hidden>
+          <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-zinc-900 flex items-center justify-center mx-auto text-slate-400"><svg class="mm-icon w-5 h-5"><use href="#i-radio"/></svg></div>
+          <p class="text-xs font-bold text-slate-700 dark:text-zinc-300">No hay campañas activas o en pausa en este momento</p>
+          <p class="text-[11px] text-slate-400 max-w-sm mx-auto">Inicia una nueva campaña con el botón superior para poner en marcha el despacho de plantillas o llamadas de prospectos.</p>
+        </div>
+        <div data-filled id="cv-active-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <div class="space-y-4 pt-4 border-t border-slate-200/60 dark:border-zinc-800/80">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Historial de Campañas</h3>
+          <p class="text-xs text-slate-500">Campañas de prospectos finalizadas o canceladas con registro histórico</p>
+        </div>
+        <div data-empty class="p-8 text-center rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/60 dark:border-zinc-800/80 space-y-2" hidden>
+          <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-zinc-900 flex items-center justify-center mx-auto text-slate-400"><svg class="mm-icon w-5 h-5"><use href="#i-history"/></svg></div>
+          <p class="text-xs font-bold text-slate-700 dark:text-zinc-300">No hay campañas en el historial</p>
+          <p class="text-[11px] text-slate-400">Las campañas concluidas o canceladas aparecerán listadas aquí.</p>
+        </div>
+        <div data-filled id="cv-history-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </div>
+
+    <!-- ── TAB 2: Cola de Prospectos (Importados) (index.vue:405-932) ── -->
+    <div data-panel="manual" class="space-y-6" hidden>
+      <!-- Panel de Carga Masiva (Inline) -->
+      <div id="cv-upload-panel" class="bg-white dark:bg-zinc-950 rounded-2xl border border-slate-200/60 dark:border-zinc-800/80 overflow-hidden shadow-xs p-6 space-y-6" hidden>
+        <div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white">Carga Masiva de Prospectos</h3>
+          <p class="text-xs text-muted-foreground mt-1">Sube un archivo CSV con tus prospectos. La IA analizará los encabezados y mapeará las columnas al formato adecuado de forma automática.</p>
+        </div>
+        <!-- Dropzone -->
+        <div id="cv-dropzone" class="border-2 border-dashed border-slate-300 dark:border-zinc-850 rounded-2xl p-10 text-center hover:border-brand-cta dark:hover:border-brand-cta transition-colors cursor-pointer relative group bg-slate-50/50 dark:bg-zinc-900/10">
+          <div class="flex flex-col items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-brand-cta/10 dark:bg-brand-cta/20 flex items-center justify-center text-brand-cta group-hover:scale-110 transition-transform duration-200"><svg class="mm-icon w-6 h-6"><use href="#i-file-up"/></svg></div>
+            <div>
+              <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Haz clic para subir o arrastra un archivo CSV o Excel</p>
+              <p class="text-xs text-slate-400 mt-1">Tamaño recomendado: hasta 5MB (.csv, .xlsx, .xls)</p>
+            </div>
+          </div>
+          <div id="cv-normalizing" class="absolute inset-0 bg-white/80 dark:bg-zinc-950/85 rounded-2xl flex flex-col items-center justify-center gap-3" hidden>
+            <svg class="mm-icon w-8 h-8 text-brand-cta animate-spin"><use href="#i-loader"/></svg>
+            <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Gemini está analizando los encabezados del archivo...</p>
+          </div>
+        </div>
+        <!-- Panel de Mapeo de Columnas Sugerido por IA -->
+        <div id="cv-mapping" class="space-y-6" hidden>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/40">
+            <div class="space-y-0.5">
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">Mapeo de Columnas</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Archivo: <span class="font-mono font-medium text-slate-700 dark:text-zinc-300">prospectos_feria_empleo_nov.csv</span>. Asigna cada columna detectada al atributo correspondiente en Moni.</p>
+            </div>
+            <div class="self-start sm:self-auto px-3 py-1 rounded-md text-xs font-semibold bg-slate-200/70 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">312 prospectos detectados</div>
+          </div>
+          <div class="border border-slate-200/80 dark:border-zinc-800 rounded-xl overflow-hidden bg-white dark:bg-zinc-950">
+            <div class="p-3 bg-slate-50 dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800 grid grid-cols-12 gap-3 text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+              <div class="col-span-5">Columna en Archivo</div>
+              <div class="col-span-2 text-center">Destino</div>
+              <div class="col-span-5">Atributo en Moni</div>
+            </div>
+            <div id="cv-map-rows" class="divide-y divide-slate-100 dark:divide-zinc-900"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="flex justify-between items-center flex-wrap gap-2">
+              <h4 class="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider flex items-center gap-2">
+                <span>Vista Previa del Archivo</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold border border-emerald-300/50 dark:border-emerald-800/50">312 prospectos en total</span>
+                <span class="text-slate-400 font-normal lowercase text-[11px]">(mostrando 5 filas de muestra)</span>
+              </h4>
+              <span class="text-[10px] text-slate-400 font-mono">Formato editable directo</span>
+            </div>
+            <div class="border border-slate-200/40 dark:border-zinc-800/40 rounded-xl overflow-hidden overflow-x-auto max-h-96 overflow-y-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-zinc-900/60 font-semibold text-slate-600 dark:text-slate-400"><tr id="cv-preview-head"></tr></thead>
+                <tbody id="cv-preview-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="flex gap-3 justify-end pt-2 border-t border-slate-100 dark:border-zinc-900">
+            <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary" id="cv-upload-cancel"><span>Cancelar</span></button>
+            <button type="button" class="mm-btn mm-btn--sm bg-brand-cta text-slate-950 hover:bg-brand-cta-hover border-none font-extrabold" id="cv-upload-confirm"><svg class="mm-icon"><use href="#i-check-check"/></svg><span>Confirmar e Importar Prospectos</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banner de Acción (index.vue:607-637) -->
+      <div id="cv-upload-banner" class="banner-action">
+        <div class="flex gap-3">
+          <div class="w-10 h-10 rounded-lg bg-emerald-550/10 dark:bg-emerald-550/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0"><svg class="mm-icon w-5 h-5"><use href="#i-file-up"/></svg></div>
+          <div>
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">Carga Masiva de Prospectos</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">¿Tienes una nueva base de datos en formato CSV? Súbela aquí para mapearla automáticamente y comenzar a procesar las llamadas.</p>
+          </div>
+        </div>
+        <button type="button" id="cv-upload-open" class="mm-btn bg-brand-cta text-slate-950 hover:bg-brand-cta-hover border-0 font-extrabold text-xs py-2 px-4 shadow-sm shrink-0 self-start md:self-auto cursor-pointer"><svg class="mm-icon"><use href="#i-upload-cloud"/></svg><span>Cargar Prospectos</span></button>
+      </div>
+
+      <!-- Tabla y Filtros (index.vue:640-930) -->
+      <div id="cv-queue-card" class="bg-white dark:bg-zinc-950 rounded-2xl border border-slate-200/60 dark:border-zinc-800/80 overflow-hidden shadow-xs">
+        <div class="p-5 border-b border-slate-200/60 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Cola de Prospectos por Campaña</h3>
+            <p class="text-xs text-muted-foreground">Prospectos cargados para marcación automatizada de voz.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1 bg-slate-50 dark:bg-zinc-900 border border-slate-200/40 dark:border-zinc-800/40 p-1 rounded-xl">
+              <input id="cv-new-phone" class="mm-input mm-input--sm w-52 font-mono" placeholder="Ej: +525512345678">
+              <button type="button" id="cv-add-phone" class="mm-btn mm-btn--xs mm-btn--square font-extrabold shrink-0 bg-brand-cta hover:bg-brand-cta-hover text-slate-950 border-0"><svg class="mm-icon"><use href="#i-phone-call"/></svg></button>
+            </div>
+            <div class="mm-field mm-field--lead w-44"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input id="cv-queue-search" class="mm-input mm-input--sm" placeholder="Buscar prospecto..."></div>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/50 dark:bg-zinc-900/40 text-xs font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200/60 dark:border-zinc-800/80">
+                <th class="p-4 pl-6 w-12 text-center"><input type="checkbox" id="cv-select-all" class="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-brand-cta focus:ring-brand-cta dark:bg-zinc-900 bg-white cursor-pointer"></th>
+                <th class="p-4 pl-2">Prospecto</th>
+                <th class="p-4">Métricas / Historial</th>
+                <th class="p-4">Archivo / Fecha</th>
+                <th class="p-4">Tiempo de Espera</th>
+                <th class="p-4">Estado / perfilamiento de IA</th>
+                <th class="p-4 pr-6 text-right">Llamada manual</th>
+              </tr>
+            </thead>
+            <tbody id="cv-queue-body" class="divide-y divide-slate-100 dark:divide-zinc-800/60"></tbody>
+          </table>
+        </div>
+        <div class="px-5 py-4 border-t border-slate-200/60 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50/30 dark:bg-zinc-900/20 text-xs">
+          <div class="flex items-center gap-3 text-slate-500 dark:text-slate-400">
+            <span>Mostrando <strong class="text-slate-900 dark:text-white">1</strong> a <strong class="text-slate-900 dark:text-white">20</strong> de <strong class="text-slate-900 dark:text-white">1,248</strong> prospectos</span>
+            <div class="flex items-center gap-1.5 ml-2">
+              <span class="text-slate-400">Mostrar:</span>
+              <select class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded px-2 py-1 font-semibold text-slate-700 dark:text-slate-200 outline-none cursor-pointer">
+                <option>20 por pág</option><option>50 por pág</option><option>100 por pág</option><option>200 por pág</option><option>500 por pág</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary font-semibold" disabled><svg class="mm-icon"><use href="#i-chevron-left"/></svg><span>Anterior</span></button>
+            <span class="px-2 font-semibold text-slate-700 dark:text-slate-300">Página 1 de 63</span>
+            <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary font-semibold"><span>Siguiente</span><svg class="mm-icon"><use href="#i-chevron-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB 3: Historial de Llamadas (index.vue:935-1112) ── -->
+    <div data-panel="history" class="space-y-5" hidden>
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="w-full sm:w-80">
+          <div class="mm-field mm-field--block mm-field--lead"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input id="cv-hist-search" class="mm-input" placeholder="Buscar por prospecto, correo, ID o teléfono..."></div>
+        </div>
+        <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer font-bold" id="cv-hist-refresh"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Actualizar</span></button>
+      </div>
+      <div class="bg-white dark:bg-zinc-950 rounded-2xl border border-slate-200/60 dark:border-zinc-800/80 overflow-hidden shadow-xs">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-zinc-900 border-b border-slate-200/60 dark:border-zinc-800/80 text-slate-500 font-bold uppercase tracking-wider">
+              <tr>
+                <th class="py-3.5 px-4 whitespace-nowrap min-w-[170px]">Fecha / Hora</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">Identificador</th>
+                <th class="py-3.5 px-4">Prospecto / Lead</th>
+                <th class="py-3.5 px-4">Correo Electrónico</th>
+                <th class="py-3.5 px-4">Teléfono</th>
+                <th class="py-3.5 px-4">Duración</th>
+                <th class="py-3.5 px-4">Estado</th>
+                <th class="py-3.5 px-4">Resumen / Detalle</th>
+                <th class="py-3.5 px-4 text-right whitespace-nowrap">Detalle</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-zinc-900" id="cv-hist-body">
+              <tr id="cv-hist-loading" class="text-center" hidden>
+                <td colspan="9" class="py-12 text-slate-400"><div class="flex flex-col items-center justify-center gap-3"><svg class="mm-icon w-7 h-7 animate-spin text-brand-cta"><use href="#i-loader"/></svg><span class="font-medium">Cargando bitácora de llamadas de ventas...</span></div></td>
+              </tr>
+              <tr data-empty class="text-center" hidden>
+                <td colspan="9" class="py-12 text-slate-400">
+                  <div class="space-y-2">
+                    <svg class="mm-icon w-8 h-8 mx-auto text-slate-300 dark:text-zinc-700 block"><use href="#i-phone-off"/></svg>
+                    <div class="font-medium text-slate-600 dark:text-zinc-400">No hay llamadas de ventas registradas en la bitácora</div>
+                    <div class="text-[11px] font-mono text-slate-400">ElevenLabs: 0 | BD: 0</div>
+                    <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary font-bold cursor-pointer mt-1"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Reintentar Consulta</span></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div data-filled class="px-4 py-3 border-t border-slate-100 dark:border-zinc-900 bg-slate-50/50 dark:bg-zinc-900/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <span>Mostrando <b class="text-slate-700 dark:text-zinc-300">1</b> a <b class="text-slate-700 dark:text-zinc-300">20</b> de <b class="text-slate-700 dark:text-zinc-300">486</b> llamadas</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer" disabled><svg class="mm-icon"><use href="#i-chevron-left"/></svg><span>Anterior</span></button>
+            <span class="font-bold text-slate-700 dark:text-zinc-300 px-1">Pág. 1 de 25</span>
+            <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer"><span>Siguiente</span><svg class="mm-icon"><use href="#i-chevron-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main></div></div>
+<style>
+  /* Solo prototipo: anchos de UModal según :ui.content de prod (las claves v2 width/padding se ignoran en Nuxt UI v4) */
+  .cv-modal-lg { max-width: 64rem; } @media (min-width: 768px) { .cv-modal-lg { max-width: 72rem; } }
+  .cv-modal-4xl { max-width: 56rem; padding: 0; }
+  .cv-modal-5xl { max-width: 64rem; padding: 0; }
+  .cv-modal-xl { max-width: 36rem; }
+  .cv-modal-raw { padding: 0; overflow: hidden; }
+</style>
+
+<!-- ═══ MODAL DE CONFIRMACIÓN PARA ELIMINAR CAMPAÑA (index.vue:367-402) ═══ -->
+<div class="mm-overlay" id="m-delete" hidden>
+  <div class="mm-modal cv-modal-raw" role="dialog" aria-modal="true">
+    <div class="p-6 space-y-4 bg-white dark:bg-zinc-950 rounded-2xl border border-slate-200 dark:border-zinc-800">
+      <div class="flex items-center gap-3 text-red-600">
+        <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center shrink-0"><svg class="mm-icon w-5 h-5 text-red-600"><use href="#i-alert-triangle"/></svg></div>
+        <div>
+          <h4 class="font-bold text-base text-slate-900 dark:text-white">Eliminar del Historial</h4>
+          <p class="text-xs text-slate-500">Esta acción no se puede deshacer</p>
+        </div>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">¿Estás seguro de que deseas eliminar permanentemente la campaña <strong class="text-slate-900 dark:text-white" id="cv-del-name">"Reactivación Bajío - 14 nov 2026"</strong>? Se eliminarán todas las estadísticas y registros de prospectos asociados.</p>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-zinc-900">
+        <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost cursor-pointer" data-close><span>Cancelar</span></button>
+        <button type="button" class="mm-btn mm-btn--xs cursor-pointer font-bold bg-red-600 hover:bg-red-700 text-white" data-close data-toast="Campaña Eliminada|success"><svg class="mm-icon"><use href="#i-trash-2"/></svg><span>Eliminar Definitivamente</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL UNIVERSAL DE DETALLE DE CAMPAÑA · ClientCampaignDetailModal.vue mode="prospects" ═══ -->
+<div class="mm-overlay" id="m-detail" hidden>
+  <div class="mm-modal cv-modal-5xl" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-zinc-950 rounded-3xl border border-slate-200/70 dark:border-zinc-800 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden relative">
+      <div class="p-6 border-b border-slate-200/60 dark:border-zinc-800/80 bg-slate-50/50 dark:bg-zinc-900/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2.5">
+            <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight" id="cvd-title">Perfilamiento Nómina CDMX</h3>
+            <span id="cvd-status" class="font-mono text-xs px-2.5 py-0.5 rounded-lg border font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800">Activa</span>
+          </div>
+          <p class="text-xs text-slate-500"><span class="font-medium text-slate-700 dark:text-zinc-300" id="cvd-mode">Flujo de Campaña</span> · Creada el <span id="cvd-date">28/11/2026, 09:14</span><span id="cvd-pause" class="text-amber-600 dark:text-amber-400 font-semibold ml-2" hidden></span></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="cvd-commute" class="mm-btn mm-btn--xs mm-btn--soft cursor-pointer font-bold text-xs" title="Conmutar con otra campaña independiente para cruzar reportes"><svg class="mm-icon"><use href="#i-git-merge"/></svg><span>Conmutar Campaña</span></button>
+          <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost mm-btn--square cursor-pointer rounded-full" title="Cerrar" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+      <!-- Barra de conmutación (v-if isCommuted) -->
+      <div id="cvd-commute-bar" class="px-6 py-3 bg-slate-50 dark:bg-zinc-900/60 border-b border-slate-200/80 dark:border-zinc-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3" hidden>
+        <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+          <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-zinc-200"><svg class="mm-icon w-4 h-4 text-emerald-700 dark:text-brand-cta shrink-0"><use href="#i-git-merge"/></svg><span>Conmutar con:</span></div>
+          <select class="mm-select mm-input--xs w-full sm:w-80"><option>Seleccionar 2da campaña...</option><option>Reactivación Bajío</option><option>WABA Bienvenida Leads Meta</option></select>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-mono text-[11px] bg-white dark:bg-zinc-900 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-800 font-bold text-slate-800 dark:text-zinc-200">37 clientes en ambas campañas</span>
+          <span class="font-mono text-[11px] bg-slate-200/80 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 px-2.5 py-1 rounded-lg font-bold border border-slate-300/60 dark:border-zinc-700">Modo Conmutado Activo</span>
+        </div>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-6 flex-1">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 shadow-xs">
+            <div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 flex items-center justify-center shrink-0"><svg class="mm-icon w-4 h-4"><use href="#i-users"/></svg></div><span class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">Total Prospectos</span></div>
+            <div class="text-2xl font-black text-slate-900 dark:text-white mt-3 leading-none">240</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 shadow-xs">
+            <div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0"><svg class="mm-icon w-4 h-4"><use href="#i-check-circle-2"/></svg></div><span class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">Completados</span></div>
+            <div class="text-2xl font-black text-slate-900 dark:text-white mt-3 leading-none">141</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 shadow-xs">
+            <div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0"><svg class="mm-icon w-4 h-4"><use href="#i-clock"/></svg></div><span class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">En Proceso</span></div>
+            <div class="text-2xl font-black text-slate-900 dark:text-white mt-3 leading-none">87</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 shadow-xs">
+            <div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0"><svg class="mm-icon w-4 h-4"><use href="#i-alert-triangle"/></svg></div><span class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">Fallidos</span></div>
+            <div class="text-2xl font-black mt-3 leading-none text-rose-600 dark:text-rose-400">12</div>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-zinc-300"><span>Progreso de Campaña</span><span class="font-black text-slate-900 dark:text-white">64%</span></div>
+          <div class="w-full h-2 rounded-full overflow-hidden bg-slate-100 dark:bg-zinc-800 flex">
+            <div class="h-full bg-emerald-600 dark:bg-brand-cta transition-all duration-500" style="width:58.75%" title="Completados: 141"></div>
+            <div class="h-full bg-slate-300 dark:bg-zinc-600 transition-all duration-500" style="width:36.25%" title="En proceso: 87"></div>
+            <div class="h-full bg-rose-400 dark:bg-rose-500 transition-all duration-500" style="width:5%" title="Fallidos: 12"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-zinc-400">
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600 dark:bg-brand-cta"></span> Completados (141)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-400 dark:bg-zinc-500"></span> En proceso (87)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-400 dark:bg-rose-500"></span> Fallidos (12)</span>
+          </div>
+        </div>
+        <!-- Resumen exclusivo de prospectos -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between"><h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2"><svg class="mm-icon w-3.5 h-3.5 text-emerald-700 dark:text-brand-cta"><use href="#i-pie-chart"/></svg>Métricas de Calificación y Respuesta de Prospectos</h4></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 shadow-xs">
+              <div class="flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-200/40 dark:border-emerald-800/30"><svg class="mm-icon w-4 h-4"><use href="#i-check-circle-2"/></svg></div><span class="text-[11px] font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider">Aprobados</span></div><span class="px-2 py-0.5 rounded-full text-xs font-black bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/40">18%</span></div>
+              <div class="text-2xl font-black text-slate-900 dark:text-white mt-2 leading-none">43 <span class="text-xs font-normal text-slate-400">prospectos</span></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 shadow-xs">
+              <div class="flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 flex items-center justify-center shrink-0 border border-rose-200/40 dark:border-rose-800/30"><svg class="mm-icon w-4 h-4"><use href="#i-x-circle"/></svg></div><span class="text-[11px] font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider">Rechazados</span></div><span class="px-2 py-0.5 rounded-full text-xs font-black bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/50 dark:border-rose-800/40">9%</span></div>
+              <div class="text-2xl font-black text-slate-900 dark:text-white mt-2 leading-none">21 <span class="text-xs font-normal text-slate-400">prospectos</span></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 shadow-xs">
+              <div class="flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 flex items-center justify-center shrink-0 border border-slate-200/40 dark:border-zinc-700/40"><svg class="mm-icon w-4 h-4"><use href="#i-clock"/></svg></div><span class="text-[11px] font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider">Sin Interactuar</span></div><span class="px-2 py-0.5 rounded-full text-xs font-black bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/50 dark:border-zinc-700/40">73%</span></div>
+              <div class="text-2xl font-black text-slate-900 dark:text-white mt-2 leading-none">176 <span class="text-xs font-normal text-slate-400">prospectos</span></div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 text-xs">
+            <span class="font-bold text-slate-600 dark:text-zinc-300 block mb-2">Desglose de Botones Seleccionados en Plantilla:</span>
+            <div class="flex flex-wrap gap-2">
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800"><svg class="mm-icon w-3.5 h-3.5 text-brand-cta"><use href="#i-mouse-pointer-click"/></svg><span class="font-medium text-slate-700 dark:text-zinc-200">Agendar llamada:</span><strong class="font-bold text-slate-900 dark:text-white">29</strong><span class="text-[10px] text-slate-400 font-mono">(12%)</span></div>
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800"><svg class="mm-icon w-3.5 h-3.5 text-brand-cta"><use href="#i-mouse-pointer-click"/></svg><span class="font-medium text-slate-700 dark:text-zinc-200">Llamar ahora:</span><strong class="font-bold text-slate-900 dark:text-white">11</strong><span class="text-[10px] text-slate-400 font-mono">(5%)</span></div>
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800"><svg class="mm-icon w-3.5 h-3.5 text-brand-cta"><use href="#i-mouse-pointer-click"/></svg><span class="font-medium text-slate-700 dark:text-zinc-200">No me interesa:</span><strong class="font-bold text-slate-900 dark:text-white">8</strong><span class="text-[10px] text-slate-400 font-mono">(3%)</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Stepper (solo campañas de flujo; dice "clientes" aun en modo prospectos) -->
+        <div class="space-y-2" id="cvd-stepper">
+          <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Etapas del Flujo de Campaña</h4>
+          <div class="flex items-center gap-2 overflow-x-auto pb-2">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shrink-0 min-w-[200px] space-y-1.5">
+              <div class="flex items-center justify-between text-xs"><span class="font-mono text-[11px] font-bold text-brand-cta">Paso 1</span><svg class="mm-icon w-4 h-4 text-slate-500"><use href="#i-message-circle"/></svg></div>
+              <div class="font-bold text-xs text-slate-900 dark:text-white truncate">Bienvenida WABA</div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-200/60 dark:border-zinc-800"><span>Plantilla WhatsApp</span><span class="font-bold text-slate-700 dark:text-zinc-300">96 clientes</span></div>
+            </div>
+            <div class="shrink-0 text-slate-300 dark:text-zinc-700"><svg class="mm-icon w-5 h-5"><use href="#i-arrow-right"/></svg></div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shrink-0 min-w-[200px] space-y-1.5">
+              <div class="flex items-center justify-between text-xs"><span class="font-mono text-[11px] font-bold text-brand-cta">Paso 2</span><svg class="mm-icon w-4 h-4 text-slate-500"><use href="#i-clock"/></svg></div>
+              <div class="font-bold text-xs text-slate-900 dark:text-white truncate">Esperar 2 horas</div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-200/60 dark:border-zinc-800"><span>Pausa Temporizada</span><span class="font-bold text-slate-700 dark:text-zinc-300">58 clientes</span></div>
+            </div>
+            <div class="shrink-0 text-slate-300 dark:text-zinc-700"><svg class="mm-icon w-5 h-5"><use href="#i-arrow-right"/></svg></div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shrink-0 min-w-[200px] space-y-1.5">
+              <div class="flex items-center justify-between text-xs"><span class="font-mono text-[11px] font-bold text-brand-cta">Paso 3</span><svg class="mm-icon w-4 h-4 text-slate-500"><use href="#i-phone-call"/></svg></div>
+              <div class="font-bold text-xs text-slate-900 dark:text-white truncate">Llamada de perfilamiento</div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-200/60 dark:border-zinc-800"><span>Voz IA ElevenLabs</span><span class="font-bold text-slate-700 dark:text-zinc-300">86 clientes</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Tabla con buscador y filtros -->
+        <div class="space-y-4 pt-2">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-slate-200/70 dark:border-zinc-800 pb-3">
+            <div class="flex items-center gap-1 p-1 bg-slate-100/90 dark:bg-zinc-900/90 rounded-2xl border border-slate-200/60 dark:border-zinc-800 shrink-0" id="cvd-tabs">
+              <button type="button" data-dtab="pending" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer bg-white dark:bg-zinc-800 text-sky-600 dark:text-sky-400 shadow-xs ring-1 ring-slate-900/5"><span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span><span>Pendientes / En Curso</span><span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-sky-100/80 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300">87</span></button>
+              <button type="button" data-dtab="history" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer text-slate-500 hover:text-slate-900 dark:hover:text-zinc-200"><svg class="mm-icon w-3.5 h-3.5 text-emerald-500"><use href="#i-check-circle"/></svg><span>Historial / Finalizados</span><span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">153</span></button>
+              <button type="button" data-dtab="all" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer text-slate-500 hover:text-slate-900 dark:hover:text-zinc-200"><span>Todos</span><span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-slate-200 dark:bg-zinc-700 text-slate-700 dark:text-zinc-300">240</span></button>
+            </div>
+            <div class="flex items-center gap-2 relative">
+              <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary font-bold cursor-pointer rounded-xl" data-menu="cvd-export"><svg class="mm-icon"><use href="#i-download"/></svg><span>Exportar Reporte</span><svg class="mm-icon"><use href="#i-chevron-down"/></svg></button>
+              <div class="mm-menu absolute right-0 top-full mt-1 z-10 w-56" id="cvd-export" hidden>
+                <div class="mm-menu__group">
+                  <button type="button" class="mm-menu__item" data-toast="Reporte Descargado|success"><svg class="mm-icon"><use href="#i-file-spreadsheet"/></svg><span>Excel (.xlsx)</span></button>
+                  <button type="button" class="mm-menu__item" data-toast="Reporte Descargado|success"><svg class="mm-icon"><use href="#i-file-code"/></svg><span>HTML Interactivo (.html)</span></button>
+                  <button type="button" class="mm-menu__item" data-toast="Reporte Descargado|success"><svg class="mm-icon"><use href="#i-file-text"/></svg><span>Documento PDF (.pdf)</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="w-full sm:w-72"><div class="mm-field mm-field--block mm-field--lead w-full text-xs"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input class="mm-input" placeholder="Buscar cliente, teléfono o cuenta..."></div></div>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <select class="mm-select w-44 text-xs"><option>Todos los estados</option><option>Completados / Enviados</option><option>En Espera / Programados</option><option>Fallidos</option><option>Cancelados</option></select>
+              <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary mm-btn--square cursor-pointer" title="Actualizar tabla"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg></button>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-zinc-950 rounded-2xl border border-slate-200/60 dark:border-zinc-800/80 overflow-hidden shadow-xs">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-zinc-900 border-b border-slate-200/60 dark:border-zinc-800/80 text-slate-500 font-bold uppercase tracking-wider">
+                  <tr><th class="py-3 px-4">Prospecto</th><th class="py-3 px-4">Teléfono</th><th class="py-3 px-4">Paso Actual</th><th class="py-3 px-4">Estado</th><th class="py-3 px-4">Botón Seleccionado</th><th class="py-3 px-4">Detalle / Resultado</th><th class="py-3 px-4">Fecha</th><th class="py-3 px-4 text-right">Acción</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-zinc-900" id="cvd-exec-body"></tbody>
+              </table>
+            </div>
+            <div class="p-3 border-t border-slate-100 dark:border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span>Mostrando <strong class="text-slate-800 dark:text-zinc-200">1-15</strong> de <strong class="text-slate-800 dark:text-zinc-200">87</strong> registros</span>
+                <span class="text-slate-300 dark:text-zinc-700 hidden sm:inline">&bull;</span>
+                <div class="flex items-center gap-1.5"><span class="text-[11px] text-slate-400">Ver:</span><select class="mm-select mm-input--xs w-24 text-[11px]"><option>10 / pág</option><option selected>15 / pág</option><option>25 / pág</option><option>50 / pág</option></select></div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square cursor-pointer" title="Primera página" disabled><svg class="mm-icon"><use href="#i-chevrons-left"/></svg></button>
+                <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square cursor-pointer" title="Página anterior" disabled><svg class="mm-icon"><use href="#i-chevron-left"/></svg></button>
+                <span class="font-bold text-slate-700 dark:text-zinc-300 px-2 py-1 bg-slate-100 dark:bg-zinc-800/80 rounded-lg text-xs">Página 1 de 6</span>
+                <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square cursor-pointer" title="Página siguiente"><svg class="mm-icon"><use href="#i-chevron-right"/></svg></button>
+                <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square cursor-pointer" title="Última página"><svg class="mm-icon"><use href="#i-chevrons-right"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 border-t border-slate-200/60 dark:border-zinc-800/80 bg-slate-50/60 dark:bg-zinc-900/40 flex flex-wrap items-center justify-end gap-2" id="cvd-footer">
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--outline-primary font-semibold cursor-pointer" data-toast="Reintento Iniciado|success"><svg class="mm-icon"><use href="#i-rotate-cw"/></svg><span>Reintentar Fallidos</span></button>
+        <button type="button" id="cvd-pause-btn" class="mm-btn mm-btn--sm mm-btn--outline-warning font-semibold cursor-pointer" data-toast="Campaña Pausada|warning"><svg class="mm-icon"><use href="#i-pause"/></svg><span>Pausar Campaña</span></button>
+        <button type="button" id="cvd-resume-btn" class="mm-btn mm-btn--sm font-semibold cursor-pointer text-success bg-success/10 hover:bg-success/15" data-toast="Campaña Reanudada|success" hidden><svg class="mm-icon"><use href="#i-play"/></svg><span>Reanudar Campaña</span></button>
+        <button type="button" id="cvd-cancel-btn" class="mm-btn mm-btn--sm font-semibold cursor-pointer text-error ring ring-inset ring-error/50 hover:bg-error/10" data-toast="Campaña Cancelada|info"><svg class="mm-icon"><use href="#i-ban"/></svg><span>Cancelar Campaña</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Modal Configurable de Marcación en Lote (index.vue:1115-1548) ═══ -->
+<div class="mm-overlay" id="m-launch" hidden>
+  <div class="mm-modal cv-modal-4xl" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-zinc-950 overflow-hidden shadow-2xl border border-slate-200/50 dark:border-zinc-800/50 w-full max-w-4xl sm:w-[800px] md:w-[900px] mx-auto m-0 rounded-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-5 min-h-[450px]">
+        <!-- Panel Izquierdo -->
+        <div class="lg:col-span-2 bg-slate-50/70 dark:bg-zinc-900/50 p-6 m-3 rounded-3xl flex flex-col justify-between text-slate-900 dark:text-white relative overflow-hidden hidden md:flex font-sans border border-slate-200/70 dark:border-zinc-800 shadow-xs">
+          <div class="absolute top-[-10%] right-[-10%] w-[250px] h-[250px] rounded-full bg-brand-cta/15 blur-[80px] pointer-events-none z-0"></div>
+          <div class="z-10 space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-cta flex items-center justify-center text-slate-950 shadow-xs font-bold"><svg class="mm-icon w-6 h-6 text-slate-950"><use href="#i-rocket"/></svg></div>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">Lanza tu<br>Campaña</h3>
+            <p class="text-slate-600 dark:text-zinc-400 text-xs font-medium leading-relaxed">Defina los parámetros operativos de marcación o mensajería masiva. El motor de IA gestionará la concurrencia y los reintentos automáticamente.</p>
+          </div>
+          <div class="space-y-2 pt-4 z-10 mt-auto" data-launch="flow">
+            <div class="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-between text-xs"><span class="text-slate-500">Modo:</span><span class="font-bold text-brand-cta">Journey de Flujo</span></div>
+            <div class="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-between text-xs"><span class="text-slate-500">Flujo:</span><span class="font-bold text-slate-900 dark:text-white truncate max-w-[130px]">Perfilamiento Nómina CDMX</span></div>
+            <div class="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-between text-xs"><span class="text-slate-500">Origen:</span><span class="font-bold text-blue-600 dark:text-blue-400">Lotes CSV</span></div>
+            <div class="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-between text-xs"><span class="text-slate-500">Pasos:</span><span class="font-bold text-slate-900 dark:text-white">3 toques</span></div>
+            <div class="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-between text-xs"><span class="text-slate-500">Recarga Pool:</span><span class="font-bold text-emerald-600 dark:text-emerald-400">Cada 20 min</span></div>
+          </div>
+          <div class="space-y-2 pt-4 z-10 mt-auto" data-launch="adhoc" hidden>
+            <div class="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-between text-xs"><span class="text-slate-500">Modo:</span><span class="font-bold text-slate-700 dark:text-zinc-300">Ráfaga Manual</span></div>
+            <div class="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-between text-xs"><span class="text-slate-500">Canal:</span><span class="font-bold text-slate-900 dark:text-white" id="cvl-canal">Llamada de Voz</span></div>
+            <div class="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-between text-xs"><span class="text-slate-500">Audiencia:</span><span class="font-bold text-slate-900 dark:text-white truncate max-w-[130px]">Toda la cola (1,248)</span></div>
+            <div class="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-between text-xs"><span class="text-slate-500">En Cola:</span><span class="font-bold text-emerald-600 dark:text-emerald-400">1248 prospectos</span></div>
+          </div>
+        </div>
+        <!-- Panel Derecho -->
+        <div class="lg:col-span-3 p-5 sm:p-6 flex flex-col max-h-[85vh] overflow-y-auto bg-white dark:bg-zinc-950">
+          <div class="flex items-center justify-between mb-5 md:hidden">
+            <h3 class="text-lg font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2"><svg class="mm-icon w-4 h-4 text-brand-cta"><use href="#i-rocket"/></svg>Lanza tu Campaña</h3>
+            <button type="button" class="mm-btn mm-btn--ghost mm-btn--square" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="space-y-2 pb-5 border-b border-slate-200/60 dark:border-zinc-800/80">
+            <label class="text-[11px] font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider block">Modo de Creación</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" data-mode="flow" class="cvl-mode p-3.5 rounded-2xl border-2 text-left cursor-pointer transition-all border-brand-cta bg-brand-cta/15 text-slate-950 font-bold dark:text-white">
+                <div class="flex items-center gap-1.5 font-bold text-xs text-brand-cta"><svg class="mm-icon w-4 h-4"><use href="#i-workflow"/></svg>Desde Flujo (Journey)</div>
+                <p class="text-[10px] opacity-75 mt-0.5">Secuencia automatizada multietapa</p>
+              </button>
+              <button type="button" data-mode="adhoc" class="cvl-mode p-3.5 rounded-2xl border-2 text-left cursor-pointer transition-all border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900 text-slate-600 dark:text-zinc-400">
+                <div class="flex items-center gap-1.5 font-bold text-xs text-slate-700 dark:text-zinc-200"><svg class="mm-icon w-4 h-4"><use href="#i-sliders"/></svg>Ráfaga Rápida Manual</div>
+                <p class="text-[10px] opacity-75 mt-0.5">Marcación ad-hoc personalizada</p>
+              </button>
+            </div>
+          </div>
+          <!-- 1. MODO FLUJO -->
+          <div class="space-y-4 py-4 flex-1" data-launch="flow">
+            <div>
+              <label class="text-[11px] font-bold text-slate-600 dark:text-zinc-400 block mb-1">Selecciona el Flujo de Prospectos</label>
+              <select class="mm-select mm-input--lg w-full" id="cvl-flow"><option value="">Elige un flujo preconfigurado...</option><option value="f1" selected>Perfilamiento Nómina CDMX (3 pasos)</option><option value="f2">Reactivación sin respuesta 30d (2 pasos)</option><option value="none">(Prototipo: simular sin flujos)</option></select>
+            </div>
+            <div id="cvl-flow-card" class="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 space-y-3">
+              <div class="flex items-center justify-between text-xs"><span class="font-bold text-slate-800 dark:text-zinc-200">Perfilamiento Nómina CDMX</span><span class="mm-badge mm-badge--xs mm-badge--subtle-success">Listo para producción</span></div>
+              <p class="text-xs text-slate-500 leading-relaxed">WABA de bienvenida, espera de 2 horas y llamada de perfilamiento con el agente de voz.</p>
+              <div class="text-[11px] font-mono text-slate-400 space-y-1.5 pt-2 border-t border-slate-200/60 dark:border-zinc-800">
+                <div class="flex items-center gap-1.5"><svg class="mm-icon w-3.5 h-3.5 text-brand-cta"><use href="#i-layers"/></svg><span>Pasos: 3 toques omnicanal</span></div>
+                <div class="flex items-center gap-1.5"><svg class="mm-icon w-3.5 h-3.5 text-emerald-500"><use href="#i-clock"/></svg><span>Ventana horaria: CDMX Lun-Sáb 09:00 - 19:00 hrs</span></div>
+                <div class="flex items-center gap-1.5"><svg class="mm-icon w-3.5 h-3.5 text-indigo-500"><use href="#i-database"/></svg><span>Origen: Lotes CSV</span></div>
+                <div class="flex items-center gap-1.5"><svg class="mm-icon w-3.5 h-3.5 text-blue-500"><use href="#i-refresh-cw"/></svg><span>Pool en servidor: Evaluación cada 20 min</span></div>
+              </div>
+            </div>
+            <div id="cvl-flow-empty" class="p-6 text-center rounded-2xl border border-dashed border-slate-200 dark:border-zinc-800 text-xs text-slate-400 space-y-2" hidden>
+              <svg class="mm-icon w-6 h-6 mx-auto text-slate-300 block"><use href="#i-inbox"/></svg>
+              <p>No se encontraron flujos de prospectos registrados.</p>
+              <a href="p-flujos.html" class="mm-btn mm-btn--xs text-primary hover:text-primary/75 underline-offset-2"><span>Ir a Flujos de Prospectos para Crear Uno</span></a>
+            </div>
+          </div>
+          <!-- 2. MODO AD-HOC -->
+          <div class="space-y-5 flex-1 pt-4" data-launch="adhoc" hidden>
+            <div class="bg-white dark:bg-zinc-900 rounded-3xl p-5 shadow-xs border border-slate-200/80 dark:border-zinc-800">
+              <div class="flex items-center gap-3 mb-4"><div class="w-6 h-6 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-700 dark:text-zinc-300 font-bold text-xs">1</div><h4 class="text-sm font-bold text-slate-800 dark:text-zinc-100">Selecciona el Canal de Contacto</h4></div>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" data-ctype="voice" class="cvl-ctype relative w-full flex flex-col items-start p-4 rounded-2xl border-2 transition-all duration-200 ease-out cursor-pointer border-brand-cta bg-brand-cta/15 text-slate-950 font-bold shadow-xs dark:border-brand-cta dark:bg-brand-cta/20 dark:text-white">
+                  <div class="cvl-ctype-ic w-10 h-10 rounded-xl flex items-center justify-center mb-3 bg-brand-cta text-slate-950"><svg class="mm-icon w-5 h-5"><use href="#i-phone-call"/></svg></div>
+                  <div class="text-left"><h4 class="font-extrabold text-sm leading-tight">Llamada de Voz</h4><p class="text-[11px] opacity-80 mt-1 leading-snug">Llamadas directas por IA.</p></div>
+                </button>
+                <button type="button" data-ctype="whatsapp_template" class="cvl-ctype relative w-full flex flex-col items-start p-4 rounded-2xl border-2 transition-all duration-200 ease-out cursor-pointer border-slate-100 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:border-slate-200 dark:hover:border-zinc-700">
+                  <div class="cvl-ctype-ic w-10 h-10 rounded-xl flex items-center justify-center mb-3 bg-slate-200/70 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300"><svg class="mm-icon w-5 h-5"><use href="#i-message-circle"/></svg></div>
+                  <div class="text-left"><h4 class="font-extrabold text-sm leading-tight">Plantilla WhatsApp</h4><p class="text-[11px] opacity-80 mt-1 leading-snug">Mensajería masiva WABA.</p></div>
+                </button>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-zinc-900 rounded-3xl p-5 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.05)] border border-slate-100 dark:border-zinc-800">
+              <div class="flex items-center gap-3 mb-4"><div class="w-6 h-6 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-600 dark:text-zinc-400 font-bold text-xs">2</div><h4 class="text-sm font-bold text-slate-800 dark:text-zinc-100">Filtros de Audiencia</h4></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div><label class="text-[11px] font-bold text-slate-600 dark:text-zinc-400 block mb-2">Origen de Prospectos</label><select class="mm-select mm-input--lg w-full rounded-xl bg-slate-50 dark:bg-zinc-800"><option>Toda la cola (1,248)</option><option>Último archivo: prospectos_feria_empleo_nov.csv (312)</option><option>Alta manual (9)</option></select></div>
+                <div><label class="text-[11px] font-bold text-slate-600 dark:text-zinc-400 block mb-2">Historial de Contacto</label><select class="mm-select mm-input--lg w-full rounded-xl bg-slate-50 dark:bg-zinc-800"><option>Cualquiera (Todos)</option><option>Prospectos Nuevos (0 intentos)</option><option>Ya contactados (1+ intentos)</option></select></div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5">
+                <div><label class="text-[11px] font-bold text-slate-600 dark:text-zinc-400 block mb-2">Etiquetas / Tags</label><div class="mm-field mm-field--block mm-field--lead"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-tag"/></svg></span><input class="mm-input mm-input--lg rounded-xl bg-slate-50 dark:bg-zinc-800" placeholder="Ej. Promo_Agosto"></div></div>
+                <div><label class="text-[11px] font-bold text-slate-600 dark:text-zinc-400 block mb-2">Límite (Volumen Máximo)</label><select class="mm-select mm-input--lg w-full rounded-xl bg-slate-50 dark:bg-zinc-800"><option>Todos los coincidentes</option><option>1 prospecto</option><option>50 prospectos</option><option>100 prospectos</option><option>500 prospectos</option><option>1000 prospectos</option></select></div>
+              </div>
+              <div class="mt-5" id="cvl-waba" hidden>
+                <label class="text-[11px] font-bold text-slate-600 dark:text-zinc-400 block mb-2">Plantilla WABA</label>
+                <select class="mm-select mm-input--lg w-full rounded-xl bg-slate-50 dark:bg-zinc-800"><option>Seleccionar plantilla...</option><option selected>bienvenida_credito_nomina_v2</option><option>recordatorio_documentos_v1</option></select>
+                <div class="mt-4 p-4 bg-[#e5ddd5] dark:bg-[#111b21] rounded-xl relative overflow-hidden shadow-inner border border-slate-200 dark:border-zinc-800">
+                  <div class="absolute inset-0 opacity-10 dark:opacity-5" style="background-image: url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23000000\' fill-opacity=\'0.4\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E');"></div>
+                  <div class="bg-white dark:bg-[#202c33] p-3 rounded-lg rounded-tl-none shadow-sm inline-block max-w-[95%] relative z-10 border border-slate-100 dark:border-[#202c33]">
+                    <div class="absolute top-0 -left-2 w-0 h-0 border-t-[10px] border-t-white dark:border-t-[#202c33] border-l-[10px] border-l-transparent"></div>
+                    <p class="text-[13px] text-[#111b21] dark:text-[#e9edef] leading-snug whitespace-pre-line">Hola Laura, en MultiMoney tenemos una línea de crédito preaprobada para ti de hasta $80,000 MXN. ¿Te gustaría que un asesor te llame?</p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-zinc-700/60 flex flex-col gap-1.5">
+                      <div class="w-full py-1.5 px-3 rounded-lg bg-slate-50 dark:bg-zinc-800 text-[#00a884] dark:text-[#25d366] border border-slate-200 dark:border-zinc-700 text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs select-none"><svg class="mm-icon w-3.5 h-3.5 shrink-0"><use href="#i-corner-down-left"/></svg><span class="truncate">Agendar llamada</span></div>
+                      <div class="w-full py-1.5 px-3 rounded-lg bg-slate-50 dark:bg-zinc-800 text-[#00a884] dark:text-[#25d366] border border-slate-200 dark:border-zinc-700 text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs select-none"><svg class="mm-icon w-3.5 h-3.5 shrink-0"><use href="#i-corner-down-left"/></svg><span class="truncate">No me interesa</span></div>
+                    </div>
+                    <div class="flex justify-end items-center mt-1.5 gap-1"><span class="text-[10px] text-[#667781] dark:text-[#8696a0]">10:42 a.m.</span><svg class="mm-icon w-[14px] h-[14px] text-[#53bdeb]"><use href="#i-check-check"/></svg></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-gradient-to-br from-brand-cta/5 to-transparent dark:from-brand-cta/10 dark:to-zinc-900 rounded-3xl p-5 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.05)] border border-brand-cta/20">
+              <div class="flex items-center gap-3 mb-4"><div class="w-6 h-6 rounded-full bg-brand-cta flex items-center justify-center text-white font-bold text-xs">3</div><h4 class="text-sm font-bold text-slate-800 dark:text-zinc-100">Frecuencia y Reintentos</h4></div>
+              <div class="mb-5" id="cvl-pacing">
+                <label class="text-[11px] font-bold text-slate-600 dark:text-zinc-400 block mb-2">Pacing (Tiempo entre llamadas directas)</label>
+                <select class="mm-select mm-input--lg w-full rounded-xl bg-white dark:bg-zinc-800 shadow-sm"><option>0 seg (Lanzamiento Inmediato / Full burst)</option><option>5 segundos</option><option>10 segundos</option><option>30 segundos</option><option>1 minuto</option><option>5 minutos</option></select>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div><label class="text-[11px] font-bold text-slate-600 dark:text-zinc-400 block mb-2">Número de Reintentos</label><select class="mm-select mm-input--lg w-full rounded-xl bg-white dark:bg-zinc-800 shadow-sm"><option>Sin reintentos (1 contacto)</option><option>1 reintento (2 contactos max)</option><option>2 reintentos</option><option>3 reintentos</option><option>5 reintentos</option><option>10 reintentos</option><option>15 reintentos</option><option>20 reintentos</option><option>30 reintentos</option></select></div>
+                <div><label class="text-[11px] font-bold text-slate-600 dark:text-zinc-400 block mb-2">Intervalo para Reintentos</label><select class="mm-select mm-input--lg w-full rounded-xl bg-white dark:bg-zinc-800 shadow-sm"><option>5 minutos</option><option>15 minutos</option><option>30 minutos</option><option>1 hora (60m)</option><option>4 horas (240m)</option><option>12 horas (720m)</option><option>24 horas (1 día)</option><option>48 horas (2 días)</option></select></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-end gap-3 mt-8 pt-4 border-t border-slate-100 dark:border-zinc-800">
+            <button type="button" class="mm-btn mm-btn--ghost rounded-xl px-5 font-bold hidden md:flex" data-close><span>Cancelar</span></button>
+            <button type="button" data-launch="flow" id="cvl-go-flow" class="mm-btn mm-btn--primary rounded-xl px-8 font-extrabold bg-brand-cta text-slate-950 hover:bg-brand-cta/90 shadow-md text-sm py-2.5 w-full md:w-auto flex justify-center cursor-pointer" data-close data-toast="Campaña Iniciada|success|Se ha iniciado la campaña desde el flujo &quot;Perfilamiento Nómina CDMX&quot;."><svg class="mm-icon"><use href="#i-rocket"/></svg><span>Iniciar Campaña desde Flujo</span></button>
+            <button type="button" data-launch="adhoc" id="cvl-go-adhoc" class="mm-btn mm-btn--primary rounded-xl px-8 font-extrabold bg-brand-cta text-slate-950 hover:bg-brand-cta/90 shadow-md text-sm py-2.5 w-full md:w-auto flex justify-center cursor-pointer" data-close data-toast="Campaña Iniciada Desatendida|success|Servidor marcando a 1248 prospectos en segundo plano (puedes cerrar el navegador)." hidden><svg class="mm-icon"><use href="#i-play"/></svg><span>Lanzar Campaña de Voz</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Modal de Logs de Reintentos (index.vue:1550-1625) ═══ -->
+<div class="mm-overlay" id="m-logs" hidden>
+  <div class="mm-modal cv-modal-xl" role="dialog" aria-modal="true">
+    <div class="mm-modal__header">
+      <div class="flex items-center justify-between w-full"><div class="flex items-center gap-2"><svg class="mm-icon w-5 h-5 text-brand-cta"><use href="#i-history"/></svg><h3 class="text-base font-bold text-slate-900 dark:text-white">Historial de Intentos: <span id="cvlog-name">Rocío Méndez Villalobos</span></h3></div></div>
+    </div>
+    <div class="mm-modal__body">
+      <div class="space-y-4">
+        <div class="p-3 bg-slate-50 dark:bg-zinc-900/60 rounded-xl border border-slate-200/50 dark:border-zinc-800/50 flex justify-between text-xs">
+          <div><span class="text-slate-400 block">Teléfono:</span><span class="font-bold font-mono text-slate-800 dark:text-slate-200" id="cvlog-phone">+525534781209</span></div>
+          <div><span class="text-slate-400 block">Total Intentos:</span><span class="font-bold text-brand-cta text-sm">3</span></div>
+        </div>
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-xl border border-slate-200/60 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shadow-xs space-y-2">
+            <div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-700 dark:text-zinc-300 flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-[10px] font-black text-slate-600 dark:text-zinc-400">#3</span>Intento 3</span><span class="mm-badge mm-badge--xs mm-badge--subtle-success font-extrabold uppercase text-[10px]">Exitosa</span></div>
+            <div class="flex justify-between text-[11px] text-slate-500 font-mono pt-1 border-t border-slate-100 dark:border-zinc-800/40"><span>Fecha: 02/12/2026, 11:08</span><span>Duración: 143s</span></div>
+            <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed italic bg-slate-50 dark:bg-zinc-950/40 p-2 rounded-lg border border-slate-100 dark:border-zinc-800/30">"La prospecta confirmó ingresos por nómina de $22,000 MXN y pidió que le enviaran la liga por WhatsApp."</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-slate-200/60 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shadow-xs space-y-2">
+            <div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-700 dark:text-zinc-300 flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-[10px] font-black text-slate-600 dark:text-zinc-400">#2</span>Intento 2</span><span class="mm-badge mm-badge--xs mm-badge--subtle-warning font-extrabold uppercase text-[10px]">No Contestó</span></div>
+            <div class="flex justify-between text-[11px] text-slate-500 font-mono pt-1 border-t border-slate-100 dark:border-zinc-800/40"><span>Fecha: 01/12/2026, 17:40</span><span>Duración: 0s</span></div>
+          </div>
+          <div class="p-3.5 rounded-xl border border-slate-200/60 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shadow-xs space-y-2">
+            <div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-700 dark:text-zinc-300 flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-[10px] font-black text-slate-600 dark:text-zinc-400">#1</span>Intento 1</span><span class="mm-badge mm-badge--xs mm-badge--subtle-error font-extrabold uppercase text-[10px]">Error Interno / Fallido</span></div>
+            <div class="flex justify-between text-[11px] text-slate-500 font-mono pt-1 border-t border-slate-100 dark:border-zinc-800/40"><span>Fecha: 01/12/2026, 10:02</span><span>Duración: 0s</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mm-modal__footer"><div class="flex justify-end"><button type="button" class="mm-btn mm-btn--sm mm-btn--ghost" data-close><span>Cerrar</span></button></div></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL DE DETALLE Y TRANSCRIPCIÓN DE LLAMADA (index.vue:1627-1940) ═══ -->
+<div class="mm-overlay" id="m-call" hidden>
+  <div class="mm-modal cv-modal-lg cv-modal-raw" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-zinc-950 rounded-2xl flex flex-col max-h-[92vh] overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200/70 dark:border-zinc-800/80 bg-slate-50/70 dark:bg-zinc-900/50 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-brand-cta/15 text-brand-cta flex items-center justify-center font-bold"><svg class="mm-icon w-5 h-5"><use href="#i-phone-call"/></svg></div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Detalle de Llamada de Voz (Ventas / Leads)</h3>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span class="text-[11px] text-slate-500 font-mono">ID: conv_01jf7k2xq8m3ventas</span>
+              <span class="mm-badge mm-badge--xs mm-badge--subtle-neutral font-mono text-[10px]">ElevenLabs ConvAI</span>
+              <span class="mm-badge mm-badge--xs font-mono text-[10px] bg-primary/10 text-primary ring ring-inset ring-primary/25">Ventas &amp; Leads</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 text-xs font-semibold text-brand-cta bg-brand-cta/10 px-3 py-1 rounded-full border border-brand-cta/20" id="cvc-live" hidden><svg class="mm-icon w-3.5 h-3.5 animate-spin"><use href="#i-loader-2"/></svg><span>Actualizando en vivo...</span></div>
+          <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square cursor-pointer" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+      <div class="p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-zinc-900/70 border border-slate-200/80 dark:border-zinc-800 space-y-4">
+            <div class="border-b border-slate-200/60 dark:border-zinc-800 pb-3 flex justify-between items-start">
+              <div><span class="text-slate-400 block font-semibold text-[10px] uppercase tracking-wider mb-0.5">Prospecto / Lead</span><div class="text-base font-bold text-slate-900 dark:text-white" id="cvc-name">Rocío Méndez Villalobos</div></div>
+              <span class="mm-badge mm-badge--xs mm-badge--subtle-neutral font-mono font-bold" id="cvc-ident">LD-48213</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="col-span-2"><span class="text-slate-400 block font-semibold text-[10px] uppercase tracking-wider mb-0.5">Correo Electrónico</span><div class="font-mono text-xs text-slate-800 dark:text-zinc-200 break-all" id="cvc-email">rocio.mendez@correo.mx</div></div>
+              <div><span class="text-slate-400 block font-semibold text-[10px] uppercase tracking-wider mb-0.5">Teléfono</span><div class="font-mono font-bold text-sm text-slate-800 dark:text-zinc-200" id="cvc-phone">+525534781209</div></div>
+              <div><span class="text-slate-400 block font-semibold text-[10px] uppercase tracking-wider mb-0.5">Campaña</span><div class="font-semibold text-xs text-slate-800 dark:text-zinc-200 truncate" title="Perfilamiento Nómina CDMX - 28 nov 2026">Perfilamiento Nómina CDMX - 28 nov 2026</div></div>
+              <div><span class="text-slate-400 block font-semibold text-[10px] uppercase tracking-wider mb-0.5">Fecha / Hora</span><div class="font-mono text-xs text-slate-600 dark:text-zinc-400">02/12/2026, 11:08</div></div>
+              <div><span class="text-slate-400 block font-semibold text-[10px] uppercase tracking-wider mb-0.5">Duración</span><div class="font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400" id="cvc-dur">2m 23s</div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 dark:border-zinc-800 flex items-center justify-between">
+              <span class="text-slate-400 font-semibold text-[10px] uppercase tracking-wider">Estado de Llamada</span>
+              <span class="mm-badge mm-badge--xs mm-badge--solid-success capitalize font-semibold">Completada</span>
+            </div>
+          </div>
+          <!-- REPRODUCTOR (visual; prod usa <audio> oculto) -->
+          <div class="relative overflow-hidden rounded-[28px] bg-gradient-to-b from-amber-400 via-amber-500 to-amber-600 shadow-xl shadow-amber-500/15 border border-amber-300/50 select-none">
+            <div class="px-5 pt-4 pb-7 flex items-center justify-between">
+              <div class="space-y-0.5">
+                <span class="text-[10px] font-black uppercase tracking-wider text-amber-950/70">ElevenLabs Audio</span>
+                <div class="text-xs font-bold text-slate-950 flex items-center gap-1.5"><svg class="mm-icon w-3.5 h-3.5 text-amber-950"><use href="#i-waveform"/></svg><span>Grabación Oficial de Ventas</span></div>
+              </div>
+              <div class="px-3 py-1 rounded-full bg-black/10 dark:bg-black/20 backdrop-blur-md text-[11px] font-bold text-slate-950 flex items-center gap-1.5 border border-white/30 shadow-xs"><span class="w-1.5 h-1.5 rounded-full bg-slate-700" id="cvp-dot"></span><span>HD MP3</span></div>
+            </div>
+            <div class="-mt-3 rounded-[24px] bg-[#FAF8F5] dark:bg-zinc-900/95 backdrop-blur-xl p-5 shadow-sm border border-white/70 dark:border-zinc-800/80 space-y-4">
+              <div class="flex items-center justify-between">
+                <div><h4 class="text-sm font-black text-slate-900 dark:text-white tracking-tight">Grabación de Llamada</h4><p class="text-[11px] text-slate-500 font-medium">2m 23s • Agente Moni Ventas</p></div>
+                <div class="flex items-end gap-1 h-5 px-2" id="cvp-waves">
+                  <span class="w-1 rounded-full bg-amber-500 transition-all duration-300 h-2" data-on="h-5" data-off="h-2"></span>
+                  <span class="w-1 rounded-full bg-amber-500 transition-all duration-300 delay-75 h-3" data-on="h-3.5" data-off="h-3"></span>
+                  <span class="w-1 rounded-full bg-amber-500 transition-all duration-300 delay-150 h-1.5" data-on="h-5" data-off="h-1.5"></span>
+                  <span class="w-1 rounded-full bg-amber-500 transition-all duration-300 delay-200 h-2.5" data-on="h-4" data-off="h-2.5"></span>
+                  <span class="w-1 rounded-full bg-amber-500 transition-all duration-300 delay-100 h-1.5" data-on="h-2.5" data-off="h-1.5"></span>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="relative w-full h-2 rounded-full bg-slate-200/80 dark:bg-zinc-800 cursor-pointer overflow-hidden group transition-all" id="cvp-bar">
+                  <div class="h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-100 relative" id="cvp-fill" style="width:0%"><span class="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"></span></div>
+                </div>
+                <div class="flex items-center justify-between text-[11px] font-mono font-semibold text-slate-500 dark:text-zinc-400"><span id="cvp-cur">0:00</span><span>2:23</span></div>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <button type="button" class="p-2 rounded-xl text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-zinc-800 transition-all cursor-pointer" title="Retroceder 10 segundos" data-skip="-10"><svg class="mm-icon w-4 h-4"><use href="#i-rotate-ccw"/></svg></button>
+                <button type="button" class="w-13 h-13 rounded-full bg-gradient-to-tr from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-bold flex items-center justify-center shadow-lg shadow-amber-500/25 hover:scale-105 active:scale-95 transition-all cursor-pointer" title="Reproducir audio" id="cvp-play"><svg class="mm-icon w-6 h-6 ml-0.5"><use href="#i-play"/></svg></button>
+                <button type="button" class="p-2 rounded-xl text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-zinc-800 transition-all cursor-pointer" title="Adelantar 10 segundos" data-skip="10"><svg class="mm-icon w-4 h-4"><use href="#i-rotate-cw"/></svg></button>
+                <button type="button" class="px-2.5 py-1 rounded-xl text-[11px] font-mono font-bold bg-slate-200/70 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-300/70 dark:hover:bg-zinc-700 transition-all cursor-pointer" title="Velocidad de reproducción" id="cvp-rate">1x</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col space-y-4">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-900/70 border border-slate-200/80 dark:border-zinc-800 space-y-1.5">
+            <div class="flex items-center gap-1.5 font-bold text-slate-700 dark:text-zinc-300 text-[11px] uppercase tracking-wider"><svg class="mm-icon w-3.5 h-3.5 text-brand-cta"><use href="#i-file-text"/></svg><span>Resumen Ejecutivo</span></div>
+            <p class="text-slate-700 dark:text-zinc-300 leading-relaxed text-xs">La prospecta trabaja como asalariada en una empresa de logística, reporta ingresos de $22,000 MXN mensuales y muestra interés en una línea de $60,000 MXN. Solicitó recibir la liga de solicitud por WhatsApp.</p>
+          </div>
+          <div class="flex-1 flex flex-col space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-slate-600 dark:text-zinc-400"><svg class="mm-icon w-4 h-4 text-slate-400"><use href="#i-message-square"/></svg><span>Transcripción de la Interacción</span></div>
+              <span class="text-[11px] text-slate-400 font-medium">Registro oficial</span>
+            </div>
+            <div class="h-96 max-h-[440px] overflow-y-auto p-4 rounded-2xl bg-slate-50 dark:bg-zinc-900/70 border border-slate-200/80 dark:border-zinc-800 space-y-3 text-xs" id="cvc-transcript"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Barra de acciones en lote flotante (index.vue:1943-2006) ═══ -->
+<div id="cv-bulk" class="fixed bottom-6 z-50 bg-slate-900/95 dark:bg-zinc-950/95 text-white px-6 py-4 rounded-2xl shadow-2xl border border-slate-700/50 dark:border-zinc-800 backdrop-blur-md flex flex-col md:flex-row items-center gap-4" style="left: calc(50% + 112px); transform: translateX(-50%);" hidden>
+  <div class="flex items-center gap-2"><svg class="mm-icon text-brand-warning text-lg shrink-0" style="width:1em;height:1em"><use href="#i-check-square"/></svg><span class="text-xs font-semibold"><span id="cv-bulk-n">1</span> seleccionado(s)</span></div>
+  <div class="h-px md:h-6 w-full md:w-px bg-slate-700/50 dark:bg-zinc-800"></div>
+  <div class="flex flex-wrap items-center gap-2.5">
+    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Re-intento en:</span>
+    <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary font-bold text-xs hover:bg-slate-800 border-slate-700 text-white" data-toast="Llamadas reprogramadas|success">Llamar ahora</button>
+    <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary font-bold text-xs hover:bg-slate-800 border-slate-700 text-white" data-toast="Llamadas reprogramadas|success">5 min</button>
+    <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary font-bold text-xs hover:bg-slate-800 border-slate-700 text-white" data-toast="Llamadas reprogramadas|success">15 min</button>
+    <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary font-bold text-xs hover:bg-slate-800 border-slate-700 text-white" data-toast="Llamadas reprogramadas|success">30 min</button>
+    <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary font-bold text-xs hover:bg-slate-800 border-slate-700 text-white" data-toast="Llamadas reprogramadas|success">1 hora</button>
+    <div class="h-4 w-px bg-slate-700/50 dark:bg-zinc-800 mx-1"></div>
+    <button type="button" id="cv-bulk-edit" class="mm-btn mm-btn--xs mm-btn--secondary font-bold text-xs border-amber-500/40 text-amber-300 hover:bg-amber-500/15" data-open="m-edit"><svg class="mm-icon"><use href="#i-pencil"/></svg><span>Editar</span></button>
+    <button type="button" id="cv-bulk-del" class="mm-btn mm-btn--xs font-bold text-xs bg-red-600 hover:bg-red-700 text-white"><svg class="mm-icon"><use href="#i-trash-2"/></svg><span id="cv-bulk-del-label">Eliminar</span></button>
+    <button type="button" id="cv-bulk-clear" class="mm-btn mm-btn--xs mm-btn--ghost text-xs font-semibold text-slate-400 hover:text-white">Deseleccionar</button>
+  </div>
+</div>
+
+<!-- ═══ MODAL: Editar Prospecto de la Cola (index.vue:2009-2053) ═══ -->
+<div class="mm-overlay" id="m-edit" hidden>
+  <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="cv-edit-t">
+    <div class="mm-modal__header">
+      <div><h2 class="mm-modal__title" id="cv-edit-t">Editar Prospecto de Voz</h2><p class="mm-modal__desc">Modifica los datos del prospecto si se mapeó de forma incorrecta al importar.</p></div>
+      <button type="button" class="mm-btn mm-btn--ghost mm-btn--square mm-modal__close" aria-label="Cerrar" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="mm-modal__body">
+      <form class="space-y-4" onsubmit="return false">
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1 block">Nombre *</label><input class="mm-input" placeholder="Nombre" required id="cve-first" value="Rocío"></div>
+          <div><label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1 block">Apellido</label><input class="mm-input" placeholder="Apellido" id="cve-last" value="Méndez Villalobos"></div>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1 block">Teléfono *</label>
+          <div class="mm-field mm-field--block mm-field--lead"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-phone"/></svg></span><input class="mm-input" placeholder="+529123456789" required id="cve-phone" value="+525534781209"></div>
+          <p class="text-[10px] text-gray-500 mt-1">Escribe el número con código de país ej: +529123456789 o +5493813544275</p>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1 block">Correo Electrónico</label>
+          <div class="mm-field mm-field--block mm-field--lead"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-mail"/></svg></span><input class="mm-input" type="email" placeholder="correo@ejemplo.com" id="cve-email" value="rocio.mendez@correo.mx"></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-4 border-t border-gray-100 dark:border-gray-800">
+          <button type="button" class="mm-btn mm-btn--ghost" data-close><span>Cancelar</span></button>
+          <button type="button" class="mm-btn mm-btn--primary bg-[#b9f2a7] hover:bg-[#a3e490] text-slate-900 font-extrabold" data-close data-toast="Prospecto Actualizado|success|Los datos del prospecto se modificaron correctamente.">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="mm-toaster" id="cv-toaster"></div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var EMPTY = location.hash === '#vacio';
+
+  /* ── Toast (UToast) ── */
+  var ICON = { success: 'i-check-circle-2', error: 'i-alert-circle', warning: 'i-alert-triangle', info: 'i-info', neutral: 'i-info' };
+  function toast(title, color, desc) {
+    color = color || 'success';
+    var t = document.createElement('div');
+    t.className = 'mm-toast mm-toast--' + color + (desc ? ' mm-toast--has-desc' : '');
+    t.innerHTML = '<svg class="mm-icon mm-toast__icon"><use href="#' + (ICON[color] || 'i-info') + '"/></svg><div class="mm-toast__wrap"><div class="mm-toast__title"></div>' + (desc ? '<div class="mm-toast__desc"></div>' : '') + '</div><button type="button" class="mm-toast__close" aria-label="Cerrar"><svg class="mm-icon"><use href="#i-x"/></svg></button><div class="mm-toast__progress"><span style="--mm-progress:100%"></span></div>';
+    t.querySelector('.mm-toast__title').textContent = title;
+    if (desc) t.querySelector('.mm-toast__desc').textContent = desc;
+    t.querySelector('.mm-toast__close').onclick = function () { t.remove(); };
+    $('#cv-toaster').appendChild(t);
+    setTimeout(function () { t.remove(); }, 5000);
+  }
+  window.cvToast = toast;
+
+  /* ── Modales ── */
+  function openModal(id) { var m = document.getElementById(id); if (m) m.hidden = false; }
+  function closeModal(el) { var o = el.closest('.mm-overlay'); if (o) o.hidden = true; }
+  document.addEventListener('click', function (e) {
+    var op = e.target.closest('[data-open]'); if (op) { openModal(op.getAttribute('data-open')); }
+    var ts = e.target.closest('[data-toast]');
+    if (ts) { var p = ts.getAttribute('data-toast').split('|'); toast(p[0], p[1], p[2]); }
+    var cl = e.target.closest('[data-close]'); if (cl) closeModal(cl);
+    if (e.target.classList && e.target.classList.contains('mm-overlay')) e.target.hidden = true;
+    var mn = e.target.closest('[data-menu]');
+    $$('.mm-menu[id]').forEach(function (m) { if (!mn || m.id !== mn.getAttribute('data-menu')) m.hidden = true; });
+    if (mn) { var mm = document.getElementById(mn.getAttribute('data-menu')); mm.hidden = !mm.hidden; }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $$('.mm-overlay').forEach(function (o) { o.hidden = true; }); });
+
+  /* ── Pestañas ── */
+  var ACT = ['text-brand-cta', 'font-bold'], INA = ['text-slate-400', 'hover:text-slate-600', 'dark:hover:text-slate-200'];
+  function setTab(k) {
+    $$('.cv-tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === k;
+      ACT.forEach(function (c) { b.classList.toggle(c, on); }); INA.forEach(function (c) { b.classList.toggle(c, !on); });
+      var line = b.querySelector('.cv-tab-line'); if (line) line.remove();
+      if (on) { var s = document.createElement('span'); s.className = 'cv-tab-line absolute bottom-0 left-0 right-0 h-0.5 bg-[#005a2b] dark:bg-brand-cta rounded-full'; b.appendChild(s); }
+    });
+    $$('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== k; });
+  }
+  $$('.cv-tab').forEach(function (b) { b.onclick = function () { setTab(b.getAttribute('data-tab')); }; });
+  var qtab = new URLSearchParams(location.search).get('tab');
+  if (qtab && ['campaigns_live', 'manual', 'history'].indexOf(qtab) >= 0) setTab(qtab);
+
+  /* ── Datos ficticios ── */
+  var CAMPS = [
+    { id: 'c1', name: 'Perfilamiento Nómina CDMX - 28 nov 2026', date: '28 nov 2026, 09:14', status: 'active', mode: 'flow', type: 'voice', done: 141, total: 240, pause: '' },
+    { id: 'c2', name: 'Ráfaga Voz Leads Meta - 01 dic 2026', date: '01 dic 2026, 16:02', status: 'paused', mode: 'adhoc', type: 'voice', done: 58, total: 150, pause: 'Pausada automáticamente: domingo no es día hábil para marcación (CDMX).' }
+  ];
+  var HIST = [
+    { id: 'h1', name: 'Reactivación Bajío - 14 nov 2026', date: '14 nov 2026, 10:30', status: 'completed', mode: 'flow', type: 'voice', done: 320, total: 320 },
+    { id: 'h2', name: 'WABA Bienvenida Leads Meta - 09 nov 2026', date: '09 nov 2026, 12:05', status: 'completed', mode: 'adhoc', type: 'whatsapp_template', done: 498, total: 512 },
+    { id: 'h3', name: 'Prueba piloto Monterrey - 02 nov 2026', date: '02 nov 2026, 18:47', status: 'cancelled', mode: 'adhoc', type: 'voice', done: 12, total: 85 }
+  ];
+  function clean(n) { return n.replace(/\s*-\s*\d{1,2}[-/ ](?:ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic|\d{1,2}).*$/i, '').trim() || n; }
+  function modeIcon(c) { return c.mode === 'flow' ? 'i-workflow' : (c.type === 'voice' ? 'i-phone-call' : 'i-message-circle'); }
+  function modeLabel(c) { return c.mode === 'flow' ? 'Flujo de Campaña' : 'Campaña Personalizada'; }
+  function pct(c) { return Math.round(c.done / c.total * 100); }
+  function cardActive(c) {
+    var running = c.status === 'active';
+    return '<div class="bg-white dark:bg-zinc-950 border rounded-2xl p-5 shadow-xs flex flex-col justify-between space-y-4 hover:border-slate-300 dark:hover:border-zinc-700 transition-all ' + (running ? 'border-brand-cta/40 ring-1 ring-brand-cta/20' : 'border-slate-200/60 dark:border-zinc-800/80') + '">' +
+      '<div class="space-y-3"><div class="flex items-start justify-between gap-2"><div><h4 class="font-bold text-sm text-slate-900 dark:text-white leading-tight">' + clean(c.name) + '</h4><span class="text-[11px] text-slate-400 block mt-0.5">' + c.date + '</span></div></div>' +
+      (c.pause ? '<div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-800 dark:text-amber-300 leading-snug"><svg class="mm-icon inline w-3.5 h-3.5 mr-1"><use href="#i-info"/></svg>' + c.pause + '</div>' : '') +
+      '<div class="space-y-1.5 pt-1"><div class="flex justify-between text-xs text-slate-500 font-medium"><span>Progreso: ' + c.done + ' / ' + c.total + '</span><span class="font-bold text-slate-700 dark:text-zinc-300">' + pct(c) + '%</span></div><div class="w-full bg-slate-100 dark:bg-zinc-800 h-2 rounded-full overflow-hidden"><div class="bg-brand-cta h-full rounded-full transition-all" style="width:' + pct(c) + '%"></div></div></div></div>' +
+      '<div class="pt-3 border-t border-slate-100 dark:border-zinc-900 flex items-center justify-between text-xs"><span class="text-slate-400 font-mono text-[11px] flex items-center gap-1.5"><svg class="mm-icon w-3.5 h-3.5 text-brand-cta"><use href="#' + modeIcon(c) + '"/></svg>' + modeLabel(c) + '</span><div class="flex items-center gap-1.5">' +
+      (running ? '<button type="button" class="mm-btn mm-btn--xs cursor-pointer text-[11px] text-warning hover:bg-warning/10" data-toast="Campaña Pausada|warning"><svg class="mm-icon"><use href="#i-pause"/></svg><span>Pausar</span></button>'
+               : '<button type="button" class="mm-btn mm-btn--xs cursor-pointer text-[11px] text-success hover:bg-success/10" data-toast="Campaña Reanudada|success"><svg class="mm-icon"><use href="#i-play"/></svg><span>Reanudar</span></button>') +
+      '<button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square cursor-pointer text-[11px] text-slate-400 hover:text-red-600" title="Cancelar campaña y mover al historial" data-toast="Campaña Cancelada|info|Se movió al historial de campañas"><svg class="mm-icon"><use href="#i-ban"/></svg></button>' +
+      '<button type="button" class="mm-btn mm-btn--xs mm-btn--soft-primary cursor-pointer font-bold text-[11px]" data-detail="' + c.id + '"><span>Ver Detalle</span><svg class="mm-icon"><use href="#i-arrow-right"/></svg></button></div></div></div>';
+  }
+  function cardHist(c) {
+    var done = c.status === 'completed';
+    return '<div class="bg-white dark:bg-zinc-950 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between space-y-4 hover:border-slate-300 dark:hover:border-zinc-700 transition-all opacity-90 hover:opacity-100">' +
+      '<div class="space-y-3"><div class="flex items-start justify-between gap-2"><div><h4 class="font-bold text-sm text-slate-900 dark:text-white leading-tight">' + clean(c.name) + '</h4><span class="text-[11px] text-slate-400 block mt-0.5">' + c.date + '</span></div>' +
+      (done ? '<span class="mm-badge mm-badge--xs font-mono text-[10px] bg-info/10 text-info ring ring-inset ring-info/25">Finalizada</span>' : '<span class="mm-badge mm-badge--xs mm-badge--subtle-neutral font-mono text-[10px]">Cancelada</span>') + '</div>' +
+      '<div class="space-y-1.5 pt-1"><div class="flex justify-between text-xs text-slate-500 font-medium"><span>Resultado: ' + c.done + ' / ' + c.total + '</span><span class="font-bold text-slate-700 dark:text-zinc-300">' + pct(c) + '%</span></div><div class="w-full bg-slate-100 dark:bg-zinc-800 h-2 rounded-full overflow-hidden"><div class="h-full rounded-full transition-all ' + (done ? 'bg-emerald-500' : 'bg-slate-400 dark:bg-zinc-600') + '" style="width:' + pct(c) + '%"></div></div></div></div>' +
+      '<div class="pt-3 border-t border-slate-100 dark:border-zinc-900 flex items-center justify-between text-xs"><span class="text-slate-400 font-mono text-[11px] flex items-center gap-1.5"><svg class="mm-icon w-3.5 h-3.5 text-slate-400"><use href="#' + modeIcon(c) + '"/></svg>' + modeLabel(c) + '</span><div class="flex items-center gap-1.5">' +
+      '<button type="button" class="mm-btn mm-btn--xs mm-btn--square cursor-pointer text-[11px] text-error hover:bg-error/10" title="Eliminar permanentemente del historial" data-del="' + c.name + '"><svg class="mm-icon"><use href="#i-trash-2"/></svg></button>' +
+      '<button type="button" class="mm-btn mm-btn--xs mm-btn--soft-primary cursor-pointer font-bold text-[11px]" data-detail="' + c.id + '"><span>Ver Detalle</span><svg class="mm-icon"><use href="#i-arrow-right"/></svg></button></div></div></div>';
+  }
+  $('#cv-active-grid').innerHTML = CAMPS.map(cardActive).join('');
+  $('#cv-history-grid').innerHTML = HIST.map(cardHist).join('');
+
+  document.addEventListener('click', function (e) {
+    var d = e.target.closest('[data-del]');
+    if (d) { $('#cv-del-name').textContent = '"' + d.getAttribute('data-del') + '"'; openModal('m-delete'); }
+    var dt = e.target.closest('[data-detail]');
+    if (dt) openDetail(dt.getAttribute('data-detail'));
+  });
+
+  /* ── Detalle de campaña (ClientCampaignDetailModal, mode prospects) ── */
+  var EXEC = [
+    ['Rocío', 'Méndez Villalobos', 'prospectos_feria_empleo_nov.csv', '+525534781209', 'Paso 3: Llamada de perfilamiento', 'completed', 'Completado', 'success', ['success', 'Aprobado por Bot'], 'Llamada: answered', '02/12/2026 11:08', false],
+    ['Jorge Luis', 'Treviño Garza', 'jorge.trevino@correo.mx', '+528112094471', 'Paso 1: Bienvenida WABA', 'completed', 'Completado', 'success', ['primary', 'Agendar llamada'], 'Plantilla WABA entregada', '02/12/2026 10:51', false],
+    ['Fernanda', 'Ruiz Olvera', 'prospectos_feria_empleo_nov.csv', '+523312876540', 'Paso 2: Esperar 2 horas', 'waiting', 'Programado', 'neutral', null, 'Programado para 02/12/2026 13:00', '02/12/2026 11:00', false],
+    ['Héctor', 'Salinas Pérez', 'hector.salinas@correo.mx', '+525598117632', 'Paso 3: Llamada de perfilamiento', 'failed', 'Fallido', 'error', null, 'SIP 486 Busy Here: el destino no aceptó la llamada', '02/12/2026 10:22', true],
+    ['Mariana', 'Castañeda Ríos', 'prospectos_feria_empleo_nov.csv', '+524422381905', 'Paso 3: Llamada de perfilamiento', 'completed', 'Completado', 'success', ['error', 'Rechazado por Bot'], 'Llamada: answered', '02/12/2026 09:58', false],
+    ['Alejandro', 'Núñez Bravo', 'alejandro.nb@correo.mx', '+525561230098', 'Paso 1: Bienvenida WABA', 'completed', 'Completado', 'success', ['primary', 'Respondió por texto (WhatsApp)'], 'Plantilla WABA entregada', '02/12/2026 09:41', false]
+  ];
+  var BADGE = { success: 'mm-badge--subtle-success', error: 'mm-badge--subtle-error', warning: 'mm-badge--subtle-warning', neutral: 'mm-badge--subtle-neutral' };
+  function badge(color, txt, extra) {
+    var cls = BADGE[color] || (color === 'primary' ? 'bg-primary/10 text-primary ring ring-inset ring-primary/25' : color === 'info' ? 'bg-info/10 text-info ring ring-inset ring-info/25' : 'bg-secondary/10 text-secondary ring ring-inset ring-secondary/25');
+    return '<span class="mm-badge mm-badge--xs ' + cls + ' ' + (extra || '') + '">' + txt + '</span>';
+  }
+  $('#cvd-exec-body').innerHTML = EXEC.map(function (x) {
+    return '<tr class="hover:bg-slate-50/80 dark:hover:bg-zinc-900/80 transition-colors cursor-pointer">' +
+      '<td class="py-3 px-4"><div class="font-bold text-slate-900 dark:text-white">' + x[0] + ' ' + x[1] + '</div><span class="text-[10px] text-slate-400 font-mono block truncate max-w-[200px]" title="' + x[2] + '">' + x[2] + '</span></td>' +
+      '<td class="py-3 px-4 font-mono text-slate-600 dark:text-zinc-300">' + x[3] + '</td>' +
+      '<td class="py-3 px-4">' + badge('neutral', x[4], 'font-mono text-[10px]') + '</td>' +
+      '<td class="py-3 px-4">' + badge(x[7], x[6], 'font-mono text-[10px]') + '</td>' +
+      '<td class="py-3 px-4">' + (x[8] ? badge(x[8][0], x[8][1], 'font-medium text-[11px] max-w-[170px] truncate') : '<span class="text-slate-400 text-[11px] italic">Sin interacción</span>') + '</td>' +
+      '<td class="py-3 px-4 max-w-xs">' + (x[11] ? '<div class="flex items-center gap-1"><span class="text-red-500 font-medium text-[11px] truncate block max-w-[200px]">' + x[9] + '</span><span class="text-[10px] text-red-600 dark:text-red-400 underline font-semibold shrink-0" title="Ver detalle completo del error">(ver)</span></div>' : '<span class="' + (x[5] === 'completed' ? 'text-slate-600 dark:text-zinc-300' : 'text-slate-400') + ' text-[11px]">' + x[9] + '</span>') + '</td>' +
+      '<td class="py-3 px-4 text-slate-400 text-[11px] font-mono">' + x[10] + '</td>' +
+      '<td class="py-3 px-4 text-right"><div class="flex items-center justify-end gap-1.5"><button type="button" class="mm-btn mm-btn--xs mm-btn--ghost cursor-pointer font-medium text-[11px]" title="Ver desglose completo de este cliente"><svg class="mm-icon"><use href="#i-eye"/></svg><span>Detalle</span></button>' +
+      (x[11] ? '<button type="button" class="mm-btn mm-btn--xs mm-btn--soft-primary cursor-pointer font-semibold text-[11px]" data-toast="Reintento Iniciado|success"><svg class="mm-icon"><use href="#i-rotate-cw"/></svg><span>Reintentar</span></button>' : '') + '</div></td></tr>';
+  }).join('');
+  function openDetail(id) {
+    var c = CAMPS.concat(HIST).filter(function (x) { return x.id === id; })[0];
+    $('#cvd-title').textContent = clean(c.name);
+    var running = c.status === 'active';
+    var st = $('#cvd-status');
+    st.textContent = running ? 'Activa' : ({ paused: 'Pausada', completed: 'Finalizada', cancelled: 'Cancelada' })[c.status];
+    st.className = 'font-mono text-xs px-2.5 py-0.5 rounded-lg border font-bold ' + (running ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800' : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-700');
+    $('#cvd-mode').textContent = modeLabel(c);
+    $('#cvd-pause').hidden = !c.pause; $('#cvd-pause').textContent = c.pause ? '· ' + c.pause : '';
+    $('#cvd-stepper').hidden = c.mode !== 'flow';
+    var live = ['active', 'paused'].indexOf(c.status) >= 0;
+    $('#cvd-pause-btn').hidden = !running; $('#cvd-resume-btn').hidden = c.status !== 'paused'; $('#cvd-cancel-btn').hidden = !live;
+    openModal('m-detail');
+  }
+  $('#cvd-commute').onclick = function () {
+    var on = $('#cvd-commute-bar').hidden;
+    $('#cvd-commute-bar').hidden = !on;
+    this.className = 'mm-btn mm-btn--xs cursor-pointer font-bold text-xs ' + (on ? 'mm-btn--primary' : 'mm-btn--soft');
+    this.title = on ? 'Desconmutar y volver a reporte individual' : 'Conmutar con otra campaña independiente para cruzar reportes';
+    this.innerHTML = '<svg class="mm-icon"><use href="#' + (on ? 'i-split' : 'i-git-merge') + '"/></svg><span>' + (on ? 'Desconmutar' : 'Conmutar Campaña') + '</span>';
+    $('#cvd-stepper').hidden = on;
+  };
+  $$('#cvd-tabs [data-dtab]').forEach(function (b) {
+    b.onclick = function () {
+      var on = { pending: 'text-sky-600 dark:text-sky-400', history: 'text-emerald-600 dark:text-emerald-400', all: 'text-slate-900 dark:text-white' };
+      $$('#cvd-tabs [data-dtab]').forEach(function (x) {
+        var k = x.getAttribute('data-dtab');
+        x.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ' + (x === b ? 'bg-white dark:bg-zinc-800 ' + on[k] + ' shadow-xs ring-1 ring-slate-900/5' : 'text-slate-500 hover:text-slate-900 dark:hover:text-zinc-200');
+      });
+    };
+  });
+
+  /* ── Cola CSV ── */
+  var LEADS = [
+    ['Rocío Méndez Villalobos', 'RM', 6, '+525534781209', ['3 intentos', 'Contactado'], 3, 'prospectos_feria_empleo_nov.csv', '29/11/2026 18:22', '3d 4h', { income: '$22,000 MXN', score: 'A', product: 'Línea $60,000' }, 'completed'],
+    ['Jorge Luis Treviño Garza', 'JT', 3, '+528112094471', ['Nueva'], 0, 'prospectos_feria_empleo_nov.csv', '29/11/2026 18:22', '3d 4h', null, 'pending', 'Pendiente de primer contacto.'],
+    ['Fernanda Ruiz Olvera', 'FR', 11, '+523312876540', ['2 intentos', 'No respondió', 'Re-encolado'], 2, 'base_leads_meta_oct.csv', '25/11/2026 09:05', '7d 13h', null, 'pending_retry', 'Buzón de voz en ambos intentos; se reprograma para el siguiente día hábil.'],
+    ['Héctor Salinas Pérez', 'HS', 14, '+525598117632', ['5 intentos'], 5, 'base_leads_meta_oct.csv', '25/11/2026 09:05', '7d 13h', null, 'failed', 'Se alcanzó el máximo de intentos sin contacto.'],
+    ['Mariana Castañeda Ríos', 'MC', 8, '+524422381905', ['Alta manual'], 0, null, '02/12/2026 08:40', '6h 12m', null, 'pending', 'Prospecto agregado manualmente desde la cola.'],
+    ['Alejandro Núñez Bravo', 'AN', 5, '+525561230098', ['1 intentos', 'Procesada'], 1, 'prospectos_feria_empleo_nov.csv', '29/11/2026 18:22', '3d 4h', { income: '$35,500 MXN', score: 'B+', product: 'Línea $90,000' }, 'completed'],
+    ['Daniela Orozco Lugo', 'DO', 2, '+526671239840', ['Fuera de 24 horas'], 0, 'base_leads_meta_oct.csv', '25/11/2026 09:05', '7d 13h', null, 'pending', 'Último mensaje hace más de 24 horas.']
+  ];
+  function tagCls(t) {
+    t = t.toLowerCase();
+    if (t.indexOf('24 horas') >= 0 || t.indexOf('intentos') >= 0) return 'bg-brand-danger-bg text-black';
+    if (t.indexOf('no respondió') >= 0 || t.indexOf('cortada') >= 0 || t.indexOf('re-encolado') >= 0) return 'bg-brand-warning-bg text-black';
+    if (t.indexOf('perfilado') >= 0 || t.indexOf('contactado') >= 0 || t.indexOf('completado') >= 0 || t.indexOf('real') >= 0) return 'bg-green-500/10 text-green-700 dark:text-green-300';
+    if (t.indexOf('nueva') >= 0 || t.indexOf('procesando') >= 0 || t.indexOf('alta manual') >= 0) return 'bg-brand-cta/15 text-brand-cta';
+    return 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300';
+  }
+  function renderQueue(q) {
+    q = (q || '').toLowerCase();
+    var rows = EMPTY ? [] : LEADS.filter(function (l) { return !q || (l[0] + l[3]).toLowerCase().indexOf(q) >= 0; });
+    $('#cv-queue-body').innerHTML = rows.map(function (l, i) {
+      return '<tr class="hover:bg-slate-50/30 dark:hover:bg-zinc-900/20 transition-colors">' +
+        '<td class="p-4 pl-6 w-12 text-center"><input type="checkbox" class="cv-row-chk h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-brand-cta focus:ring-brand-cta dark:bg-zinc-900 bg-white cursor-pointer" value="' + i + '"></td>' +
+        '<td class="p-4 pl-2"><div class="flex items-center gap-3"><span class="mm-avatar mm-avatar--sm mm-avatar--initials mm-av-c' + l[2] + '">' + l[1] + '</span><div class="space-y-0.5"><span class="font-bold text-sm text-slate-900 dark:text-white block">' + l[0] + '</span><span class="text-xs font-mono text-slate-500">' + l[3] + '</span></div></div></td>' +
+        '<td class="p-4"><div class="flex flex-col gap-1"><div class="flex flex-wrap gap-1.5 items-center">' + l[4].map(function (t) { return '<span class="mm-badge mm-badge--xs rounded-md font-extrabold border-0 ' + tagCls(t) + '">' + t + '</span>'; }).join('') +
+        (l[5] > 0 ? '<button type="button" class="mm-btn mm-btn--xs font-bold text-[10px] px-1.5 py-0.5 rounded-md text-default bg-elevated ring ring-inset ring-accented" data-logs="' + i + '"><svg class="mm-icon"><use href="#i-history"/></svg><span>Ver Logs</span></button>' : '') + '</div></div></td>' +
+        '<td class="p-4"><div class="flex flex-col gap-0.5"><span class="text-xs font-bold text-slate-800 dark:text-zinc-200 flex items-center gap-1"><svg class="mm-icon w-3.5 h-3.5 text-emerald-500 shrink-0"><use href="#i-file-text"/></svg><span class="truncate max-w-[140px]" title="' + (l[6] || 'Carga Directa') + '">' + (l[6] || 'Carga Directa') + '</span></span><span class="text-[10px] text-slate-400 font-mono">' + l[7] + '</span></div></td>' +
+        '<td class="p-4"><span class="text-xs font-mono text-slate-500 font-bold">' + l[8] + '</span></td>' +
+        '<td class="p-4 max-w-sm">' + (l[9] ? '<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900/50 border border-slate-200/60 dark:border-zinc-855 text-xs space-y-1"><div class="flex justify-between items-center"><span class="text-slate-400 font-medium">Ingresos:</span><span class="font-bold text-slate-700 dark:text-slate-300">' + l[9].income + '</span></div><div class="flex justify-between items-center"><span class="text-slate-400 font-medium">Calificación:</span><span class="font-bold text-green-600 dark:text-green-400">' + l[9].score + '</span></div><div class="flex justify-between items-center"><span class="text-slate-400 font-medium">Producto:</span><span class="font-bold text-brand-cta">' + l[9].product + '</span></div></div>'
+          : '<div class="text-xs text-muted-foreground flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full shrink-0 ' + (l[10] === 'pending_retry' ? 'bg-brand-warning' : 'bg-slate-400') + '"></span><span class="line-clamp-2">' + l[11] + '</span></div>') + '</td>' +
+        '<td class="p-4 pr-6 text-right"><div class="flex items-center justify-end gap-2">' +
+        '<button type="button" class="mm-btn mm-btn--xs font-extrabold text-xs bg-brand-cta/15 hover:bg-brand-cta/25 text-brand-cta border-0" data-toast="Llamada Finalizada|success"><svg class="mm-icon"><use href="#i-sparkles"/></svg><span>Llamar Bot IA</span></button>' +
+        '<button type="button" class="mm-btn mm-btn--xs mm-btn--secondary font-semibold text-xs text-slate-700 dark:text-slate-300" data-toast="Llamada Iniciada|success|Iniciando marcación directa a ' + l[3] + '"><svg class="mm-icon"><use href="#i-phone-outgoing"/></svg><span>Llamar Directo</span></button>' +
+        '<button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square text-slate-500 hover:text-amber-500" title="Editar prospecto" data-open="m-edit"><svg class="mm-icon"><use href="#i-pencil"/></svg></button>' +
+        '<button type="button" class="mm-btn mm-btn--xs mm-btn--square text-red-500/70 hover:text-red-600 hover:bg-error/10" title="Eliminar de la cola" data-delq="' + i + '"><svg class="mm-icon"><use href="#i-trash-2"/></svg></button>' +
+        '</div></td></tr>';
+    }).join('');
+    syncBulk();
+  }
+  function selected() { return $$('.cv-row-chk').filter(function (c) { return c.checked; }); }
+  function syncBulk() {
+    var n = selected().length;
+    $('#cv-bulk').hidden = n === 0;
+    $('#cv-bulk-n').textContent = n;
+    $('#cv-bulk-edit').hidden = n !== 1;
+    $('#cv-bulk-del-label').textContent = n === 1 ? 'Eliminar' : 'Eliminar (' + n + ')';
+    var all = $$('.cv-row-chk'); $('#cv-select-all').checked = all.length > 0 && n === all.length;
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target.classList.contains('cv-row-chk')) syncBulk();
+    if (e.target.id === 'cv-select-all') { $$('.cv-row-chk').forEach(function (c) { c.checked = e.target.checked; }); syncBulk(); }
+  });
+  $('#cv-bulk-clear').onclick = function () { $$('.cv-row-chk').forEach(function (c) { c.checked = false; }); syncBulk(); };
+  $('#cv-bulk-del').onclick = function () {
+    var n = selected().length;
+    if (!confirm('¿Eliminar definitivamente ' + n + ' prospecto(s) seleccionado(s) de la cola?')) return;
+    toast('Eliminación masiva completada', 'success', 'Se eliminaron ' + n + ' prospecto(s) correctamente.');
+  };
+  document.addEventListener('click', function (e) {
+    var dq = e.target.closest('[data-delq]');
+    if (dq) { var l = LEADS[+dq.getAttribute('data-delq')]; if (confirm('¿Eliminar definitivamente a ' + l[0] + ' (' + l[3] + ') de la cola de prospectos?')) toast('Prospecto Eliminado', 'success', l[0] + ' fue removido de la cola.'); }
+    var lg = e.target.closest('[data-logs]');
+    if (lg) { var L = LEADS[+lg.getAttribute('data-logs')]; $('#cvlog-name').textContent = L[0]; $('#cvlog-phone').textContent = L[3]; openModal('m-logs'); }
+  });
+  $('#cv-queue-search').oninput = function () { renderQueue(this.value); };
+  $('#cv-add-phone').onclick = function () {
+    var v = $('#cv-new-phone').value.replace(/\D/g, '');
+    if (v.length < 10) { toast('Número inválido', 'error', 'Por favor, ingresa un número de teléfono válido.'); return; }
+    toast('Llamada Iniciada', 'success', 'Iniciando marcación directa a +' + (v.length === 10 ? '52' + v : v));
+  };
+  renderQueue('');
+
+  /* ── Carga masiva CSV ── */
+  var HEAD = ['nombre', 'apellido_paterno', 'celular', 'correo', 'empresa', 'ingreso_mensual'];
+  var MAP = ['firstname', 'lastname', 'phone', 'email', 'employer', 'gross_monthly_income'];
+  var OPTS = [['__none__', 'Omitir (Guardar en metadatos)'], ['firstname', 'Primer Nombre (Obligatorio)'], ['phone', 'Teléfono / Celular (Obligatorio)'], ['second_name', 'Segundo Nombre'], ['lastname', 'Primer Apellido'], ['maternal_last_name', 'Segundo Apellido'], ['email', 'Correo Electrónico'], ['occupation_details', 'Profesión / Puesto (Abierto)'], ['occupation', 'Régimen Laboral (Asalariado / Independiente / Jubilado)'], ['employer', 'Empresa / Empleador'], ['gross_monthly_income', 'Ingreso Bruto Mensual'], ['max_credit_line', 'Línea de Crédito / Monto Máximo'], ['segment', 'Segmento / Categoría'], ['birthdate', 'Fecha de Nacimiento'], ['rfc', 'RFC'], ['curp', 'CURP']];
+  var SAMPLE = [['Laura', 'Gómez', '5512345678', 'laura.gomez@correo.mx', 'Logística del Valle', '18500'], ['Ricardo', 'Fuentes', '3398765432', 'ricardo.f@correo.mx', 'Grupo Textil Jalisco', '27000'], ['Sofía', 'Aguilar', '8187654321', '', 'Independiente', '15000'], ['Miguel', 'Herrera', '2221098765', 'mherrera@correo.mx', 'Autopartes Puebla', '31000'], ['Valeria', 'Campos', '4491234567', 'vcampos@correo.mx', 'Hospital San José', '24500']];
+  $('#cv-map-rows').innerHTML = HEAD.map(function (h, i) {
+    return '<div class="p-3 grid grid-cols-12 gap-3 items-center hover:bg-slate-50/60 dark:hover:bg-zinc-900/40 transition-colors"><div class="col-span-5 min-w-0"><span class="text-xs font-bold font-mono text-slate-800 dark:text-zinc-200 block truncate">' + h + '</span><span class="text-[11px] text-slate-400 font-mono block truncate">Muestra: "' + SAMPLE[0][i] + '"</span></div><div class="col-span-2 flex justify-center text-slate-400"><svg class="mm-icon w-4 h-4"><use href="#i-arrow-right"/></svg></div><div class="col-span-5"><select class="w-full text-xs font-semibold rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-cta/50 cursor-pointer shadow-xs">' +
+      OPTS.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === MAP[i] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>';
+  }).join('');
+  $('#cv-preview-head').innerHTML = HEAD.map(function (h) { return '<th class="p-2.5 border-r border-b border-slate-200/40 dark:border-zinc-800/40">' + h + '</th>'; }).join('');
+  $('#cv-preview-body').innerHTML = SAMPLE.map(function (r) { return '<tr class="border-b border-slate-100 dark:border-zinc-800/40 text-slate-500">' + r.map(function (c) { return '<td class="p-1 border-r border-slate-100 dark:border-zinc-800/20 font-mono text-xs"><input value="' + c + '" class="w-full bg-transparent px-2 py-1 border border-transparent hover:border-slate-300 dark:hover:border-zinc-700 focus:border-emerald-500 rounded outline-none text-slate-800 dark:text-zinc-200"></td>'; }).join('') + '</tr>'; }).join('');
+  function showUpload(on) { $('#cv-upload-panel').hidden = !on; $('#cv-upload-banner').hidden = on; $('#cv-queue-card').hidden = on; }
+  $('#cv-upload-open').onclick = function () { showUpload(true); $('#cv-dropzone').hidden = false; $('#cv-mapping').hidden = true; };
+  $('#cv-dropzone').onclick = function () {
+    $('#cv-normalizing').hidden = false;
+    setTimeout(function () { $('#cv-normalizing').hidden = true; $('#cv-dropzone').hidden = true; $('#cv-mapping').hidden = false; toast('Mapeo detectado', 'success', 'Gemini sugirió el mapeo de 6 columnas.'); }, 1200);
+  };
+  $('#cv-upload-cancel').onclick = function () { showUpload(false); };
+  $('#cv-upload-confirm').onclick = function () { showUpload(false); toast('Importación Exitosa', 'success', 'Se importaron 312 prospectos a la cola.'); };
+
+  /* ── Historial de llamadas ── */
+  var CALLS = [
+    ['02 dic 2026', '11:08 a.m.', 'LD-48213', 'Rocío Méndez Villalobos', 'rocio.mendez@correo.mx', '+525534781209', '2m 23s', 'completed', 'La prospecta confirmó ingresos por nómina y pidió la liga por WhatsApp.'],
+    ['02 dic 2026', '10:22 a.m.', 'LD-48190', 'Héctor Salinas Pérez', 'hector.salinas@correo.mx', '+525598117632', '0s', 'failed', ''],
+    ['02 dic 2026', '09:58 a.m.', 'LD-48177', 'Mariana Castañeda Ríos', 'mariana.cr@correo.mx', '+524422381905', '1m 41s', 'answered', 'Ingresos insuficientes para el monto mínimo; se descarta.'],
+    ['01 dic 2026', '05:40 p.m.', 'LD-48213', 'Rocío Méndez Villalobos', 'rocio.mendez@correo.mx', '+525534781209', '0s', 'voicemail', ''],
+    ['01 dic 2026', '04:15 p.m.', 'LD-48102', 'Fernanda Ruiz Olvera', 'fernanda.ruiz@correo.mx', '+523312876540', '0s', 'retry_scheduled', ''],
+    ['01 dic 2026', '12:31 p.m.', 'LD-48077', 'Alejandro Núñez Bravo', 'alejandro.nb@correo.mx', '+525561230098', '3m 05s', 'completed', 'Interesado en línea de $90,000 MXN; agenda seguimiento con ejecutivo.'],
+    ['01 dic 2026', '11:02 a.m.', 'LD-48051', 'Daniela Orozco Lugo', 'daniela.ol@correo.mx', '+526671239840', '0s', 'timeout', '']
+  ];
+  var CLABEL = { answered: 'Atendida', completed: 'Completada', voicemail: 'Buzón', timeout: 'Timeout', retry_scheduled: 'Reintento', calling: 'En curso', failed: 'Fallida' };
+  function ccolor(s) { return s === 'completed' || s === 'answered' ? 'success' : (s === 'in_progress' || s === 'calling' ? 'info' : (s === 'retry_scheduled' ? 'warning' : 'error')); }
+  function renderCalls(q) {
+    q = (q || '').toLowerCase();
+    $$('#cv-hist-body tr.cv-call').forEach(function (r) { r.remove(); });
+    var rows = EMPTY ? [] : CALLS.filter(function (c) { return !q || c.join(' ').toLowerCase().indexOf(q) >= 0; });
+    $$('#cv-hist-body [data-empty]').forEach(function (r) { r.hidden = rows.length > 0; });
+    $('#cv-hist-body').insertAdjacentHTML('beforeend', rows.map(function (c, i) {
+      return '<tr class="cv-call hover:bg-slate-50 dark:hover:bg-zinc-900/50 cursor-pointer transition-colors" data-open="m-call" data-call="' + i + '">' +
+        '<td class="py-3.5 px-4 whitespace-nowrap min-w-[170px] text-slate-500 font-mono"><div class="text-slate-800 dark:text-zinc-200 font-semibold">' + c[0] + '</div><div class="text-[11px] text-slate-400">' + c[1] + '</div></td>' +
+        '<td class="py-3.5 px-4 whitespace-nowrap font-mono font-bold"><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral font-mono font-bold tracking-tight text-slate-700 dark:text-zinc-300"><svg class="mm-icon w-3 h-3 mr-0.5 text-slate-400"><use href="#i-hash"/></svg>' + c[2] + '</span></td>' +
+        '<td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white"><div class="flex items-center gap-1.5"><svg class="mm-icon w-3.5 h-3.5 text-slate-400 shrink-0"><use href="#i-user"/></svg><span class="truncate max-w-[180px]">' + c[3] + '</span></div></td>' +
+        '<td class="py-3.5 px-4 text-slate-600 dark:text-zinc-300 font-mono"><div class="flex items-center gap-1.5 truncate max-w-[200px]" title="' + c[4] + '"><svg class="mm-icon w-3.5 h-3.5 text-slate-400 shrink-0"><use href="#i-mail"/></svg><span class="truncate">' + c[4] + '</span></div></td>' +
+        '<td class="py-3.5 px-4 font-mono text-slate-600 dark:text-zinc-300 whitespace-nowrap">' + c[5] + '</td>' +
+        '<td class="py-3.5 px-4 font-mono font-bold text-slate-700 dark:text-zinc-300 whitespace-nowrap">' + c[6] + '</td>' +
+        '<td class="py-3.5 px-4 whitespace-nowrap">' + badge(ccolor(c[7]), CLABEL[c[7]] || c[7], 'capitalize font-semibold') + '</td>' +
+        '<td class="py-3.5 px-4 max-w-xs truncate text-slate-600 dark:text-zinc-400" title="' + (c[8] || '') + '">' + (c[8] || 'Llamada de ventas completada') + '</td>' +
+        '<td class="py-3.5 px-4 text-right whitespace-nowrap"><button type="button" class="mm-btn mm-btn--xs font-bold cursor-pointer text-default bg-elevated ring ring-inset ring-accented"><svg class="mm-icon"><use href="#i-file-text"/></svg><span>Ver Detalle</span></button></td></tr>';
+    }).join(''));
+  }
+  $('#cv-hist-search').oninput = function () { renderCalls(this.value); };
+  $('#cv-hist-refresh').onclick = function () { $('#cv-hist-loading').hidden = false; $$('#cv-hist-body tr.cv-call').forEach(function (r) { r.hidden = true; }); setTimeout(function () { $('#cv-hist-loading').hidden = true; renderCalls($('#cv-hist-search').value); }, 700); };
+  renderCalls('');
+  var TURNS = ['[Moni]: Hola, ¿hablo con Rocío Méndez? Le llamo de MultiMoney por su solicitud de línea de crédito.', '[user]: Sí, soy yo. Dígame.', '[Moni]: Para revisar su perfil, ¿cuál es su ingreso mensual aproximado y cómo lo recibe?', '[user]: Unos veintidós mil pesos, por nómina.', '[Moni]: Perfecto. Con esos datos podría acceder a una línea de hasta sesenta mil pesos. ¿Le envío la liga por WhatsApp?', '[user]: Sí, por favor, por WhatsApp.'];
+  $('#cvc-transcript').innerHTML = TURNS.map(function (t) {
+    var ai = t.indexOf('[Moni') >= 0 || t.indexOf('[agent') >= 0;
+    return '<div class="p-3 rounded-xl transition-all ' + (ai ? 'bg-brand-cta/5 dark:bg-brand-cta/10 border-l-2 border-brand-cta text-slate-900 dark:text-white ml-3 space-y-1' : 'bg-slate-200/50 dark:bg-zinc-800/80 text-slate-800 dark:text-zinc-200 mr-3 space-y-1') + '"><div class="flex items-center gap-1.5 text-[11px] font-bold ' + (ai ? 'text-brand-cta' : 'text-slate-500 dark:text-zinc-400') + '"><svg class="mm-icon w-3.5 h-3.5"><use href="#' + (ai ? 'i-bot' : 'i-user') + '"/></svg><span>' + (ai ? 'Moni AI (Asistente)' : 'Prospecto / Lead') + '</span></div><div class="leading-relaxed whitespace-pre-line text-xs">' + t.replace(/^\[[^\]]+\]:\s*/, '') + '</div></div>';
+  }).join('');
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-call]'); if (!r) return;
+    var c = CALLS[+r.getAttribute('data-call')];
+    $('#cvc-name').textContent = c[3]; $('#cvc-ident').textContent = c[2]; $('#cvc-email').textContent = c[4]; $('#cvc-phone').textContent = c[5]; $('#cvc-dur').textContent = c[6];
+  });
+
+  /* ── Reproductor visual ── */
+  var DUR = 143, cur = 0, playing = false, timer = null, rates = [1, 1.25, 1.5, 2], ri = 0;
+  function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function paint() {
+    $('#cvp-fill').style.width = (cur / DUR * 100) + '%'; $('#cvp-cur').textContent = fmt(cur);
+    $('#cvp-play').innerHTML = '<svg class="mm-icon w-6 h-6' + (playing ? '' : ' ml-0.5') + '"><use href="#' + (playing ? 'i-pause' : 'i-play') + '"/></svg>';
+    $('#cvp-play').title = playing ? 'Pausar audio' : 'Reproducir audio';
+    $('#cvp-dot').className = 'w-1.5 h-1.5 rounded-full ' + (playing ? 'bg-emerald-600 animate-pulse' : 'bg-slate-700');
+    $$('#cvp-waves span').forEach(function (s) { s.classList.remove(s.dataset.on, s.dataset.off, 'animate-pulse'); s.classList.add(playing ? s.dataset.on : s.dataset.off); if (playing) s.classList.add('animate-pulse'); });
+  }
+  $('#cvp-play').onclick = function () {
+    playing = !playing; clearInterval(timer);
+    if (playing) timer = setInterval(function () { cur = Math.min(DUR, cur + rates[ri] * 0.25); if (cur >= DUR) { playing = false; clearInterval(timer); } paint(); }, 250);
+    paint();
+  };
+  $$('[data-skip]').forEach(function (b) { b.onclick = function () { cur = Math.min(DUR, Math.max(0, cur + +b.dataset.skip)); paint(); }; });
+  $('#cvp-rate').onclick = function () { ri = (ri + 1) % rates.length; this.textContent = rates[ri] + 'x'; };
+  $('#cvp-bar').onclick = function (e) { var r = this.getBoundingClientRect(); cur = (e.clientX - r.left) / r.width * DUR; paint(); };
+
+  /* ── Modal de lanzamiento ── */
+  function setMode(m) {
+    $$('#m-launch [data-launch]').forEach(function (el) { el.hidden = el.getAttribute('data-launch') !== m; });
+    $$('.cvl-mode').forEach(function (b) {
+      var on = b.getAttribute('data-mode') === m;
+      b.className = 'cvl-mode p-3.5 rounded-2xl border-2 text-left cursor-pointer transition-all ' + (on ? 'border-brand-cta bg-brand-cta/15 text-slate-950 font-bold dark:text-white' : 'border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900 text-slate-600 dark:text-zinc-400');
+    });
+  }
+  $$('.cvl-mode').forEach(function (b) { b.onclick = function () { setMode(b.getAttribute('data-mode')); }; });
+  $$('.cvl-ctype').forEach(function (b) {
+    b.onclick = function () {
+      var t = b.getAttribute('data-ctype');
+      $$('.cvl-ctype').forEach(function (x) {
+        var on = x === b;
+        x.className = 'cvl-ctype relative w-full flex flex-col items-start p-4 rounded-2xl border-2 transition-all duration-200 ease-out cursor-pointer ' + (on ? 'border-brand-cta bg-brand-cta/15 text-slate-950 font-bold shadow-xs dark:border-brand-cta dark:bg-brand-cta/20 dark:text-white' : 'border-slate-100 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:border-slate-200 dark:hover:border-zinc-700');
+        x.querySelector('.cvl-ctype-ic').className = 'cvl-ctype-ic w-10 h-10 rounded-xl flex items-center justify-center mb-3 ' + (on ? 'bg-brand-cta text-slate-950' : 'bg-slate-200/70 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300');
+      });
+      var voice = t === 'voice';
+      $('#cvl-waba').hidden = voice; $('#cvl-pacing').hidden = !voice;
+      $('#cvl-canal').textContent = voice ? 'Llamada de Voz' : 'WhatsApp WABA';
+      $('#cvl-go-adhoc').innerHTML = '<svg class="mm-icon"><use href="#' + (voice ? 'i-play' : 'i-send') + '"/></svg><span>' + (voice ? 'Lanzar Campaña de Voz' : 'Lanzar Campaña WABA') + '</span>';
+    };
+  });
+  $('#cvl-flow').onchange = function () {
+    var v = this.value;
+    $('#cvl-flow-card').hidden = !(v === 'f1' || v === 'f2');
+    $('#cvl-flow-empty').hidden = v !== 'none';
+    $('#cvl-go-flow').disabled = !(v === 'f1' || v === 'f2');
+  };
+  /* ?launch_flow_id= abre el modal (watch route.query.launch_flow_id, index.vue:2090) */
+  if (new URLSearchParams(location.search).get('launch_flow_id')) openModal('m-launch');
+
+  /* ── Estados vacíos (#vacio) ── */
+  if (EMPTY) {
+    $$('[data-empty]').forEach(function (el) { el.hidden = false; });
+    $$('[data-filled]').forEach(function (el) { el.hidden = true; });
+    var k = $('[data-kpi="active"]'); if (k) k.textContent = '0 Activas';
+  }
+})();
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>

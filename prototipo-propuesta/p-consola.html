@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en"><!-- prod: app.vue lang="en" (bug a11y, se replica) -->
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script>/* Tema antes de pintar (evita el destello claro): elección guardada, o el data-theme del visor, o el sistema */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('mmproto.theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=d.getAttribute('data-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.classList.toggle('dark',t==='dark');d.setAttribute('data-theme',t);d.style.colorScheme=t})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-CONSOLA · Consola Test (/test/crm) · prod 10530e8</title>
+<link rel="stylesheet" href="assets/moni-prod.css">
+<link rel="stylesheet" href="assets/aj-extra.css">
+<link rel="stylesheet" href="assets/aj-tw.css">
+<style>
+  /* Inputs nativos de crm.vue: sin estilos de mm-input (prod usa <input> con utilidades) */
+  .cx-pre { white-space: pre; }
+</style>
+<!-- Masaya DS (2026-12-06): en <head> evita el parpadeo; proto.js las vuelve a anexar al final del body para ganar la cascada -->
+<link rel="stylesheet" href="assets/mm-tokens/enterprise-vars.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-espacio.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-conversaciones.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-campanas.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-admin.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-reportes.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-tipo.css" data-masaya-head>
+</head>
+<!-- Fuente: app/pages/test/crm.vue (template 1130-3856) + app/components/test/HubspotActionsDiagnostic.vue (415-1274).
+     Título del topbar: activePageTitle '/test/crm' → "Consola Test" (layouts/default.vue:261).
+     Datos 100% ficticios. Llaves y secretos enmascarados. -->
+<body data-screen="p-consola" data-title="Consola Test" data-espacio="leads">
+<!--AJ-SPRITE-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></symbol>
+<symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g></symbol>
+<symbol id="i-phone-forwarded" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6h8m-4-4l4 4l-4 4m-4.168 6.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-shield-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zm-8-5v4m0 4h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol>
+<symbol id="i-chevrons-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 17l-5-5l5-5m7 10l-5-5l5-5"/></symbol>
+<symbol id="i-chevrons-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 17l5-5l-5-5m7 10l5-5l-5-5"/></symbol>
+<symbol id="i-chevrons-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m17 11l-5-5l-5 5m10 7l-5-5l-5 5"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-panel-left-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m7-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m5-12l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18M8 9l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18m-5-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></g></symbol>
+<symbol id="i-bot-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.67 8H18a2 2 0 0 1 2 2v4.33M2 14h2m16 0h2m0 8L2 2m6 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 1.414-.586M9 13v2m.67-11H12v2.33"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-phone-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 2a9 9 0 0 1 9 9m-9-5a5 5 0 0 1 5 5m-4.168 5.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-send-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904zM6 12h16"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></g></symbol>
+<symbol id="i-user-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 15H6a4 4 0 0 0-4 4v2m12.305-4.47l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924m1.624-3.92l.924-.383m-.924 2.679l.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-check-circle-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-list-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4"/><rect width="6" height="6" x="3" y="4" rx="1"/></g></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></g></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 18V5m3 8a4.17 4.17 0 0 1-3-4a4.17 4.17 0 0 1-3 4m8.598-6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+<symbol id="i-message-square-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM12 8v6m-3-3h6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></g></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9l-6 6m0-6l6 6"/></g></symbol>
+<symbol id="i-pie-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></g></symbol>
+<symbol id="i-loader-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="i-corner-down-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10l-5 5l5 5"/></g></symbol>
+<symbol id="si-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
+<symbol id="si-hubspot" viewBox="0 0 24 24"><path fill="currentColor" d="M18.164 7.93V5.084a2.2 2.2 0 0 0 1.267-1.978v-.067A2.2 2.2 0 0 0 17.238.845h-.067a2.2 2.2 0 0 0-2.193 2.193v.067a2.2 2.2 0 0 0 1.252 1.973l.013.006v2.852a6.2 6.2 0 0 0-2.969 1.31l.012-.01l-7.828-6.095A2.497 2.497 0 1 0 4.3 4.656l-.012.006l7.697 5.991a6.2 6.2 0 0 0-1.038 3.446a6.2 6.2 0 0 0 1.147 3.607l-.013-.02l-2.342 2.343a2 2 0 0 0-.58-.095h-.002a2.033 2.033 0 1 0 2.033 2.033a2 2 0 0 0-.1-.595l.005.014l2.317-2.317a6.247 6.247 0 1 0 4.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 1 1 3.215-3.207v.002a3.206 3.206 0 0 1-3.207 3.207z"/></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="6" height="6" x="16" y="16" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="9" y="2" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8"/></g></symbol>
+<symbol id="i-webhook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17l3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6l3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></g></symbol>
+<symbol id="i-credit-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></g></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19h8M4 17l6-6l-6-6"/></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 7v14m-9-3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4a4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3a3 3 0 0 0-3-3z"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2M6.453 15h11.094M8.5 2h7"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zm7.318-19.539l-10.94 10.939"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-check-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L7 17l-5-5m20-2l-7.5 7.5L13 16"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4"/><path d="m16.71 13.88l.7.71l-2.82 2.82"/></g></symbol>
+<symbol id="i-stethoscope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 2v2M5 2v2m0-1H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></g></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="i-scroll-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 12h-5m5-4h-5m9 9V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></g></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2zm2.054 10.987H3.946"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34M4 6h.01M2.29 9.62a10 10 0 1 0 19.02-1.27"/><path d="M16.24 7.76a6 6 0 1 0-8.01 8.91M12 18h.01m5.98-6.34a6 6 0 0 1-2.22 5.01"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59l5.66-5.66"/></g></symbol>
+<symbol id="i-file-json" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4m-10 4a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1a1 1 0 0 1 1 1v1a1 1 0 0 0 1 1m4 0a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1a1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"/></g></symbol>
+<symbol id="i-user-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.5 15H7a4 4 0 0 0-4 4v2m18.378-4.374a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><circle cx="10" cy="7" r="4"/></g></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7"/></g></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18"/></g></symbol>
+<symbol id="i-key-round" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></g></symbol>
+<symbol id="i-code-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 16l4-4l-4-4M6 8l-4 4l4 4m8.5-12l-5 16"/></symbol>
+</svg>
+<!--/AJ-SPRITE-->
+<div class="mm-proto-app">
+  <aside id="mm-shell-sidebar"></aside>
+  <div id="mm-shell-main">
+    <header id="mm-shell-topbar"></header>
+    <main id="mm-shell-content">
+
+<div class="aj-proto-note">Prototipo · /test/crm en prod 10530e8 está en el menú de SA y Supervisor Leads (layouts/default.vue). Los botones que llaman al CRM muestran respuestas JSON ficticias.</div>
+
+<div class="space-y-6 max-w-7xl mx-auto pb-12">
+  <!-- Selector Principal de Consola Test (Cards por Integración) -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-tabs="mod">
+    <button type="button" data-tab="crm" class="is-active text-left p-4 rounded-2xl border transition-all cursor-pointer flex items-start justify-between gap-4"
+      data-on="bg-white dark:bg-zinc-950 border-slate-900 dark:border-white ring-1 ring-slate-900/10 dark:ring-white/20 shadow-xs"
+      data-off="bg-white/60 dark:bg-zinc-950/60 border-slate-200/80 dark:border-zinc-800 hover:bg-white dark:hover:bg-zinc-950">
+      <div class="flex items-start gap-3.5 min-w-0">
+        <div class="h-10 w-10 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0">
+          <svg class="mm-icon w-5 h-5"><use href="#i-network"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Test CRM</h2>
+            <span class="mm-badge mm-badge--xs aj-c-success aj-subtle">Online</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">CRM Channel API: Aplicantes, OTP, Buró &amp; Ofertas, Catálogos y Reparación.</p>
+        </div>
+      </div>
+      <svg class="mm-icon w-4 h-4 shrink-0 mt-1 text-slate-900 dark:text-white" data-mod-icon="crm"><use href="#i-check-circle-2"/></svg>
+    </button>
+
+    <button type="button" data-tab="hubspot" class="text-left p-4 rounded-2xl border transition-all cursor-pointer flex items-start justify-between gap-4"
+      data-on="bg-white dark:bg-zinc-950 border-orange-500 dark:border-orange-400 ring-1 ring-orange-500/20 shadow-xs"
+      data-off="bg-white/60 dark:bg-zinc-950/60 border-slate-200/80 dark:border-zinc-800 hover:bg-white dark:hover:bg-zinc-950">
+      <div class="flex items-start gap-3.5 min-w-0">
+        <div class="h-10 w-10 rounded-xl bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 flex items-center justify-center border border-orange-200/80 dark:border-orange-900/50 shrink-0">
+          <svg class="mm-icon w-5 h-5"><use href="#i-webhook"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Test HubSpot</h2>
+            <span class="mm-badge mm-badge--xs aj-c-warning aj-subtle">Webhooks &amp; Workflows</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Diagnóstico Cloudflare/Ingress, Client Secret Firma v3, Simulador de Webhooks y Logs.</p>
+        </div>
+      </div>
+      <svg class="mm-icon w-4 h-4 shrink-0 mt-1 text-slate-400" data-mod-icon="hubspot"><use href="#i-chevron-right"/></svg>
+    </button>
+  </div>
+
+  <!-- ============================ MÓDULO 1: TEST CRM ============================ -->
+  <div data-panel="mod:crm" class="space-y-6">
+    <!-- Encabezado Principal y Diagnóstico de Entorno -->
+    <div class="bg-white dark:bg-zinc-950 p-6 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="h-11 w-11 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0">
+          <svg class="mm-icon w-5 h-5"><use href="#i-network"/></svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">CRM Channel API</h2>
+            <span class="mm-badge mm-badge--xs aj-c-warning aj-subtle font-semibold uppercase tracking-wider" title="Entorno detectado">STAGING</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Pruebas de conectividad y operaciones para Aplicantes, OTP y Buró de Crédito</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 bg-slate-50 dark:bg-zinc-900/60 px-3.5 py-2 rounded-xl border border-slate-200/60 dark:border-zinc-800 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-emerald-500" title="Estado API CRM: ok (182 ms)"></span>
+          <span class="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">Cluster K8s</span>
+        </div>
+        <span class="text-slate-300 dark:text-zinc-700">|</span>
+        <div class="flex items-center gap-2 bg-white dark:bg-zinc-950 px-2.5 py-1 rounded-md border border-slate-200 dark:border-zinc-800">
+          <span class="text-slate-400 dark:text-zinc-500 font-sans font-medium text-[10px] uppercase tracking-wider">URL:</span>
+          <span class="font-mono text-xs font-semibold text-slate-800 dark:text-zinc-200 select-all cursor-pointer hover:underline" title="Origen: env (https://crm-channel.staging.ejemplo.mx)" data-toast="success|Base URL copiada|https://crm-channel.staging.ejemplo.mx">https://crm-channel.staging.ejemplo.mx</span>
+          <button type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 transition-colors ml-0.5 p-0.5 rounded cursor-pointer" title="Copiar Base URL" data-toast="success|Base URL copiada|https://crm-channel.staging.ejemplo.mx">
+            <svg class="mm-icon w-3.5 h-3.5"><use href="#i-copy"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center gap-2 pl-2.5 border-l border-slate-200 dark:border-zinc-800" title="Activar/Pausar sincronización de prospectos y aplicantes desde Moni al CRM">
+          <span class="text-[11px] text-slate-600 dark:text-zinc-400 font-medium">Sync CRM:</span>
+          <span class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400" id="cx-sync-label">Activo</span>
+          <button type="button" class="mm-switch aj-switch-sm cursor-pointer shrink-0" role="switch" aria-checked="true" id="cx-sync" aria-label="Sincronización con CRM"><span></span></button>
+        </div>
+        <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square" title="Actualizar estado del CRM"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Navegación por Pestañas Principales -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-zinc-800 pb-2">
+      <div class="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-zinc-900 rounded-xl border border-slate-200/60 dark:border-zinc-800" data-tabs="crm">
+        <button type="button" data-tab="applications" class="is-active px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-2 cursor-pointer" data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs" data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="mm-icon w-3.5 h-3.5 text-slate-600 dark:text-zinc-400"><use href="#i-users"/></svg><span>1. Aplicantes</span><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">6</span>
+        </button>
+        <button type="button" data-tab="otp" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-2 cursor-pointer" data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs" data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="mm-icon w-3.5 h-3.5 text-slate-600 dark:text-zinc-400"><use href="#i-shield-check"/></svg><span>2. OTP (PIN)</span>
+        </button>
+        <button type="button" data-tab="buro" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-2 cursor-pointer" data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs" data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="mm-icon w-3.5 h-3.5 text-slate-600 dark:text-zinc-400"><use href="#i-credit-card"/></svg><span>3. Buró &amp; Ofertas</span>
+        </button>
+        <button type="button" data-tab="logs" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-2 cursor-pointer" data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs" data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="mm-icon w-3.5 h-3.5 text-slate-600 dark:text-zinc-400"><use href="#i-terminal"/></svg><span>4. Logs &amp; Peticiones</span><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">4</span>
+        </button>
+        <button type="button" data-tab="catalog" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-2 cursor-pointer" data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs" data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="mm-icon w-3.5 h-3.5 text-slate-600 dark:text-zinc-400"><use href="#i-book-open"/></svg><span>5. Catálogos CRM</span>
+        </button>
+        <button type="button" data-tab="normalizer" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-2 cursor-pointer" data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs" data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="mm-icon w-3.5 h-3.5 text-slate-600 dark:text-zinc-400"><use href="#i-wrench"/></svg><span>6. Analizar &amp; Reparar CRM</span>
+        </button>
+      </div>
+      <a href="p-sim.html" class="text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white flex items-center gap-1.5 transition-colors">
+        <svg class="mm-icon w-4 h-4 text-emerald-600 dark:text-emerald-400"><use href="#i-message-circle"/></svg><span>Simulador WhatsApp ➔</span>
+      </a>
+    </div>
+
+    <!-- ===================== PESTAÑA 1: APLICANTES ===================== -->
+    <div data-panel="crm:applications" class="space-y-4">
+      <div class="aj-proto-note">Estado de la tabla:
+        <span class="aj-proto-states" data-state-group="apps">
+          <button type="button" data-pstate="datos" aria-pressed="true">Con aplicantes</button>
+          <button type="button" data-pstate="cargando">Cargando</button>
+          <button type="button" data-pstate="vacio">Sin resultados</button>
+        </span>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-zinc-950 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs">
+        <div class="flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto">
+          <div class="relative w-full sm:w-96">
+            <svg class="mm-icon absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"><use href="#i-search"/></svg>
+            <input type="text" aria-label="Buscar aplicante por Identifier o BID" placeholder="Buscar por Identifier (ej. APJ-110575) o BID (ej. 136372)..." class="w-full pl-9 pr-14 py-2 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-hidden focus:ring-2 focus:ring-slate-400 text-slate-900 dark:text-white font-mono">
+            <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+              <button type="button" class="text-primary-600 hover:text-primary-700 dark:text-primary-400 cursor-pointer p-0.5 text-xs font-bold" title="Buscar en CRM y BD">
+                <svg class="mm-icon w-3.5 h-3.5"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+          <select aria-label="Filtrar por estado CRM" class="px-2.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 font-medium cursor-pointer focus:outline-hidden">
+            <option value="ALL">Todos los estados CRM</option>
+            <option value="APPROVED">✅ Aprobados CRM (APPROVED)</option>
+            <option value="REJECTED">❌ Rechazados CRM (REJECTED)</option>
+            <option value="SIN_OFERTA">⏳ Sin Oferta Evaluada</option>
+          </select>
+          <button type="button" class="mm-btn mm-btn--sm mm-btn--soft" id="cx-approved-btn"><svg class="mm-icon"><use href="#i-badge-check"/></svg><span>Aprobados (2)</span></button>
+          <button type="button" class="mm-btn mm-btn--sm aj-c-primary aj-soft" data-open="cx-modal-filters"><svg class="mm-icon"><use href="#i-flask-conical"/></svg><span>Probar Filtros</span></button>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <span class="text-xs text-slate-500 font-medium mr-2 hidden md:inline">6 aplicantes</span>
+          <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Actualizar</span></button>
+          <button type="button" class="mm-btn mm-btn--sm aj-n-solid" data-open="cx-modal-create"><svg class="mm-icon"><use href="#i-user-plus"/></svg><span>+ Nuevo Aplicante</span></button>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-zinc-950 rounded-2xl border border-slate-200/80 dark:border-zinc-800 overflow-hidden shadow-2xs">
+        <div data-state-view="apps:cargando" class="p-6 space-y-4" hidden>
+          <div class="h-12 bg-slate-100 dark:bg-zinc-800/60 rounded-xl animate-pulse"></div>
+          <div class="h-12 bg-slate-100 dark:bg-zinc-800/60 rounded-xl animate-pulse"></div>
+          <div class="h-12 bg-slate-100 dark:bg-zinc-800/60 rounded-xl animate-pulse"></div>
+          <div class="h-12 bg-slate-100 dark:bg-zinc-800/60 rounded-xl animate-pulse"></div>
+          <div class="h-12 bg-slate-100 dark:bg-zinc-800/60 rounded-xl animate-pulse"></div>
+        </div>
+        <div data-state-view="apps:vacio" class="py-16 text-center space-y-3" hidden>
+          <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-400">
+            <svg class="mm-icon w-6 h-6"><use href="#i-inbox"/></svg>
+          </div>
+          <p class="text-sm font-semibold text-slate-700 dark:text-zinc-300">No se encontraron aplicantes</p>
+          <p class="text-xs text-slate-400 max-w-sm mx-auto">Prueba ajustando el término de búsqueda o crea uno nuevo usando el botón superior.</p>
+        </div>
+        <div data-state-view="apps:datos">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-600 dark:text-zinc-300">
+            <thead class="bg-slate-50/80 dark:bg-zinc-900/60 text-slate-700 dark:text-zinc-300 font-bold border-b border-slate-200 dark:border-zinc-800">
+              <tr>
+                <th class="py-3 px-4">Identificador / BID</th>
+                <th class="py-3 px-4">Nombre Completo</th>
+                <th class="py-3 px-4">Contacto</th>
+                <th class="py-3 px-4">RFC / CURP</th>
+                <th class="py-3 px-4">Subestatus</th>
+                <th class="py-3 px-4">Propósito</th>
+                <th class="py-3 px-4 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-zinc-800/60" id="cx-apps-body"></tbody>
+          </table>
+        </div>
+        <div class="p-3 border-t border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <div class="flex items-center gap-3">
+            <span>Mostrando 1 - 6 de 6 aplicantes</span>
+            <div class="flex items-center gap-1.5 ml-2">
+              <span class="text-slate-400">Filas:</span>
+              <select aria-label="Filas por página" class="px-2 py-1 text-xs rounded border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 font-medium cursor-pointer focus:outline-hidden">
+                <option>15</option><option>25</option><option>50</option><option>100</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="text-slate-400 mr-2">Página 1 de 1</span>
+            <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary" disabled><svg class="mm-icon"><use href="#i-chevron-left"/></svg><span>Anterior</span></button>
+            <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary" disabled><span>Siguiente</span><svg class="mm-icon"><use href="#i-chevron-right"/></svg></button>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PESTAÑA 2: OTP ===================== -->
+    <div data-panel="crm:otp" class="grid grid-cols-1 md:grid-cols-2 gap-6" hidden>
+      <div class="bg-white dark:bg-zinc-950 p-6 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <svg class="mm-icon w-5 h-5"><use href="#i-send"/></svg>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Paso 1: Generar Código OTP</h2>
+            <p class="text-xs text-slate-400">Dispara el envío de PIN de verificación vía CRM Channel API</p>
+          </div>
+        </div>
+        <div class="space-y-3 pt-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">User ID (Identificador único, ej. Teléfono o BID)</label>
+            <input type="text" placeholder="+528126533055 ó BID" id="cx-otp-uid" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Canal de Envío</label>
+            <select id="cx-otp-channel" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+              <option value="sms">SMS (Mensaje de texto)</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="email">Correo Electrónico</option>
+            </select>
+          </div>
+          <div id="cx-otp-phone-wrap">
+            <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Teléfono (Formato internacional con lada, ej: +528126533055)</label>
+            <input type="text" placeholder="+52..." id="cx-otp-phone" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+          </div>
+          <div id="cx-otp-email-wrap" hidden>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Correo Electrónico</label>
+            <input type="email" placeholder="cliente@ejemplo.com" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+          </div>
+          <div class="pt-2">
+            <button type="button" class="mm-btn mm-btn--primary w-full justify-center" data-result="cx-otp-gen-res"><svg class="mm-icon"><use href="#i-send"/></svg><span>Generar y Enviar OTP</span></button>
+          </div>
+        </div>
+        <div id="cx-otp-gen-res" class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs space-y-1" hidden>
+          <div class="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+            <svg class="mm-icon w-4 h-4"><use href="#i-check-circle"/></svg><span>Resultado de Envío:</span>
+          </div>
+          <pre class="font-mono text-[11px] overflow-x-auto text-slate-700 dark:text-zinc-300">{
+  "success": true,
+  "user_id": "+525500000101",
+  "channel": "sms",
+  "message": "OTP enviado correctamente",
+  "expires_in": 300
+}</pre>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-zinc-950 p-6 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <svg class="mm-icon w-5 h-5"><use href="#i-check-check"/></svg>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Paso 2: Validar Código OTP</h2>
+            <p class="text-xs text-slate-400">Verifica el PIN ingresado por el prospecto</p>
+          </div>
+        </div>
+        <div class="space-y-3 pt-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">User ID (El mismo usado para generar el OTP)</label>
+            <input type="text" placeholder="+528126533055 ó BID" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Código OTP Recibido</label>
+            <input type="text" placeholder="Ej: 123456" maxlength="8" id="cx-otp-code" class="w-full px-3 py-2 text-sm font-mono tracking-widest text-center rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+          </div>
+          <div class="pt-2">
+            <button type="button" class="mm-btn aj-c-success aj-solid w-full justify-center" id="cx-otp-validate"><svg class="mm-icon"><use href="#i-shield-check"/></svg><span>Validar Código OTP</span></button>
+          </div>
+        </div>
+        <div class="aj-proto-note">Prototipo: cualquier código de 6 dígitos que termine en 0 se toma como válido; otro, como inválido.</div>
+        <div id="cx-otp-val-ok" class="p-4 rounded-xl border text-xs space-y-2 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800" hidden>
+          <div class="font-bold flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+            <svg class="mm-icon w-5 h-5"><use href="#i-check-circle-2"/></svg><span class="text-sm">Código OTP validado correctamente</span>
+          </div>
+          <div class="text-slate-600 dark:text-zinc-400 text-[11px]">Estatus retornado por CRM: <code class="font-bold">VALID (true)</code></div>
+        </div>
+        <div id="cx-otp-val-bad" class="p-4 rounded-xl border text-xs space-y-2 bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800" hidden>
+          <div class="font-bold flex items-center gap-1.5 text-red-700 dark:text-red-400">
+            <svg class="mm-icon w-5 h-5"><use href="#i-x-circle"/></svg><span class="text-sm">Código OTP inválido o expirado</span>
+          </div>
+          <div class="text-slate-600 dark:text-zinc-400 text-[11px]">Estatus retornado por CRM: <code class="font-bold">INVALID (false)</code></div>
+        </div>
+      </div>
+    </div>
+    <!-- ===================== PESTAÑA 3: BURÓ & OFERTAS ===================== -->
+    <div data-panel="crm:buro" class="space-y-6" hidden>
+      <div class="bg-white dark:bg-zinc-950 p-6 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+              <svg class="mm-icon w-5 h-5"><use href="#i-shield-check"/></svg>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">Evaluación Crediticia &amp; Consulta a Buró por RFC y BID</h2>
+              <p class="text-xs text-slate-400">Consulta ofertas de crédito, sincroniza KYC por RFC y evalúa el riesgo contra CRM Channel API y Buró</p>
+            </div>
+          </div>
+          <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Actualizar Prospectos</span></button>
+        </div>
+
+        <div class="p-3.5 bg-slate-50 dark:bg-zinc-900/60 rounded-xl border border-slate-200/80 dark:border-zinc-800 space-y-2">
+          <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300">Auto-completar desde Prospecto Registrado (Opcional):</label>
+          <div class="flex items-center gap-2">
+            <select id="cx-buro-prospect" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+              <option value="">-- Seleccionar prospecto para cargar datos --</option>
+              <option value="1" data-bid="900101" data-rfc="GOSM900101AB1">María Fernanda González | Tel: +525500000101 | RFC: GOSM900101AB1 | BID: 900101</option>
+              <option value="2" data-bid="900102" data-rfc="RAHJ850215CD2">José Luis Ramírez | Tel: +523300000102 | RFC: RAHJ850215CD2 | BID: 900102</option>
+              <option value="3" data-bid="" data-rfc="">Lucía Hernández | Tel: +528100000103 | RFC: Sin RFC | BID: Sin BID</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-700 dark:text-zinc-300">BID del Aplicante en CRM <span class="text-rose-500">*</span></label>
+            <input type="text" id="cx-buro-bid" placeholder="Ej: 1873, 1880, 1855..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white font-mono">
+            <p class="text-[11px] text-slate-400">Identificador único de aplicación en CRM Channel API (corresponde a contact_id).</p>
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-700 dark:text-zinc-300">RFC del Prospecto</label>
+            <input type="text" id="cx-buro-rfc" placeholder="Ej: ROMA880101XYZ..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white font-mono uppercase">
+            <p class="text-[11px] text-slate-400">Usado para actualizar KYC en CRM y calcular el Score numérico en Buró de Crédito.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 pt-1 text-xs">
+          <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-zinc-300">
+            <input type="checkbox" checked class="rounded text-primary-600 focus:ring-primary-500"><span>Sincronizar KYC en CRM (RFC)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-zinc-300">
+            <input type="checkbox" checked class="rounded text-primary-600 focus:ring-primary-500"><span>Disparar Evaluación Integral de Riesgo (<code class="text-[10px]">fraud-eval + offer-eval v2</code>)</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-3 pt-2">
+          <button type="button" class="mm-btn mm-btn--primary" data-result="cx-buro-res"><svg class="mm-icon"><use href="#i-sparkles"/></svg><span>Ejecutar Evaluación Crediticia &amp; Buró</span></button>
+          <button type="button" class="mm-btn mm-btn--secondary" data-result="cx-buro-res"><svg class="mm-icon"><use href="#i-search"/></svg><span>Solo Consultar Ofertas (GET)</span></button>
+        </div>
+      </div>
+
+      <!-- RESULTADOS (tras ejecutar) -->
+      <div id="cx-buro-res" class="space-y-6" hidden>
+        <div class="aj-proto-note">Veredicto:
+          <span class="aj-proto-states" data-state-group="verdict">
+            <button type="button" data-pstate="apto" aria-pressed="true">Apto</button>
+            <button type="button" data-pstate="rechazado">Rechazado</button>
+            <button type="button" data-pstate="revisar">Pendiente</button>
+          </span>
+        </div>
+        <div data-state-view="verdict:apto" class="p-5 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800/80 text-emerald-950 dark:text-emerald-50">
+          <div class="flex items-start gap-4">
+            <div class="h-12 w-12 rounded-xl flex items-center justify-center shrink-0 shadow-xs bg-emerald-600 text-white"><svg class="mm-icon w-7 h-7"><use href="#i-check-circle-2"/></svg></div>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/70 dark:bg-black/30 border border-current/20">Veredicto Crediticio</span>
+                <span class="font-bold text-base">Apto para Crédito</span>
+              </div>
+              <p class="text-xs opacity-90 max-w-2xl leading-relaxed">El aplicante superó el motor de fraude y el motor de riesgo v2. Se generó una oferta de línea revolvente.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0"><span class="text-xs font-mono bg-white dark:bg-zinc-900 px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 font-bold text-slate-800 dark:text-zinc-200">BID: 900101</span></div>
+        </div>
+        <div data-state-view="verdict:rechazado" hidden class="p-5 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800/80 text-rose-950 dark:text-rose-50">
+          <div class="flex items-start gap-4">
+            <div class="h-12 w-12 rounded-xl flex items-center justify-center shrink-0 shadow-xs bg-rose-600 text-white"><svg class="mm-icon w-7 h-7"><use href="#i-x-circle"/></svg></div>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/70 dark:bg-black/30 border border-current/20">Veredicto Crediticio</span>
+                <span class="font-bold text-base">No Apto</span>
+              </div>
+              <p class="text-xs opacity-90 max-w-2xl leading-relaxed">Resultado de la evaluación contra el motor de riesgo de MultiMoney.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0"><span class="text-xs font-mono bg-white dark:bg-zinc-900 px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 font-bold text-slate-800 dark:text-zinc-200">BID: 900102</span></div>
+        </div>
+        <div data-state-view="verdict:revisar" hidden class="p-5 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800/80 text-amber-950 dark:text-amber-50">
+          <div class="flex items-start gap-4">
+            <div class="h-12 w-12 rounded-xl flex items-center justify-center shrink-0 shadow-xs bg-amber-600 text-white"><svg class="mm-icon w-7 h-7"><use href="#i-alert-triangle"/></svg></div>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/70 dark:bg-black/30 border border-current/20">Veredicto Crediticio</span>
+                <span class="font-bold text-base">Evaluación Completada</span>
+              </div>
+              <p class="text-xs opacity-90 max-w-2xl leading-relaxed">Resultado de la evaluación contra el motor de riesgo de MultiMoney.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0"><span class="text-xs font-mono bg-white dark:bg-zinc-900 px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 font-bold text-slate-800 dark:text-zinc-200">BID: 900103</span></div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-zinc-950 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-1">
+            <span class="text-[11px] font-semibold text-slate-400 block uppercase tracking-wider">Score Buró</span>
+            <div class="flex items-baseline gap-2">
+              <span class="text-2xl font-black font-mono text-slate-900 dark:text-white">684</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Bueno</span>
+            </div>
+            <p class="text-[10px] text-slate-400">Score mínimo aprobatorio: 600 pts</p>
+          </div>
+          <div class="bg-white dark:bg-zinc-950 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-1">
+            <span class="text-[11px] font-semibold text-slate-400 block uppercase tracking-wider">Subestatus en CRM</span>
+            <div class="flex items-center gap-1.5"><span class="text-sm font-black text-slate-900 dark:text-white truncate">54 - OFERTA GENERADA</span></div>
+            <p class="text-[10px] text-slate-400">54 = Oferta Generada | 15 = Rechazado</p>
+          </div>
+          <div class="bg-white dark:bg-zinc-950 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-1">
+            <span class="text-[11px] font-semibold text-slate-400 block uppercase tracking-wider">Ofertas Generadas</span>
+            <div class="flex items-baseline gap-2"><span class="text-2xl font-black font-mono text-slate-900 dark:text-white">1</span><span class="text-xs text-slate-400">disponible(s)</span></div>
+            <p class="text-[10px] text-slate-400">Desde credit-offer-svc</p>
+          </div>
+          <div class="bg-white dark:bg-zinc-950 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-1">
+            <span class="text-[11px] font-semibold text-slate-400 block uppercase tracking-wider">RFC Evaluado</span>
+            <div class="text-xs font-mono font-bold text-slate-900 dark:text-white truncate">GOSM900101AB1</div>
+            <p class="text-[10px] text-slate-400">Consultado contra Buró</p>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-zinc-950 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs overflow-hidden">
+          <div class="p-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <svg class="mm-icon w-4 h-4 text-emerald-500"><use href="#i-coins"/></svg>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Líneas de Crédito Autorizadas por MultiMoney</h3>
+            </div>
+            <span class="mm-badge mm-badge--xs aj-c-success aj-subtle">1 Oferta(s)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 dark:bg-zinc-900/60 text-slate-500 dark:text-zinc-400 border-b border-slate-100 dark:border-zinc-800 font-semibold">
+                <tr><th class="p-3">Producto</th><th class="p-3">Límite Aprobado</th><th class="p-3">Cuota Mensual</th><th class="p-3">Plazo</th><th class="p-3">Tasa Anual</th><th class="p-3">Estatus</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-zinc-800/60">
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-zinc-900/40">
+                  <td class="p-3 font-semibold text-slate-800 dark:text-zinc-200">MultiMoney Flex</td>
+                  <td class="p-3 font-mono font-bold text-emerald-600 dark:text-emerald-400">$45,000 MXN</td>
+                  <td class="p-3 font-mono text-slate-700 dark:text-zinc-300">$2,850</td>
+                  <td class="p-3 font-mono text-slate-700 dark:text-zinc-300">24 meses</td>
+                  <td class="p-3 font-mono text-slate-700 dark:text-zinc-300">35.00%</td>
+                  <td class="p-3"><span class="mm-badge mm-badge--xs aj-c-success aj-subtle">Aprobada</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider">Auditoría Técnica de Endpoints Consumidos</h3>
+            <span class="text-[11px] text-slate-400">Respuestas en vivo devueltas por CRM Channel API &amp; Buró</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="cx-endpoints"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PESTAÑA 4: LOGS ===================== -->
+    <div data-panel="crm:logs" class="space-y-4" hidden>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-zinc-950 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs">
+        <div class="relative w-full sm:w-96">
+          <svg class="mm-icon absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"><use href="#i-search"/></svg>
+          <input type="text" placeholder="Filtrar por método, endpoint, error, payload..." class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-hidden focus:ring-2 focus:ring-primary-500 text-slate-900 dark:text-white">
+        </div>
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+          <div class="flex items-center gap-1.5 text-xs text-slate-500">
+            <span>Límite:</span>
+            <select class="px-2 py-1 rounded-md border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs"><option>25</option><option selected>50</option><option>100</option></select>
+          </div>
+          <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Actualizar Logs</span></button>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-zinc-950 rounded-2xl border border-slate-200/80 dark:border-zinc-800 overflow-hidden shadow-2xs">
+        <div class="divide-y divide-slate-100 dark:divide-zinc-800/60" id="cx-logs"></div>
+      </div>
+      <div class="aj-proto-note">Vacío en prod: "No se han registrado peticiones CRM aún" · "Cualquier petición realizada desde el Backoffice o el Webhook de WhatsApp se registrará automáticamente aquí en tiempo real."</div>
+    </div>
+
+    <!-- ===================== PESTAÑA 5: CATÁLOGOS ===================== -->
+    <div data-panel="crm:catalog" class="space-y-6" hidden>
+      <div class="bg-white dark:bg-zinc-950 p-6 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-zinc-800/80 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="h-9 w-9 rounded-xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center"><svg class="mm-icon w-5 h-5"><use href="#i-book-open"/></svg></div>
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white text-sm">Explorador de Catálogos CRM Channel API</h3>
+              <p class="text-xs text-slate-500">Consulta los catálogos oficiales de MultiMoney (<code>POST /crm/v1/catalog</code>) para conocer los códigos exactos de Género, Estados, Municipios, Ocupación y más.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2"><span class="mm-badge mm-badge--sm aj-n-outline font-mono text-xs">POST /crm/v1/catalog</span></div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5"><svg class="mm-icon w-4 h-4 text-primary-500"><use href="#i-database"/></svg>Volcado Completo de Catálogos &amp; Municipios</span>
+              <span class="mm-badge mm-badge--xs aj-c-primary aj-subtle">Investigación idState Automatizada</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-zinc-400">Itera automáticamente todos los estados para consultar sus municipios correspondientes y compila toda la estructura en un único archivo JSON listo para PDF o fallbacks.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" class="mm-btn mm-btn--sm mm-btn--primary" data-toast="success|Descarga de Catálogos Completa|Se descargó el archivo JSON con 11 catálogos base y 32 estados investigados."><svg class="mm-icon"><use href="#i-download"/></svg><span>Descargar Volcado Completo (JSON)</span></button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-zinc-300 mb-1">Catálogo (Action) <span class="text-rose-500">*</span></label>
+            <select id="cx-cat-action" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white font-medium cursor-pointer focus:outline-hidden">
+              <option value="Gender">Gender (Género)</option>
+              <option value="State">State (Estados de la República)</option>
+              <option value="Municipality">Municipality (Municipios / Alcaldías)</option>
+              <option value="Neighborhood">Neighborhood (Colonias)</option>
+              <option value="City">City (Ciudades)</option>
+              <option value="Occupation">Occupation (Ocupación)</option>
+              <option value="Profession">Profession (Profesión)</option>
+              <option value="EconomicActivity">EconomicActivity (Actividad Económica)</option>
+              <option value="StudyLevel">StudyLevel (Nivel de Estudios)</option>
+              <option value="BankEntities">BankEntities (Instituciones Bancarias)</option>
+              <option value="ZoneType">ZoneType</option>
+              <option value="SettlementType">SettlementType</option>
+            </select>
+          </div>
+          <div id="cx-cat-idstate" hidden>
+            <label class="block font-semibold text-slate-700 dark:text-zinc-300 mb-1">idState (Obligatorio para Municipality)</label>
+            <input type="text" placeholder="ej. 9 para CDMX, 19 para NL" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+          </div>
+          <div id="cx-cat-cp" hidden>
+            <label class="block font-semibold text-slate-700 dark:text-zinc-300 mb-1">postalCode (Obligatorio para Neighborhood)</label>
+            <input type="text" placeholder="ej. 06600, 64000" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white font-mono">
+          </div>
+          <div class="flex items-end">
+            <button type="button" class="mm-btn mm-btn--sm mm-btn--primary w-full justify-center" id="cx-cat-run"><svg class="mm-icon"><use href="#i-search"/></svg><span>Consultar Catálogo</span></button>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 text-slate-200 p-3.5 rounded-xl text-xs font-mono border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between text-slate-400 text-[11px]">
+            <span>Comando Shell cURL para pruebas directas:</span>
+            <span class="text-emerald-400">POST /api/test-crm/catalog</span>
+          </div>
+          <pre class="overflow-x-auto text-emerald-300" id="cx-curl">curl -X POST https://moni.ejemplo-demo.mx/api/test-crm/catalog \
+  -H "Content-Type: application/json" \
+  -d '{"action": "Gender"}'</pre>
+        </div>
+
+        <div id="cx-cat-res" class="space-y-3 pt-2" hidden>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-900 dark:text-white" id="cx-cat-title">Resultados para "Gender" (4 elementos):</span>
+            <span class="mm-badge mm-badge--xs aj-c-success aj-subtle">HTTP 200 OK</span>
+          </div>
+          <div class="border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden max-h-96 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 dark:bg-zinc-900/80 text-slate-600 dark:text-zinc-400 font-semibold border-b border-slate-200 dark:border-zinc-800">
+                <tr><th class="p-2.5">code (Código a Enviar en KYC)</th><th class="p-2.5">description (Descripción / Nombre)</th><th class="p-2.5">secondaryCode</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-zinc-800">
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-zinc-900/50"><td class="p-2.5 font-mono font-bold text-primary-600 dark:text-primary-400">1</td><td class="p-2.5 text-slate-800 dark:text-zinc-200">Masculino</td><td class="p-2.5 font-mono text-slate-400">-</td></tr>
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-zinc-900/50"><td class="p-2.5 font-mono font-bold text-primary-600 dark:text-primary-400">2</td><td class="p-2.5 text-slate-800 dark:text-zinc-200">Femenino</td><td class="p-2.5 font-mono text-slate-400">-</td></tr>
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-zinc-900/50"><td class="p-2.5 font-mono font-bold text-primary-600 dark:text-primary-400">3</td><td class="p-2.5 text-slate-800 dark:text-zinc-200">Otro</td><td class="p-2.5 font-mono text-slate-400">-</td></tr>
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-zinc-900/50"><td class="p-2.5 font-mono font-bold text-primary-600 dark:text-primary-400">4</td><td class="p-2.5 text-slate-800 dark:text-zinc-200">Prefiero no decir</td><td class="p-2.5 font-mono text-slate-400">-</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PESTAÑA 6: ANALIZAR & REPARAR ===================== -->
+    <div data-panel="crm:normalizer" class="space-y-6" hidden>
+      <div class="bg-white dark:bg-zinc-950 p-6 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-zinc-800/80 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="h-9 w-9 rounded-xl bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 flex items-center justify-center"><svg class="mm-icon w-5 h-5"><use href="#i-wrench"/></svg></div>
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+                <span>Analizar y Reparar Registros en CRM</span>
+                <span class="mm-badge mm-badge--xs mm-badge--subtle-neutral" id="cx-norm-badge">Listo para analizar</span>
+              </h3>
+              <p class="text-xs text-slate-500">Audita los prospectos del CRM contra Data Moni y los catálogos oficiales descargados. Muestra campos faltantes o desalineados y permite repararlos en un solo clic.</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs items-end">
+          <div class="sm:col-span-6">
+            <label class="block font-semibold text-slate-700 dark:text-zinc-300 mb-1">BID Específico (Opcional - Dejar vacío para evaluar lote reciente)</label>
+            <input type="text" placeholder="Ej. 135981 para analizar y reparar un prospecto puntual" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white font-mono">
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block font-semibold text-slate-700 dark:text-zinc-300 mb-1">Límite de Registros</label>
+            <select class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+              <option>5 registros</option><option selected>10 registros</option><option>15 registros</option><option>20 registros</option><option>50 registros</option><option>100 registros</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <button type="button" class="mm-btn mm-btn--sm mm-btn--primary w-full justify-center font-semibold cursor-pointer" id="cx-norm-run"><svg class="mm-icon"><use href="#i-search"/></svg><span>1. Analizar Registros</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cx-norm-summary" class="space-y-4" hidden>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-zinc-900 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800"><div class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">Total Evaluados</div><div class="text-xl font-bold text-slate-900 dark:text-white mt-1">10</div></div>
+          <div class="bg-white dark:bg-zinc-900 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800"><div class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">Requieren Reparación</div><div class="text-xl font-bold text-amber-600 dark:text-amber-400 mt-1">2</div></div>
+          <div class="bg-white dark:bg-zinc-900 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800"><div class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">Al Día (En Regla)</div><div class="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">8</div></div>
+          <div class="bg-white dark:bg-zinc-900 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800"><div class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">Errores</div><div class="text-xl font-bold text-rose-600 dark:text-rose-400 mt-1">0</div></div>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex flex-col sm:flex-row items-center justify-between gap-4" id="cx-norm-repair">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0"><svg class="mm-icon w-5 h-5"><use href="#i-wrench"/></svg></div>
+            <div>
+              <div class="font-bold text-amber-950 dark:text-amber-200 text-sm">2 prospecto(s) requieren reparación en CRM</div>
+              <p class="text-xs text-amber-800 dark:text-amber-300">Se detectaron datos faltantes (género, estado, domicilio, empleo o escolaridad). Aplica las correcciones oficiales en CRM con un clic.</p>
+            </div>
+          </div>
+          <button type="button" class="mm-btn mm-btn--primary font-bold px-5 whitespace-nowrap cursor-pointer shadow-md" id="cx-norm-fix"><svg class="mm-icon"><use href="#i-check-circle"/></svg><span>2. Reparar en CRM (2 prospectos)</span></button>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center gap-3 text-emerald-900 dark:text-emerald-200 text-xs" id="cx-norm-ok" hidden>
+          <svg class="mm-icon w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0"><use href="#i-check-circle"/></svg>
+          <span class="font-semibold">¡Todos los prospectos analizados se encuentran en regla y sincronizados con los catálogos del CRM!</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 dark:border-zinc-800 overflow-hidden shadow-sm bg-slate-950 dark:bg-zinc-950 font-mono text-xs">
+        <div class="bg-slate-900/90 dark:bg-zinc-900/90 px-4 py-2.5 flex items-center justify-between border-b border-slate-800 dark:border-zinc-800">
+          <div class="flex items-center gap-2">
+            <svg class="mm-icon w-4 h-4 text-slate-400"><use href="#i-terminal"/></svg>
+            <span class="text-slate-300 text-xs font-mono">Consola de Normalización CRM</span>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] text-slate-400 font-sans">
+            <label class="flex items-center gap-1.5 cursor-pointer hover:text-white"><input type="checkbox" checked class="rounded border-slate-700 bg-slate-800 text-primary-500"><span>Auto-scroll</span></label>
+            <button type="button" class="hover:text-white cursor-pointer transition-colors flex items-center gap-1" data-toast="neutral|Logs de terminal copiados|"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-copy"/></svg><span>Copiar</span></button>
+            <button type="button" class="hover:text-white cursor-pointer transition-colors flex items-center gap-1" id="cx-term-clear"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-trash-2"/></svg><span>Limpiar</span></button>
+          </div>
+        </div>
+        <div class="p-4 space-y-1 max-h-80 overflow-y-auto font-mono text-[11.5px] leading-relaxed select-text" id="cx-term">
+          <div class="text-zinc-600 py-8 text-center italic font-sans" id="cx-term-empty">Terminal lista. Selecciona un modo y haz clic en "Iniciar Auditoría" para comenzar la traza.</div>
+        </div>
+      </div>
+
+      <div id="cx-norm-table" class="bg-white dark:bg-zinc-950 p-6 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-4" hidden>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-zinc-800/80 pb-3">
+          <div class="flex items-center gap-2">
+            <h4 class="font-bold text-slate-900 dark:text-white text-sm">Detalle de Aplicantes Evaluados (3 de 3)</h4>
+            <span class="mm-badge mm-badge--xs mm-badge--subtle-neutral" id="cx-norm-mode">Simulación de Cambios</span>
+          </div>
+          <div class="w-full sm:w-64"><input type="text" placeholder="Filtrar por BID, nombre, RFC..." class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white"></div>
+        </div>
+        <div class="border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden max-h-96 overflow-y-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50 dark:bg-zinc-900/80 text-slate-600 dark:text-zinc-400 font-semibold border-b border-slate-200 dark:border-zinc-800 sticky top-0 z-10">
+              <tr><th class="p-2.5">Identificador / BID</th><th class="p-2.5">Prospecto</th><th class="p-2.5">Data Moni (Crudo)</th><th class="p-2.5">Mapeo CRM (IDs Oficiales)</th><th class="p-2.5">Campos Corregidos</th><th class="p-2.5">Estado</th><th class="p-2.5 text-center">Acción</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-zinc-800" id="cx-norm-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div><!-- /mod:crm -->
+
+  <!-- ============================ MÓDULO 2: TEST HUBSPOT (HubspotActionsDiagnostic.vue) ============================ -->
+  <div data-panel="mod:hubspot" class="space-y-6" hidden>
+    <div class="bg-white dark:bg-zinc-950 p-6 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="h-11 w-11 rounded-xl bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 flex items-center justify-center border border-orange-200/80 dark:border-orange-900/50 shrink-0"><svg class="mm-icon w-5 h-5"><use href="#i-webhook"/></svg></div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">HubSpot Workflows &amp; Webhooks</h2>
+            <span class="mm-badge mm-badge--xs aj-c-success aj-subtle font-semibold uppercase tracking-wider">Firma v3 Lista</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Diagnóstico integral para descartar bloqueos de Cloudflare/Ingress, errores de Client Secret o fallas de payload en Custom Actions</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2 bg-slate-50 dark:bg-zinc-900 px-3 py-1.5 rounded-xl border border-slate-200/70 dark:border-zinc-800 text-xs">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">URL Pública:</span>
+          <span class="font-mono font-semibold text-slate-800 dark:text-zinc-200 truncate max-w-[240px]" title="https://moni.ejemplo-moni.mx/moni-ai">https://moni.ejemplo-moni.mx/moni-ai</span>
+          <button type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer p-0.5" title="Copiar URL pública" data-toast="success|URL copiada|https://moni.ejemplo-moni.mx/moni-ai"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-copy"/></svg></button>
+        </div>
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--primary cursor-pointer font-semibold" data-toast="warning|Diagnóstico completado con avisos|Integración operativa con 1 aviso: no hay tráfico de HubSpot en las últimas 24 h."><svg class="mm-icon"><use href="#i-stethoscope"/></svg><span>Ejecutar Diagnóstico Completo</span></button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-zinc-800 pb-2">
+      <div class="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-zinc-900 rounded-xl border border-slate-200/60 dark:border-zinc-800" data-tabs="hs">
+        <button type="button" data-tab="diagnostics" class="is-active px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-2 cursor-pointer" data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs" data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-shield-check"/></svg><span>1. Diagnóstico Integral</span></button>
+        <button type="button" data-tab="simulator" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-2 cursor-pointer" data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs" data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-play"/></svg><span>2. Simulador de Webhooks</span></button>
+        <button type="button" data-tab="logs" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-2 cursor-pointer" data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs" data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-scroll-text"/></svg><span>3. Logs &amp; Errores</span><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">4</span></button>
+      </div>
+      <a href="p-aj-v.html" class="text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white flex items-center gap-1.5"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-settings"/></svg><span>Ir a Ajustes HubSpot Workflows</span></a>
+    </div>
+
+    <!-- SUB-TAB 1 -->
+    <div data-panel="hs:diagnostics" class="space-y-5">
+      <div class="p-5 rounded-2xl border shadow-2xs space-y-4 bg-amber-50/50 dark:bg-amber-950/15 border-amber-200 dark:border-amber-900/50">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="mm-badge mm-badge--sm aj-c-warning aj-solid uppercase">Revisar Avisos</span>
+            <p class="text-sm font-bold text-slate-900 dark:text-white">Integración operativa con 1 aviso: no hay tráfico de HubSpot en las últimas 24 h.</p>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500">Última ejecución: 03/12/2026, 10:14:22</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-white/90 dark:bg-zinc-950/80 p-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 space-y-1">
+            <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cloudflare / Borde</span><span class="mm-badge mm-badge--xs aj-c-success aj-subtle">Sin bloqueo</span></div>
+            <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">El dominio público responde 200 en /moni-ai/health; no se detectó challenge de Cloudflare.</p>
+          </div>
+          <div class="bg-white/90 dark:bg-zinc-950/80 p-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 space-y-1">
+            <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Client Secret / Firma v3</span><span class="mm-badge mm-badge--xs aj-c-success aj-subtle">Válida</span></div>
+            <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">Client secret configurado (••••a1b2). El auto-test de firma v3 coincidió.</p>
+          </div>
+          <div class="bg-white/90 dark:bg-zinc-950/80 p-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 space-y-1">
+            <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Webhook &amp; Campañas</span><span class="mm-badge mm-badge--xs aj-c-warning aj-subtle">Sin tráfico</span></div>
+            <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">3 campañas activas disponibles; 0 llamadas de HubSpot en las últimas 24 h.</p>
+          </div>
+        </div>
+        <div class="pt-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 mb-1">Siguientes pasos recomendados:</p>
+          <ul class="list-disc pl-5 space-y-1 text-xs text-slate-700 dark:text-zinc-300">
+            <li>Dispara un workflow de prueba en HubSpot para confirmar tráfico entrante.</li>
+            <li>Verifica que la Custom Action apunte a la URL pública indicada arriba.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="hs-checks"></div>
+
+      <div class="aj-card">
+        <div class="aj-card__header">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2"><svg class="mm-icon w-4 h-4 text-primary-500"><use href="#i-laptop"/></svg><span>Sonda Directa desde tu Navegador (Ingress /moni-ai/)</span></h3>
+              <p class="text-xs text-slate-500 mt-0.5">Ejecuta <code class="font-mono">GET /moni-ai/health</code> y <code class="font-mono">POST /moni-ai/api/hubspot-actions/leads/campaigns</code> directo desde tu sesión actual para comprobar el enrutamiento público sin VPN.</p>
+            </div>
+            <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary cursor-pointer shrink-0" id="hs-probe"><svg class="mm-icon"><use href="#i-radar"/></svg><span>Probar desde Navegador</span></button>
+          </div>
+        </div>
+        <div class="aj-card__body">
+          <div class="text-xs text-slate-500 py-2" id="hs-probe-empty">Haz clic en <strong>Probar desde Navegador</strong> para validar que el dominio actual enruta correctamente hacia <code class="font-mono">moni-ai-api</code>.</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs" id="hs-probe-res" hidden>
+            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-900/40 space-y-2">
+              <div class="flex items-center justify-between"><span class="font-mono font-bold">GET /moni-ai/health</span><span class="mm-badge mm-badge--xs aj-c-success aj-subtle">HTTP 200 · 94ms</span></div>
+              <pre class="p-2.5 rounded-lg bg-slate-950 text-slate-100 text-[10px] font-mono overflow-x-auto max-h-36">{"status":"ok","service":"moni-ai-api"}</pre>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-900/40 space-y-2">
+              <div class="flex items-center justify-between"><span class="font-mono font-bold">POST /moni-ai/api/hubspot-actions/leads/campaigns</span><span class="mm-badge mm-badge--xs aj-c-success aj-subtle">HTTP 200 · 211ms</span></div>
+              <p class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">Opciones devueltas: 3</p>
+              <pre class="p-2.5 rounded-lg bg-slate-950 text-slate-100 text-[10px] font-mono overflow-x-auto max-h-36">{"options":[{"label":"Reactivación Diciembre","value":"camp-demo-001"},{"label":"Leads Web","value":"camp-demo-002"},{"label":"Referidos","value":"camp-demo-003"}]}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 2 -->
+    <div data-panel="hs:simulator" class="grid grid-cols-1 lg:grid-cols-2 gap-6" hidden>
+      <div class="aj-card">
+        <div class="aj-card__header">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2"><svg class="mm-icon w-4 h-4 text-primary-500"><use href="#i-send"/></svg><span>Simulador de Payloads HubSpot Workflow</span></h3>
+            <span class="mm-badge mm-badge--xs aj-c-success aj-subtle" id="hs-dry-badge">Modo Dry-Run (Seguro)</span>
+          </div>
+        </div>
+        <div class="aj-card__body">
+          <div class="space-y-4">
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-slate-700 dark:text-zinc-200">Acción / Webhook a probar</label>
+              <div class="space-y-2" data-tabs="hsact">
+                <button type="button" data-tab="options" class="w-full text-left p-3 rounded-xl border transition-all cursor-pointer" data-on="bg-primary-50/70 dark:bg-primary-950/20 border-primary-300 dark:border-primary-800" data-off="bg-white dark:bg-zinc-950 border-slate-200 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-900/50">
+                  <div class="text-xs font-bold text-slate-900 dark:text-white font-mono">POST /leads/campaigns (Menú dinámico)</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Simula la carga del dropdown de campañas en HubSpot (optionsUrl).</div>
+                </button>
+                <button type="button" data-tab="enroll" class="is-active w-full text-left p-3 rounded-xl border transition-all cursor-pointer" data-on="bg-primary-50/70 dark:bg-primary-950/20 border-primary-300 dark:border-primary-800" data-off="bg-white dark:bg-zinc-950 border-slate-200 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-900/50">
+                  <div class="text-xs font-bold text-slate-900 dark:text-white font-mono">POST /leads/enroll (Enviar a campaña)</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Simula la inscripción de un contacto y evaluación de candados.</div>
+                </button>
+                <button type="button" data-tab="unenroll" class="w-full text-left p-3 rounded-xl border transition-all cursor-pointer" data-on="bg-primary-50/70 dark:bg-primary-950/20 border-primary-300 dark:border-primary-800" data-off="bg-white dark:bg-zinc-950 border-slate-200 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-900/50">
+                  <div class="text-xs font-bold text-slate-900 dark:text-white font-mono">POST /leads/unenroll (Dar de baja)</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Simula la cancelación de pasos pendientes de un contacto.</div>
+                </button>
+              </div>
+            </div>
+
+            <div data-panel="hsact:options" class="space-y-1.5" hidden>
+              <label class="text-xs font-bold text-slate-700 dark:text-zinc-200">Filtro de búsqueda (<code class="font-mono">fetchOptions.q</code>, opcional)</label>
+              <input class="mm-input mm-input--sm w-full" placeholder="Ej. Leads, Reactivación...">
+            </div>
+            <div data-panel="hsact:enroll" class="space-y-4" data-hs-fields></div>
+            <div data-panel="hsact:unenroll" class="space-y-4" data-hs-fields hidden></div>
+
+            <div class="flex justify-end pt-2">
+              <button type="button" class="mm-btn mm-btn--sm mm-btn--primary cursor-pointer font-semibold" id="hs-sim-run"><svg class="mm-icon"><use href="#i-play"/></svg><span>Probar Webhook</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="aj-card">
+        <div class="aj-card__header">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2"><svg class="mm-icon w-4 h-4 text-slate-500"><use href="#i-file-json"/></svg><span>Resultado de Simulación</span></h3>
+            <span class="mm-badge mm-badge--xs aj-c-success aj-subtle" id="hs-sim-http" hidden>HTTP 200</span>
+          </div>
+        </div>
+        <div class="aj-card__body">
+          <div class="py-12 text-center text-xs text-slate-500 space-y-2" id="hs-sim-empty">
+            <svg class="mm-icon w-8 h-8 mx-auto opacity-30"><use href="#i-terminal"/></svg>
+            <p>Configura los parámetros y haz clic en <strong>Probar Webhook</strong> para ver la validación de Firma v3 y la respuesta exacta que recibiría HubSpot.</p>
+          </div>
+          <div class="space-y-4 text-xs" id="hs-sim-res" hidden>
+            <div class="p-3 rounded-xl border space-y-1 bg-emerald-50/50 dark:bg-emerald-950/15 border-emerald-200 dark:border-emerald-900/50">
+              <div class="flex items-center justify-between"><span class="font-bold">Validación Firma v3</span><span class="mm-badge mm-badge--xs aj-c-success aj-subtle">v3</span></div>
+              <p class="text-[11px] text-slate-600 dark:text-zinc-300">Firma calculada con el client secret configurado y coincide con X-HubSpot-Signature-v3.</p>
+              <p class="text-[10px] font-mono text-slate-500 break-all">URI firmada: https://moni.ejemplo-moni.mx/moni-ai/api/hubspot-actions/leads/enroll</p>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Payload enviado (formato HubSpot)</span>
+              <pre class="p-3 rounded-xl bg-slate-950 text-slate-100 text-[11px] font-mono overflow-x-auto max-h-48">{
+  "callbackId": "SIM-CB-0001",
+  "object": { "objectType": "CONTACT", "objectId": "SIM-HS-001" },
+  "inputFields": {
+    "campaign_id": "camp-demo-001",
+    "phone": "+525500000101",
+    "loan_reason": "Consolidar Deuda"
+  },
+  "dry_run": true
+}</pre>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Respuesta devuelta a HubSpot</span>
+              <pre class="p-3 rounded-xl bg-slate-950 text-emerald-300 text-[11px] font-mono overflow-x-auto max-h-64">{
+  "outputFields": {
+    "hs_execution_state": "SUCCESS",
+    "moni_status": "dry_run_ok",
+    "message": "Contacto apto para inscripción (simulación)"
+  }
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 3 -->
+    <div data-panel="hs:logs" class="space-y-4" hidden>
+      <div class="aj-card">
+        <div class="aj-card__header">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Bitácora de Acciones y Errores HubSpot (4)</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="mm-field mm-field--lead w-60"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input class="mm-input mm-input--xs" style="padding-inline-start:1.75rem" placeholder="Buscar contacto, teléfono o motivo..."></div>
+              <select class="mm-select mm-input--xs w-52">
+                <option>Todos los estados</option><option>Exitoso (success)</option><option>Duplicado (duplicate)</option><option>Rechazado por candado (rejected)</option><option>Error interno (error)</option><option>No autorizado (unauthorized)</option>
+              </select>
+              <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary mm-btn--square cursor-pointer"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="aj-card__body">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-zinc-800 text-slate-500">
+                  <th class="py-2 pr-3 font-bold">Fecha</th><th class="py-2 pr-3 font-bold">Acción</th><th class="py-2 pr-3 font-bold">Estado</th><th class="py-2 pr-3 font-bold">Campaña / Contact ID</th><th class="py-2 pr-3 font-bold">Auth</th><th class="py-2 pr-3 font-bold">Detalle / Error</th><th class="py-2 font-bold text-right">Payload</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-zinc-900" id="hs-logs"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="aj-card__footer">
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span>Página 1 de 1</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer" disabled><span>Anterior</span></button>
+              <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer" disabled><span>Siguiente</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="aj-proto-note">Vacío en prod: "No se encontraron registros de HubSpot Workflows con los filtros seleccionados."</div>
+    </div>
+  </div><!-- /mod:hubspot -->
+</div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===================== MODAL: DETALLE JSON NORMALIZACIÓN ===================== -->
+<div id="cx-modal-normdetail" class="mm-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4" data-static hidden>
+  <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col p-6 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-100 dark:border-zinc-800 pb-3">
+      <div>
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white" id="cx-nd-title">Detalle de Normalización - BID 900104 (Ana Sofía Treviño Garza)</h3>
+        <p class="text-xs text-slate-400 font-mono" id="cx-nd-curp">TEGA950312MNLRRN09</p>
+      </div>
+      <button class="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 cursor-pointer" data-close><svg class="mm-icon w-5 h-5"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="flex-1 overflow-y-auto space-y-3 font-mono text-xs">
+      <div class="bg-slate-900 text-slate-200 p-3.5 rounded-xl border border-slate-800">
+        <div class="text-amber-400 text-[11px] mb-1 font-sans font-bold">Datos Crudos en Data Moni:</div>
+        <pre class="overflow-x-auto text-[11px]" id="cx-nd-raw"></pre>
+      </div>
+      <div class="bg-slate-900 text-slate-200 p-3.5 rounded-xl border border-slate-800">
+        <div class="text-emerald-400 text-[11px] mb-1 font-sans font-bold">IDs Oficiales Mapeados para CRM:</div>
+        <pre class="overflow-x-auto text-[11px]" id="cx-nd-crm"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: CREAR APLICANTE ===================== -->
+<div id="cx-modal-create" class="mm-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4" data-static hidden>
+  <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xl w-full max-w-md overflow-hidden space-y-4 p-6">
+    <div class="flex items-center justify-between border-b border-slate-100 dark:border-zinc-800 pb-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-primary-50 dark:bg-primary-950/40 text-primary-600 flex items-center justify-center"><svg class="mm-icon w-4 h-4"><use href="#i-user-plus"/></svg></div>
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Crear Nuevo Aplicante en CRM</h3>
+      </div>
+      <button class="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 cursor-pointer" data-close><svg class="mm-icon w-5 h-5"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="space-y-3 text-xs">
+      <div>
+        <label class="block font-semibold text-slate-700 dark:text-zinc-300 mb-1">Correo Electrónico *</label>
+        <input type="email" placeholder="prospecto@ejemplo.com" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-white">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block font-semibold text-slate-700 dark:text-zinc-300 mb-1">Prefijo (2-5 letras) *</label>
+          <input type="text" maxlength="5" placeholder="MON" value="MON" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-white font-mono uppercase">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 dark:text-zinc-300 mb-1">Propósito del Crédito</label>
+          <select class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-white">
+            <option value="negocio">Negocio</option><option value="coche">Coche</option><option value="viaje">Viaje</option><option value="emergencia">Emergencia</option><option value="eventualidad">Eventualidad</option><option value="deuda">Consolidar Deuda</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-700 dark:text-zinc-300 mb-1">Teléfono (Opcional, formato +52...)</label>
+        <input type="text" placeholder="+528126533055" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-white">
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-zinc-800">
+      <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost" data-close>Cancelar</button>
+      <button type="button" class="mm-btn mm-btn--sm mm-btn--primary" data-close data-toast="success|¡Aplicación Creada!|Prospecto registrado exitosamente (BID: 900107)"><svg class="mm-icon"><use href="#i-check"/></svg><span>Registrar Aplicante</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: DETALLE DE APLICANTE ===================== -->
+<div id="cx-modal-detail" class="mm-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4" data-static hidden>
+  <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+    <div class="p-5 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 flex items-center justify-center"><svg class="mm-icon w-4 h-4"><use href="#i-file-text"/></svg></div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white" id="cx-det-title">Ficha del Aplicante: MON-900101</h3>
+          <p class="text-[11px] text-slate-400">Detalle extraído de GET /crm/v1/applications/{bid}</p>
+        </div>
+      </div>
+      <button class="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 cursor-pointer" data-close><svg class="mm-icon w-5 h-5"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="p-6 overflow-y-auto space-y-4 flex-1">
+      <div class="space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs bg-slate-50 dark:bg-zinc-800/50 p-4 rounded-xl border border-slate-100 dark:border-zinc-800" id="cx-det-grid"></div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-slate-700 dark:text-zinc-300">Payload Completo del Recurso:</span>
+            <button type="button" class="mm-btn mm-btn--xs aj-n-subtle" id="cx-det-copy"><svg class="mm-icon"><use href="#i-copy"/></svg><span>Copiar JSON</span></button>
+          </div>
+          <pre class="p-3 rounded-xl bg-slate-900 text-emerald-400 text-[11px] font-mono overflow-x-auto max-h-60 border border-slate-800" id="cx-det-json"></pre>
+        </div>
+      </div>
+    </div>
+    <div class="p-4 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+      <button type="button" class="mm-btn mm-btn--sm aj-c-primary aj-subtle" data-close data-open="cx-modal-edit"><svg class="mm-icon"><use href="#i-pencil"/></svg><span>Editar Datos del Prospecto</span></button>
+      <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary" data-close>Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: EDITAR PROSPECTO ===================== -->
+<div id="cx-modal-edit" class="mm-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4" data-static hidden>
+  <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+    <div class="p-5 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-primary-50 dark:bg-primary-950/40 text-primary-600 flex items-center justify-center"><svg class="mm-icon w-4 h-4"><use href="#i-user-pen"/></svg></div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">Modificar Prospecto en CRM
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-primary-100 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300" id="cx-edit-bid">BID: 900101</span>
+          </h3>
+          <p class="text-[11px] text-slate-400">Sincroniza directamente con los endpoints oficiales de CRM Channel API</p>
+        </div>
+      </div>
+      <button class="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 cursor-pointer" data-close><svg class="mm-icon w-5 h-5"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="p-6 overflow-y-auto space-y-5 flex-1 text-xs" id="cx-edit-body"></div>
+    <div class="p-4 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-end gap-2">
+      <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost" data-close>Cancelar</button>
+      <button type="button" class="mm-btn mm-btn--sm mm-btn--primary" data-close data-toast="success|¡Prospecto Actualizado en CRM!|Datos sincronizados exitosamente (Operaciones: contacto, kyc)"><svg class="mm-icon"><use href="#i-save"/></svg><span>Guardar Cambios en CRM</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: EXPLORADOR DE FILTROS BLAZE ===================== -->
+<div id="cx-modal-filters" class="mm-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4" hidden>
+  <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+    <div class="p-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+      <div>
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2"><svg class="mm-icon w-4 h-4 text-primary-500"><use href="#i-flask-conical"/></svg>Explorador de Filtros y Aprobados Blaze (CRM Channel)</h3>
+        <p class="text-[11px] text-slate-500 mt-0.5">Prueba qué parámetros acepta <code class="font-mono">GET /crm/v1/applications</code> y escanea páginas buscando <code class="font-mono">credit_offer.decision</code>.</p>
+      </div>
+      <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="p-4 border-b border-slate-100 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/50 flex flex-wrap items-end gap-2">
+      <div><label class="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Param Custom</label><input type="text" placeholder="ej. decision" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono w-36"></div>
+      <div><label class="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Valor Custom</label><input type="text" placeholder="ej. APPROVED" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono w-36"></div>
+      <div><label class="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Páginas a escanear</label><input type="number" min="1" max="30" value="15" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono w-20"></div>
+      <button type="button" class="mm-btn mm-btn--sm mm-btn--primary" id="cx-probe-run"><svg class="mm-icon"><use href="#i-play"/></svg><span>Ejecutar Probe + Escaneo</span></button>
+    </div>
+    <div class="p-4 overflow-y-auto space-y-5 flex-1">
+      <div class="py-12 flex flex-col items-center justify-center gap-2 text-slate-500" id="cx-probe-loading">
+        <svg class="mm-icon w-6 h-6 animate-spin text-primary-500"><use href="#i-loader-2"/></svg>
+        <span class="text-xs">Consultando parámetros y escaneando aplicantes en CRM Channel...</span>
+      </div>
+      <div id="cx-probe-res" class="space-y-5" hidden>
+        <div class="flex flex-wrap items-center gap-3 text-xs bg-slate-50 dark:bg-zinc-800/50 p-3 rounded-xl border border-slate-200/70 dark:border-zinc-800">
+          <span><strong>Ambiente:</strong> staging</span>
+          <span><strong>Paginación funcional:</strong> <code class="font-mono text-primary-600 dark:text-primary-400">offset</code></span>
+          <span><strong>Escaneados:</strong> 300 únicos (15 págs)</span>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold text-slate-700 dark:text-zinc-200 uppercase tracking-wider mb-2">1. Parámetros probados en GET /crm/v1/applications</h4>
+          <div class="overflow-x-auto border border-slate-200 dark:border-zinc-800 rounded-xl">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 dark:bg-zinc-800/70 text-[11px] text-slate-500 uppercase"><tr><th class="px-3 py-2">Prueba</th><th class="px-3 py-2">HTTP</th><th class="px-3 py-2">Estado</th><th class="px-3 py-2">Total</th><th class="px-3 py-2">APPROVED</th><th class="px-3 py-2">REJECTED</th></tr></thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-zinc-800">
+                <tr><td class="px-3 py-2 font-mono text-[11px]">baseline</td><td class="px-3 py-2">200</td><td class="px-3 py-2"><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">Ignorado por API</span></td><td class="px-3 py-2">20</td><td class="px-3 py-2 font-bold text-emerald-600">2</td><td class="px-3 py-2 font-bold text-rose-600">5</td></tr>
+                <tr><td class="px-3 py-2 font-mono text-[11px]">decision=APPROVED</td><td class="px-3 py-2">200</td><td class="px-3 py-2"><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">Ignorado por API</span></td><td class="px-3 py-2">20</td><td class="px-3 py-2 font-bold text-emerald-600">2</td><td class="px-3 py-2 font-bold text-rose-600">5</td></tr>
+                <tr><td class="px-3 py-2 font-mono text-[11px]">offset=20</td><td class="px-3 py-2">200</td><td class="px-3 py-2"><span class="mm-badge mm-badge--xs aj-c-success aj-subtle">Funciona (cambió resultado)</span></td><td class="px-3 py-2">20</td><td class="px-3 py-2 font-bold text-emerald-600">1</td><td class="px-3 py-2 font-bold text-rose-600">6</td></tr>
+                <tr><td class="px-3 py-2 font-mono text-[11px]">substatus_id=54</td><td class="px-3 py-2">400</td><td class="px-3 py-2"><span class="mm-badge mm-badge--xs aj-c-error aj-subtle">Error</span></td><td class="px-3 py-2">0</td><td class="px-3 py-2 font-bold text-emerald-600">0</td><td class="px-3 py-2 font-bold text-rose-600">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="border border-slate-200 dark:border-zinc-800 rounded-xl p-3">
+            <h4 class="text-xs font-bold text-slate-700 dark:text-zinc-200 uppercase mb-2">2. Decisiones Blaze encontradas</h4>
+            <div class="space-y-1.5 text-xs">
+              <div class="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800 last:border-0"><span class="font-mono font-semibold">APPROVED</span><span class="mm-badge mm-badge--xs aj-c-success aj-subtle">2</span></div>
+              <div class="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800 last:border-0"><span class="font-mono font-semibold">REJECTED</span><span class="mm-badge mm-badge--xs aj-c-error aj-subtle">71</span></div>
+              <div class="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800 last:border-0"><span class="font-mono font-semibold">SIN_OFERTA</span><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">227</span></div>
+            </div>
+          </div>
+          <div class="border border-slate-200 dark:border-zinc-800 rounded-xl p-3 max-h-56 overflow-y-auto">
+            <h4 class="text-xs font-bold text-slate-700 dark:text-zinc-200 uppercase mb-2">3. Subestatus encontrados</h4>
+            <div class="space-y-1.5 text-xs">
+              <div class="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800 last:border-0 gap-2"><span class="truncate"><code class="font-mono text-primary-600">1</code> · CAPTURA EMAIL <span class="text-[10px] text-slate-400">(email)</span></span><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">118</span></div>
+              <div class="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800 last:border-0 gap-2"><span class="truncate"><code class="font-mono text-primary-600">2</code> · CAPTURA PIN <span class="text-[10px] text-slate-400">(pin)</span></span><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">64</span></div>
+              <div class="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800 last:border-0 gap-2"><span class="truncate"><code class="font-mono text-primary-600">15</code> · RECHAZADO</span><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">71</span></div>
+              <div class="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800 last:border-0 gap-2"><span class="truncate"><code class="font-mono text-primary-600">54</code> · OFERTA GENERADA</span><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">2</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="border border-emerald-200 dark:border-emerald-900/50 rounded-xl p-3 bg-emerald-50/30 dark:bg-emerald-950/10">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase">4. Aplicantes APPROVED encontrados (2)</h4>
+            <button type="button" class="mm-btn mm-btn--xs aj-c-success aj-solid" data-close data-toast="success|Aplicantes cargados en tabla|Se añadieron 0 aplicantes nuevos a la vista actual."><svg class="mm-icon"><use href="#i-table"/></svg><span>Cargar en Tabla</span></button>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-white dark:bg-zinc-900 border border-emerald-200/70 dark:border-zinc-800">
+              <div><span class="font-mono font-bold text-emerald-600">MON-900101</span><span class="ml-2 font-medium">María Fernanda González</span><span class="ml-2 text-slate-500">+525500000101 · maria.gonzalez@ejemplo.mx</span></div>
+              <div class="text-[11px] text-slate-500">Subestatus: <strong>54</strong> (OFERTA GENERADA) · Límite: $45000</div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-white dark:bg-zinc-900 border border-emerald-200/70 dark:border-zinc-800">
+              <div><span class="font-mono font-bold text-emerald-600">MON-900105</span><span class="ml-2 font-medium">Ricardo Salinas</span><span class="ml-2 text-slate-500">+523300000105 · ricardo.s@ejemplo.mx</span></div>
+              <div class="text-[11px] text-slate-500">Subestatus: <strong>54</strong> (OFERTA GENERADA) · Límite: $120000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div hidden data-tw="bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300 bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 bg-rose-500/15 text-rose-700 dark:text-rose-300 bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 bg-rose-100 text-rose-800 dark:bg-rose-950/60 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200/50 bg-rose-50 dark:bg-rose-950/30 dark:text-rose-400 border-rose-200/50 bg-slate-800 text-slate-400 text-slate-300 bg-sky-950/60 text-sky-400 text-sky-200 text-slate-200 bg-emerald-950/60 text-emerald-400 text-emerald-300 font-medium bg-amber-950/60 text-amber-400 text-amber-200 bg-rose-950/60 text-rose-400 text-rose-300 text-amber-400 text-slate-900 dark:text-white text-orange-600 dark:text-orange-400 text-slate-400 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 w-4 h-4 shrink-0 mt-1"></div>
+<script src="assets/aj.js"></script>
+<script src="assets/proto.js"></script>
+<script>
+/* Lógica de pantalla p-consola (datos ficticios). Replica crm.vue (applications, otp, buro, logs, catalog, normalizer) y HubspotActionsDiagnostic.vue. */
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var J = function (o) { return esc(JSON.stringify(o, null, 2)); };
+  var toast = function (s) { window.ajToast && window.ajToast(s); };
+  var gotoTab = function (g, id) { var b = document.querySelector('[data-tabs="' + g + '"] [data-tab="' + id + '"]'); if (b) b.click(); };
+
+  // ?module=hubspot (crm.vue:10)
+  if (new URLSearchParams(location.search).get('module') === 'hubspot') gotoTab('mod', 'hubspot');
+  document.addEventListener('aj:tab', function (e) {
+    if (e.detail.group !== 'mod') return;
+    document.querySelectorAll('[data-mod-icon]').forEach(function (ic) {
+      var on = ic.dataset.modIcon === e.detail.id;
+      ic.querySelector('use').setAttribute('href', on ? '#i-check-circle-2' : '#i-chevron-right');
+      ic.setAttribute('class', 'mm-icon w-4 h-4 shrink-0 mt-1 ' + (on ? (ic.dataset.modIcon === 'crm' ? 'text-slate-900 dark:text-white' : 'text-orange-600 dark:text-orange-400') : 'text-slate-400'));
+    });
+  });
+
+  // Sync CRM switch (crm.vue:270-295)
+  $('#cx-sync').addEventListener('click', function () {
+    var on = this.getAttribute('aria-checked') === 'true';
+    var l = $('#cx-sync-label'); l.textContent = on ? 'Activo' : 'Pausado';
+    l.className = 'text-[10px] font-semibold ' + (on ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400');
+    toast(on ? 'success|Sincronización Core CRM Activada|Data Moni creará aplicantes y actualizará datos en Core CRM.' : 'warning|Sincronización Core CRM Pausada|Data Moni operará localmente sin alterar el Core CRM (modo contingencia).');
+  });
+
+  // ---------- 1. Aplicantes ----------
+  var APPS = [
+    { identifier: 'MON-900101', bin_id: '900101', first_name: 'María', second_name: 'Fernanda', last_name: 'González', maternal_last_name: 'Soto', date_of_birth: '1990-01-01', email: 'maria.gonzalez@ejemplo.mx', phone: '+525500000101', rfc: 'GOSM900101AB1', curp: 'GOSM900101MDFNTR09', substatus_name: 'OFERTA GENERADA - APROBADO', credit_offer: { decision: 'approved', credit_limit: 45000 }, credit_purpose: 'negocio' },
+    { identifier: 'MON-900102', bin_id: '900102', first_name: 'José', second_name: 'Luis', last_name: 'Ramírez', maternal_last_name: 'Hernández', date_of_birth: '1985-02-15', email: 'jose.ramirez@ejemplo.mx', phone: '+523300000102', rfc: 'RAHJ850215CD2', curp: '', substatus_name: 'RECHAZADO', credit_offer: { decision: 'rejected' }, credit_purpose: 'deuda' },
+    { identifier: 'MON-900103', bin_id: '900103', first_name: 'Lucía', last_name: 'Hernández', email: 'lucia.h@ejemplo.mx', phone: '+528100000103', rfc: '', curp: '', substatus_name: 'CAPTURA PIN / OTP', credit_purpose: 'emergencia' },
+    { identifier: 'MON-900104', bin_id: '900104', first_name: 'Ana', second_name: 'Sofía', last_name: 'Treviño', maternal_last_name: 'Garza', date_of_birth: '1995-03-12', email: 'ana.trevino@ejemplo.mx', phone: '+528100000104', rfc: 'TEGA950312EF3', curp: 'TEGA950312MNLRRN09', substatus_name: 'CAPTURA DOMICILIO', credit_purpose: 'viaje' },
+    { identifier: 'MON-900105', bin_id: '900105', first_name: 'Ricardo', last_name: 'Salinas', email: 'ricardo.s@ejemplo.mx', phone: '+523300000105', rfc: 'SARI800707GH4', curp: '', substatus_name: 'VALIDADO', credit_offer: { decision: 'APPROVED', credit_limit: 120000 }, credit_purpose: 'negocio' },
+    { identifier: '', bin_id: '900106', email: 'prueba.qa@ejemplo.mx', phone: '', rfc: '', curp: '', substatus_name: '', credit_purpose: '' }
+  ];
+  function subCls(s) {
+    if (s.indexOf('VALIDADO') > -1 || s.indexOf('APROBADO') > -1) return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300';
+    if (s.indexOf('CAPTURA') > -1 || s.indexOf('PENDIENTE') > -1) return 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300';
+    if (s.indexOf('PIN') > -1) return 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300';
+    if (!s) return 'bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300';
+    return '';
+  }
+  var fullName = function (a) { return [a.first_name, a.second_name, a.last_name, a.maternal_last_name].filter(Boolean).join(' '); };
+  $('#cx-apps-body').innerHTML = APPS.map(function (a, i) {
+    var dec = a.credit_offer && a.credit_offer.decision ? String(a.credit_offer.decision).toUpperCase() : '';
+    return '<tr class="hover:bg-slate-50/60 dark:hover:bg-zinc-900/40 transition-colors">' +
+      '<td class="py-3 px-4"><div class="font-bold text-slate-900 dark:text-white">' + esc(a.identifier || 'Sin ID') + '</div><div class="text-[11px] font-mono text-primary-600 dark:text-primary-400">BID: ' + esc(a.bin_id || '-') + '</div></td>' +
+      '<td class="py-3 px-4"><div class="font-semibold text-slate-800 dark:text-zinc-200">' + esc(fullName(a) || 'Pendiente KYC') + '</div>' + (a.date_of_birth ? '<div class="text-[11px] text-slate-400">Nacimiento: ' + esc(a.date_of_birth) + '</div>' : '') + '</td>' +
+      '<td class="py-3 px-4 space-y-0.5"><div class="flex items-center gap-1.5 text-slate-700 dark:text-zinc-300"><svg class="mm-icon w-3.5 h-3.5 text-slate-400 shrink-0"><use href="#i-mail"/></svg><span class="truncate max-w-[180px]">' + esc(a.email) + '</span></div>' +
+        (a.phone ? '<div class="flex items-center gap-1.5 text-slate-500 text-[11px]"><svg class="mm-icon w-3.5 h-3.5 text-slate-400 shrink-0"><use href="#i-phone"/></svg><span>' + esc(a.phone) + '</span></div>' : '') + '</td>' +
+      '<td class="py-3 px-4 font-mono text-[11px]">' + (a.rfc ? '<div class="text-slate-800 dark:text-zinc-200">RFC: ' + esc(a.rfc) + '</div>' : '') + (a.curp ? '<div class="text-slate-400">CURP: ' + esc(a.curp) + '</div>' : '') + (!a.rfc && !a.curp ? '<span class="text-slate-400 italic">Sin registrar</span>' : '') + '</td>' +
+      '<td class="py-3 px-4"><div class="flex flex-col items-start gap-1"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ' + subCls(a.substatus_name || '') + '">' + esc(a.substatus_name || 'INICIAL') + '</span>' +
+        (dec ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ' + (dec === 'APPROVED' ? 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300') + '"><span>' + dec + '</span>' + (a.credit_offer.credit_limit ? '<span class="font-mono">($' + Number(a.credit_offer.credit_limit).toLocaleString('es-MX') + ')</span>' : '') + '</span>' : '') + '</div></td>' +
+      '<td class="py-3 px-4 capitalize text-slate-600 dark:text-zinc-400">' + esc(a.credit_purpose || 'General') + '</td>' +
+      '<td class="py-3 px-4 text-right"><div class="flex items-center justify-end gap-1.5">' +
+        '<button type="button" class="mm-btn mm-btn--xs aj-n-subtle" title="Ver Ficha Completa" data-app-detail="' + i + '"><svg class="mm-icon"><use href="#i-eye"/></svg><span>Detalle</span></button>' +
+        '<button type="button" class="mm-btn mm-btn--xs aj-c-primary aj-subtle" title="Editar Prospecto (KYC / Teléfono / Subestatus)" data-app-edit="' + i + '"><svg class="mm-icon"><use href="#i-pencil"/></svg><span>Editar</span></button>' +
+        (a.phone ? '<button type="button" class="mm-btn mm-btn--xs aj-c-primary aj-ghost mm-btn--square" title="Probar OTP con este teléfono" data-app-otp="' + i + '"><svg class="mm-icon"><use href="#i-key-round"/></svg></button>' : '') +
+        (a.bin_id ? '<button type="button" class="mm-btn mm-btn--xs aj-c-secondary aj-ghost mm-btn--square" title="Consultar Buró para este BID" data-app-buro="' + i + '"><svg class="mm-icon"><use href="#i-shield-alert"/></svg></button>' : '') +
+      '</div></td></tr>';
+  }).join('');
+
+  var current = APPS[0];
+  function fillDetail(a) {
+    current = a;
+    $('#cx-det-title').textContent = 'Ficha del Aplicante: ' + (a.identifier || a.bin_id || 'Cargando...');
+    var cell = function (k, v, cls) { return '<div><span class="text-slate-400 text-[10px] uppercase font-bold block">' + k + '</span><span class="' + cls + '">' + esc(v) + '</span></div>'; };
+    $('#cx-det-grid').innerHTML = cell('BID ID:', a.bin_id || '-', 'font-mono font-bold text-slate-800 dark:text-zinc-200') + cell('Subestatus:', a.substatus_name || '-', 'font-bold text-primary-600') +
+      cell('RFC:', a.rfc || 'No registrado', 'font-mono text-slate-800 dark:text-zinc-200') + cell('CURP:', a.curp || 'No registrado', 'font-mono text-slate-800 dark:text-zinc-200') +
+      cell('Teléfono:', a.phone || 'No registrado', 'text-slate-800 dark:text-zinc-200') + cell('Email:', a.email, 'text-slate-800 dark:text-zinc-200 truncate block');
+    $('#cx-det-json').innerHTML = J(a);
+    $('#cx-edit-bid').textContent = 'BID: ' + a.bin_id;
+    $('#cx-edit-email').value = a.email;
+  }
+  $('#cx-det-copy').addEventListener('click', function () {
+    this.className = 'mm-btn mm-btn--xs aj-c-success aj-subtle'; this.querySelector('use').setAttribute('href', '#i-check'); this.querySelector('span').textContent = '¡Copiado!';
+    toast('success|Payload copiado|El JSON completo del recurso se copió al portapapeles.');
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-app-detail],[data-app-edit],[data-app-otp],[data-app-buro],[data-result],[data-log-toggle],[data-check-toggle],[data-hslog-toggle],[data-norm-detail]');
+    if (!t) return;
+    if (t.dataset.appDetail) { fillDetail(APPS[+t.dataset.appDetail]); window.ajOpen('cx-modal-detail'); }
+    if (t.dataset.appEdit) { fillDetail(APPS[+t.dataset.appEdit]); window.ajOpen('cx-modal-edit'); }
+    if (t.dataset.appOtp) { var a = APPS[+t.dataset.appOtp]; $('#cx-otp-uid').value = a.bin_id || a.phone; $('#cx-otp-phone').value = a.phone; gotoTab('crm', 'otp'); }
+    if (t.dataset.appBuro) { $('#cx-buro-bid').value = APPS[+t.dataset.appBuro].bin_id; gotoTab('crm', 'buro'); $('#cx-buro-res').hidden = false; }
+    if (t.dataset.result) {
+      $('#' + t.dataset.result).hidden = false;
+      if (t.dataset.result === 'cx-otp-gen-res') toast('success|OTP Enviado|OTP enviado correctamente');
+    }
+    if (t.dataset.logToggle) { var d = document.getElementById('cx-log-' + t.dataset.logToggle); d.hidden = !d.hidden; t.querySelector('use').setAttribute('href', d.hidden ? '#i-chevron-down' : '#i-chevron-up'); t.querySelector('span').textContent = d.hidden ? 'Detalles' : 'Ocultar'; }
+    if (t.dataset.checkToggle) { var p = document.getElementById('hs-check-' + t.dataset.checkToggle); p.hidden = !p.hidden; t.querySelector('use').setAttribute('href', p.hidden ? '#i-chevron-down' : '#i-chevron-up'); t.querySelector('span').textContent = p.hidden ? 'Ver detalle técnico' : 'Ocultar detalle técnico'; }
+    if (t.dataset.hslogToggle) { var r = document.getElementById('hs-log-' + t.dataset.hslogToggle); r.hidden = !r.hidden; t.querySelector('use').setAttribute('href', r.hidden ? '#i-code-2' : '#i-chevron-up'); }
+    if (t.dataset.normDetail) { var it = NORM[+t.dataset.normDetail]; $('#cx-nd-title').textContent = 'Detalle de Normalización - BID ' + it.bid + ' (' + it.name + ')'; $('#cx-nd-curp').textContent = it.curp || it.rfc || ''; $('#cx-nd-raw').innerHTML = J(it.moniRaw); $('#cx-nd-crm').innerHTML = J(it.crmNormalized); window.ajOpen('cx-modal-normdetail'); }
+  });
+  // Aprobados toggle (crm.vue:1418-1427)
+  $('#cx-approved-btn').addEventListener('click', function () {
+    var on = this.classList.contains('mm-btn--soft');
+    this.className = 'mm-btn mm-btn--sm ' + (on ? 'aj-c-success aj-solid' : 'mm-btn--soft');
+  });
+
+  // ---------- 2. OTP ----------
+  $('#cx-otp-channel').addEventListener('change', function () { $('#cx-otp-phone-wrap').hidden = this.value === 'email'; $('#cx-otp-email-wrap').hidden = this.value !== 'email'; });
+  $('#cx-otp-validate').addEventListener('click', function () {
+    var c = $('#cx-otp-code').value.trim();
+    if (!c) { toast('warning|Campos requeridos|Ingresa el User ID y el código OTP'); return; }
+    var ok = /0$/.test(c);
+    $('#cx-otp-val-ok').hidden = !ok; $('#cx-otp-val-bad').hidden = ok;
+    toast(ok ? 'success|¡OTP Válido!|El código ingresado ha sido confirmado exitosamente' : 'error|Código Inválido|El código no coincide o ha expirado');
+  });
+
+  // ---------- 3. Buró ----------
+  $('#cx-buro-prospect').addEventListener('change', function () { var o = this.selectedOptions[0]; if (o && o.value) { $('#cx-buro-bid').value = o.dataset.bid; $('#cx-buro-rfc').value = o.dataset.rfc; } });
+  var EP = [
+    ['Motor Fraude v2 (fraud-eval)', 'warning', 'POST', '/crm/v2/applications/900101/fraud-eval', 'text-amber-400', { decision: 'PASS', risk_level: 'LOW', rules_triggered: [] }],
+    ['Motor Riesgo v2 (offer-eval)', 'primary', 'POST', '/crm/v2/applications/900101/offer-eval', 'text-emerald-400', { decision: 'APPROVED', credit_limit: 45000, product: 'MultiMoney Flex' }],
+    ['Score Buró Integral (v2)', 'secondary', 'POST', '/crm/v2/customers/score', 'text-emerald-400', { rfc: 'GOSM900101AB1', score: 684, bureau: 'BC-SANDBOX' }],
+    ['Ofertas (credit-offers)', 'success', 'GET', '/crm/v1/applications/900101/credit-offers', 'text-emerald-400', [{ credit_limit: 45000, max_quota: 2850, term: 24, interest_rate: '35.00' }]],
+    ['KYC Sincronizado', 'warning', 'POST', '/crm/v1/applications/900101/kyc', 'text-emerald-400', { success: true, rfc: 'GOSM900101AB1' }],
+    ['Aplicación (applications)', 'info', 'GET', '/crm/v1/applications/900101', 'text-emerald-400', { bin_id: '900101', substatus_id: 54, substatus_name: 'OFERTA GENERADA' }],
+    ['Oferta Aceptada', 'neutral', 'GET', '/crm/v1/applications/900101/accepted-credit-offer', 'text-emerald-400', null]
+  ];
+  $('#cx-endpoints').innerHTML = EP.map(function (e) {
+    var badge = e[1] === 'neutral' ? 'mm-badge--subtle-neutral' : 'aj-c-' + e[1] + ' aj-subtle';
+    return '<div class="bg-white dark:bg-zinc-950 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-2 flex flex-col">' +
+      '<div class="flex items-center justify-between pb-1.5 border-b border-slate-100 dark:border-zinc-800"><span class="text-xs font-bold text-slate-900 dark:text-white">' + e[0] + '</span><span class="mm-badge mm-badge--xs ' + badge + '">' + e[2] + '</span></div>' +
+      '<div class="font-mono text-[10px] text-slate-400 truncate" title="https://crm-channel.staging.ejemplo.mx' + e[3] + '">https://crm-channel.staging.ejemplo.mx' + e[3] + '</div>' +
+      '<div class="flex-1 bg-slate-900 rounded-lg p-2.5 border border-slate-800 overflow-x-auto max-h-56"><pre class="font-mono text-[10px] ' + e[4] + ' whitespace-pre-wrap">' + (e[5] === null ? '' : J(e[5])) + '</pre></div></div>';
+  }).join('');
+
+  // ---------- 4. Logs ----------
+  var LOGS = [
+    { m: 'POST', s: 200, ep: '/crm/v1/applications', src: 'moni-bo-app', ms: 412, at: '03/12/2026, 10:02:11', payload: { email: 'maria.gonzalez@ejemplo.mx', prefix: 'MON', purpose: 'negocio' }, res: { id: 'app-demo-01', bin_id: '900101' } },
+    { m: 'GET', s: 200, ep: '/crm/v1/applications/900101', src: 'moni-ai-api', ms: 188, at: '03/12/2026, 10:03:40', payload: null, res: { bin_id: '900101', substatus_id: 54 } },
+    { m: 'PATCH', s: 422, ep: '/crm/v1/applications/900103/substatus', src: 'moni-bo-app', ms: 233, at: '03/12/2026, 11:15:02', payload: { substatus_id: 7 }, res: { error: 'Invalid substatus transition' } },
+    { m: 'DELETE', s: 0, ep: '/crm/v1/applications/900106', src: 'api', ms: 0, at: '02/12/2026, 18:44:57', payload: null, res: null }
+  ];
+  var mCls = { GET: 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300', POST: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300', PATCH: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300', PUT: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300', DELETE: 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300' };
+  $('#cx-logs').innerHTML = LOGS.map(function (l, i) {
+    var okS = l.s >= 200 && l.s < 300;
+    var raw = l.res ? JSON.stringify(l.res, null, 2) : (l.s > 0 ? '(HTTP ' + l.s + ' - Cuerpo vacío devuelto por el CRM)' : '(Sin respuesta del CRM)');
+    return '<div class="p-4 hover:bg-slate-50/60 dark:hover:bg-zinc-900/40 transition-colors"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div class="flex items-center gap-3">' +
+      '<span class="px-2 py-0.5 text-[10px] font-black rounded-md tracking-wider ' + mCls[l.m] + '">' + l.m + '</span>' +
+      '<span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded-md ' + (okS ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200/50' : 'bg-rose-50 text-rose-700 dark:bg-rose-950/30 dark:text-rose-400 border border-rose-200/50') + '">HTTP ' + (l.s || 'SIN RESPUESTA') + '</span>' +
+      '<span class="font-mono text-xs font-semibold text-slate-800 dark:text-zinc-200" title="https://crm-channel.staging.ejemplo.mx' + l.ep + '">' + l.ep + '</span>' +
+      '<span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">' + l.src + '</span></div>' +
+      '<div class="flex items-center gap-3 text-xs text-slate-400">' + (l.ms ? '<span class="font-mono text-[11px]">' + l.ms + 'ms</span>' : '') + '<span>' + l.at + '</span>' +
+      '<button type="button" class="mm-btn mm-btn--xs mm-btn--ghost" data-log-toggle="' + i + '"><svg class="mm-icon"><use href="#i-chevron-down"/></svg><span>Detalles</span></button></div></div>' +
+      '<div id="cx-log-' + i + '" class="mt-3 pt-3 border-t border-slate-100 dark:border-zinc-800/80 space-y-3 text-xs" hidden><div class="text-[11px] font-mono text-slate-500 dark:text-zinc-400 truncate">URL destino CRM: https://crm-channel.staging.ejemplo.mx' + l.ep + '</div>' +
+      '<div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="space-y-1"><span class="font-semibold text-slate-600 dark:text-zinc-400 text-[11px]">Payload Enviado:</span><div class="bg-slate-900 text-slate-100 p-3 rounded-xl font-mono text-[11px] overflow-x-auto max-h-60 border border-slate-800"><pre class="whitespace-pre-wrap">' + J(l.payload || '(Sin body / GET)') + '</pre></div></div>' +
+      '<div class="space-y-1"><span class="font-semibold text-slate-600 dark:text-zinc-400 text-[11px]">Respuesta Cruda del CRM:</span><div class="bg-slate-900 text-emerald-400 p-3 rounded-xl font-mono text-[11px] overflow-x-auto max-h-60 border border-slate-800"><pre class="whitespace-pre-wrap">' + esc(raw) + '</pre></div></div></div></div></div>';
+  }).join('');
+
+  // ---------- 5. Catálogos ----------
+  function curl() {
+    var a = $('#cx-cat-action').value, s = $('#cx-cat-idstate input').value, c = $('#cx-cat-cp input').value;
+    $('#cx-curl').textContent = 'curl -X POST https://moni.ejemplo-demo.mx/api/test-crm/catalog \\\n  -H "Content-Type: application/json" \\\n  -d \'{"action": "' + a + '"' + (s ? ', "idState": "' + s + '"' : '') + (c ? ', "postalCode": "' + c + '"' : '') + '}\'';
+  }
+  $('#cx-cat-action').addEventListener('change', function () { $('#cx-cat-idstate').hidden = this.value !== 'Municipality'; $('#cx-cat-cp').hidden = this.value !== 'Neighborhood'; curl(); });
+  document.querySelectorAll('#cx-cat-idstate input, #cx-cat-cp input').forEach(function (i) { i.addEventListener('input', curl); });
+  $('#cx-cat-run').addEventListener('click', function () {
+    var a = $('#cx-cat-action').value; $('#cx-cat-res').hidden = false;
+    $('#cx-cat-title').textContent = 'Resultados para "' + a + '" (4 elementos):';
+    toast('success|Catálogo ' + a + ' cargado|Se obtuvieron 4 elementos');
+  });
+
+  // ---------- 6. Normalizador ----------
+  var NORM = [
+    { identifier: 'MON-900104', bid: '900104', name: 'Ana Sofía Treviño Garza', curp: 'TEGA950312MNLRRN09', moniRaw: { firstname: 'Ana Sofía', lastname: 'Treviño', maternal_last_name: 'Garza', gender: 'mujer', state: 'NL', colonia: 'Centro', postalCode: '64000' }, crmNormalized: { first_name: 'Ana', second_name: 'Sofía', last_name: 'Treviño', maternal_last_name: 'Garza', gender: 2, birth_state: 19, neighborhood: 'Centro', exterior_number: 'S/N' }, diffFields: ['gender', 'birth_state', 'exterior_number'], status: 'SUCCESS', applied: false, message: 'Cambios detectados (simulación)' },
+    { identifier: 'MON-900103', bid: '900103', name: 'Lucía Hernández', rfc: '', moniRaw: { firstname: 'Lucía', lastname: 'Hernández', gender: '', state: '', colonia: '', postalCode: '' }, crmNormalized: { first_name: 'Lucía', last_name: 'Hernández', gender: null, birth_state: null, neighborhood: null }, diffFields: ['occupation'], status: 'SUCCESS', applied: false, message: 'Cambios detectados (simulación)' },
+    { identifier: 'MON-900101', bid: '900101', name: 'María Fernanda González Soto', curp: 'GOSM900101MDFNTR09', moniRaw: { firstname: 'María Fernanda', lastname: 'González', maternal_last_name: 'Soto', gender: 'Femenino', state: 'Ciudad de México', colonia: 'Juárez', postalCode: '06600' }, crmNormalized: { first_name: 'María', second_name: 'Fernanda', last_name: 'González', maternal_last_name: 'Soto', gender: 2, birth_state: 9, neighborhood: 'Juárez' }, diffFields: [], status: 'UNCHANGED', applied: false, message: 'Sin cambios' }
+  ];
+  function renderNorm(applied) {
+    $('#cx-norm-body').innerHTML = NORM.map(function (it, i) {
+      var st = it.status === 'SUCCESS' ? (applied ? 'CORREGIDO' : 'SIMULADO') : it.status === 'ERROR' ? 'ERROR' : 'AL DÍA';
+      var bc = it.status === 'SUCCESS' ? 'aj-c-success aj-subtle' : it.status === 'ERROR' ? 'aj-c-error aj-subtle' : 'mm-badge--subtle-neutral';
+      var c = it.crmNormalized, r = it.moniRaw;
+      return '<tr class="hover:bg-slate-50/60 dark:hover:bg-zinc-900/60 transition-colors">' +
+        '<td class="p-2.5 font-mono"><div class="font-bold text-slate-900 dark:text-white">' + (it.identifier || 'S/N') + '</div><div class="text-[11px] text-primary-600 dark:text-primary-400">BID: ' + it.bid + '</div></td>' +
+        '<td class="p-2.5"><div class="font-medium text-slate-800 dark:text-zinc-200">' + esc(it.name) + '</div><div class="font-mono text-[10px] text-slate-400">' + esc(it.curp || it.rfc || 'Sin CURP') + '</div></td>' +
+        '<td class="p-2.5 space-y-0.5 text-[11px] max-w-xs"><div class="truncate"><span class="text-slate-400 font-semibold">Nombres Moni:</span> <span class="text-slate-700 dark:text-zinc-300">' + esc(r.firstname || '-') + ' | ' + esc(r.lastname || '-') + (r.maternal_last_name ? ' <span>(' + esc(r.maternal_last_name) + ')</span>' : '') + '</span></div>' +
+          '<div><span class="text-slate-400">Género:</span> ' + esc(r.gender || 'N/A') + ' | <span class="text-slate-400">Estado:</span> ' + esc(r.state || 'N/A') + '</div><div class="truncate"><span class="text-slate-400">Colonia:</span> ' + esc(r.colonia || 'N/A') + ' (CP ' + esc(r.postalCode || 'N/A') + ')</div></td>' +
+        '<td class="p-2.5 space-y-0.5 text-[11px] font-mono text-emerald-600 dark:text-emerald-400 max-w-xs"><div class="truncate"><span class="text-slate-400 font-sans font-semibold">Nombres CRM:</span> <span class="text-slate-900 dark:text-white font-bold">' + esc([c.first_name, c.second_name, c.last_name, c.maternal_last_name].filter(Boolean).join(' ')) + '</span></div>' +
+          '<div><span class="text-slate-400 font-sans">gender:</span> ' + (c.gender || '-') + ' | <span class="text-slate-400 font-sans">state:</span> ' + (c.birth_state || '-') + '</div><div class="truncate"><span class="text-slate-400 font-sans">neighborhood:</span> ' + esc(c.neighborhood || '-') + '</div>' + (c.exterior_number ? '<div class="truncate"><span class="text-slate-400 font-sans">ext#:</span> ' + esc(c.exterior_number) + '</div>' : '') + '</td>' +
+        '<td class="p-2.5">' + (it.diffFields.length ? '<div class="flex flex-wrap gap-1">' + it.diffFields.map(function (f) { return '<span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 text-[10px] font-mono">' + f + '</span>'; }).join('') + '</div>' : '<span class="text-slate-400 text-[11px] italic">Ninguno</span>') + '</td>' +
+        '<td class="p-2.5"><span class="mm-badge mm-badge--xs ' + bc + '">' + st + '</span><div class="text-[10px] text-slate-400 truncate max-w-xs mt-0.5">' + esc(it.message) + '</div></td>' +
+        '<td class="p-2.5 text-center"><button type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer" title="Ver JSON detallado" data-norm-detail="' + i + '"><svg class="mm-icon w-4 h-4"><use href="#i-eye"/></svg></button></td></tr>';
+    }).join('');
+  }
+  var LV = { INFO: ['bg-slate-800 text-slate-400', 'text-slate-400'], CRM: ['bg-slate-800 text-slate-300', 'text-slate-300'], MATCH: ['bg-sky-950/60 text-sky-400', 'text-sky-200'], NAME: ['bg-slate-800 text-slate-300', 'text-slate-200'], SUCCESS: ['bg-emerald-950/60 text-emerald-400', 'text-emerald-300 font-medium'], WARN: ['bg-amber-950/60 text-amber-400', 'text-amber-200'], ERROR: ['bg-rose-950/60 text-rose-400', 'text-rose-300 font-medium'] };
+  function termLog(lines) {
+    $('#cx-term-empty').hidden = true;
+    lines.forEach(function (l) {
+      var d = document.createElement('div');
+      d.className = 'flex items-start gap-2 hover:bg-slate-900/50 px-1 py-0.5 rounded transition-colors';
+      /* py-0.2 no existe en Tailwind v4 (crm.vue:2832): se copia sin efecto */
+      d.innerHTML = '<span class="text-slate-500 shrink-0 select-none">[' + l[0] + ']</span><span class="shrink-0 px-1.5 py-0.2 rounded text-[10px] font-mono font-semibold select-none ' + LV[l[1]][0] + '">' + l[1] + '</span><span class="break-all ' + LV[l[1]][1] + '">' + esc(l[2]) + '</span>';
+      $('#cx-term').appendChild(d);
+    });
+  }
+  $('#cx-norm-run').addEventListener('click', function () {
+    termLog([['10:20:01', 'INFO', 'Iniciando análisis (dry_run) de 10 registros recientes...'], ['10:20:02', 'CRM', 'GET /crm/v1/applications?limit=10'], ['10:20:03', 'NAME', 'BID 900104 → Ana | Sofía | Treviño | Garza'], ['10:20:03', 'MATCH', 'Estado "NL" → birth_state 19 (Nuevo León)'], ['10:20:04', 'WARN', 'BID 900103 sin ocupación registrada'], ['10:20:05', 'SUCCESS', 'Análisis completado: 2 requieren reparación']]);
+    $('#cx-norm-summary').hidden = false; $('#cx-norm-table').hidden = false; $('#cx-norm-repair').hidden = false; $('#cx-norm-ok').hidden = true;
+    var b = $('#cx-norm-badge'); b.className = 'mm-badge mm-badge--xs aj-c-warning aj-subtle'; b.textContent = '2 inconsistencias detectadas';
+    $('#cx-norm-mode').textContent = 'Simulación de Cambios';
+    renderNorm(false);
+    toast('success|Análisis de datos completado|Total evaluados: 10 | Inconsistencias: 2');
+  });
+  $('#cx-norm-fix').addEventListener('click', function () {
+    termLog([['10:21:10', 'INFO', 'Aplicando correcciones (apply) en CRM...'], ['10:21:11', 'CRM', 'POST /crm/v1/applications/900104/kyc'], ['10:21:12', 'SUCCESS', 'BID 900104 corregido'], ['10:21:13', 'SUCCESS', 'BID 900103 corregido']]);
+    $('#cx-norm-mode').textContent = 'Modificaciones Aplicadas'; renderNorm(true);
+    toast('success|Reparación en CRM completada|Total evaluados: 10 | Inconsistencias: 2');
+  });
+  $('#cx-term-clear').addEventListener('click', function () { $('#cx-term').querySelectorAll('div:not(#cx-term-empty)').forEach(function (d) { d.remove(); }); $('#cx-term-empty').hidden = false; });
+
+  // ---------- Probe de filtros (auto-ejecuta al abrir, crm.vue:360-365) ----------
+  document.querySelectorAll('[data-open="cx-modal-filters"]').forEach(function (b) { b.addEventListener('click', function () { if ($('#cx-probe-res').hidden) setTimeout(function () { $('#cx-probe-loading').hidden = true; $('#cx-probe-res').hidden = false; }, 700); }); });
+  $('#cx-probe-run').addEventListener('click', function () { $('#cx-probe-res').hidden = true; $('#cx-probe-loading').hidden = false; setTimeout(function () { $('#cx-probe-loading').hidden = true; $('#cx-probe-res').hidden = false; }, 700); });
+
+  // ---------- Edición: cuerpo del modal ----------
+  var inp = 'w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-white';
+  var lab = function (t) { return '<label class="block font-semibold text-slate-700 dark:text-zinc-300 mb-1">' + t + '</label>'; };
+  var sec = function (ic, t, ep) { return '<div class="flex items-center gap-2 text-slate-800 dark:text-zinc-200 font-bold border-b border-slate-100 dark:border-zinc-800/80 pb-1.5"><svg class="mm-icon w-4 h-4 text-primary-500"><use href="#i-' + ic + '"/></svg><span>' + t + '</span><span class="text-[10px] text-slate-400 font-normal ml-auto">' + ep + '</span></div>'; };
+  var field = function (l, ph, extra, type) { return '<div>' + lab(l) + '<input type="' + (type || 'text') + '" placeholder="' + ph + '" class="' + inp + (extra || '') + '"></div>'; };
+  var sel = function (l, first, opts) { return '<div>' + lab(l) + '<select class="' + inp + '"><option value="">' + first + '</option>' + opts.map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select></div>'; };
+  var STATES = ['Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas', 'Chihuahua', 'Ciudad de México', 'Coahuila de Zaragoza', 'Colima', 'Durango', 'Guanajuato', 'Guerrero', 'Hidalgo', 'Jalisco', 'México', 'Michoacán de Ocampo', 'Morelos', 'Nayarit', 'Nuevo León', 'Oaxaca', 'Puebla', 'Querétaro', 'Quintana Roo', 'San Luis Potosí', 'Sinaloa', 'Sonora', 'Tabasco', 'Tamaulipas', 'Tlaxcala', 'Veracruz de Ignacio de la Llave', 'Yucatán', 'Zacatecas'];
+  var OCC = ['Asalariado / Empleado Con Contrato Permanante', 'Asalariado / Empleado Con Contrato Temporal', 'Independiente Formal /  Negocio Propio Formal', 'Independiente Informal / Negocio Propio Informal', 'Jubilado / Pensionado', 'Estudiante', 'Empleado MultiMoney', 'Desempleado', 'Otro'];
+  var PROF = ['Administrador de empresas', 'Ingeniero', 'Contador', 'Abogado', 'Doctor', 'Desarrollador', 'Banquero', 'Cientifico de datos', 'Diseñador', 'Financiero', 'Maestro', 'Mercadologo', 'Actuario', 'Arquitecto', 'Otros'];
+  var SECT = ['Servicios Financieros', 'Servicios Profesionales y Técnicos (Medicina, Educación, etc.)', 'Servicios de Transporte', 'Servicios de Comunicación', 'Comercio Minorista', 'Comercio Mayorista', 'Manufactura', 'Construcción', 'Gobierno y Organismos Gubernamentales', 'Otros'];
+  $('#cx-edit-body').innerHTML =
+    '<div class="space-y-3">' + sec('phone', '1. Contacto &amp; Teléfono', '(PATCH /crm/v1/applications/{bid})') + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+      '<div>' + lab('Teléfono Móvil') + '<input type="text" placeholder="+528126533055" class="' + inp + ' font-mono"><p class="text-[10px] text-slate-400 mt-1">Formato internacional ej. +528126533055</p></div>' +
+      '<div>' + lab('Email (Solo Lectura)') + '<input id="cx-edit-email" type="email" disabled class="w-full px-3 py-2 rounded-lg border border-slate-100 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-800/50 text-slate-500 dark:text-zinc-400 cursor-not-allowed"><p class="text-[10px] text-slate-400 mt-1">Definido al crear la aplicación</p></div></div></div>' +
+    '<div class="space-y-3">' + sec('id-card', '2. Identidad Personal (KYC)', '(POST /crm/v1/applications/{bid}/kyc)') + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+      field('Primer Nombre', 'Juan') + field('Segundo Nombre (Opcional)', 'Carlos') + field('Primer Apellido', 'Pérez') + field('Segundo Apellido (Materno)', 'Gómez') +
+      '<div>' + lab('RFC (con Homoclave)') + '<input type="text" maxlength="13" placeholder="PEGJ8506151A0" class="' + inp + ' font-mono uppercase"></div>' +
+      '<div>' + lab('CURP (18 caracteres)') + '<input type="text" maxlength="18" placeholder="PEGJ850615HDFRMN01" class="' + inp + ' font-mono uppercase"></div>' +
+      field('Fecha de Nacimiento', 'YYYY-MM-DD', '', 'date') +
+      '<div>' + lab('Género') + '<select class="' + inp + '"><option value="">Seleccionar Género</option><option>Masculino (ID 1)</option><option>Femenino (ID 2)</option><option>Otro (ID 3)</option><option>Prefiero no decir (ID 4)</option></select></div>' +
+      sel('Estado de Nacimiento', 'Seleccionar Estado', STATES) + '</div></div>' +
+    '<div class="space-y-3">' + sec('map-pin', '3. Domicilio', '(POST /crm/v1/applications/{bid}/kyc)') + '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
+      '<div class="sm:col-span-2">' + lab('Calle') + '<input type="text" placeholder="Av. Paseo de la Reforma" class="' + inp + '"></div>' +
+      '<div class="grid grid-cols-2 gap-2">' + field('No. Ext.', '123') + field('No. Int.', '4B') + '</div>' +
+      field('Colonia', 'Juárez') + field('Ciudad / Municipio', 'Cuauhtémoc') +
+      '<div>' + lab('Código Postal (5 dígitos)') + '<input type="text" maxlength="5" placeholder="06600" class="' + inp + ' font-mono"></div></div></div>' +
+    '<div class="space-y-3">' + sec('briefcase', '4. Escolaridad y Empleo', '(Catálogos Oficiales MultiMoney)') + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+      '<div>' + lab('Escolaridad (Nivel de Estudios)') + '<select class="' + inp + '"><option value="">Seleccionar Escolaridad</option><option>Posgrado (ID 1)</option><option>Licenciatura (ID 2)</option><option>Preparatoria (ID 3)</option><option>Formación Técnica (ID 4)</option><option>Secundaria (ID 5)</option><option>Primaria (ID 6)</option><option>Sin Estudios (ID 7)</option></select></div>' +
+      sel('Ocupación', 'Seleccionar Ocupación', OCC) + sel('Profesión', 'Seleccionar Profesión', PROF) + sel('Sector Económico', 'Seleccionar Sector', SECT) +
+      field('Empresa / Empleador (Obligatorio en empleo)', 'Nombre de la empresa o Independiente') + field('Ingreso Mensual ($)', '25000', '', 'number') + '</div></div>' +
+    '<div class="space-y-3">' + sec('git-branch', '5. Subestatus en Flujo Operativo', '(PATCH /crm/v1/applications/{bid}/substatus)') + '<div>' + lab('Fijar Subestatus Manualmente (Opcional)') +
+      '<select class="' + inp + '"><option value="">(Sin cambios de subestatus)</option><option>1 - CAPTURA EMAIL</option><option>2 - CAPTURA PIN / OTP</option><option>3 - CAPTURA NOMBRE (KYC)</option><option>4 - CAPTURA DOMICILIO</option><option>5 - CAPTURA LABORAL</option><option>6 - CAPTURA REFERENCIAS</option><option>7 - OFERTA DISPONIBLE / PREAPROBADO</option><option>8 - EVALUACIÓN / RIESGO</option></select>' +
+      '<p class="text-[10px] text-slate-400 mt-1">Nota: Guardar KYC con domicilio avanza automáticamente el subestatus a 4 en la CRM Channel API.</p></div></div>';
+  fillDetail(APPS[0]);
+
+  // ---------- HubSpot: checks ----------
+  var CHECKS = [
+    ['key-round', 'Credenciales y configuración', 'pass', 41, 'Client secret y token de salida configurados (valores enmascarados).', { client_secret: '••••a1b2', outbound_token: 'pat-na1-••••9f3c' }],
+    ['megaphone', 'Campañas activas', 'pass', 88, '3 campañas activas disponibles para el menú dinámico.', { sample: [{ label: 'Reactivación Diciembre', value: 'camp-demo-001' }] }],
+    ['shield-check', 'Auto-test Firma v3', 'pass', 3, 'La firma v3 calculada coincide con la esperada.', { method: 'v3' }],
+    ['globe', 'Borde público (Cloudflare/Ingress)', 'pass', 132, 'https://moni.ejemplo-moni.mx/moni-ai/health responde 200.', { status: 200 }],
+    ['activity', 'Tráfico reciente de HubSpot', 'warning', undefined, 'Sin llamadas de HubSpot en las últimas 24 h.', { last_24h: 0 }],
+    ['arrow-up-right', 'Token de salida HubSpot', 'pass', 205, 'El token de salida autentica contra la API de HubSpot.', null]
+  ];
+  var vc = function (s) { return s === 'ok' || s === 'pass' || s === 'success' ? 'aj-c-success aj-subtle' : s === 'warning' || s === 'duplicate' ? 'aj-c-warning aj-subtle' : s === 'error' || s === 'rejected' || s === 'unauthorized' ? 'aj-c-error aj-subtle' : 'mm-badge--subtle-neutral'; };
+  $('#hs-checks').innerHTML = CHECKS.map(function (c, i) {
+    return '<div class="bg-white dark:bg-zinc-950 p-4 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex flex-col justify-between gap-3"><div class="space-y-2.5"><div class="flex items-start justify-between gap-2"><div class="flex items-center gap-2 min-w-0">' +
+      '<svg class="mm-icon w-4 h-4 text-slate-600 dark:text-zinc-300 shrink-0"><use href="#i-' + c[0] + '"/></svg><h3 class="text-xs font-bold text-slate-900 dark:text-white truncate">' + c[1] + '</h3></div>' +
+      '<div class="flex items-center gap-1.5 shrink-0">' + (c[3] !== undefined ? '<span class="text-[10px] font-mono text-slate-400">' + c[3] + 'ms</span>' : '') + '<span class="mm-badge mm-badge--xs ' + vc(c[2]) + ' uppercase">' + c[2] + '</span></div></div>' +
+      '<p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">' + c[4] + '</p></div>' +
+      (c[5] ? '<div class="pt-2 border-t border-slate-100 dark:border-zinc-900"><button type="button" class="text-[11px] font-semibold text-primary-600 dark:text-primary-400 hover:underline flex items-center gap-1 cursor-pointer" data-check-toggle="' + i + '"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-chevron-down"/></svg><span>Ver detalle técnico</span></button>' +
+        '<pre id="hs-check-' + i + '" class="mt-2 p-2.5 rounded-lg bg-slate-950 text-slate-100 text-[10px] font-mono overflow-x-auto max-h-56" hidden>' + J(c[5]) + '</pre></div>' : '') + '</div>';
+  }).join('');
+  $('#hs-probe').addEventListener('click', function () { $('#hs-probe-empty').hidden = true; $('#hs-probe-res').hidden = false; toast('success|Sonda desde navegador exitosa|/moni-ai/ enruta correctamente hacia moni-ai-api.'); });
+
+  // ---------- HubSpot: simulador ----------
+  var ui = function (ph, mono) { return '<input class="mm-input mm-input--sm w-full' + (mono ? ' font-mono' : '') + '" placeholder="' + ph + '">'; };
+  function simFields(kind) {
+    return '<div class="space-y-1.5"><label class="text-xs font-bold text-slate-700 dark:text-zinc-200">Campaña de Moni (<code class="font-mono">campaign_id</code>)</label>' +
+      '<select class="mm-select mm-input--sm w-full"><option>Reactivación Diciembre (camp-demo-001)</option><option>Leads Web (camp-demo-002)</option><option>Referidos (camp-demo-003)</option></select>' +
+      '<input class="mm-input mm-input--sm w-full font-mono mt-1" placeholder="UUID de campaña activa (o __all__ para unenroll total)"></div>' +
+      '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="space-y-1.5"><label class="text-xs font-bold text-slate-700 dark:text-zinc-200">Teléfono del contacto *</label>' + ui('+525512345678', 1) + '</div>' +
+      '<div class="space-y-1.5"><label class="text-xs font-bold text-slate-700 dark:text-zinc-200">HubSpot Contact ID</label>' + ui('SIM-HS-001', 1) + '</div></div>' +
+      (kind === 'enroll' ? '<div class="space-y-1.5"><label class="text-xs font-bold text-slate-700 dark:text-zinc-200">Motivo del crédito (<code class="font-mono">loan_reason</code>, opcional)</label>' + ui('Ej. Consolidar Deuda') + '</div>'
+        : '<div class="space-y-1.5"><label class="text-xs font-bold text-slate-700 dark:text-zinc-200">Motivo de baja (<code class="font-mono">reason</code>)</label>' + ui('Ej. Salió de lista en HubSpot') + '</div>') +
+      '<div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-900/40"><div><p class="text-xs font-bold text-slate-900 dark:text-white">Modo Simulación Segura (Dry-Run)</p><p class="text-[11px] text-slate-500">Valida firma, campaña y candados sin crear prospectos ni disparar WhatsApp/llamadas.</p></div>' +
+      '<button type="button" class="mm-switch cursor-pointer hs-dry" role="switch" aria-checked="true"><span></span></button></div>';
+  }
+  document.querySelectorAll('[data-hs-fields]').forEach(function (p) { p.innerHTML = simFields(p.dataset.panel.split(':')[1]); });
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest('.hs-dry'); if (!s) return;
+    var on = s.getAttribute('aria-checked') === 'true';
+    document.querySelectorAll('.hs-dry').forEach(function (o) { o.setAttribute('aria-checked', String(on)); o.dataset.state = on ? 'checked' : 'unchecked'; });
+    var b = $('#hs-dry-badge'); b.className = 'mm-badge mm-badge--xs ' + (on ? 'aj-c-success' : 'aj-c-warning') + ' aj-subtle'; b.textContent = on ? 'Modo Dry-Run (Seguro)' : 'Ejecución Real (Escribe BD)';
+  });
+  $('#hs-sim-run').addEventListener('click', function () {
+    $('#hs-sim-empty').hidden = true; $('#hs-sim-res').hidden = false; $('#hs-sim-http').hidden = false;
+    var act = document.querySelector('[data-tabs="hsact"] .is-active').dataset.tab;
+    toast('success|Simulación ' + act + ' → HTTP 200|Firma v3 válida y respuesta generada.');
+  });
+
+  // ---------- HubSpot: logs ----------
+  var HSL = [
+    ['03/12/2026, 09:41:03', 'enroll', 'success', 'Reactivación Diciembre', 'SIM-HS-001', 'signature_v3', 'Contacto inscrito en campaña'],
+    ['03/12/2026, 09:12:47', 'enroll', 'duplicate', 'Reactivación Diciembre', '+525500000102', 'signature_v3', 'El contacto ya está inscrito en la campaña'],
+    ['02/12/2026, 17:30:12', 'enroll', 'rejected', 'Leads Web', '+528100000103', 'signature_v3', 'Candado: contacto con conversación activa en las últimas 24 h'],
+    ['02/12/2026, 15:02:58', 'unenroll', 'unauthorized', '—', 'SIM-HS-004', 'none', 'Firma v3 inválida: client secret no coincide']
+  ];
+  $('#hs-logs').innerHTML = HSL.map(function (l, i) {
+    return '<tr class="hover:bg-slate-50/70 dark:hover:bg-zinc-900/40"><td class="py-2.5 pr-3 text-[11px] text-slate-500 whitespace-nowrap">' + l[0] + '</td><td class="py-2.5 pr-3 font-mono text-[11px]">' + l[1] + '</td>' +
+      '<td class="py-2.5 pr-3"><span class="mm-badge mm-badge--xs ' + vc(l[2]) + '">' + l[2] + '</span></td>' +
+      '<td class="py-2.5 pr-3 text-[11px]"><div class="font-medium text-slate-900 dark:text-white truncate max-w-[180px]">' + l[3] + '</div><div class="font-mono text-slate-500">' + l[4] + '</div></td>' +
+      '<td class="py-2.5 pr-3 font-mono text-[10px] text-slate-500">' + l[5] + '</td><td class="py-2.5 pr-3 text-[11px] text-slate-600 dark:text-zinc-300 max-w-sm truncate" title="' + l[6] + '">' + l[6] + '</td>' +
+      '<td class="py-2.5 text-right"><button type="button" class="mm-btn mm-btn--xs mm-btn--ghost cursor-pointer" data-hslog-toggle="' + i + '"><svg class="mm-icon"><use href="#i-code-2"/></svg><span>Detalle</span></button></td></tr>' +
+      '<tr id="hs-log-' + i + '" class="bg-slate-50/80 dark:bg-zinc-900/60" hidden><td colspan="7" class="p-3.5 space-y-3">' +
+      (l[2] === 'unauthorized' ? '<div class="p-3 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/20 space-y-1"><p class="text-[11px] font-bold text-amber-800 dark:text-amber-300">Diagnóstico de Firma (_auth_debug)</p><pre class="text-[10px] font-mono text-slate-800 dark:text-zinc-200 overflow-x-auto">' + J({ expected: '••••e41d', received: '••••7a02', signed_uri: 'https://moni.ejemplo-moni.mx/moni-ai/api/hubspot-actions/leads/unenroll' }) + '</pre></div>' : '') +
+      '<div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div><p class="text-[10px] font-bold uppercase text-slate-500 mb-1">Request Payload</p><pre class="p-2.5 rounded-lg bg-slate-950 text-slate-100 text-[10px] font-mono overflow-x-auto max-h-56">' + J({ object: { objectId: l[4] }, inputFields: { campaign_id: 'camp-demo-001' } }) + '</pre></div>' +
+      '<div><p class="text-[10px] font-bold uppercase text-slate-500 mb-1">Response Payload</p><pre class="p-2.5 rounded-lg bg-slate-950 text-emerald-300 text-[10px] font-mono overflow-x-auto max-h-56">' + J({ outputFields: { hs_execution_state: l[2] === 'success' ? 'SUCCESS' : 'FAIL_CONTINUE', reason: l[6] } }) + '</pre></div></div></td></tr>';
+  }).join('');
+})();
+</script>
+
+</body>
+</html>
+

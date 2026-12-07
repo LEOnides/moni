@@ -1,0 +1,452 @@
+/* ==========================================================================
+   Masaya · capa de área: CONVERSACIONES (2026-12-06)
+   Páginas: p-bandeja-v, p-bandeja-c, p-bandeja (data-screen="p-bandeja-v"),
+            p-ficha-c, p-call, p-sim, p-consola.
+   Se carga en TODAS las páginas (proto.js) después de masaya.css, así que todo
+   va acotado por body[data-screen] y SOLO tema claro (html:is(.dark,:not(.dark))).
+   Usa tokens --m-* de masaya.css; sin hex salvo los "deep" de cada familia.
+   Notas y huecos del DS: notas-masaya-conversaciones.md (carpeta de notas).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Paletas Tailwind/Nuxt → familias semánticas Masaya (solo estas páginas)
+      verde/esmeralda/teal → ometepe · rojo/rosa → danger · ámbar/amarillo/
+      naranja → primavera · cielo/azul/cian → lago · índigo/violeta → masaya.
+      50-100 = -dim · 200-300 = -line · 400-500 = saturado · 600-700 = texto
+      legible (-text en ámbar y azul) · 800-950 = tono profundo.
+   -------------------------------------------------------------------------- */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-bandeja-v"],[data-screen="p-bandeja-c"],[data-screen="p-ficha-c"],[data-screen="p-call"],[data-screen="p-sim"],[data-screen="p-consola"]) {
+  /* green/emerald/teal -> ometepe */
+  --green-50: var(--m-ometepe-dim); --green-100: var(--m-ometepe-dim); --green-200: var(--m-ometepe-line); --green-300: var(--m-ometepe-line); --green-400: var(--m-ometepe); --green-500: var(--m-ometepe); --green-600: var(--m-ometepe); --green-700: var(--m-ometepe); --green-800: #00473A; --green-900: #00473A; --green-950: #00473A;
+  --color-green-50: var(--m-ometepe-dim); --color-green-100: var(--m-ometepe-dim); --color-green-200: var(--m-ometepe-line); --color-green-300: var(--m-ometepe-line); --color-green-400: var(--m-ometepe); --color-green-500: var(--m-ometepe); --color-green-600: var(--m-ometepe); --color-green-700: var(--m-ometepe); --color-green-800: #00473A; --color-green-900: #00473A; --color-green-950: #00473A;
+  --emerald-50: var(--m-ometepe-dim); --emerald-100: var(--m-ometepe-dim); --emerald-200: var(--m-ometepe-line); --emerald-300: var(--m-ometepe-line); --emerald-400: var(--m-ometepe); --emerald-500: var(--m-ometepe); --emerald-600: var(--m-ometepe); --emerald-700: var(--m-ometepe); --emerald-800: #00473A; --emerald-900: #00473A; --emerald-950: #00473A;
+  --color-emerald-50: var(--m-ometepe-dim); --color-emerald-100: var(--m-ometepe-dim); --color-emerald-200: var(--m-ometepe-line); --color-emerald-300: var(--m-ometepe-line); --color-emerald-400: var(--m-ometepe); --color-emerald-500: var(--m-ometepe); --color-emerald-600: var(--m-ometepe); --color-emerald-700: var(--m-ometepe); --color-emerald-800: #00473A; --color-emerald-900: #00473A; --color-emerald-950: #00473A;
+  --teal-50: var(--m-ometepe-dim); --teal-100: var(--m-ometepe-dim); --teal-200: var(--m-ometepe-line); --teal-300: var(--m-ometepe-line); --teal-400: var(--m-ometepe); --teal-500: var(--m-ometepe); --teal-600: var(--m-ometepe); --teal-700: var(--m-ometepe); --teal-800: #00473A; --teal-900: #00473A; --teal-950: #00473A;
+  --color-teal-50: var(--m-ometepe-dim); --color-teal-100: var(--m-ometepe-dim); --color-teal-200: var(--m-ometepe-line); --color-teal-300: var(--m-ometepe-line); --color-teal-400: var(--m-ometepe); --color-teal-500: var(--m-ometepe); --color-teal-600: var(--m-ometepe); --color-teal-700: var(--m-ometepe); --color-teal-800: #00473A; --color-teal-900: #00473A; --color-teal-950: #00473A;
+  /* red/rose -> danger */
+  --red-50: var(--m-danger-dim); --red-100: var(--m-danger-dim); --red-200: var(--m-danger-line); --red-300: var(--m-danger-line); --red-400: var(--m-danger); --red-500: var(--m-danger); --red-600: var(--m-danger); --red-700: var(--m-danger); --red-800: #8E2A20; --red-900: #8E2A20; --red-950: #8E2A20;
+  --color-red-50: var(--m-danger-dim); --color-red-100: var(--m-danger-dim); --color-red-200: var(--m-danger-line); --color-red-300: var(--m-danger-line); --color-red-400: var(--m-danger); --color-red-500: var(--m-danger); --color-red-600: var(--m-danger); --color-red-700: var(--m-danger); --color-red-800: #8E2A20; --color-red-900: #8E2A20; --color-red-950: #8E2A20;
+  --rose-50: var(--m-danger-dim); --rose-100: var(--m-danger-dim); --rose-200: var(--m-danger-line); --rose-300: var(--m-danger-line); --rose-400: var(--m-danger); --rose-500: var(--m-danger); --rose-600: var(--m-danger); --rose-700: var(--m-danger); --rose-800: #8E2A20; --rose-900: #8E2A20; --rose-950: #8E2A20;
+  --color-rose-50: var(--m-danger-dim); --color-rose-100: var(--m-danger-dim); --color-rose-200: var(--m-danger-line); --color-rose-300: var(--m-danger-line); --color-rose-400: var(--m-danger); --color-rose-500: var(--m-danger); --color-rose-600: var(--m-danger); --color-rose-700: var(--m-danger); --color-rose-800: #8E2A20; --color-rose-900: #8E2A20; --color-rose-950: #8E2A20;
+  /* amber/yellow/orange -> primavera */
+  --amber-50: var(--m-primavera-dim); --amber-100: var(--m-primavera-dim); --amber-200: var(--m-primavera-line); --amber-300: var(--m-primavera-line); --amber-400: var(--m-primavera); --amber-500: var(--m-primavera); --amber-600: var(--m-primavera-text); --amber-700: var(--m-primavera-text); --amber-800: #6B4900; --amber-900: #6B4900; --amber-950: #6B4900;
+  --color-amber-50: var(--m-primavera-dim); --color-amber-100: var(--m-primavera-dim); --color-amber-200: var(--m-primavera-line); --color-amber-300: var(--m-primavera-line); --color-amber-400: var(--m-primavera); --color-amber-500: var(--m-primavera); --color-amber-600: var(--m-primavera-text); --color-amber-700: var(--m-primavera-text); --color-amber-800: #6B4900; --color-amber-900: #6B4900; --color-amber-950: #6B4900;
+  --yellow-50: var(--m-primavera-dim); --yellow-100: var(--m-primavera-dim); --yellow-200: var(--m-primavera-line); --yellow-300: var(--m-primavera-line); --yellow-400: var(--m-primavera); --yellow-500: var(--m-primavera); --yellow-600: var(--m-primavera-text); --yellow-700: var(--m-primavera-text); --yellow-800: #6B4900; --yellow-900: #6B4900; --yellow-950: #6B4900;
+  --color-yellow-50: var(--m-primavera-dim); --color-yellow-100: var(--m-primavera-dim); --color-yellow-200: var(--m-primavera-line); --color-yellow-300: var(--m-primavera-line); --color-yellow-400: var(--m-primavera); --color-yellow-500: var(--m-primavera); --color-yellow-600: var(--m-primavera-text); --color-yellow-700: var(--m-primavera-text); --color-yellow-800: #6B4900; --color-yellow-900: #6B4900; --color-yellow-950: #6B4900;
+  --orange-50: var(--m-primavera-dim); --orange-100: var(--m-primavera-dim); --orange-200: var(--m-primavera-line); --orange-300: var(--m-primavera-line); --orange-400: var(--m-primavera); --orange-500: var(--m-primavera); --orange-600: var(--m-primavera-text); --orange-700: var(--m-primavera-text); --orange-800: #6B4900; --orange-900: #6B4900; --orange-950: #6B4900;
+  --color-orange-50: var(--m-primavera-dim); --color-orange-100: var(--m-primavera-dim); --color-orange-200: var(--m-primavera-line); --color-orange-300: var(--m-primavera-line); --color-orange-400: var(--m-primavera); --color-orange-500: var(--m-primavera); --color-orange-600: var(--m-primavera-text); --color-orange-700: var(--m-primavera-text); --color-orange-800: #6B4900; --color-orange-900: #6B4900; --color-orange-950: #6B4900;
+  /* sky/blue/cyan -> lago */
+  --sky-50: var(--m-lago-dim); --sky-100: var(--m-lago-dim); --sky-200: var(--m-lago-line); --sky-300: var(--m-lago-line); --sky-400: var(--m-lago); --sky-500: var(--m-lago); --sky-600: var(--m-lago-text); --sky-700: var(--m-lago-text); --sky-800: #004F84; --sky-900: #004F84; --sky-950: #004F84;
+  --color-sky-50: var(--m-lago-dim); --color-sky-100: var(--m-lago-dim); --color-sky-200: var(--m-lago-line); --color-sky-300: var(--m-lago-line); --color-sky-400: var(--m-lago); --color-sky-500: var(--m-lago); --color-sky-600: var(--m-lago-text); --color-sky-700: var(--m-lago-text); --color-sky-800: #004F84; --color-sky-900: #004F84; --color-sky-950: #004F84;
+  --blue-50: var(--m-lago-dim); --blue-100: var(--m-lago-dim); --blue-200: var(--m-lago-line); --blue-300: var(--m-lago-line); --blue-400: var(--m-lago); --blue-500: var(--m-lago); --blue-600: var(--m-lago-text); --blue-700: var(--m-lago-text); --blue-800: #004F84; --blue-900: #004F84; --blue-950: #004F84;
+  --color-blue-50: var(--m-lago-dim); --color-blue-100: var(--m-lago-dim); --color-blue-200: var(--m-lago-line); --color-blue-300: var(--m-lago-line); --color-blue-400: var(--m-lago); --color-blue-500: var(--m-lago); --color-blue-600: var(--m-lago-text); --color-blue-700: var(--m-lago-text); --color-blue-800: #004F84; --color-blue-900: #004F84; --color-blue-950: #004F84;
+  --cyan-50: var(--m-lago-dim); --cyan-100: var(--m-lago-dim); --cyan-200: var(--m-lago-line); --cyan-300: var(--m-lago-line); --cyan-400: var(--m-lago); --cyan-500: var(--m-lago); --cyan-600: var(--m-lago-text); --cyan-700: var(--m-lago-text); --cyan-800: #004F84; --cyan-900: #004F84; --cyan-950: #004F84;
+  --color-cyan-50: var(--m-lago-dim); --color-cyan-100: var(--m-lago-dim); --color-cyan-200: var(--m-lago-line); --color-cyan-300: var(--m-lago-line); --color-cyan-400: var(--m-lago); --color-cyan-500: var(--m-lago); --color-cyan-600: var(--m-lago-text); --color-cyan-700: var(--m-lago-text); --color-cyan-800: #004F84; --color-cyan-900: #004F84; --color-cyan-950: #004F84;
+  /* indigo/violet/purple -> masaya */
+  --indigo-50: var(--m-masaya-dim); --indigo-100: var(--m-masaya-dim); --indigo-200: var(--m-masaya-line); --indigo-300: var(--m-masaya-line); --indigo-400: var(--m-masaya); --indigo-500: var(--m-masaya); --indigo-600: var(--m-masaya); --indigo-700: var(--m-masaya); --indigo-800: #3D2B98; --indigo-900: #3D2B98; --indigo-950: #3D2B98;
+  --color-indigo-50: var(--m-masaya-dim); --color-indigo-100: var(--m-masaya-dim); --color-indigo-200: var(--m-masaya-line); --color-indigo-300: var(--m-masaya-line); --color-indigo-400: var(--m-masaya); --color-indigo-500: var(--m-masaya); --color-indigo-600: var(--m-masaya); --color-indigo-700: var(--m-masaya); --color-indigo-800: #3D2B98; --color-indigo-900: #3D2B98; --color-indigo-950: #3D2B98;
+  --violet-50: var(--m-masaya-dim); --violet-100: var(--m-masaya-dim); --violet-200: var(--m-masaya-line); --violet-300: var(--m-masaya-line); --violet-400: var(--m-masaya); --violet-500: var(--m-masaya); --violet-600: var(--m-masaya); --violet-700: var(--m-masaya); --violet-800: #3D2B98; --violet-900: #3D2B98; --violet-950: #3D2B98;
+  --color-violet-50: var(--m-masaya-dim); --color-violet-100: var(--m-masaya-dim); --color-violet-200: var(--m-masaya-line); --color-violet-300: var(--m-masaya-line); --color-violet-400: var(--m-masaya); --color-violet-500: var(--m-masaya); --color-violet-600: var(--m-masaya); --color-violet-700: var(--m-masaya); --color-violet-800: #3D2B98; --color-violet-900: #3D2B98; --color-violet-950: #3D2B98;
+  --purple-50: var(--m-masaya-dim); --purple-100: var(--m-masaya-dim); --purple-200: var(--m-masaya-line); --purple-300: var(--m-masaya-line); --purple-400: var(--m-masaya); --purple-500: var(--m-masaya); --purple-600: var(--m-masaya); --purple-700: var(--m-masaya); --purple-800: #3D2B98; --purple-900: #3D2B98; --purple-950: #3D2B98;
+  --color-purple-50: var(--m-masaya-dim); --color-purple-100: var(--m-masaya-dim); --color-purple-200: var(--m-masaya-line); --color-purple-300: var(--m-masaya-line); --color-purple-400: var(--m-masaya); --color-purple-500: var(--m-masaya); --color-purple-600: var(--m-masaya); --color-purple-700: var(--m-masaya); --color-purple-800: #3D2B98; --color-purple-900: #3D2B98; --color-purple-950: #3D2B98;
+  /* Nuxt UI primary (verde menta) -> ometepe */
+  --ui-color-primary-50: var(--m-ometepe-dim); --ui-color-primary-100: var(--m-ometepe-dim); --ui-color-primary-200: var(--m-ometepe-line); --ui-color-primary-300: var(--m-ometepe-line); --ui-color-primary-400: var(--m-ometepe); --ui-color-primary-500: var(--m-ometepe); --ui-color-primary-600: var(--m-ometepe); --ui-color-primary-700: var(--m-ometepe); --ui-color-primary-800: #00473A; --ui-color-primary-900: #00473A; --ui-color-primary-950: #00473A;
+}
+
+/* --------------------------------------------------------------------------
+   1. Bandeja (Prospectos, Atención a clientes, Ampliaciones, Todas)
+   -------------------------------------------------------------------------- */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-bandeja-v"],[data-screen="p-bandeja-c"]) {
+
+  /* ---- 1.1 Columna de lista ---- */
+  .mm-inbox__head { border-bottom-color: var(--m-border2); }
+  .mm-inbox__foot { border-top-color: var(--m-border2); color: var(--m-text2); }
+
+  /* Ordenar «Prioridad | Recientes» (hueco DS: segmented control) */
+  .prop-seg { background: var(--m-surface-sunken); box-shadow: none; border: 1px solid var(--m-border2); border-radius: var(--m-radius-sm); padding: 4px; gap: 4px; }
+  .prop-seg__btn { height: 28px; border: 1px solid transparent; border-radius: var(--m-radius-xs); color: var(--m-text2); font-size: 12px; font-weight: 600; }
+  .prop-seg__btn:hover:not(.is-active) { color: var(--m-text); background: var(--m-surface-raised); }
+  .prop-seg__btn.is-active { background: var(--m-select-bg); color: var(--m-masaya); border-color: var(--m-select-line); box-shadow: inset 0 0 0 1px var(--m-select-line); }
+  .prop-seg__btn.is-active .mm-icon { color: var(--m-masaya); }
+  .prop-seg__btn:focus-visible { outline: 2px solid var(--m-text); outline-offset: 1px; }
+
+  /* Tabs de línea (Ventas | Clientes | Todas) y sub-filtros: mismo lenguaje del segment */
+  .mm-tabs { background: var(--m-surface-sunken); border: 1px solid var(--m-border2); border-radius: var(--m-radius-sm); padding: 4px; gap: 4px; box-shadow: none; }
+  .mm-tab { border: 1px solid transparent; border-radius: var(--m-radius-xs); color: var(--m-text2); font-weight: 600; }
+  .mm-tab:hover { color: var(--m-text); }
+  .mm-tab.is-active { background: var(--m-select-bg); color: var(--m-masaya) !important; border-color: var(--m-select-line); box-shadow: inset 0 0 0 1px var(--m-select-line); }
+  .mm-tab.is-active .mm-icon { color: var(--m-masaya); }
+  .prop-subs .mm-tab { font-size: 12px; }
+
+  /* Filtros activos y botón de búsqueda/filtro encendido → selección Masaya */
+  .pb-ftag { background: var(--m-masaya-dim) !important; color: var(--m-masaya) !important; border: 1px solid var(--m-masaya-line); border-radius: var(--m-radius-xs); box-shadow: none !important; font-weight: 600; }
+  .pb-ftag:hover { background: var(--m-surface) !important; }
+  .mm-btn--solid-neutral { background: var(--m-masaya-dim); color: var(--m-masaya); box-shadow: inset 0 0 0 1px var(--m-masaya-line); }
+  .mm-btn--solid-neutral:hover { background: var(--m-masaya-dim); color: var(--m-masaya); }
+  .prop-note { font-size: 12px; color: var(--m-text2); }
+  .prop-note--warn { color: var(--m-primavera-text); }
+
+  /* Grupos de prioridad (hueco DS: encabezado de grupo en lista) */
+  .prop-tier { gap: 8px; padding: 12px 4px 4px; font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--m-text-dim); }
+  .prop-tier::before { width: 8px; height: 8px; background: var(--m-border-strong); flex: none; }
+  .prop-tier::after { content: ""; flex: 1; height: 1px; background: var(--m-border2); }
+  .prop-tier--error { color: var(--m-danger); }
+  .prop-tier--error::before { background: var(--m-danger); }
+  .prop-tier--warning { color: var(--m-primavera-text); }
+  .prop-tier--warning::before { background: var(--m-primavera); }
+  .prop-tier--info { color: var(--m-lago-text); }
+  .prop-tier--info::before { background: var(--m-lago); }
+
+  /* Fila de conversación (hueco DS: item de lista de conversaciones) */
+  .mm-conv { background: var(--m-surface); border: 1px solid var(--m-border2); border-radius: var(--m-radius); box-shadow: none; }
+  .mm-conv:hover { background: var(--m-surface-raised); border-color: var(--m-border); }
+  .mm-conv:focus-visible { outline: 2px solid var(--m-text); outline-offset: 2px; }
+  /* Seleccionada (Leo 2026-12-06): selección Masaya bien marcada + aria-current */
+  .mm-conv.is-selected, .mm-conv.is-selected:hover {
+    background: var(--m-select-bg); border-color: var(--m-select-bg);
+    box-shadow: var(--m-shadow-xs); /* Leo 2026-12-06: solo fondo + sombra, sin contorno */
+  }
+  .mm-conv.is-selected::before { display: none; } /* Leo 2026-12-06: sin barras de acento laterales */
+  .mm-conv.is-selected .mm-conv__name { color: var(--m-text); }
+  /* Sobre ent-surface-selected, text-2 da 4.38:1 en claro: metadata de la fila seleccionada en tinta tonal (AA) */
+  .mm-conv.is-selected :is(.mm-conv__time, .mm-conv__snippet) { color: var(--m-text-toned); }
+  .mm-conv__name { font-size: 14px; font-weight: 700; color: var(--m-text); }
+  .mm-conv__time { font-size: 10px; font-weight: 600; color: var(--m-text2); font-variant-numeric: tabular-nums; }
+  .mm-conv__snippet { font-size: 12px; color: var(--m-text2); }
+  .mm-conv__unread { background: var(--m-text); color: var(--m-on-accent); box-shadow: none; font-size: 10px; }
+  .mm-conv__alert { background: var(--m-danger); }
+  .prop-channel { color: var(--m-text-dim); }
+
+  /* Avatares con calidez (hueco DS: avatar con estado) */
+  .mm-avatar--initials { font-family: var(--m-font); font-weight: 700; letter-spacing: .01em; }
+  .mm-avatar--initials.mm-avatar--xs, .mm-avatar--initials.mm-avatar--2xs { font-size: 10px; }
+  .mm-avatar--initials.mm-avatar--md { font-size: 12px; }
+  .mm-avatar--initials.mm-av-gris { background: var(--m-surface-sunken); color: var(--m-text2); box-shadow: inset 0 0 0 1px var(--m-border); }
+  .mm-avatar--initials.mm-av-media { background: var(--m-primavera-text); color: var(--m-on-accent); }
+  .mm-avatar--initials.mm-av-alta { background: var(--m-danger); color: var(--m-on-accent); }
+  .mm-av-flama { background: var(--m-surface); color: var(--m-danger); box-shadow: 0 0 0 1px var(--m-danger-line); }
+  .mm-av-media .mm-av-flama { color: var(--m-primavera-text); box-shadow: 0 0 0 1px var(--m-primavera-line); }
+  .mm-ring-primary, .mm-ring-1 { box-shadow: 0 0 0 2px var(--m-surface), 0 0 0 3px var(--m-border2); }
+
+  /* Chips de la fila y del hilo: badge duro Masaya (2px, 10/700, dim + línea + texto) */
+  .mm-chip { border-radius: var(--m-radius-xs); font-size: 10px; font-weight: 700; padding: 4px 8px; letter-spacing: .01em; }
+  .mm-chip--error   { background: var(--m-danger-dim);    border-color: var(--m-danger-line);    color: var(--m-danger); }
+  .mm-chip--success { background: var(--m-ometepe-dim);   border-color: var(--m-ometepe-line);   color: var(--m-ometepe); }
+  .mm-chip--warning { background: var(--m-primavera-dim); border-color: var(--m-primavera-line); color: var(--m-primavera-text); }
+  .mm-chip--info    { background: var(--m-lago-dim);      border-color: var(--m-lago-line);      color: var(--m-lago-text); }
+  .mm-chip--neutral { background: var(--m-surface-raised); border-color: var(--m-border);       color: var(--m-text2); }
+  /* Siguiente acción: misma semántica, con más peso visual que el resto de chips */
+  .prop-act { font-weight: 700; }
+
+  /* ---- 1.2 Encabezado del hilo ---- */
+  .mm-thread__head { border-bottom-color: var(--m-border2); }
+  .mm-thread__name { font-size: 15px; font-weight: 700; color: var(--m-text); letter-spacing: -.01em; }
+  .mm-thread__meta { color: var(--m-text2); }
+  .mm-thread__meta .mm-icon { color: var(--m-text-dim); }
+  .mm-thread__dot { color: var(--m-text-dim); }
+  .mm-id-crm, .mm-id-bid { background: var(--m-surface-sunken); border: 1px solid var(--m-border2); color: var(--m-text2); border-radius: var(--m-radius-xs); box-shadow: none; font-size: 10px; font-weight: 600; }
+  .mm-id-crm .mm-icon, .mm-id-bid .mm-icon { color: var(--m-text-dim); }
+
+  /* Botones de soporte → secundario Masaya; llamar → éxito suave; peligro → contorno danger */
+  .mm-btn--soft, .mm-btn--panel, .mm-btn--warning.pb-status-btn, .cx-ficha {
+    background: var(--m-surface); color: var(--m-text); border: 1px solid var(--m-border-strong); box-shadow: var(--m-shadow-xs);
+    border-radius: var(--m-radius-sm); font-weight: 700;
+  }
+  .mm-btn--soft:hover:not(:disabled), .mm-btn--panel:hover, .mm-btn--warning.pb-status-btn:hover, .cx-ficha:hover { background: var(--m-surface-sunken); }
+  .mm-btn--rounded-xl { border-radius: var(--m-radius-sm); }
+  .mm-btn--call { background: var(--m-ometepe-dim); color: var(--m-ometepe); border: 1px solid var(--m-ometepe-line); border-radius: var(--m-radius-sm); }
+  .mm-btn--call:hover { background: var(--m-ometepe-dim); border-color: var(--m-ometepe); }
+  .mm-btn--ghost-primary { color: var(--m-text2); }
+  .mm-btn--ghost-primary:hover:not(:disabled) { background: var(--m-surface-sunken); color: var(--m-text); }
+  .mm-btn--danger-outline { background: var(--m-surface); color: var(--m-danger); box-shadow: inset 0 0 0 1px var(--m-danger-line); border-radius: var(--m-radius-sm); }
+  .mm-btn--danger-outline:hover { background: var(--m-danger-dim); color: var(--m-danger); box-shadow: inset 0 0 0 1px var(--m-danger); }
+  .mm-btn--outline-warning { color: var(--m-primavera-text); background: var(--m-surface); box-shadow: inset 0 0 0 1px var(--m-primavera-line); border-radius: var(--m-radius-sm); }
+  .mm-btn--outline-warning:hover:not(:disabled) { background: var(--m-primavera-dim); }
+  /* Moni (IA) atendiendo → acción AI en masaya */
+  .mm-btn--soft-primary { color: var(--m-masaya); background: var(--m-masaya-dim); box-shadow: inset 0 0 0 1px var(--m-masaya-line); border-radius: var(--m-radius-sm); }
+  .mm-btn--soft-primary:hover:not(:disabled) { background: var(--m-masaya-dim); box-shadow: inset 0 0 0 1px var(--m-masaya); }
+  .mm-btn--success-solid { background: var(--m-ometepe); color: var(--m-on-accent); }
+  .mm-btn--warning-contrast { background: var(--m-primavera-dim); color: var(--m-primavera-text); box-shadow: inset 0 0 0 1px var(--m-primavera-line); }
+  .mm-composer__bot.mm-btn--soft-primary, .mm-composer__bot.mm-btn--outline-warning { border-radius: var(--m-radius-sm); }
+
+  /* ---- 1.3 Hilo: fondo, separadores, burbujas (hueco DS: chat bubbles) ---- */
+  .mm-thread__body { background: var(--m-surface-raised); }
+  .mm-wallpaper, .cx-wallpaper { opacity: .07; }
+  .prop-day::before, .prop-day::after, .mm-session__rule { background: var(--m-border2); }
+  .prop-day > span { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--m-text2); background: var(--m-surface); border-color: var(--m-border2); border-radius: var(--m-radius-xs); }
+  .mm-session__label { color: var(--m-text2); letter-spacing: .08em; }
+  .mm-session__label--voice { color: var(--m-lago-text); }
+  .mm-session__card { background: var(--m-surface); border-color: var(--m-border2); border-radius: var(--m-radius); box-shadow: var(--m-shadow-xs); }
+  .mm-session__icon { background: var(--m-surface-sunken); color: var(--m-text2); border-radius: var(--m-radius-sm); }
+  .mm-session__title { color: var(--m-text); font-size: 14px; }
+  .mm-session__desc { color: var(--m-text2); font-size: 12px; }
+
+  /* Saliente de Moni (IA) = masaya (neutro cálido); saliente de asesor = ent-moni-bubble-advisor (azul suave); entrante = blanco con borde */
+  .mm-bubble { background: var(--m-masaya-dim); color: var(--m-text); border: 1px solid var(--m-masaya-line); border-radius: var(--m-radius); border-top-right-radius: var(--m-radius-xs); box-shadow: none; }
+  .mm-bubble:hover { box-shadow: var(--m-shadow-xs); }
+  /* Asesor = azul suave (D-2, Leo dic-2026): ent-moni-bubble-advisor + borde lago-line. No verde: verde = éxito */
+  .mm-bubble:has(.mm-tag--agent) { background: var(--m-bubble-advisor); border-color: var(--m-lago-line); }
+  .mm-bubble__text { color: var(--m-text); font-weight: 400; border-top-color: var(--m-masaya-line); }
+  .mm-bubble:has(.mm-tag--agent) .mm-bubble__text { border-top-color: var(--m-ometepe-line); }
+  .mm-bubble__time { color: var(--m-text2); opacity: 1; font-size: 10px; font-variant-numeric: tabular-nums; }
+  .mm-bubble__buttons { border-top-color: var(--m-masaya-line); }
+  .mm-bubble--client { background: var(--m-surface); border: 1px solid var(--m-border); border-radius: var(--m-radius); border-top-left-radius: var(--m-radius-xs); box-shadow: var(--m-shadow-xs); }
+  .mm-bubble--client .mm-bubble__text { color: var(--m-text); border-top-color: var(--m-border2); }
+  .mm-bubble--client .mm-bubble__time { color: var(--m-text-dim); }
+  .mm-bubble--voice-ai { background: var(--m-lago-dim); color: var(--m-text); border: 1px solid var(--m-lago-line); box-shadow: none; }
+  .mm-bubble--voice-ai .mm-bubble__time { color: var(--m-text2); }
+  .mm-bubble--voice-client { background: var(--m-surface); color: var(--m-text); border: 1px solid var(--m-lago-line); border-radius: var(--m-radius); border-top-left-radius: var(--m-radius-xs); box-shadow: var(--m-shadow-xs); }
+  .mm-bubble--voice-client .mm-bubble__time { color: var(--m-text-dim); }
+  /* Nota interna (propuesta para el DS; el prototipo aún no la usa) */
+  .mm-bubble--note { background: var(--m-primavera-dim); color: var(--m-text); border: 1px dashed var(--m-primavera); border-radius: var(--m-radius); }
+  .mm-bubble--note .mm-bubble__text { border-top-color: var(--m-primavera-line); }
+  .mm-bubble--note .mm-bubble__time { color: var(--m-text2); }
+
+  .mm-tag { border-radius: var(--m-radius-xs); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 1px 8px; line-height: 1.4; }
+  .mm-tag--ia          { background: var(--m-surface); color: var(--m-masaya); box-shadow: inset 0 0 0 1px var(--m-masaya-line); }
+  .mm-tag--agent       { background: var(--m-surface); color: var(--m-text); box-shadow: inset 0 0 0 1px var(--m-border); }
+  .mm-tag--template    { background: var(--m-lago-dim); color: var(--m-lago-text); box-shadow: inset 0 0 0 1px var(--m-lago-line); }
+  .mm-tag--reminder    { background: var(--m-primavera-dim); color: var(--m-primavera-text); box-shadow: inset 0 0 0 1px var(--m-primavera-line); }
+  .mm-tag--voice-ai    { background: var(--m-surface); color: var(--m-lago-text); box-shadow: inset 0 0 0 1px var(--m-lago-line); }
+  .mm-tag--voice-client{ background: var(--m-lago-dim); color: var(--m-lago-text); }
+  .mm-tag--note        { background: var(--m-surface); color: var(--m-primavera-text); box-shadow: inset 0 0 0 1px var(--m-primavera-line); }
+
+  /* Espacio Clientes: mismas reglas (saliente siempre es «Moni AI») */
+  .cx-bubble { background: var(--m-masaya-dim); border-color: var(--m-masaya-line); color: var(--m-text); border-radius: var(--m-radius); border-top-right-radius: var(--m-radius-xs); box-shadow: none; }
+  .cx-msg--user .cx-bubble { background: var(--m-surface); border-color: var(--m-border); border-radius: var(--m-radius); border-top-left-radius: var(--m-radius-xs); box-shadow: var(--m-shadow-xs); }
+  .cx-bubble__sender { color: var(--m-masaya); opacity: 1; font-size: 10px; letter-spacing: .07em; }
+  .cx-msg--user .cx-bubble__sender { color: var(--m-text2); }
+  .cx-bubble__time { color: var(--m-text2); opacity: 1; font-size: 10px; font-variant-numeric: tabular-nums; }
+  .cx-msg--user .cx-bubble__time { color: var(--m-text-dim); }
+  .cx-head-pill { background: var(--m-ometepe-dim); color: var(--m-ometepe); border-color: var(--m-ometepe-line); box-shadow: none; border-radius: 999px; }
+  .cx-head-pill small { font-size: 10px; opacity: 1; color: inherit; }
+  .cx-head-pill--voice { background: var(--m-lago-dim); color: var(--m-lago-text); border-color: var(--m-lago-line); }
+  .cx-typing { background: var(--m-surface); border-color: var(--m-border); color: var(--m-text); border-radius: var(--m-radius); }
+  .cx-typing b { color: var(--m-masaya); }
+  .cx-acct { background: var(--m-surface-sunken); color: var(--m-text2); border-radius: var(--m-radius-xs); }
+  .cx-audio { border-color: var(--m-border2); border-radius: var(--m-radius-sm); }
+  .cx-audio .mm-icon { color: var(--m-text2); }
+  .cx-img, .pb-img { border-radius: var(--m-radius); border-color: var(--m-border2); box-shadow: var(--m-shadow-xs); }
+
+  /* Piezas del hilo: buzón, llamada, audio, catálogo, cargas */
+  .pb-voicemail { background: var(--m-primavera-dim); color: var(--m-text); border-color: var(--m-primavera-line); box-shadow: none; font-weight: 700; }
+  .pb-voicemail .mm-icon { color: var(--m-primavera-text); }
+  .pb-voicemail-detail { color: var(--m-text2); }
+  .pb-vcall { background: var(--m-surface); border: 1px solid var(--m-lago-line); border-radius: var(--m-radius); box-shadow: var(--m-shadow-xs); }
+  .pb-vcall__icon { background: var(--m-lago-dim); color: var(--m-lago-text); border-radius: var(--m-radius-sm); }
+  .pb-vcall__title { color: var(--m-text); }
+  .pb-vcall__desc, .pb-vcall__grid { color: var(--m-text2); }
+  .pb-vcall__k { font-size: 10px; color: var(--m-text-dim); letter-spacing: .07em; }
+  .pb-vcall__v { color: var(--m-text); }
+  .pb-vcall__audio { border-color: var(--m-border2); border-radius: var(--m-radius-sm); }
+  .pb-vcall__play, .pb-audio-row__mic { background: var(--m-ometepe-dim); color: var(--m-ometepe); }
+  .pb-vcall__sum { color: var(--m-text); border-top-color: var(--m-border2); }
+  .pb-vcall__sum b { color: var(--m-text-dim); }
+  .pb-audio-row { border-color: var(--m-border2); border-radius: var(--m-radius-sm); box-shadow: none; }
+  .pb-catalog { border-color: var(--m-border); background: var(--m-surface); border-radius: var(--m-radius); }
+  .pb-catalog__head { background: var(--m-surface-sunken); border-bottom-color: var(--m-border2); }
+  .pb-catalog__title { color: var(--m-text); }
+  .pb-catalog__title .mm-icon { color: var(--m-text2); }
+  .pb-catalog__count { background: var(--m-surface); color: var(--m-text2); border: 1px solid var(--m-border2); border-radius: var(--m-radius-xs); }
+  .pb-catalog__sub { color: var(--m-text2); border-bottom-color: var(--m-border2); }
+  .pb-catalog__opt { color: var(--m-text); }
+  .pb-catalog__opt + .pb-catalog__opt { border-top-color: var(--m-border2); }
+  .pb-catalog__num { background: var(--m-surface-sunken); color: var(--m-text); border-radius: var(--m-radius-xs); }
+  .pb-older-btn, .pb-older-loading, .pb-calls-loading { background: var(--m-surface); border: 1px solid var(--m-border2); color: var(--m-text2); box-shadow: var(--m-shadow-xs); }
+  .pb-older-btn .mm-icon, .pb-older-loading .mm-icon, .pb-calls-loading .mm-icon, .pb-loader .mm-icon { color: var(--m-text); }
+  .pb-skel > div { background: var(--m-surface-sunken); border-radius: var(--m-radius); }
+  .pb-skel > div:last-child { background: var(--m-masaya-dim); }
+  .pb-list-empty, .pb-thread-empty { color: var(--m-text2); }
+  .pb-list-empty h3, .pb-thread-empty h3 { font-size: 15px; font-weight: 700; color: var(--m-text); }
+
+  /* ---- 1.4 Compositor (hueco DS: composer de chat) ---- */
+  .mm-composer { background: var(--m-surface); border: 1px solid var(--m-border); border-radius: var(--m-radius); box-shadow: var(--m-shadow-sm); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .mm-composer:focus-within { border-color: var(--m-text); box-shadow: var(--m-focus), var(--m-shadow-sm); }
+  .mm-composer :is(textarea, input).mm-composer__input:focus-visible,
+  .mm-composer .mm-composer__input:focus { border-color: transparent !important; box-shadow: none !important; outline: none; }
+  .mm-composer__input { font-size: 14px; color: var(--m-text); }
+  .mm-composer__send { border-radius: var(--m-radius-sm); }
+  .prop-bar { background: var(--m-surface-raised); border-color: var(--m-border2); color: var(--m-text); border-radius: var(--m-radius-sm); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .prop-bar__who { color: var(--m-text2); }
+  .prop-bar__hint { color: var(--m-text-dim); }
+  .prop-bar__sep { background: var(--m-border2); }
+  .prop-bar kbd, .prop-qr kbd { border-color: var(--m-border); background: var(--m-surface); color: var(--m-text2); border-radius: var(--m-radius-xs); }
+  .prop-window { background: var(--m-primavera-dim); border-color: var(--m-primavera-line); color: var(--m-primavera-text); border-radius: var(--m-radius-sm); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .prop-window > .mm-icon { color: var(--m-primavera-text); }
+  .prop-window--ro { background: var(--m-surface-sunken); border-color: var(--m-border2); color: var(--m-text2); }
+  .prop-window--ro > .mm-icon { color: var(--m-text2); }
+  .prop-qr__menu { border: 1px solid var(--m-border); border-radius: var(--m-radius); box-shadow: var(--m-shadow-lg); }
+  .prop-qr__keys, .prop-qr__note { color: var(--m-text2); font-size: 12px; }
+  .prop-qr__text { color: var(--m-text2); }
+
+  /* ---- 1.5 Panel de detalle del cliente (hueco DS: side panel de contacto) ---- */
+  .mm-details__head { border-bottom-color: var(--m-border2); }
+  .mm-details__title { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--m-text-dim); }
+  .mm-details__divider { border-top-color: var(--m-border2); }
+  .mm-section__label, .mm-overline, .pb-assigned__title, .pb-why-label, .pb-crit-title, .mm-check__label {
+    font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--m-text-dim);
+  }
+  .mm-check__label { text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .mm-section__title .mm-icon, .mm-section__title .mm-icon--muted { color: var(--m-text-dim); }
+  .mm-profile-card { background: var(--m-surface-raised); border: 1px solid var(--m-border2); border-radius: var(--m-radius); box-shadow: none; }
+  .mm-profile-card__name { color: var(--m-text); font-size: 14px; }
+  .mm-pill { font-size: 12px; font-weight: 600; padding: 4px 8px; }
+  .mm-pill--success { background: var(--m-ometepe-dim); color: var(--m-ometepe); }
+  .mm-pill--error, .mm-pill--temp-hot { background: var(--m-danger-dim); color: var(--m-danger); }
+  .mm-pill--warning, .mm-pill--temp-warm { background: var(--m-primavera-dim); color: var(--m-primavera-text); }
+  .mm-pill--neutral, .mm-pill--primary { background: var(--m-surface-sunken); color: var(--m-text2); }
+  .mm-pill--temp-hot .mm-icon, .mm-pill--temp-warm .mm-icon { color: currentColor; animation: none; }
+  .mm-pill--mono { background: var(--m-surface-sunken); color: var(--m-text2); }
+
+  /* Bloques de IA: acento masaya (marca/AI en el DS) */
+  .pb-ai-box { background: var(--m-surface-raised); border: 1px solid var(--m-border2); border-radius: var(--m-radius); }
+  .pb-ai-box__label .mm-icon { color: var(--m-masaya); }
+  .pb-sugerido { background: var(--m-masaya-dim); color: var(--m-masaya); border: 1px solid var(--m-masaya-line); border-radius: var(--m-radius-xs); font-size: 10px; letter-spacing: .04em; text-transform: uppercase; padding: 1px 8px; }
+  .pb-ai-text { color: var(--m-text); font-size: 12px; }
+  .pb-ai-stamp, .mm-stamp { font-size: 10px; color: var(--m-text-dim); }
+  .pb-suggest { border-top-color: var(--m-border2); }
+  .pb-suggest__msg { background: var(--m-surface); border-color: var(--m-border2); color: var(--m-text); border-radius: var(--m-radius-sm); box-shadow: none; font-size: 12px; }
+  .mm-nba { background: var(--m-masaya-dim); border: 1px solid var(--m-masaya-line); border-radius: var(--m-radius); }
+  .mm-nba__label { color: var(--m-masaya); font-size: 10px; letter-spacing: .08em; }
+  .mm-nba__text { color: var(--m-text); font-size: 12px; }
+  .mm-ai-summary { background: var(--m-surface-raised); color: var(--m-text2); border-radius: var(--m-radius-sm); font-size: 12px; }
+  .mm-recalc { background: var(--m-surface); color: var(--m-masaya); border: 1px solid var(--m-masaya-line); border-radius: var(--m-radius-sm); font-size: 12px; }
+  .mm-recalc:hover { background: var(--m-masaya-dim); }
+  .mm-pchip { font-size: 10px; font-weight: 700; letter-spacing: .04em; border-radius: var(--m-radius-xs); padding: 4px 8px; }
+  .mm-pchip--contact, .mm-pchip--eligibility, .mm-pchip--success { background: var(--m-ometepe-dim); color: var(--m-ometepe); }
+  .mm-pchip--pricing, .mm-pchip--warning { background: var(--m-primavera-dim); color: var(--m-primavera-text); }
+  .mm-pchip--rejected { background: var(--m-danger-dim); color: var(--m-danger); }
+  .mm-pchip--info, .mm-pchip--neutral { background: var(--m-surface-sunken); color: var(--m-text2); }
+
+  /* Checklist, filtros K.O., oferta, asignación, gestión */
+  .mm-check > .mm-icon { color: var(--m-text-dim); }
+  .mm-check__value { color: var(--m-text); font-size: 12px; }
+  .mm-check__pending { color: var(--m-text-dim); font-size: 12px; }
+  .mm-check__ok { background: var(--m-ometepe-dim); color: var(--m-ometepe); }
+  .mm-more__btn { color: var(--m-text); font-size: 12px; }
+  .mm-ko__row { background: var(--m-surface-raised); border: 1px solid var(--m-border2); border-radius: var(--m-radius-sm); }
+  .mm-ko__label { color: var(--m-text2); }
+  .mm-ko__state--ok { color: var(--m-ometepe); }
+  .mm-ko__state--pending { color: var(--m-text2); }
+  .mm-ko__state--fail { color: var(--m-danger); }
+  .mm-ko__state--review { color: var(--m-primavera-text); }
+  .mm-offer { background: var(--m-ometepe-dim); border-color: var(--m-ometepe-line); border-radius: var(--m-radius); }
+  .mm-offer__title { color: var(--m-ometepe); }
+  .mm-why__text { color: var(--m-text2); font-size: 12px; }
+  .mm-calls-empty { border-color: var(--m-border); color: var(--m-text2); border-radius: var(--m-radius); }
+  .pb-reject { background: var(--m-danger-dim); border: 1px solid var(--m-danger-line); border-radius: var(--m-radius-sm); }
+  .pb-reject p, .pb-reject b { color: var(--m-danger); }
+  .pb-review { background: var(--m-primavera-dim); border-color: var(--m-primavera-line); border-radius: var(--m-radius-sm); }
+  .pb-review p, .pb-review b { color: var(--m-primavera-text); }
+  .pb-assigned__row { background: var(--m-surface-raised); border: 1px solid var(--m-border2); border-radius: var(--m-radius-sm); }
+  .pb-assigned__name { color: var(--m-text); }
+  .pb-gestion { border-top-color: var(--m-border2); }
+  .prop-panel__missing { border-color: var(--m-border-strong); color: var(--m-text2); border-radius: var(--m-radius-sm); }
+
+  /* Historial de llamadas y transcripción */
+  .pb-crit .mm-badge { font-size: 10px; }
+  .pb-call-res b { color: var(--m-text2); }
+  .pb-call-res b .mm-icon { color: var(--m-text2); }
+  .pb-tx { background: var(--m-surface-raised); border-color: var(--m-border2); border-radius: var(--m-radius); box-shadow: none; }
+  .pb-tx__spk { font-size: 10px; color: var(--m-text2); }
+  .pb-tx__b { background: var(--m-surface); color: var(--m-text); border-color: var(--m-border); border-radius: var(--m-radius); border-top-right-radius: var(--m-radius-xs); box-shadow: none; }
+  .pb-tx__turn--moni .pb-tx__b { background: var(--m-masaya-dim); color: var(--m-text); border-color: var(--m-masaya-line); border-radius: var(--m-radius); border-top-left-radius: var(--m-radius-xs); }
+  .pb-tx-btn { background: var(--m-surface); color: var(--m-text); box-shadow: inset 0 0 0 1px var(--m-border-strong); font-size: 12px; border-radius: var(--m-radius-sm); }
+
+  /* ---- 1.6 Menús y modales de la bandeja ---- */
+  .mm-menu__item.is-active { background: var(--m-select-bg); color: var(--m-masaya); }
+  .mm-menu__item.is-active .mm-icon { color: var(--m-masaya); }
+  .mm-menu__item--warning, .mm-menu__item--warning:hover { color: var(--m-primavera-text); }
+  .mm-menu__item--warning .mm-icon { color: var(--m-primavera-text); }
+  .prop-opt { border-color: var(--m-border); border-radius: var(--m-radius-sm); }
+  .prop-opt:hover { background: var(--m-surface-raised); }
+  .prop-opt:has(input:checked) { background: var(--m-select-bg); border-color: var(--m-select-line); box-shadow: inset 0 0 0 1px var(--m-select-line); }
+  .prop-opt input { accent-color: var(--m-text); }
+  .prop-fs__legend { font-size: 12px; letter-spacing: .07em; color: var(--m-text-dim); }
+  .prop-opt__body, .prop-mono, .prop-behalf, .prop-menu-note { color: var(--m-text2); }
+  .prop-menu-note, .prop-count { font-size: 12px; }
+  .prop-count { color: var(--m-text-dim); }
+  .prop-preview { background: var(--m-surface-raised); border-color: var(--m-border2); border-radius: var(--m-radius-sm); }
+  .prop-error, .pb-mtext--danger, .pb-mwarn { color: var(--m-danger); }
+  .pb-mwarn .mm-icon { animation: none; }
+  .prop-error-box { background: var(--m-danger-dim); border-color: var(--m-danger-line); color: var(--m-danger); border-radius: var(--m-radius-sm); }
+  .pb-mtext--muted { color: var(--m-text2); }
+}
+
+/* --------------------------------------------------------------------------
+   2. Ficha del cliente formalizado (p-ficha-c, usa atr-qa.css de solo lectura)
+   -------------------------------------------------------------------------- */
+html:is(.dark,:not(.dark)) body[data-screen="p-ficha-c"] {
+  /* CTA único de la pantalla: «Abrir Chat WhatsApp» → primario Masaya */
+  .mm-atr-btn-solid-success { background: var(--m-primary) !important; color: var(--m-on-accent) !important; border-radius: var(--m-radius-sm) !important; box-shadow: var(--m-shadow-xs) !important; font-weight: 700; }
+  .mm-atr-btn-solid-success :is(span, svg, .mm-icon) { color: var(--m-on-accent) !important; }
+  .mm-atr-btn-solid-success:hover { background: var(--m-primary-hover) !important; }
+}
+
+/* --------------------------------------------------------------------------
+   3. Simulador WABA y Consola Test (aj-tw.css / aj-extra.css de solo lectura)
+   -------------------------------------------------------------------------- */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-sim"],[data-screen="p-consola"]) {
+  /* Valores vacíos «—» y separadores: legibles (antes slate-300 1.5:1) */
+  .text-slate-300 { color: var(--m-text-dim); }
+  /* UButton color=primary (verde menta + texto negro, !important en aj-extra) → jerarquía Masaya:
+     solid = primario; soft/subtle/outline = secundario; ghost/link = ghost */
+  & button.mm-btn.aj-c-primary:not(.aj-link) { background-color: var(--m-surface) !important; box-shadow: inset 0 0 0 1px var(--m-border-strong), var(--m-shadow-xs); border-radius: var(--m-radius-sm); }
+  & button.mm-btn.aj-c-primary:not(.aj-link), & button.mm-btn.aj-c-primary:not(.aj-link) * { color: var(--m-text) !important; }
+  & button.mm-btn.aj-c-primary:not(.aj-link):hover { background-color: var(--m-surface-sunken) !important; }
+  & button.mm-btn.aj-c-primary.aj-ghost:not(.aj-link) { background-color: transparent !important; box-shadow: none; }
+  & button.mm-btn.aj-c-primary.aj-ghost:not(.aj-link), & button.mm-btn.aj-c-primary.aj-ghost:not(.aj-link) * { color: var(--m-text2) !important; }
+  & button.mm-btn.aj-c-primary.aj-ghost:not(.aj-link):hover { background-color: var(--m-surface-sunken) !important; }
+  & button.mm-btn.aj-c-primary.aj-solid:not(.aj-link) { background-color: var(--m-primary) !important; box-shadow: var(--m-shadow-xs); }
+  & button.mm-btn.aj-c-primary.aj-solid:not(.aj-link), & button.mm-btn.aj-c-primary.aj-solid:not(.aj-link) * { color: var(--m-on-accent) !important; }
+  & button.mm-btn.aj-c-primary.aj-solid:not(.aj-link):hover { background-color: var(--m-primary-hover) !important; }
+  /* Tintes «bg-<color>-500/10-20» → -dim exacto del DS (el texto 600-700 ya mapeado cumple ≥4.5:1) */
+  :is(.bg-rose-500\/10, .bg-rose-500\/15, .bg-rose-500\/20, .bg-red-500\/10, .bg-red-500\/15, .bg-red-500\/20) { background-color: var(--m-danger-dim); }
+  :is(.bg-emerald-500\/10, .bg-emerald-500\/15, .bg-emerald-500\/20, .bg-green-500\/10, .bg-green-500\/15, .bg-green-500\/20) { background-color: var(--m-ometepe-dim); }
+  :is(.bg-amber-500\/10, .bg-amber-500\/15, .bg-amber-500\/20, .bg-yellow-500\/10, .bg-yellow-500\/15, .bg-yellow-500\/20, .bg-orange-500\/10, .bg-orange-500\/15, .bg-orange-500\/20) { background-color: var(--m-primavera-dim); }
+  :is(.bg-sky-500\/10, .bg-sky-500\/15, .bg-sky-500\/20, .bg-blue-500\/10, .bg-blue-500\/15, .bg-blue-500\/20) { background-color: var(--m-lago-dim); }
+  /* Bloques de código / terminal (fondo oscuro fijo): texto y acentos del «bloque de código» del DS
+     (#1C1C1A / #E5E5E5 / acentos #C9BDF5 · #9ECFC6); los grises claros de masaya.css no sirven aquí */
+  :is(.bg-slate-900, .bg-slate-950, .bg-zinc-900, .bg-zinc-950) {
+    background-color: var(--m-code-bg); color: var(--m-code-text);
+    .text-slate-300 { color: #D8D5CE; }
+    --color-slate-200: #E5E5E5; --color-slate-300: #D8D5CE; --color-slate-400: #B5B0A8; --color-slate-500: #B5B0A8; --color-slate-600: #9E9A93;
+    --color-zinc-200: #E5E5E5; --color-zinc-300: #D8D5CE; --color-zinc-400: #B5B0A8; --color-zinc-500: #B5B0A8; --color-zinc-600: #9E9A93;
+    --color-emerald-200: #9ECFC6; --color-emerald-300: #9ECFC6; --color-emerald-400: #9ECFC6; --color-emerald-500: #9ECFC6; --color-green-200: #9ECFC6; --color-green-300: #9ECFC6; --color-green-400: #9ECFC6; --color-green-500: #9ECFC6; --color-teal-200: #9ECFC6; --color-teal-300: #9ECFC6; --color-teal-400: #9ECFC6; --color-teal-500: #9ECFC6; --color-rose-200: #F5B7B1; --color-rose-300: #F5B7B1; --color-rose-400: #F5B7B1; --color-rose-500: #F5B7B1; --color-red-200: #F5B7B1; --color-red-300: #F5B7B1; --color-red-400: #F5B7B1; --color-red-500: #F5B7B1; --color-amber-200: #F5D990; --color-amber-300: #F5D990; --color-amber-400: #F5D990; --color-amber-500: #F5D990; --color-yellow-200: #F5D990; --color-yellow-300: #F5D990; --color-yellow-400: #F5D990; --color-yellow-500: #F5D990; --color-orange-200: #F5D990; --color-orange-300: #F5D990; --color-orange-400: #F5D990; --color-orange-500: #F5D990; --color-sky-200: #B3D6F0; --color-sky-300: #B3D6F0; --color-sky-400: #B3D6F0; --color-sky-500: #B3D6F0; --color-blue-200: #B3D6F0; --color-blue-300: #B3D6F0; --color-blue-400: #B3D6F0; --color-blue-500: #B3D6F0; --color-cyan-200: #B3D6F0; --color-cyan-300: #B3D6F0; --color-cyan-400: #B3D6F0; --color-cyan-500: #B3D6F0; --color-indigo-200: #C9BDF5; --color-indigo-300: #C9BDF5; --color-indigo-400: #C9BDF5; --color-indigo-500: #C9BDF5; --color-violet-200: #C9BDF5; --color-violet-300: #C9BDF5; --color-violet-400: #C9BDF5; --color-violet-500: #C9BDF5; --color-purple-200: #C9BDF5; --color-purple-300: #C9BDF5; --color-purple-400: #C9BDF5; --color-purple-500: #C9BDF5;
+  }
+  /* Pestañas de la consola y conmutador Web/Móvil del simulador: activo = selección Masaya */
+  [data-viewmode].bg-white, & button.is-active.rounded-lg { background: var(--m-select-bg) !important; color: var(--m-masaya) !important; box-shadow: inset 0 0 0 1px var(--m-select-line) !important; }
+  & button.is-active.rounded-lg .mm-icon, [data-viewmode].bg-white .mm-icon { color: var(--m-masaya); }
+  & button.is-active.rounded-lg :is(span[class*="rounded"], .mm-badge) { background: var(--m-surface); color: var(--m-masaya); }
+}
+
+/* --------------------------------------------------------------------------
+   4. Llamada segura (p-call): sin shell ni proto.js; pantalla del cliente final.
+      El diseño original era oscuro fijo (gray-900); masaya.css aclara los grises
+      y rompía el contraste. Se lleva a superficie Masaya clara.
+   -------------------------------------------------------------------------- */
+html:is(.dark,:not(.dark)) body[data-screen="p-call"] {
+  background: var(--m-canvas);
+  .min-h-screen.bg-gray-900 { background: var(--m-canvas) !important; color: var(--m-text) !important; font-family: var(--m-font); }
+  .min-h-screen > .absolute h1 { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: var(--m-text) !important; -webkit-text-fill-color: currentColor; font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+  #call-avatar { background: var(--m-surface) !important; border: 1px solid var(--m-border2); box-shadow: var(--m-shadow-sm) !important; }
+  #call-avatar.bg-green-500\/20 { background: var(--m-ometepe-dim) !important; border-color: var(--m-ometepe-line); }
+  #call-ping { background: var(--m-lago-dim) !important; }
+  #call-pulse { background: var(--m-ometepe-dim) !important; }
+  #call-user { color: var(--m-text-dim) !important; }
+  #call-user.text-green-400 { color: var(--m-ometepe) !important; }
+  & h2 { color: var(--m-text); font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+  & h2 + p.text-gray-400 { color: var(--m-text2) !important; font-size: 14px; }
+  #call-error { color: var(--m-danger) !important; }
+  /* masaya.css fija .mm-btn a 4px y anula rounded-full: los botones de llamada son circulares (pill/avatar = 999px) */
+  #call-start, #call-end { border-radius: 999px !important; }
+  #call-start { background: var(--m-ometepe) !important; color: var(--m-on-accent) !important; box-shadow: 0 0 0 4px var(--m-ometepe-dim), var(--m-shadow-sm) !important; border: 0; }
+  #call-start:hover { background: var(--m-ometepe-hover) !important; }
+  #call-end { background: var(--m-danger) !important; box-shadow: 0 0 0 4px var(--m-danger-dim), var(--m-shadow-sm) !important; }
+  #call-end, #call-end .mm-icon { color: var(--m-on-accent) !important; }
+  #call-end:hover { background: var(--m-danger-hover) !important; }
+  & p.text-xs.text-gray-500 { color: var(--m-text-dim) !important; font-size: 12px; line-height: 1.5; }
+}
+
+/* Tipografía DS (2026-12-06): detalle de oferta 11px (antes 10.5, fuera de escala) */
+html:is(.dark,:not(.dark)) .mm-offer__detail, html:is(.dark,:not(.dark)) .mm-offer__detail * { font-size: 12px; }

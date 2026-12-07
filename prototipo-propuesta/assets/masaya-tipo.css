@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Masaya · escala tipográfica estricta (Leo 2026-12-06)
+   9 niveles del DS: 10 / 12 / 14 / 15 / 17 / 20 / 24 / 30 / 36 px. Sin 11 ni 13.
+   Mapeo: <=10 → 10 · 11 → 12 (10 si es label uppercase) · 13 → 14 · 16 → 15 ·
+   18 → 17 · 22 → 24 · 28/32 → 30. Excluye p-sim (réplica del teléfono de WhatsApp).
+   Generado por gen_tipo.py sobre las hojas base; se carga al final de todo.
+   ========================================================================== */
+html:is(.dark,:not(.dark)) {
+  --text-8: 10px; --text-8-5: 10px; --text-9: 10px; --text-9-5: 10px; --text-10: 10px; --text-10-5: 10px;
+  --text-11: 12px; --text-13: 14px; --text-15: 15px;
+  --text-xs: 12px; --text-sm: 14px; --text-base: 15px; --text-lg: 17px; --text-xl: 20px; --text-2xl: 24px; --text-3xl: 30px;
+}
+
+/* Labels uppercase → 10px/700/+0.08em (--text-xs del DS: eyebrow · sección · label) */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(.uppercase, [class*="uppercase"]):is(.text-xs, .text-\[11px\], .text-\[10\.5px\], .text-\[11\.5px\], .text-\[12px\], .text-sm),
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(.mm-details__title, .adm-sec__t) { font-size: 10px !important; font-weight: 700; letter-spacing: .08em; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) th :is(span, div, button):not(.mm-icon):not(svg) { font-size: inherit !important; }
+/* Notas de prototipo (aj-*): mismo ámbar que el resto de anotaciones, 12px (antes violeta, 11px) */
+html:is(.dark,:not(.dark)) .aj-proto-note, html:is(.dark,:not(.dark)) .aj-proto-bar { font-size: 12px !important; color: #92400E !important; background: #FFFBEB !important; border-color: #F59E0B !important; }
+
+/* Clases Tailwind de tamaño arbitrario usadas en el HTML: etiquetas en mayúsculas → 10px (label DS) */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(.uppercase, [class*="uppercase"]):is(.text-\[11px\], .text-\[10\.5px\], .text-\[11\.5px\]) { font-size: 10px !important; }
+/* Encabezados de columna en grid (QA) y de grupo en tablas: label uppercase 10px */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) .md\:grid.grid-cols-4.text-\[11px\], html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) .md\:grid.grid-cols-4.text-\[11px\] > span { font-size: 10px !important; }
+html:is(.dark,:not(.dark)) th.adm-strong[scope="rowgroup"] { font-size: 10px !important; }
+/* Estilos en línea (HTML y JS) */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:9px"],[style*="font-size: 9px"],[style*="font-size:8px"],[style*="font-size: 8px"],[style*="font-size:9.5px"],[style*="font-size:10.5px"],[style*="font-size: 10.5px"]) { font-size: 10px !important; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:11px"],[style*="font-size: 11px"],[style*="font-size:.6875rem"],[style*="font-size: .6875rem"],[style*="font-size:11.5px"]) { font-size: 12px !important; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:13px"],[style*="font-size: 13px"],[style*="font-size:.8125rem"],[style*="font-size: .8125rem"],[style*="font-size:12.5px"],[style*="font-size:13.5px"]) { font-size: 14px !important; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:1rem"],[style*="font-size: 1rem"],[style*="font-size:16px"],[style*="font-size: 16px"]) { font-size: 15px !important; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:18px"],[style*="font-size: 18px"],[style*="font-size:1.125rem"]) { font-size: 17px !important; }
+/* SVG (gráficas): atributo font-size */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) svg :is(text[font-size="8"],text[font-size="9"],text[font-size="9.5"],text[font-size="10.5"]) { font-size: 10px; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) svg :is(text[font-size="11"],text[font-size="11.5"]) { font-size: 12px; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) svg :is(text[font-size="13"]) { font-size: 14px; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) svg :is(text[font-size="22"]) { font-size: 24px; }
+
+/* Reglas de hojas base fuera de escala */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .adm-new { font-size: 10px !important; }  /* admin-propuesta.css: 9px uppercase */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .adm-mono { font-size: 12px !important; }  /* admin-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .adm-matrix td.adm-cellm { font-size: 12px !important; }  /* admin-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .aj-proto-note { font-size: 12px !important; }  /* aj-extra.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[9px\] { font-size: 10px !important; }  /* aj-tw.css: 9px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[11\.5px\] { font-size: 12px !important; }  /* aj-tw.css: 11.5px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[11px\] { font-size: 12px !important; }  /* aj-tw.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[12\.5px\] { font-size: 14px !important; }  /* aj-tw.css: 12.5px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[13px\] { font-size: 14px !important; }  /* aj-tw.css: 13px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[15\.5px\] { font-size: 15px !important; }  /* aj-tw.css: 15.5px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .prop-new { font-size: 10px !important; }  /* bandeja-propuesta.css: 9px uppercase */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .prop-proto { font-size: 10px !important; }  /* bandeja-propuesta.css: 9px uppercase */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .prop-ctl__row small { font-size: 12px !important; }  /* bandeja-propuesta.css: 10.5px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .prop-seg__btn { font-size: 14px !important; }  /* bandeja-propuesta.css: 13px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .pb-crit .mm-badge { font-size: 10px !important; }  /* bandeja.css: 9px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .pb-rail__sq small { font-size: 10px !important; }  /* bandeja.css: 8px uppercase */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .pb-proto-note { font-size: 12px !important; }  /* bandeja.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[10\.5px\] { font-size: 12px !important; }  /* mc-utilidades.css: 10.5px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .mm-badge--xs { font-size: 10px !important; }  /* moni-prod.css: 8px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .mm-count { font-size: 10px !important; }  /* moni-prod.css: 8px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-fresh { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-stat__foot { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-chart__sub { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-why { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-gloss dd { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-event { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-pre { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-proto { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-new { font-size: 10px !important; }  /* reportes-propuesta.css: 9px uppercase */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix table { font-size: 14px !important; }  /* index.html: 13px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix th { font-size: 10px !important; }  /* index.html: 11px uppercase */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix-notes { font-size: 14px !important; }  /* index.html: 13px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix h2 { font-size: 15px !important; }  /* index.html: 16px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix-tour { font-size: 14px !important; }  /* index.html: 13px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .au-canvas__hint { font-size: 12px !important; }  /* p-automatizaciones.html: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .au-canvas__pct { font-size: 12px !important; }  /* p-automatizaciones.html: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .mm-proto-note { font-size: 12px !important; }  /* p-flujos.html: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .au-ver div + div { font-size: 10px !important; }  /* p-login-google.html: 9px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .au-h h2 { font-size: 15px !important; }  /* p-login-google.html: 16px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .mc-proto-note { font-size: 12px !important; }  /* p-met-c.html: 11px */

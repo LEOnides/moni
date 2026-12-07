@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en"><!-- prod: app.vue declara lang="en" (bug a11y, se replica) -->
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script>/* Tema antes de pintar (evita el destello claro): elección guardada, o el data-theme del visor, o el sistema */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('mmproto.theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=d.getAttribute('data-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.classList.toggle('dark',t==='dark');d.setAttribute('data-theme',t);d.style.colorScheme=t})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moni Executive Portal</title>
+<link rel="stylesheet" href="assets/moni-prod.css">
+<link rel="stylesheet" href="assets/bandeja.css">
+<link rel="stylesheet" href="assets/bandeja-propuesta.css"><!-- propuesta -->
+<!-- Masaya DS (2026-12-06): en <head> evita el parpadeo; proto.js las vuelve a anexar al final del body para ganar la cascada -->
+<link rel="stylesheet" href="assets/mm-tokens/enterprise-vars.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-espacio.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-conversaciones.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-campanas.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-admin.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-reportes.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-tipo.css" data-masaya-head>
+</head>
+<body data-screen="p-bandeja-v" data-title="Conversaciones de Prospectos" data-propuesta="v" data-espacio="leads">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></symbol>
+<symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g></symbol>
+<symbol id="i-phone-forwarded" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6h8m-4-4l4 4l-4 4m-4.168 6.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-shield-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zm-8-5v4m0 4h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol>
+<symbol id="i-chevrons-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 17l-5-5l5-5m7 10l-5-5l5-5"/></symbol>
+<symbol id="i-chevrons-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 17l5-5l-5-5m7 10l5-5l-5-5"/></symbol>
+<symbol id="i-chevrons-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m17 11l-5-5l-5 5m10 7l-5-5l-5 5"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-panel-left-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m7-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m5-12l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18M8 9l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18m-5-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></g></symbol>
+<symbol id="i-bot-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.67 8H18a2 2 0 0 1 2 2v4.33M2 14h2m16 0h2m0 8L2 2m6 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 1.414-.586M9 13v2m.67-11H12v2.33"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-phone-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 2a9 9 0 0 1 9 9m-9-5a5 5 0 0 1 5 5m-4.168 5.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-send-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904zM6 12h16"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></g></symbol>
+<symbol id="i-user-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 15H6a4 4 0 0 0-4 4v2m12.305-4.47l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924m1.624-3.92l.924-.383m-.924 2.679l.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-check-circle-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-list-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4"/><rect width="6" height="6" x="3" y="4" rx="1"/></g></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></g></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 18V5m3 8a4.17 4.17 0 0 1-3-4a4.17 4.17 0 0 1-3 4m8.598-6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+<symbol id="i-message-square-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM12 8v6m-3-3h6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></g></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9l-6 6m0-6l6 6"/></g></symbol>
+<symbol id="i-pie-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></g></symbol>
+<symbol id="i-loader-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="i-corner-down-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10l-5 5l5 5"/></g></symbol>
+<symbol id="si-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
+<symbol id="si-hubspot" viewBox="0 0 24 24"><path fill="currentColor" d="M18.164 7.93V5.084a2.2 2.2 0 0 0 1.267-1.978v-.067A2.2 2.2 0 0 0 17.238.845h-.067a2.2 2.2 0 0 0-2.193 2.193v.067a2.2 2.2 0 0 0 1.252 1.973l.013.006v2.852a6.2 6.2 0 0 0-2.969 1.31l.012-.01l-7.828-6.095A2.497 2.497 0 1 0 4.3 4.656l-.012.006l7.697 5.991a6.2 6.2 0 0 0-1.038 3.446a6.2 6.2 0 0 0 1.147 3.607l-.013-.02l-2.342 2.343a2 2 0 0 0-.58-.095h-.002a2.033 2.033 0 1 0 2.033 2.033a2 2 0 0 0-.1-.595l.005.014l2.317-2.317a6.247 6.247 0 1 0 4.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 1 1 3.215-3.207v.002a3.206 3.206 0 0 1-3.207 3.207z"/></symbol>
+<symbol id="i-dollar-sign" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v20m5-17H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+<symbol id="i-thermometer" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0"/></symbol>
+<symbol id="i-snowflake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m10 20l-1.25-2.5L6 18m4-14L8.75 6.5L6 6m8 14l1.25-2.5L18 18M14 4l1.25 2.5L18 6"/><path d="m17 21l-3-6h-4m7-12l-3 6l1.5 3M2 12h6.5L10 9m10 1l-1.5 2l1.5 2"/><path d="M22 12h-6.5L14 15M4 10l1.5 2L4 14m3 7l3-6l-1.5-3M7 3l3 6h4"/></g></symbol>
+<symbol id="i-user-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8l5 5m0-5l-5 5"/></g></symbol>
+<symbol id="i-user-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 11l2 2l4-4m-6 12v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-user-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/></g></symbol>
+<symbol id="i-phone-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.1 13.9a14 14 0 0 0 3.732 2.668a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2a18 18 0 0 1-12.728-5.272M22 2L2 22m2.76-8.418A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 .244.473"/></symbol>
+<symbol id="i-phone-missed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 2l6 6m0-6l-6 6m-2.168 8.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-credit-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></g></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></g></symbol>
+<symbol id="i-calendar-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M9 16l2 2l4-4"/></g></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></g></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 19v3m7-12v2a7 7 0 0 1-14 0v-2"/><rect width="6" height="13" x="9" y="2" rx="3"/></g></symbol>
+<symbol id="i-maximize-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h6v6m0-6l-7 7M3 21l7-7m-1 7H3v-6"/></symbol>
+<symbol id="i-voicemail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><path d="M6 16h12"/></g></symbol>
+<symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M8 13h2m4 0h2m-8 4h2m4 0h2"/></g></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5m-10 4.5L8 15l2 2.5m4-5l2 2.5l-2 2.5"/></g></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></g></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575a1 1 0 0 1 0 .696a10.8 10.8 0 0 1-1.444 2.49m-6.41-.679a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 4.446-5.143M2 2l20 20"/></g></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></symbol>
+<symbol id="i-layout-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></g></symbol>
+<symbol id="mm-mark" viewBox="0 0 40 40"><path fill="currentColor" d="M19.3635 18.1825C19.3638 17.5345 19.1942 16.8979 18.8717 16.3367C18.5493 15.7755 18.0853 15.3094 17.5265 14.9854L5.51091 8.01938C4.83642 7.62941 4.03544 7.52402 3.28367 7.72634C2.53191 7.92866 1.89074 8.42216 1.50081 9.0986C1.11218 9.77554 1.00668 10.5796 1.20744 11.3345C1.40819 12.0894 1.89882 12.7336 2.57176 13.1258L10.5552 17.7527L0.0312285 23.8553L0 23.9826L2.84914 28.936L2.96855 28.9692L13.4907 22.8683V32.122C13.4907 32.9048 13.8004 33.6556 14.3516 34.2091C14.9028 34.7627 15.6504 35.0737 16.4299 35.0737C17.2094 35.0737 17.957 34.7627 18.5082 34.2091C19.0594 33.6556 19.369 32.9048 19.369 32.122L19.3635 18.1825Z"/><path fill="currentColor" d="M21.2004 14.9855C21.5903 15.6625 22.2318 16.1563 22.984 16.3587C23.7362 16.561 24.5377 16.4553 25.2123 16.0647L32.8211 11.6519C32.8468 11.6372 32.8707 11.6187 32.8945 11.604L29.9646 6.50488L29.8856 6.54547L22.275 10.9564C21.601 11.348 21.1092 11.9923 20.9077 12.7477C20.7062 13.5031 20.8115 14.308 21.2004 14.9855Z"/><path fill="currentColor" d="M16.4261 11.2533C17.2056 11.2533 17.9532 10.9423 18.5044 10.3888C19.0556 9.83522 19.3652 9.08444 19.3652 8.3016V0.442664C19.3652 0.413147 19.3652 0.385474 19.3652 0.355957H13.4961C13.4961 0.385474 13.4961 0.413147 13.4961 0.442664V8.3016C13.4961 9.08285 13.8045 9.83223 14.3537 10.3855C14.9029 10.9388 15.6481 11.2509 16.4261 11.2533Z"/><path fill="currentColor" d="M29.965 29.0006L32.895 23.9015L32.8215 23.8554L26.0247 19.9148C25.6902 19.7012 25.3161 19.5578 24.925 19.4932C24.5338 19.4286 24.1337 19.4441 23.7487 19.5389C23.3637 19.6336 23.0017 19.8055 22.6846 20.0444C22.3674 20.2832 22.1017 20.584 21.9033 20.9286C21.7049 21.2733 21.578 21.6547 21.5302 22.0499C21.4824 22.4451 21.5147 22.8459 21.6252 23.2282C21.7356 23.6106 21.9219 23.9665 22.1729 24.2746C22.4239 24.5828 22.7343 24.8368 23.0856 25.0213L29.8824 28.9618C29.9118 28.9766 29.943 28.9858 29.965 29.0006Z"/></symbol>
+</svg>
+<div class="mm-proto-app">
+  <aside id="mm-shell-sidebar"></aside>
+  <div id="mm-shell-main">
+    <header id="mm-shell-topbar"></header>
+    <main id="mm-shell-content">
+      <div class="mm-messages">
+        <!-- CustomersList.vue -->
+        <div class="mm-inbox mm-glass" id="pb-inbox">
+          <div class="mm-inbox__head">
+            <div class="mm-inbox__title-row">
+              <h2 class="mm-inbox__title">Bandeja</h2>
+              <div class="mm-inbox__actions">
+                <button type="button" class="mm-btn mm-btn--sm mm-btn--square mm-btn--ghost" id="pb-btn-search" title="Buscar Conversación"></button>
+                <button type="button" class="mm-btn mm-btn--sm mm-btn--square mm-btn--ghost" id="pb-btn-filter" title="Filtrar Conversaciones"></button>
+                <button type="button" class="mm-btn mm-btn--sm mm-btn--square mm-btn--ghost-primary" id="pb-btn-shuffle" title="Asignación Aleatoria" hidden><svg class="mm-icon"><use href="#i-shuffle"/></svg></button>
+                <button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" id="pb-btn-export" title="Exportar Reporte"><svg class="mm-icon"><use href="#i-download"/></svg></button>
+              </div>
+            </div>
+            <div class="pb-search" id="pb-search-wrap" hidden>
+              <svg class="mm-icon pb-search__icon"><use href="#i-search"/></svg>
+              <input class="mm-input mm-input--sm" id="pb-search" type="text" placeholder="Buscar por nombre o teléfono..." style="width:100%">
+            </div>
+            <div class="mm-inbox__filters" id="pb-filters" hidden>
+              <button type="button" class="mm-inbox__filter" data-filter="status"><span class="mm-truncate"></span><svg class="mm-icon"><use href="#i-chevron-down"/></svg></button>
+              <button type="button" class="mm-inbox__filter" data-filter="temp"><span class="mm-truncate"></span><svg class="mm-icon"><use href="#i-chevron-down"/></svg></button>
+              <button type="button" class="mm-inbox__filter" data-filter="date"><span class="mm-truncate"></span><svg class="mm-icon"><use href="#i-chevron-down"/></svg></button>
+              <button type="button" class="mm-inbox__filter" data-filter="channel"><span class="mm-truncate"></span><svg class="mm-icon"><use href="#i-chevron-down"/></svg></button>
+            </div>
+            <div class="mm-filter-tags" id="pb-tags" hidden></div>
+          </div>
+          <div class="mm-inbox__list" id="pb-list"></div>
+          <div class="mm-inbox__foot" id="pb-foot"></div>
+        </div>
+
+        <!-- ChatPanel.vue -->
+        <div class="mm-chat" id="pb-chat"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Modal: Advertencia de Traspaso (ChatPanel.vue, toggleBot fuera de 24h) -->
+<div class="mm-overlay" id="pb-m-24h" data-proto-modal hidden>
+  <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="pb-m-24h-t">
+    <div class="mm-modal__header">
+      <div><h2 class="mm-modal__title" id="pb-m-24h-t">⚠️ Advertencia de Traspaso</h2><p class="mm-modal__desc">El prospecto está fuera de la ventana de 24 horas</p></div>
+      <button type="button" class="mm-btn mm-btn--ghost mm-btn--square mm-modal__close" data-proto-close aria-label="Close"><svg class="mm-icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="mm-modal__body pb-mbody">
+      <p class="pb-mtext">Este prospecto envió su último mensaje hace más de 24 horas. Según las políticas de WhatsApp (Meta), no podrás enviarle mensajes manuales de chat libre.</p>
+      <p class="pb-mtext pb-mtext--danger">Si desactivas el bot, este prospecto solo podrá ser contactado a través del canal de voz.</p>
+      <p class="pb-mtext pb-mtext--muted">¿Deseas proceder con la desactivación del bot de autorespuesta?</p>
+    </div>
+    <div class="mm-modal__footer">
+      <button type="button" class="mm-btn mm-btn--ghost" data-proto-close><span>Cancelar</span></button>
+      <button type="button" class="mm-btn mm-btn--danger" id="pb-m-24h-ok"><span>Sí, Desactivar Bot</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Borrar Prospecto -->
+<div class="mm-overlay" id="pb-m-del" data-proto-modal hidden>
+  <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="pb-m-del-t">
+    <div class="mm-modal__header">
+      <div><h2 class="mm-modal__title" id="pb-m-del-t">Borrar Prospecto</h2><p class="mm-modal__desc">¿Estás seguro de que deseas eliminar permanentemente a este prospecto?</p></div>
+      <button type="button" class="mm-btn mm-btn--ghost mm-btn--square mm-modal__close" data-proto-close aria-label="Close"><svg class="mm-icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="mm-modal__body pb-mbody">
+      <div class="pb-mwarn"><svg class="mm-icon"><use href="#i-alert-triangle"/></svg><span>Atención: Acción Irreversible</span></div>
+      <p class="pb-mtext" id="pb-m-del-body"></p>
+    </div>
+    <div class="mm-modal__footer">
+      <button type="button" class="mm-btn mm-btn--ghost" data-proto-close><span>Cancelar</span></button>
+      <button type="button" class="mm-btn mm-btn--danger" id="pb-m-del-ok"><svg class="mm-icon"><use href="#i-trash-2"/></svg><span>Confirmar Eliminar</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Omitir / Restaurar cola de voz -->
+<div class="mm-overlay" id="pb-m-omit" data-proto-modal hidden>
+  <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="pb-m-omit-t">
+    <div class="mm-modal__header">
+      <div><h2 class="mm-modal__title" id="pb-m-omit-t"></h2><p class="mm-modal__desc" id="pb-m-omit-d"></p></div>
+      <button type="button" class="mm-btn mm-btn--ghost mm-btn--square mm-modal__close" data-proto-close aria-label="Close"><svg class="mm-icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="mm-modal__body pb-mbody"><p class="pb-mtext" id="pb-m-omit-body"></p></div>
+    <div class="mm-modal__footer">
+      <button type="button" class="mm-btn mm-btn--ghost" data-proto-close><span>Cancelar</span></button>
+      <button type="button" class="mm-btn" id="pb-m-omit-ok"></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/proto.js"></script>
+<script src="assets/catalogos.js"></script><!-- propuesta: catálogos (dueño B) -->
+<script src="assets/bandeja-propuesta.js"></script><!-- propuesta: capa nueva -->
+<script>
+(function () {
+  'use strict';
+  var P = window.MMProto;
+  var NOW = Date.now();
+  var MIN = 60000, H = 60 * MIN, D = 24 * H;
+  function ago(ms) { return new Date(NOW - ms).toISOString(); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function I(n, c) { return P.icon(n, c); }
+  function $(id) { return document.getElementById(id); }
+
+  /* ================== Datos ficticios ================== */
+  var SELLERS = [
+    { id: 'u-el-01', full_name: 'Jorge Navarro Ibarra' },
+    { id: 'u-el-02', full_name: 'Karla Medina Rojas' },
+    { id: 'u-el-03', full_name: 'Luis Ortega Valdez' },
+    { id: 'u-el-04', full_name: 'Fernanda Ríos Castillo' }
+  ];
+  function sellerName(id) { for (var i = 0; i < SELLERS.length; i++) if (SELLERS[i].id === id) return SELLERS[i].full_name; return null; }
+
+  // Imagen adjunta ficticia (data: URI, sin red)
+  var IMG = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300"><rect width="480" height="300" fill="#e2e8f0"/><rect x="40" y="40" width="400" height="220" rx="16" fill="#fff" stroke="#94a3b8"/><rect x="64" y="70" width="110" height="130" rx="8" fill="#cbd5e1"/><rect x="196" y="78" width="200" height="14" rx="7" fill="#94a3b8"/><rect x="196" y="108" width="160" height="12" rx="6" fill="#cbd5e1"/><rect x="196" y="134" width="180" height="12" rx="6" fill="#cbd5e1"/><rect x="196" y="160" width="120" height="12" rx="6" fill="#cbd5e1"/><text x="240" y="240" font-family="sans-serif" font-size="14" fill="#64748b" text-anchor="middle">INE (ficticia)</text></svg>');
+
+  function mkCall(o) {
+    return {
+      id: o.id, created_at: o.at, ai_analysis_status: o.analyzed === false ? 'processing' : 'completed',
+      audio_url: o.audio === false ? null : 'audio-ficticio.mp3',
+      ai_summary: {
+        sentimiento: o.sentiment || null, duration_secs: o.dur || null, termination_reason: o.term || null,
+        resumen: o.resumen || null, fricciones: o.fric || [], tts: o.tts || null,
+        criterios: o.crit || null
+      },
+      transcript: o.tx || []
+    };
+  }
+
+  function longThread(start) {
+    var out = [], t = start;
+    var cli = ['Hola, ¿sigue disponible la línea?', '¿Cuánto me pueden prestar?', 'Tengo un taller mecánico', 'Gano como 38 mil al mes', 'Ok', '¿Qué documentos ocupo?', 'Mañana les mando mi INE', 'Gracias'];
+    var bot = ['¡Claro! Con gusto te ayudo a revisar tu línea de crédito.', 'El monto depende de tu perfil. ¿Me compartes tu ocupación?', 'Perfecto, ¿cuáles son tus ingresos mensuales aproximados?', 'Gracias. ¿Tienes historial en Buró de Crédito?', 'Excelente, sigo con tu evaluación.', 'Necesitamos tu INE vigente y un comprobante de domicilio.', 'Quedo atenta a tus documentos.', '¡Con gusto! Aquí estoy para lo que necesites.'];
+    for (var i = 0; i < 31; i++) {
+      out.push({ role: 'user', text: cli[i % cli.length], at: new Date(t).toISOString() }); t += 4 * MIN;
+      out.push({ role: 'assistant', text: bot[i % bot.length], at: new Date(t).toISOString() }); t += 9 * MIN;
+    }
+    return out;
+  }
+
+  var CUSTOMERS = [
+    { id: 101, firstname: 'María Fernanda', lastname: 'González Ruiz', phone: '+52 55 1234 5678', email: 'mafer.gonzalez@correo-ficticio.mx', age: 38,
+      status: 'pre_approved', temperature: 82, is_bot_active: true, channel: 'whatsapp', last: 12 * MIN, unread: 3,
+      why: 'Interesada en línea de crédito para su negocio de abarrotes; ingresos comprobables.',
+      crm: 'APJ-110575', bid: '136372', occupation: 'Comerciante', income: 45000, education: 'Licenciatura', birth_state: 'Puebla', address: 'Av. Reforma 123, Col. Centro, Puebla, Pue.', curp: 'GORM870412MPLNZR04', rfc: 'GORM870412AB3', employer: 'Abarrotes La Esperanza', loan_purpose: 'Capital de trabajo', has_credit_history: true,
+      score_buro: 712, offer: { credit_limit: 120000, payment: 6850, term: 24, product_name: 'Línea Revolvente PyME', monthly_rate: 0.0389, cat: 65.2 },
+      assigned_to: 'u-el-01',
+      ai_summary: 'Prospecta con negocio establecido, ingresos suficientes y buena disposición. Preguntó por el plazo y el pago mensual; falta confirmar comprobante de domicilio.',
+      suggested_message: 'Hola María Fernanda, tu línea preaprobada es de $120,000 MXN a 24 meses. ¿Te parece si agendamos hoy una llamada de 10 minutos para formalizarla?',
+      prediction: { stage: 'contact', score: 82, summary: 'Cliente con alto interés y oferta preaprobada. Responde rápido y pidió condiciones concretas.' },
+      thread: function () {
+        return [
+          { kind: 'hubspot', at: ago(2 * D + 3 * H) },
+          { role: 'assistant', tag: 'TEMPLATE', text: '¡Hola María Fernanda! Soy Moni de MultiMoney. ¿Te interesa conocer tu línea de crédito preaprobada?', buttons: [{ type: 'QUICK_REPLY', text: 'Sí, me interesa' }, { type: 'URL', text: 'Ver condiciones' }], at: ago(2 * D + 2 * H) },
+          { role: 'user', text: 'Sí, me interesa. Tengo una tienda de abarrotes.', at: ago(2 * D + 2 * H - 5 * MIN) },
+          { role: 'assistant', text: '¡Excelente! Para avanzar, ¿cuáles son tus ingresos mensuales aproximados?', at: ago(2 * D + 2 * H - 6 * MIN) },
+          { role: 'user', kind: 'audio', text: 'Como cuarenta y cinco mil pesos al mes, más o menos.', at: ago(2 * D + 2 * H - 9 * MIN) },
+          { role: 'assistant', kind: 'catalog', title: 'Elige el destino de tu crédito', subtitle: 'Responde con el número de la opción', options: ['Capital de trabajo', 'Compra de mercancía', 'Remodelación del local', 'Otro'], text: 'Elige el destino de tu crédito', at: ago(2 * D + 2 * H - 10 * MIN) },
+          { role: 'user', text: '1', at: ago(2 * D + 2 * H - 12 * MIN) },
+          { kind: 'gemini', at: ago(2 * D + H) },
+          { kind: 'call', call: 'c101a' },
+          { role: 'user', kind: 'image', text: '', at: ago(26 * H) },
+          { role: 'assistant', tag: 'RECORDATORIO', text: 'Te recordamos que tu preaprobación sigue vigente. ¿Te ayudo a completar tu solicitud?', at: ago(20 * H) },
+          { kind: 'hubspot_error', at: ago(19 * H) },
+          { role: 'assistant', tag: 'AGENTE', text: 'Hola María Fernanda, soy Jorge, tu asesor. Te ayudo con el resto del trámite.', at: ago(40 * MIN) },
+          { role: 'user', text: '¿Cuánto pagaría al mes si lo tomo a 24 meses?', at: ago(12 * MIN) }
+        ];
+      },
+      calls: [mkCall({ id: 'c101a', at: ago(30 * H), sentiment: 'Positivo', dur: 94, term: 'client disconnected', tts: 1240,
+        resumen: 'La clienta confirmó interés en la línea preaprobada, validó ingresos y pidió que le enviaran las condiciones por WhatsApp.',
+        crit: { initial_greeting_successful: { result: 'success', rationale: 'Saludo correcto y presentación de Moni.' }, information_accuracy: { result: 'success', rationale: 'Datos de la oferta correctos.' }, data_collection: { result: 'failure', rationale: 'No se confirmó domicilio.' }, data_saving: { result: 'unknown', rationale: '' } },
+        fric: ['Pidió repetir el monto de la línea', 'Dudó sobre el plazo'],
+        tx: [
+          { speaker: 'Moni', text: 'Hola, ¿hablo con María Fernanda? Te llamo de MultiMoney.' },
+          { speaker: 'Cliente', text: 'Sí, ella habla.' },
+          { speaker: 'Moni', text: 'Tienes una línea preaprobada por ciento veinte mil pesos. ¿Te gustaría conocer las condiciones?' },
+          { speaker: 'Cliente', text: 'Sí, mándamelas por WhatsApp por favor.' },
+          { speaker: 'Moni', text: 'Con gusto, en un momento te las envío.' },
+          { speaker: 'Cliente', text: 'Gracias.' }
+        ] })]
+    },
+    { id: 102, firstname: 'José Luis', lastname: 'Ramírez Treviño', phone: '+52 81 2345 6789', email: '', age: 45,
+      status: 'needs_attention', temperature: 64, is_bot_active: false, channel: 'voice', last: 3 * H, unread: 1,
+      why: 'Pidió hablar con un asesor humano antes de compartir más datos.',
+      crm: null, bid: null, occupation: 'Transportista', income: 28000, education: 'Preparatoria', has_credit_history: true,
+      assigned_to: null,
+      ai_summary: 'Prospecto con interés medio; desconfía del canal automatizado y pidió atención humana.',
+      suggested_message: 'Hola José Luis, soy asesor de MultiMoney. Con gusto resuelvo tus dudas sobre la línea de crédito, ¿te marco en 5 minutos?',
+      prediction: { stage: 'eligibility', score: 64, summary: 'Requiere contacto humano para avanzar; cumple edad, falta Buró.' },
+      thread: function () {
+        return [
+          { kind: 'call', call: 'c102a' },
+          { role: 'assistant', text: 'Hola José Luis, gracias por atender la llamada. ¿Te comparto los requisitos por aquí?', at: ago(5 * H) },
+          { role: 'user', text: 'Prefiero hablar con una persona, no con un robot.', at: ago(3 * H) }
+        ];
+      },
+      calls: [mkCall({ id: 'c102a', at: ago(6 * H), sentiment: 'Neutral', dur: 41, term: 'agent disconnected', tts: 520,
+        resumen: 'El prospecto pidió hablar con un asesor humano. No se completó el perfilamiento.',
+        crit: { initial_greeting_successful: { result: 'success', rationale: '' }, information_accuracy: { result: 'unknown', rationale: '' } },
+        tx: [{ speaker: 'Moni', text: 'Hola, te llamo de MultiMoney por tu solicitud.' }, { speaker: 'Cliente', text: '¿Es una grabación? Quiero hablar con alguien.' }, { speaker: 'Moni', text: 'Te comunico con un asesor.' }] }),
+        mkCall({ id: 'c102b', at: ago(2 * D), analyzed: false, audio: false, tx: [] })]
+    },
+    { id: 103, firstname: 'Lucía', lastname: 'Hernández Paredes', phone: '+52 33 3456 7890', age: 29, status: 'in_review', temperature: 55, is_bot_active: true, channel: 'whatsapp', last: 50 * MIN, unread: 0,
+      why: '', crm: 'APJ-110588', bid: '136401', occupation: 'Empleada', income: 22000, education: 'Licenciatura', rejection_reason: 'Validación de Buró en proceso (subestatus 12).',
+      assigned_to: 'u-el-02', ai_summary: 'Datos completos; en espera de respuesta de Buró.', prediction: { stage: 'in_review', score: 55, summary: 'En espera del resultado de Buró en CRM Channel.' },
+      thread: function () { return [{ role: 'assistant', text: 'Hola Lucía, ya recibimos tus datos. Estamos validando tu historial.', at: ago(2 * H) }, { role: 'user', text: '¿Cuánto tarda?', at: ago(50 * MIN) }]; }, calls: [] },
+    { id: 104, firstname: 'Roberto', lastname: 'Castañeda Luna', phone: '+52 55 4567 8901', age: 52, status: 'rejected', credit_offer_decision: 'REJECTED', temperature: 20, score_buro: 540, is_bot_active: true, channel: 'whatsapp', last: 2 * D, unread: 0,
+      why: 'Score de Buró por debajo de política.', crm: 'APJ-110410', bid: '136005', occupation: 'Independiente', income: 15000, rejection_reason: 'Rechazo por política de Buró (score 540).',
+      assigned_to: 'u-el-03', ai_summary: 'Prospecto rechazado por política de riesgo.', prediction: { stage: 'rejected', score: 20 },
+      thread: function () { return [{ role: 'assistant', text: 'Hola Roberto, por ahora no podemos ofrecerte una línea. Podrás intentarlo de nuevo en 6 meses.', at: ago(2 * D) }]; }, calls: [] },
+    { id: 105, firstname: 'Ana Sofía', lastname: 'Villarreal Cano', phone: '+52 81 5678 9012', age: 34, status: 'blaze_approved', credit_offer_decision: 'APPROVED', temperature: 91, is_bot_active: true, channel: 'whatsapp', last: 25 * MIN, unread: 120,
+      why: 'Aprobada en CRM Channel; lista para formalizar.', crm: 'APJ-110601', bid: '136455', occupation: 'Médica', income: 85000, education: 'Posgrado', birth_state: 'Nuevo León', has_credit_history: true, score_buro: 760,
+      offer: { credit_limit: 250000, payment: 12400, term: 36, product_name: 'Línea Revolvente Profesional', monthly_rate: 0.0312, cat: 52.4 },
+      assigned_to: 'u-el-01', ai_summary: 'Aprobada. Alta intención de formalizar esta semana.', suggested_message: 'Ana Sofía, tu crédito por $250,000 MXN está aprobado. ¿Agendamos la firma mañana a las 10:00?',
+      prediction: { stage: 'approved', score: 91, summary: 'Aprobada en Blaze; contactar para formalizar.' },
+      thread: function () { return longThread(NOW - 7 * H); }, calls: [] },
+    { id: 106, firstname: 'Pedro', lastname: 'Salgado Mendoza', phone: '+52 222 678 9012', age: 61, status: 'not_interested', temperature: 8, is_bot_active: true, channel: 'whatsapp', last: 4 * D, unread: 0,
+      why: 'Indicó que no está interesado por ahora.', occupation: 'Jubilado', prediction: { stage: 'not_interested', score: 8 },
+      thread: function () { return [{ role: 'user', text: 'No me interesa, gracias.', at: ago(4 * D) }]; }, calls: [] },
+    { id: 107, firstname: 'Gabriela', lastname: 'Ortiz Delgado', phone: '+52 55 7890 1234', age: 27, status: 'contacted', temperature: 76, is_bot_active: true, channel: 'whatsapp', last: 30 * H, unread: 0,
+      why: 'Sin respuesta desde el último mensaje de Moni.', occupation: 'Diseñadora', income: 26000, prediction: { stage: 'pricing', score: 76 },
+      thread: function () { return [{ role: 'assistant', text: 'Hola Gabriela, ¿pudiste revisar la simulación que te envié?', at: ago(30 * H) }]; }, calls: [] },
+    { id: 108, firstname: 'Héctor', lastname: 'Aguilar Fuentes', phone: '+52 664 890 1234', age: 41, status: 'pending', temperature: 45, is_bot_active: true, channel: 'voice', last: 36 * H, unread: 0,
+      why: '', occupation: 'Agricultor', prediction: { stage: 'info', score: 45 },
+      thread: function () { return [{ role: 'assistant', text: 'Hola Héctor, te contactamos de MultiMoney.', at: ago(36 * H) }]; }, calls: [] },
+    { id: 109, firstname: 'Daniela', lastname: 'Pacheco Ibarra', phone: '+52 55 9012 3456', age: 31, status: 'perfilado', temperature: 68, is_bot_active: true, channel: 'whatsapp', last: 5 * H, unread: 2,
+      why: 'Perfil completo, falta comprobante de ingresos.', occupation: 'Contadora', income: 32000, education: 'Licenciatura', offer: { credit_limit: 60000 }, assigned_to: null,
+      prediction: { stage: 'requirements', score: 68 }, ai_summary: 'Perfil completo; falta documentación.',
+      thread: function () { return [{ role: 'assistant', text: '¿Me compartes tu último recibo de nómina?', at: ago(6 * H) }, { role: 'user', text: 'Al rato se lo mando', at: ago(5 * H) }]; }, calls: [] },
+    { id: 110, firstname: 'Miguel Ángel', lastname: 'Torres Bautista', phone: '+52 999 123 4567', age: 23, status: 'stuck', temperature: 35, is_bot_active: true, channel: 'whatsapp', last: 8 * H, unread: 0,
+      why: 'Moni no pudo resolver su pregunta sobre intereses.', occupation: 'Estudiante', prediction: { stage: 'info', score: 35 },
+      thread: function () { return [{ role: 'user', text: '¿Y si pago antes me cobran penalización?', at: ago(8 * H) }]; }, calls: [] },
+    { id: 111, firstname: 'Claudia', lastname: 'Méndez Arriaga', phone: '+52 55 2345 6780', age: 47, status: 'approved', approved_by: 'u-el-02', temperature: 73, is_bot_active: true, channel: 'whatsapp', last: 3 * D, unread: 0,
+      why: 'Pre perfilada por ejecutivo.', occupation: 'Empresaria', income: 60000, offer: { credit_limit: 150000, term: 24 }, assigned_to: 'u-el-02', prediction: { stage: 'contact', score: 73 },
+      thread: function () { return [{ role: 'assistant', tag: 'AGENTE', text: 'Claudia, ya quedó tu perfil. Te marco mañana.', at: ago(3 * D) }]; }, calls: [] },
+    { id: 112, firstname: 'Fernando', lastname: 'Rosales Quiroz', phone: '+52 477 345 6789', age: 39, status: 'pending', temperature: 0, is_bot_active: true, channel: 'whatsapp', last: 3 * H, unread: 0, why: '', prediction: null,
+      thread: function () { return []; }, calls: [] },
+    { id: 113, firstname: 'Patricia', lastname: 'Lozano Esquivel', phone: '+52 55 3456 7801', age: 56, status: 'no_response', temperature: 25, is_bot_active: true, channel: 'whatsapp', last: 6 * D, unread: 0,
+      why: 'Sin respuesta a 3 recordatorios.', prediction: { stage: 'info', score: 25 },
+      thread: function () { return [{ role: 'assistant', tag: 'RECORDATORIO', text: 'Patricia, ¿sigues interesada en tu línea de crédito?', at: ago(6 * D) }]; }, calls: [] },
+    { id: 114, firstname: 'Ricardo', lastname: 'Benítez Olvera', phone: '+52 55 4567 8012', age: 36, status: 'pre_approved', temperature: 88, is_bot_active: false, channel: 'voice', last: 2 * H, unread: 4,
+      why: 'Traspaso por llamada: quiere formalizar hoy.', crm: 'APJ-110622', bid: '136470', occupation: 'Ingeniero', income: 52000, offer: { credit_limit: 180000, payment: 9100, term: 24, cat: 58.9 }, assigned_to: 'u-el-01',
+      prediction: { stage: 'contact', score: 88 }, ai_summary: 'Listo para formalizar; prefiere atención por teléfono.',
+      thread: function () { return [{ kind: 'voicemail', role: 'assistant', at: ago(4 * H), text: 'Voicemail detected: el cliente no contestó; buzón de voz activado.' }, { role: 'user', text: 'Disculpen, estaba manejando. Márquenme por favor.', at: ago(2 * H) }]; }, calls: [] },
+    { id: 115, firstname: 'Verónica', lastname: 'Sandoval Pérez', phone: '+52 55 5678 9123', age: 44, status: 'perfilado', temperature: 52, is_bot_active: true, channel: 'whatsapp', last: 9 * H, unread: 0, why: 'Perfil completo.', offer: { credit_limit: 40000 }, assigned_to: null, prediction: { stage: 'pricing', score: 52 },
+      thread: function () { return [{ role: 'user', text: 'Ok, gracias', at: ago(9 * H) }]; }, calls: [] },
+    { id: 116, firstname: 'Arturo', lastname: 'Cervantes Mora', phone: '+52 55 6789 0234', age: 58, status: 'needs_attention', temperature: 70, is_bot_active: true, channel: 'whatsapp', last: 15 * D, unread: 0, why: 'Pidió llamada.', prediction: { stage: 'contact', score: 70 },
+      thread: function () { return [{ role: 'user', text: 'Llámenme', at: ago(15 * D) }]; }, calls: [] },
+    { id: 117, firstname: 'Sofía', lastname: 'Rangel Treviño', phone: '+52 81 7890 2345', age: 26, status: 'pending', temperature: 15, is_bot_active: true, channel: 'whatsapp', last: 40 * MIN, unread: 1, why: '', prediction: { stage: 'info', score: 15 },
+      thread: function () { return [{ role: 'assistant', tag: 'TEMPLATE', text: 'Hola Sofía, ¿te interesa una línea de crédito?', buttons: [{ type: 'PHONE_NUMBER', text: 'Llamar a MultiMoney' }], at: ago(60 * MIN) }, { role: 'user', text: 'Sí', at: ago(40 * MIN) }]; }, calls: [] },
+    { id: 118, firstname: 'Eduardo', lastname: 'Guzmán Leyva', phone: '+52 55 8901 3456', age: 33, status: 'pre_approved', temperature: 79, is_bot_active: true, channel: 'whatsapp', last: 20 * D, unread: 0, why: 'Preaprobado.', offer: { credit_limit: 90000 }, assigned_to: 'u-el-04', prediction: { stage: 'contact', score: 79 },
+      thread: function () { return [{ role: 'assistant', text: 'Eduardo, tu oferta vence pronto.', at: ago(20 * D) }]; }, calls: [] },
+    { id: 119, firstname: 'Isabel', lastname: 'Fuentes Calderón', phone: '+52 55 9012 4567', age: 49, status: 'rejected', temperature: 30, is_bot_active: true, channel: 'voice', last: 10 * D, unread: 0, rejection_reason: 'Rechazo interno', why: 'Rechazo interno.', prediction: { stage: 'rejected', score: 30 },
+      thread: function () { return []; }, calls: [] },
+    { id: 120, firstname: 'Tomás', lastname: 'Escobar Núñez', phone: '+52 55 0123 5678', age: 72, status: 'in_review', temperature: 48, is_bot_active: true, channel: 'whatsapp', last: 27 * H, unread: 0, why: 'Revisión manual.', prediction: { stage: 'in_review', score: 48 },
+      thread: function () { return [{ role: 'user', text: '¿Ya hay respuesta?', at: ago(27 * H) }]; }, calls: [] }
+  ];
+  CUSTOMERS.forEach(function (c) {
+    c.last_message_at = ago(c.last);
+    c.skip_voice_queue = c.id === 106;
+    c.updated_at = c.last_message_at;
+    if (c.id === 101 || c.id === 102) c.ai_updated_at = ago(c.last + 20 * MIN);
+  });
+
+  /* ================== Estado ================== */
+  var S = {
+    search: '', showSearch: false, showFilters: false,
+    status: 'all', temp: 'all', date: 'all', channel: 'all',
+    page: 1, selectedId: null, detailsCollapsed: false,
+    msgs: {}, msgLimit: {}, loadingOlder: false, prequalExpanded: false,
+    composer: '', exporting: false, assigning: false, calling: false, syncing: false,
+    callsOpen: {}, txOpen: {}, txMore: {}
+  };
+  var PAGE_SIZE = 8, MSG_PAGE = 50;
+  var isAdmin = P.isLeadsAdmin;
+  // Servidor: requireLeadsAccess = superadmin, leads, ejecutivo_lead. customers.get.ts restringe solo raw role ejecutivo_lead.
+  var apiAllowed = ['superadmin', 'leads', 'ejecutivo_lead'].indexOf(P.role) >= 0;
+  var restricted = P.role === 'ejecutivo_lead' || P.role === 'ejecutivo_client'; // propuesta: rol normalizado (alias)
+  var MY_ID = 'u-el-01'; // usuario ficticio de ejecutivo_lead = Jorge Navarro Ibarra
+
+  var STATUS_OPTS = [['all', 'Todos los estados'], ['blaze_approved', 'Aprobado'], ['perfilado', 'Pre Perfilado'], ['in_review', 'En revisión'], ['needs_attention', 'Atención Humana'], ['no_response', 'Sin Respuesta'], ['rejected', 'Rechazado'], ['not_interested', 'No Interesado']];
+  var TEMP_OPTS = [['all', 'Todas las temps'], ['high', 'Alta (≥70%)'], ['medium', 'Media (40-69%)'], ['low', 'Baja (<40%)'], ['zero', 'Sin Calificar (0%)']];
+  var DATE_OPTS = [['all', 'Cualquier fecha'], ['today', 'Hoy (últimas 24h)'], ['week', 'Última semana (7d)'], ['month', 'Último mes (30d)']];
+  var CHANNEL_OPTS = [['all', 'Todos los canales'], ['whatsapp', 'WhatsApp'], ['voice', 'Llamada de Voz']];
+  var STATUS_LABELS = { blaze_approved: 'Aprobado', perfilado: 'Pre Perfilado', in_review: 'En revisión', needs_attention: 'Atención Humana', no_response: 'Sin Respuesta', rejected: 'Rechazado', not_interested: 'No Interesado' };
+  var TEMP_LABELS = { high: 'Alta', medium: 'Media', low: 'Baja', zero: 'Sin Calificar' };
+  var DATE_LABELS = { today: 'Hoy', week: 'Semana', month: 'Mes' };
+  var CHANNEL_LABELS = { whatsapp: 'WhatsApp', voice: 'Voz' };
+
+  /* ================== utils/leadStatus.ts ================== */
+  function blazeDecision(c) { return String(c.credit_offer_decision || '').trim().toUpperCase(); }
+  function isManualRejection(c) { var r = String(c.rejection_reason || '').trim().toLowerCase(); return r === 'rechazo interno' || r === 'rechazo riesgo'; }
+  function isRejected(c) { var b = blazeDecision(c); if (b === 'REJECTED') return true; if (b === 'APPROVED' && !isManualRejection(c)) return false; var n = String(c.status || '').toLowerCase(); return n.indexOf('reject') >= 0 || n.indexOf('rechaz') >= 0; }
+  function isNotInterested(c) { var n = String(c.status || '').toLowerCase(); return n.indexOf('not_interest') >= 0 || n.indexOf('no_interes') >= 0 || n.indexOf('no me interesa') >= 0; }
+  function isPreProfiled(c) { var n = String(c.status || '').toLowerCase(); return ['pre_approved', 'preapproved', 'approved', 'perfilado', 'pre_perfilado'].indexOf(n) >= 0; }
+  function statusLabel(s) {
+    var n = String(s || '').toLowerCase();
+    if (n === 'blaze_approved' || n === 'aprobado') return 'Aprobado';
+    if (n.indexOf('reject') >= 0 || n.indexOf('rechaz') >= 0) return 'Rechazado';
+    if (n.indexOf('not_interest') >= 0 || n.indexOf('no_interes') >= 0) return 'No Interesado';
+    if (n === 'in_review') return 'En revisión';
+    if (['approved', 'pre_approved', 'preapproved', 'perfilado', 'pre_perfilado'].indexOf(n) >= 0) return 'Pre Perfilado';
+    if (n === 'contacted' || n === 'stuck' || n === 'needs_attention') return 'Atención Humana';
+    if (n === 'no_response') return 'Sin Respuesta';
+    if (n === 'pending') return 'En camino';
+    return s || 'En proceso';
+  }
+  function resolveBadge(c, o) {
+    o = o || {};
+    var n = String(c.status || '').toLowerCase();
+    if (blazeDecision(c) === 'APPROVED') return { key: 'blaze_approved', label: 'Aprobado', color: 'success', icon: 'badge-check' };
+    if (isRejected(c)) return { key: 'rejected', label: 'Rechazado', color: 'error', icon: 'x-circle' };
+    if (isNotInterested(c)) return { key: 'not_interested', label: 'No Interesado', color: 'neutral', icon: 'user-x' };
+    if (n === 'in_review') return { key: 'in_review', label: 'En revisión', color: 'warning', icon: 'clock' };
+    if (isPreProfiled(c)) { var ex = n === 'approved' && !!c.approved_by; return { key: 'perfilado', label: 'Pre Perfilado', color: 'success', icon: ex ? 'user-check' : 'shield-check' }; }
+    if (o.includeExpiredNoResponse) { var t = c.last_message_at; if (t && NOW - new Date(t).getTime() > D && n !== 'pending') return { key: 'no_response', label: 'Sin Respuesta', color: 'neutral', icon: 'thermometer' }; }
+    if (n === 'contacted' || n === 'stuck' || n === 'needs_attention' || c.is_bot_active === false) return { key: 'needs_attention', label: 'Atención Humana', color: 'warning', icon: 'alert-triangle' };
+    if (n === 'pending') { if (o.hidePending) return null; return { key: 'pending', label: 'En camino', color: 'neutral', icon: 'clock' }; }
+    return null;
+  }
+  function tempColor(t) { t = Number(t) || 0; return t >= 70 ? 'error' : t >= 40 ? 'warning' : t > 0 ? 'info' : 'neutral'; }
+  function tempIcon(t) { t = Number(t) || 0; return t >= 70 ? 'flame' : t >= 40 ? 'thermometer' : t > 0 ? 'snowflake' : 'thermometer'; }
+  function convStatus(c) { var b = resolveBadge(c, { includeExpiredNoResponse: true, hidePending: true }); if (!b) return null; if (b.key === 'no_response') { b.color = tempColor(c.temperature); b.icon = tempIcon(c.temperature); } return b; }
+  function approvedOffer(c) {
+    if (isRejected(c)) return null;
+    var blaze = blazeDecision(c) === 'APPROVED';
+    if (!blaze && !isPreProfiled(c)) return null;
+    var o = c.offer || {};
+    var lim = Number(o.credit_limit) > 0 ? Number(o.credit_limit) : 0;
+    if (!blaze && lim <= 0) return null;
+    return { creditLimit: lim, monthlyPayment: o.payment || null, termMonths: o.term || null, productName: o.product_name || null, monthlyRate: o.monthly_rate || null, cat: o.cat || null, isBlazeApproved: blaze };
+  }
+  function completeness(c) {
+    var f = ['firstname', 'lastname', 'email', 'phone', 'age', 'occupation', 'employer', 'income', 'loan_purpose', 'has_credit_history'];
+    var n = 0; f.forEach(function (k) { var v = c[k]; if (v !== undefined && v !== null && v !== '') n++; });
+    return Math.round(n / f.length * 100);
+  }
+  function displayName(c) { return (c.firstname + ' ' + c.lastname).trim(); }
+  function initials(name) { var p = name.split(/\s+/).filter(Boolean); return ((p[0] || '')[0] + ((p[1] || '')[0] || '')).toUpperCase(); }
+  /* Propuesta (Leo, 2026-12-04): el avatar deja de tener un color por nombre. Gris por defecto; el color es un
+     semáforo de atención: nivel 'alta' rojo con flama, 'media' ámbar, el resto gris.
+     El nivel sale de un adaptador por línea (mismo componente para Ventas, Ampliaciones y SAC):
+       - Prospectos: calidez (>= 70 alta, 40-69 media).
+       - Clientes (Ampliaciones y SAC): urgencia por tipificación o categorización, por definir. Hoy sin nivel → gris. */
+  function prioridad(c) {
+    if (c && c.temperature != null) {
+      var t = Number(c.temperature) || 0;
+      return { nivel: t >= 70 ? 'alta' : t >= 40 ? 'media' : 'baja', label: t >= 70 ? 'Calidez alta (' + t + '%)' : t >= 40 ? 'Calidez media (' + t + '%)' : t > 0 ? 'Calidez baja (' + t + '%)' : 'Sin calificar' };
+    }
+    if (c && c.urgencia) return { nivel: c.urgencia.nivel, label: 'Urgencia ' + c.urgencia.nivel + (c.urgencia.motivo ? ' (' + c.urgencia.motivo + ')' : '') }; /* futuro: Ampliaciones/SAC */
+    return null;
+  }
+  function avClass(name, p) { return p && p.nivel === 'alta' ? 'mm-av-alta' : p && p.nivel === 'media' ? 'mm-av-media' : 'mm-av-gris'; }
+  function avatar(name, size, extra, c) {
+    var p = prioridad(c);
+    var lbl = esc(name) + (p ? ' · ' + esc(p.label) : '');
+    var hot = !!p && p.nivel === 'alta';
+    return '<span class="mm-avatar mm-avatar--' + size + ' mm-avatar--initials ' + avClass(name, p) + (extra ? ' ' + extra : '') + '" role="img" aria-label="' + lbl + '"' + (p ? ' title="' + lbl + '"' : '') + '>' + esc(initials(name)) +
+      (hot ? '<span class="mm-av-flama" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-flame"/></svg></span>' : '') + '</span>';
+  }
+  function money(n) { return '$' + Math.round(n).toLocaleString('es-MX'); }
+
+  /* ================== Formatos de fecha ================== */
+  function fmtList(iso) {
+    var d = new Date(iso), now = new Date(NOW);
+    var time = d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: true });
+    if (d.toDateString() === now.toDateString()) return time;
+    return d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }) + ', ' + time;
+  }
+  var fmtMsg = function (iso) { return new Intl.DateTimeFormat('es-MX', { day: '2-digit', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(iso)); };
+  function fmtCallLabel(iso) { return new Date(iso).toLocaleString('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }); }
+  function fmtStamp(iso) { var d = new Date(iso); var p = function (n) { return String(n).padStart(2, '0'); }; return 'IA act: ' + p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+
+  /* ================== Menú flotante y tooltip ================== */
+  var floatEl = null, floatAnchor = null;
+  function closeFloat() { if (floatEl) { floatEl.remove(); floatEl = null; floatAnchor = null; } }
+  function openFloat(anchor, html, align, onClick) {
+    if (floatAnchor === anchor) { closeFloat(); return; }
+    closeFloat();
+    floatEl = document.createElement('div');
+    floatEl.className = 'pb-float';
+    floatEl.innerHTML = html;
+    document.body.appendChild(floatEl);
+    floatAnchor = anchor;
+    var r = anchor.getBoundingClientRect(), fw = floatEl.offsetWidth, fh = floatEl.offsetHeight;
+    var left = align === 'end' ? r.right - fw : r.left;
+    var top = r.bottom + 8;
+    if (top + fh > window.innerHeight - 8) top = Math.max(8, r.top - fh - 8);
+    floatEl.style.left = Math.max(8, Math.min(left, window.innerWidth - fw - 8)) + 'px';
+    floatEl.style.top = top + 'px';
+    floatEl.addEventListener('click', function (e) {
+      var it = e.target.closest('[data-v]');
+      if (!it || it.classList.contains('is-disabled')) return;
+      closeFloat(); onClick(it.getAttribute('data-v'));
+    });
+  }
+  document.addEventListener('mousedown', function (e) { if (floatEl && !floatEl.contains(e.target) && !(floatAnchor && floatAnchor.contains(e.target))) closeFloat(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFloat(); });
+  window.addEventListener('resize', closeFloat);
+  function menuItem(v, label, iconName, opts) {
+    opts = opts || {};
+    return '<button type="button" class="mm-menu__item' + (opts.color ? ' mm-menu__item--' + opts.color : '') + (opts.active ? ' is-active' : '') + (opts.disabled ? ' is-disabled' : '') + '" data-v="' + esc(v) + '"' + (opts.disabled ? ' aria-disabled="true"' : '') + '>' + (iconName ? I(iconName) : '') + '<span>' + esc(label) + '</span></button>';
+  }
+
+  var tipEl = null;
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target.closest('[data-tip]');
+    if (!t) { if (tipEl) { tipEl.remove(); tipEl = null; } return; }
+    if (tipEl && tipEl._for === t) return;
+    if (tipEl) tipEl.remove();
+    tipEl = document.createElement('div'); tipEl.className = 'pb-tip'; tipEl._for = t;
+    tipEl.innerHTML = '<span class="mm-tooltip">' + esc(t.getAttribute('data-tip')) + '</span>';
+    document.body.appendChild(tipEl);
+    var r = t.getBoundingClientRect(), side = t.getAttribute('data-tip-side') || 'top';
+    var w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+    var x = side === 'left' ? r.left - w - 8 : r.left + r.width / 2 - w / 2;
+    var y = side === 'left' ? r.top + r.height / 2 - h / 2 : r.top - h - 8;
+    tipEl.style.left = Math.max(4, x) + 'px'; tipEl.style.top = Math.max(4, y) + 'px';
+  });
+
+  /* ================== Lista (CustomersList.vue) ================== */
+  function scoped() {
+    if (window.MMPropuesta && MMPropuesta.scope) { var _sc = MMPropuesta.scope('v', CUSTOMERS); if (_sc) return _sc; } // propuesta: gancho (personas)
+    if (!apiAllowed) return []; // 403 en /api/customers → lista vacía
+    return CUSTOMERS.filter(function (c) { return !restricted || c.assigned_to === MY_ID; });
+  }
+  function matchesFilters(c) {
+    if (S.search) {
+      var q = S.search.toLowerCase();
+      if (displayName(c).toLowerCase().indexOf(q) < 0 && c.phone.replace(/\s/g, '').indexOf(q.replace(/\s/g, '')) < 0) return false;
+    }
+    if (S.status !== 'all') {
+      var b = resolveBadge(c, { includeExpiredNoResponse: true });
+      var k = b ? b.key : 'pending';
+      if (k !== S.status) return false;
+    }
+    if (S.temp !== 'all') {
+      var t = Number(c.temperature) || 0;
+      if (S.temp === 'high' && t < 70) return false;
+      if (S.temp === 'medium' && (t < 40 || t >= 70)) return false;
+      if (S.temp === 'low' && (t <= 0 || t >= 40)) return false;
+      if (S.temp === 'zero' && t !== 0) return false;
+    }
+    if (S.date !== 'all') {
+      var age = NOW - new Date(c.last_message_at).getTime();
+      var lim = S.date === 'today' ? D : S.date === 'week' ? 7 * D : 30 * D;
+      if (age > lim) return false;
+    }
+    if (S.channel !== 'all' && c.channel !== S.channel) return false;
+    return true;
+  }
+  function filtered() {
+    return scoped().filter(matchesFilters).sort(function (a, b) { return new Date(b.last_message_at) - new Date(a.last_message_at); });
+  }
+
+  function renderHeadButtons() {
+    var bs = $('pb-btn-search'), bf = $('pb-btn-filter');
+    bs.className = 'mm-btn mm-btn--sm mm-btn--square ' + (S.showSearch ? 'mm-btn--solid-neutral' : 'mm-btn--ghost');
+    bs.innerHTML = I(S.showSearch ? 'x' : 'search');
+    bf.className = 'mm-btn mm-btn--sm mm-btn--square ' + (S.showFilters ? 'mm-btn--solid-neutral' : 'mm-btn--ghost');
+    bf.innerHTML = I('filter');
+    $('pb-search-wrap').hidden = !S.showSearch;
+    $('pb-filters').hidden = !S.showFilters;
+    $('pb-btn-shuffle').hidden = !isAdmin;
+    $('pb-btn-shuffle').classList.toggle('pb-loading', S.assigning);
+    $('pb-btn-shuffle').innerHTML = I(S.assigning ? 'loader-2' : 'shuffle');
+    $('pb-btn-export').innerHTML = I(S.exporting ? 'loader-2' : 'download');
+    $('pb-btn-export').classList.toggle('pb-loading', S.exporting);
+    var labels = {
+      status: S.status === 'all' ? 'Estado' : STATUS_LABELS[S.status],
+      temp: S.temp === 'all' ? 'Calidez' : TEMP_LABELS[S.temp],
+      date: S.date === 'all' ? 'Fecha' : DATE_LABELS[S.date],
+      channel: S.channel === 'all' ? 'Canal' : CHANNEL_LABELS[S.channel]
+    };
+    document.querySelectorAll('#pb-filters [data-filter]').forEach(function (b) { b.querySelector('span').textContent = labels[b.getAttribute('data-filter')]; });
+    var tags = [];
+    if (S.status !== 'all') tags.push(['status', 'Estado: ' + STATUS_LABELS[S.status]]);
+    if (S.temp !== 'all') tags.push(['temp', 'Calidez: ' + TEMP_LABELS[S.temp]]);
+    if (S.date !== 'all') tags.push(['date', 'Fecha: ' + DATE_LABELS[S.date]]);
+    if (S.channel !== 'all') tags.push(['channel', 'Canal: ' + CHANNEL_LABELS[S.channel]]);
+    if (S.search) tags.push(['search', 'Buscar: ' + S.search]);
+    $('pb-tags').hidden = !tags.length;
+    $('pb-tags').innerHTML = tags.map(function (t) { return '<span class="mm-badge mm-badge--xs mm-badge--soft-primary pb-ftag" data-clear="' + t[0] + '">' + esc(t[1]) + ' ' + I('x', 'mm-icon--3') + '</span>'; }).join('');
+  }
+
+  function rowHtml(c) { // propuesta: callback de prod sin cambios, extraído para reutilizarlo
+        var name = displayName(c), st = convStatus(c);
+        var needs = String(c.status).toLowerCase() === 'needs_attention';
+        var snippet = c.why || 'Sin mensajes o notas de perfilamiento';
+        var tags = '';
+        if (c.is_bot_active === false) tags += '<span class="mm-chip mm-chip--error">' + I('bot-off') + '<span>Bot desactivado</span></span>';
+        if (st) tags += '<span class="mm-chip mm-chip--' + st.color + '">' + I(st.icon) + '<span>' + esc(st.label) + '</span></span>';
+        var ns = String(c.status).toLowerCase();
+        if (!isRejected(c) && (ns === 'pre_approved' || ns === 'preapproved')) tags += '<span class="mm-chip mm-chip--warning">' + I('alert-circle') + '<span>Requiere Atención</span></span>';
+        tags += c.channel === 'voice'
+          ? '<span class="mm-channel mm-channel--voice" title="Traspaso por Llamada de Voz">' + I('phone') + '</span>'
+          : '<span class="mm-channel mm-channel--wa" title="Traspaso por WhatsApp"><svg class="mm-icon"><use href="#si-whatsapp"/></svg></span>';
+        return '<button type="button" class="mm-conv' + (S.selectedId === c.id ? ' is-selected' : '') + '" data-id="' + c.id + '">' +
+          '<div class="mm-conv__top"><div class="mm-conv__who">' + avatar(name, 'xs', '', c) +
+          '<div class="mm-conv__name-row"><span class="mm-conv__name">' + esc(name) + '</span>' + (needs ? '<span class="mm-conv__alert" title="Requiere Atención Humana"></span>' : '') + '</div></div>' +
+          '<div class="mm-conv__meta"><span class="mm-conv__time">' + esc(fmtList(c.last_message_at)) + '</span>' +
+          (c.unread > 0 ? '<span class="mm-conv__unread" title="Mensajes no leídos">' + I('mail') + '<span>' + (c.unread > 99 ? '99+' : c.unread) + '</span></span>' : '') + '</div></div>' +
+          '<p class="mm-conv__snippet' + (c.is_bot_active === false ? ' mm-conv__snippet--bot-off' : '') + '">' + esc(snippet) + '</p>' +
+          '<div class="mm-conv__tags">' + tags + '</div></button>';
+  }
+  function renderList() {
+    renderHeadButtons();
+    var all = filtered();
+    if (window.MMPropuesta) all = MMPropuesta.items('v', all); // propuesta: gancho
+    var pages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+    if (S.page > pages) S.page = pages;
+    var items = all.slice((S.page - 1) * PAGE_SIZE, S.page * PAGE_SIZE);
+    var list = $('pb-list');
+    if (!items.length) {
+      list.innerHTML = '<div class="pb-list-empty">' + I('inbox') + '<h3>Sin clientes</h3><p>No hay clientes que coincidan con los filtros</p></div>';
+    } else {
+      list.innerHTML = items.map(function (c) { return window.MMPropuesta ? MMPropuesta.row('v', c, rowHtml) : rowHtml(c); }).join(''); // propuesta: gancho
+    }
+    var foot = $('pb-foot');
+    foot.innerHTML = '<div class="mm-inbox__foot-group">' +
+      '<button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" data-page="first" title="Primera Página"' + (S.page <= 1 ? ' disabled' : '') + '>' + I('chevrons-left') + '</button>' +
+      '<button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" data-page="prev" title="Página Anterior"' + (S.page <= 1 ? ' disabled' : '') + '>' + I('chevron-left') + '</button></div>' +
+      '<span class="mm-inbox__page">Pág. ' + S.page + ' de ' + pages + '</span>' +
+      '<div class="mm-inbox__foot-group">' +
+      '<button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" data-page="next" title="Página Siguiente"' + (S.page >= pages ? ' disabled' : '') + '>' + I('chevron-right') + '</button>' +
+      '<button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" data-page="last" title="Última Página"' + (S.page >= pages ? ' disabled' : '') + '>' + I('chevrons-right') + '</button></div>';
+    foot._pages = pages;
+    if (window.MMPropuesta) MMPropuesta.after('v', 'list'); // propuesta: gancho
+  }
+
+  $('pb-btn-search').addEventListener('click', function () { S.showSearch = !S.showSearch; if (!S.showSearch) { S.search = ''; $('pb-search').value = ''; } S.page = 1; renderList(); if (S.showSearch) $('pb-search').focus(); });
+  $('pb-btn-filter').addEventListener('click', function () { S.showFilters = !S.showFilters; if (!S.showFilters) { S.status = S.temp = S.date = S.channel = 'all'; } S.page = 1; renderList(); });
+  $('pb-search').addEventListener('input', function (e) { S.search = e.target.value.trim(); S.page = 1; renderList(); });
+  $('pb-tags').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-clear]'); if (!t) return;
+    var k = t.getAttribute('data-clear');
+    if (k === 'search') { S.search = ''; $('pb-search').value = ''; } else S[k] = 'all';
+    S.page = 1; renderList();
+  });
+  $('pb-filters').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-filter]'); if (!b) return;
+    var k = b.getAttribute('data-filter');
+    var opts = { status: STATUS_OPTS, temp: TEMP_OPTS, date: DATE_OPTS, channel: CHANNEL_OPTS }[k];
+    // UDropdownMenu con items { label, active }
+    var html = '<div class="mm-menu mm-menu--sm"><div class="mm-menu__group">' + opts.map(function (o) {
+      return '<button type="button" class="mm-menu__item' + (S[k] === o[0] ? ' is-active' : '') + '" data-v="' + o[0] + '"><span>' + esc(o[1]) + '</span></button>';
+    }).join('') + '</div></div>';
+    openFloat(b, html, 'start', function (v) { S[k] = v; S.page = 1; renderList(); });
+  });
+  $('pb-foot').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-page]'); if (!b || b.disabled) return;
+    var a = b.getAttribute('data-page'), pages = $('pb-foot')._pages;
+    S.page = a === 'first' ? 1 : a === 'prev' ? S.page - 1 : a === 'next' ? S.page + 1 : pages;
+    renderList(); $('pb-list').scrollTop = 0;
+  });
+  $('pb-list').addEventListener('click', function (e) {
+    var b = e.target.closest('.mm-conv'); if (!b) return;
+    selectCustomer(Number(b.getAttribute('data-id')));
+  });
+  $('pb-btn-shuffle').addEventListener('click', function () {
+    if (S.assigning) return;
+    S.assigning = true; renderHeadButtons();
+    setTimeout(function () {
+      var i = 0;
+      CUSTOMERS.forEach(function (c) { if (!c.assigned_to && isPreProfiled(c)) { c.assigned_to = SELLERS[i % SELLERS.length].id; i++; } });
+      S.assigning = false;
+      P.toast({ title: 'Asignación completada', description: 'Los leads perfilados han sido distribuidos.', color: 'success' });
+      renderList(); if (S.selectedId) renderChat();
+    }, 900);
+  });
+  $('pb-btn-export').addEventListener('click', function (e) {
+    var html = '<div class="mm-menu"><div class="mm-menu__group">' +
+      menuItem('xls', 'Excel (.xlsx)', 'file-spreadsheet') + menuItem('html', 'HTML Interactivo (.html)', 'file-code') + menuItem('pdf', 'Documento PDF (.pdf)', 'file-text') + '</div></div>';
+    openFloat(e.currentTarget, html, 'end', function (fmt) {
+      S.exporting = true; renderHeadButtons();
+      console.log('[CustomersList] Iniciando exportación en formato ' + fmt.toUpperCase() + '...');
+      setTimeout(function () {
+        console.log('[CustomersList] ' + scoped().length + ' prospectos procesados. (Prototipo: no se genera archivo; en prod se descarga "Reporte Comercial de Prospectos y KPIs").');
+        S.exporting = false; renderHeadButtons();
+      }, 1200);
+    });
+  });
+
+  /* ================== Hilo (ChatPanel.vue) ================== */
+  function selected() { for (var i = 0; i < CUSTOMERS.length; i++) if (CUSTOMERS[i].id === S.selectedId) return CUSTOMERS[i]; return null; }
+  function selectCustomer(id) {
+    S.selectedId = id; S.prequalExpanded = false; S.composer = ''; S.callsOpen = {}; S.txOpen = {}; S.txMore = {};
+    var c = selected();
+    if (c) { c.unread = 0; if (!S.msgs[id]) S.msgs[id] = c.thread(); S.msgLimit[id] = MSG_PAGE; }
+    S.loadingCalls = true; // fetch de /api/messages/calls al seleccionar
+    renderList(); renderChat(true);
+    clearTimeout(S._callsT); S._callsT = setTimeout(function () { S.loadingCalls = false; var cc = selected(); if (cc && cc.id === id) renderThreadBody(cc, true); }, 900);
+  }
+
+  function lastUserMessageAt(c) {
+    var m = (S.msgs[c.id] || []).filter(function (x) { return x.role === 'user' && x.at; });
+    return m.length ? new Date(m[m.length - 1].at).getTime() : null;
+  }
+
+  function buildTimeline(c) {
+    var all = S.msgs[c.id] || [];
+    var callsById = {}; (c.calls || []).forEach(function (k) { callsById[k.id] = k; });
+    // Expandir llamadas: tarjeta + transcripción como burbujas de voz
+    var items = [];
+    all.forEach(function (m) {
+      if (m.kind === 'call') {
+        var k = callsById[m.call]; if (!k) return;
+        items.push({ type: 'voice-head', call: k, at: k.created_at });
+        var t0 = new Date(k.created_at).getTime();
+        k.transcript.forEach(function (tr, i) { items.push({ type: 'bubble', voice: true, role: /moni/i.test(tr.speaker) ? 'assistant' : 'user', text: tr.text, at: new Date(t0 + (i + 1) * 8000).toISOString() }); });
+      } else items.push(Object.assign({ type: m.kind === 'hubspot' || m.kind === 'hubspot_error' || m.kind === 'gemini' ? m.kind : 'bubble' }, m));
+    });
+    var limit = S.msgLimit[c.id] || MSG_PAGE;
+    var hasMore = items.length > limit;
+    items = items.slice(Math.max(0, items.length - limit));
+    // Insertar cabecera de WhatsApp antes del primer grupo WA y después de cada bloque de voz
+    var out = [], prevVoice = null;
+    items.forEach(function (it) {
+      var isVoice = it.type === 'voice-head' || (it.type === 'bubble' && it.voice);
+      var isWa = it.type === 'bubble' && !it.voice;
+      if (isWa && (prevVoice === null || prevVoice === true)) out.push({ type: 'wa-head', at: it.at });
+      if (isVoice || isWa) prevVoice = isVoice;
+      out.push(it);
+    });
+    return { items: out, hasMore: hasMore };
+  }
+
+  function bubbleHtml(m) {
+    var isUser = m.role === 'user';
+    var cls = 'mm-bubble' + (m.voice ? (isUser ? ' mm-bubble--voice-client' : ' mm-bubble--voice-ai') : (isUser ? ' mm-bubble--client' : ''));
+    var tag = '';
+    if (m.voice) tag = isUser ? '<span class="mm-tag mm-tag--voice-client">VOZ (CLIENTE)</span>' : '<span class="mm-tag mm-tag--voice-ai">VOZ (IA)</span>';
+    else if (!isUser) {
+      if (m.tag === 'AGENTE') tag = '<span class="mm-tag mm-tag--agent">AGENTE</span>';
+      else if (m.tag === 'TEMPLATE' || (m.buttons && m.buttons.length)) tag = '<span class="mm-tag mm-tag--template">TEMPLATE WABA</span>';
+      else if (m.tag === 'RECORDATORIO') tag = '<span class="mm-tag mm-tag--reminder">RECORDATORIO</span>';
+      else tag = '<span class="mm-tag mm-tag--ia">IA</span>';
+    }
+    var body;
+    if (m.kind === 'voicemail') {
+      body = '<div><div class="pb-voicemail">' + I('voicemail', 'mm-pulse') + '<span>Buzón de voz detectado</span></div><p class="pb-voicemail-detail">Detalle: el cliente no contestó; buzón de voz activado.</p></div>';
+    } else if (m.voice) {
+      body = '<p class="mm-bubble__text">' + esc(m.text) + '</p>';
+    } else if (m.kind === 'audio') {
+      body = '<div><div class="pb-audio-row"><div class="pb-audio-row__mic">' + I('mic') + '</div><audio controls class="pb-audio" preload="none"></audio></div>' +
+        (m.text ? '<p class="pb-audio-tx">"' + esc(m.text) + '"</p>' : '<p class="pb-audio-tx">Mensaje de audio</p>') + '</div>';
+    } else if (m.kind === 'image') {
+      body = '<div class="pb-img"><img src="' + IMG + '" alt="Imagen adjunta" data-open-img><div class="pb-img__hover">' + I('maximize-2') + '</div></div>' + (m.text ? '<p class="mm-bubble__text">' + esc(m.text) + '</p>' : '');
+    } else if (m.kind === 'catalog') {
+      body = '<div class="pb-catalog"><div class="pb-catalog__head"><span class="pb-catalog__title">' + I('list-checks') + '<span class="mm-truncate">' + esc(m.title) + '</span></span><span class="pb-catalog__count">' + m.options.length + ' opciones</span></div>' +
+        '<div class="pb-catalog__sub">' + esc(m.subtitle) + '</div>' +
+        m.options.map(function (o, i) { return '<div class="pb-catalog__opt"><span class="pb-catalog__num">' + (i + 1) + '</span><span>' + esc(o) + '</span></div>'; }).join('') + '</div>';
+    } else {
+      var raw = JSON.stringify({ role: m.role === 'user' ? 'userMessage' : (m.tag === 'AGENTE' ? 'humanMessage' : 'apiMessage'), content: m.text, created_at: m.at, chatType: m.tag === 'TEMPLATE' ? 'TEMPLATE' : 'CHAT' }, null, 2);
+      body = '<div><p class="mm-bubble__text" title="Doble clic para ver metadata original" data-raw="' + esc(raw) + '" data-txt="' + esc(m.text) + '">' + esc(m.text) + '</p>' +
+        (m.buttons && m.buttons.length ? '<div class="mm-bubble__buttons">' + m.buttons.map(function (b) { var ic = b.type === 'URL' ? 'external-link' : b.type === 'PHONE_NUMBER' ? 'phone' : 'corner-down-left'; return '<div class="mm-wa-btn">' + I(ic) + '<span>' + esc(b.text) + '</span></div>'; }).join('') + '</div>' : '') + '</div>';
+    }
+    return '<div class="mm-msg' + (isUser ? ' mm-msg--client' : '') + '"><div class="' + cls + '"><div class="mm-bubble__tags">' + tag + '</div>' + body +
+      '<span class="mm-bubble__time">' + esc(fmtMsg(m.at)) + '</span></div></div>';
+  }
+
+  function voiceHeadHtml(k) {
+    var s = k.ai_summary || {};
+    var sentColor = s.sentimiento ? (/positivo/i.test(s.sentimiento) ? 'success' : /negativo/i.test(s.sentimiento) ? 'error' : 'neutral') : null;
+    return '<div class="mm-session"><div class="mm-session__line"><div class="mm-session__rule"></div><span class="mm-session__label mm-session__label--voice">' + I('phone-call') + 'Llamada ElevenLabs • ' + esc(fmtMsg(k.created_at)) + '</span><div class="mm-session__rule"></div></div>' +
+      '<div class="pb-vcall"><div class="pb-vcall__top"><div class="pb-vcall__who"><div class="pb-vcall__icon">' + I('phone-call') + '</div><div><h4 class="pb-vcall__title">Llamada con Moni IA (ElevenLabs)</h4><p class="pb-vcall__desc">Llamada telefónica interactiva y transcripción de voz</p></div></div>' +
+      '<div class="pb-vcall__badges">' + (s.sentimiento ? '<span class="mm-badge mm-badge--xs mm-badge--subtle-' + sentColor + '">' + esc(s.sentimiento) + '</span>' : '') +
+      '<span class="mm-badge mm-badge--xs mm-badge--solid-' + (k.ai_analysis_status === 'completed' ? 'success' : 'warning') + '">' + (k.ai_analysis_status === 'completed' ? 'Analizada' : 'Procesando') + '</span></div></div>' +
+      (k.audio_url ? '<div class="pb-vcall__audio"><div class="pb-vcall__play">' + I('play') + '</div><audio controls class="pb-audio" preload="none"></audio></div>' : '') +
+      '<div class="pb-vcall__grid"><div><span class="pb-vcall__k">Duración</span><span class="pb-vcall__v">' + (s.duration_secs ? s.duration_secs + ' segundos' : 'N/D') + '</span></div>' +
+      '<div><span class="pb-vcall__k">Motivo de término</span><span class="pb-vcall__v">' + esc(translateTermination(s.termination_reason) || 'N/D') + '</span></div></div>' +
+      (s.resumen ? '<p class="pb-vcall__sum"><b>Resumen Ejecutivo</b>' + esc(s.resumen) + '</p>' : '') + '</div></div>';
+  }
+  function translateTermination(r) {
+    if (!r) return '';
+    var l = r.toLowerCase();
+    if (l.indexOf('client disconnected') >= 0 || l.indexOf('client_disconnected') >= 0) return 'Cliente colgó';
+    if (l.indexOf('agent disconnected') >= 0 || l.indexOf('agent_disconnected') >= 0) return 'Moni colgó';
+    if (l.indexOf('inactivity') >= 0) return 'Inactividad';
+    if (l.indexOf('max_duration') >= 0) return 'Duración máxima';
+    return r;
+  }
+
+  function renderThreadBody(c, scrollBottom) {
+    var sc = $('pb-scroll'); if (!sc) return;
+    var tl = buildTimeline(c);
+    var h = '';
+    if (S.loadingCalls && tl.items.length) h += '<div class="pb-calls-loading">' + I('loader-2', 'pb-spin') + '<span>Actualizando llamadas...</span></div>';
+    if (S.loadingCalls && !tl.items.length) {
+      h = '<div class="pb-thread-empty">' + I('loader-2', 'pb-spin') + '<p>Cargando transcripciones de llamada...</p></div>';
+    } else if (!tl.items.length) {
+      h = '<div class="pb-thread-empty">' + I('message-square') + '<h3>Sin mensajes</h3><p>No hay mensajes de este cliente</p></div>';
+    } else {
+      if (S.loadingOlder) h += '<div class="pb-older-loading">' + I('loader-2', 'pb-spin') + '<span>Cargando mensajes anteriores...</span></div><div class="pb-skel"><div></div><div></div></div>';
+      else if (tl.hasMore) h += '<button type="button" class="pb-older-btn" id="pb-older">' + I('chevrons-up') + '<span>Desliza hacia arriba o haz clic para ver mensajes anteriores</span></button>';
+      else h += '<span class="mm-thread-start">' + I('check-circle-2') + '<span>Inicio de la conversación</span></span>';
+      var _dh = window.MMPropuesta ? MMPropuesta.dayHeads() : null; // propuesta: gancho (separadores por día)
+      tl.items.forEach(function (it) {
+        if (_dh) h += _dh(it.at); // propuesta: gancho
+        if (it.type === 'hubspot') h += '<div class="mm-event-pill mm-event-pill--hubspot"><svg class="mm-icon"><use href="#si-hubspot"/></svg><span class="mm-event-pill__label">Sincronización HubSpot</span><span class="mm-event-pill__time">• ' + esc(fmtMsg(it.at)) + '</span></div>';
+        else if (it.type === 'hubspot_error') h += '<div class="mm-event-pill mm-event-pill--error">' + I('alert-circle') + '<span class="mm-event-pill__label">Error de Sincronización</span><span class="mm-event-pill__time">• ' + esc(fmtMsg(it.at)) + '</span></div>';
+        else if (it.type === 'gemini') h += '<div class="mm-event-pill mm-event-pill--gemini">' + I('sparkles') + '<span class="mm-event-pill__label">Datos Rescatados por Gemini AI</span><span class="mm-event-pill__time">• ' + esc(fmtMsg(it.at)) + '</span></div>';
+        else if (it.type === 'voice-head') h += voiceHeadHtml(it.call);
+        else if (it.type === 'wa-head') h += '<div class="mm-session"><div class="mm-session__line"><div class="mm-session__rule"></div><span class="mm-session__label"><svg class="mm-icon"><use href="#si-whatsapp"/></svg>WhatsApp • ' + esc(fmtMsg(it.at)) + '</span><div class="mm-session__rule"></div></div><div class="mm-session__card"><div class="mm-session__icon">' + I('message-square') + '</div><div><h4 class="mm-session__title">Conversación de WhatsApp</h4><p class="mm-session__desc">Mensajería directa y notificaciones interactivas de WhatsApp</p></div></div></div>';
+        else h += bubbleHtml(it);
+      });
+      if (S.typing) h += '<div class="mm-typing"><span class="mm-typing__label">Moni escribiendo</span><span class="mm-typing__dot"></span><span class="mm-typing__dot"></span><span class="mm-typing__dot"></span></div>';
+    }
+    var prevH = sc.scrollHeight, prevTop = sc.scrollTop;
+    sc.innerHTML = h;
+    if (scrollBottom) { sc.scrollTop = sc.scrollHeight; sc.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', function () { sc.scrollTop = sc.scrollHeight; }); }); }
+    else sc.scrollTop = prevTop + (sc.scrollHeight - prevH);
+  }
+
+  function loadOlder() {
+    var c = selected(); if (!c || S.loadingOlder) return;
+    S.loadingOlder = true; renderThreadBody(c, false);
+    setTimeout(function () { S.loadingOlder = false; S.msgLimit[c.id] = (S.msgLimit[c.id] || MSG_PAGE) + MSG_PAGE; renderThreadBody(c, false); }, 700);
+  }
+
+  function renderComposer(c) {
+    var w = $('pb-composer'); if (!w) return;
+    var bot = c.is_bot_active !== false;
+    var disabled = bot && !S.composer.trim();
+    w.innerHTML = '<div class="mm-composer">' +
+      '<button type="button" id="pb-bot" class="mm-btn mm-btn--lg ' + (bot ? 'mm-btn--soft-primary' : 'mm-btn--outline-warning') + ' mm-composer__bot" data-tip="' + (bot ? 'Autorespuesta habilitada (Haga clic para pasar a modo manual)' : 'Autorespuesta deshabilitada (Haga clic para reactivar IA)') + '">' + I(bot ? 'bot' : 'bot-off') + '</button>' +
+      '<textarea class="mm-composer__input" id="pb-input" rows="1" placeholder="Escribe un mensaje para responder..."' + (disabled ? ' disabled' : '') + '>' + esc(S.composer) + '</textarea>' +
+      '<button type="button" id="pb-send" class="mm-btn mm-btn--lg mm-btn--primary mm-composer__send"' + (!S.composer.trim() ? ' disabled' : '') + '>' + I('send-horizontal') + '</button></div>';
+    if (window.MMPropuesta) MMPropuesta.after('v', 'composer'); // propuesta: gancho
+  }
+
+  function renderChat(scrollBottom) {
+    var chat = $('pb-chat');
+    var c = selected();
+    if (!c) {
+      chat.innerHTML = '<div class="mm-thread mm-glass" style="align-items:center;justify-content:center"><div class="mm-empty">' + I('message-square') + '<h3 class="mm-empty__title">Selecciona un cliente</h3><p class="mm-empty__desc">Elige un cliente de la lista para ver sus mensajes</p></div></div>';
+      if (window.MMPropuesta) MMPropuesta.after('v', 'chat'); // propuesta: gancho
+      return;
+    }
+    var name = displayName(c);
+    var lastAt = c.last_message_at;
+    var assignedName = sellerName(c.assigned_to);
+    var head = '<div class="mm-thread__head"><div class="mm-thread__head-row"><div class="mm-thread__who">' + avatar(name, 'md', 'mm-ring-1', c) +
+      '<div class="mm-thread__who-info"><div class="mm-thread__name-row"><h2 class="mm-thread__name">' + esc(name) + '</h2>' +
+      (c.crm ? '<span class="mm-id-crm" title="Identificador de Solicitud en CRM Channel API">' + I('badge-check') + esc(c.crm) + '</span>' : '') +
+      (c.bid ? '<span class="mm-id-bid" title="BID de Aplicación en CRM">BID: ' + esc(c.bid) + '</span>' : '') + '</div>' +
+      '<div class="mm-thread__meta"><span class="mm-thread__meta-item mm-thread__meta-item--phone">' + I('phone') + esc(c.phone) + '</span>' +
+      (lastAt ? '<span class="mm-thread__dot">•</span><span class="mm-thread__meta-item">' + I('clock') + '<span>' + esc(fmtMsg(lastAt)) + '</span></span>' : '') + '</div></div></div>' +
+      '<div class="mm-thread__actions">' +
+      '<button type="button" class="mm-btn mm-btn--sm mm-btn--square mm-btn--call' + (S.calling ? ' pb-loading' : '') + '" id="pb-call" title="Llamar Agente Voz">' + I(S.calling ? 'loader-2' : 'phone') + '</button>' +
+      (isAdmin ? '<button type="button" class="mm-btn mm-btn--sm mm-btn--soft mm-btn--rounded-xl" style="font-weight:600" id="pb-assign">' + I(assignedName ? 'user-cog' : 'user-plus') + '<span>' + (assignedName ? 'Reasignar' : 'Asignar') + '</span></button>' : '') +
+      '<button type="button" class="mm-btn mm-btn--sm mm-btn--warning pb-status-btn" id="pb-status">' + I('chevron-down') + '<span>Estatus</span></button>' +
+      '</div></div></div>';
+    var body = '<div class="mm-thread__body"><div class="mm-wallpaper"></div><div class="mm-messages-scroll" id="pb-scroll"></div><div class="mm-composer-wrap" id="pb-composer"></div></div>';
+    chat.innerHTML = '<div class="mm-thread mm-glass">' + head + body + '</div>' + detailsHtml(c);
+    renderThreadBody(c, scrollBottom !== false);
+    renderComposer(c);
+    if (window.MMPropuesta) MMPropuesta.after('v', 'chat'); // propuesta: gancho
+  }
+
+  /* ================== Detalles ================== */
+  function prequalItems(c) {
+    var hasBid = !!c.bid;
+    var md = function (alwaysMoni) { return alwaysMoni || !hasBid; };
+    return [
+      { label: 'Nombre completo', icon: 'user', value: displayName(c), moni: md(false) },
+      { label: 'Teléfono', icon: 'phone', value: c.phone, moni: md(false) },
+      { label: 'Correo Electrónico', icon: 'mail', value: c.email, moni: md(false) },
+      { label: 'RFC', icon: 'file-text', value: c.rfc, moni: md(false) },
+      { label: 'CURP', icon: 'file-text', value: c.curp, moni: md(false) },
+      { label: 'Ocupación', icon: 'briefcase', value: c.occupation, moni: true },
+      { label: 'Ingresos Mensuales', icon: 'wallet', value: c.income ? '$' + Number(c.income).toLocaleString('es-MX') : '', moni: true, money: true },
+      { label: 'Escolaridad', icon: 'graduation-cap', value: c.education, moni: true },
+      { label: 'Estado de Nacimiento', icon: 'map-pin', value: c.birth_state, moni: md(false) },
+      { label: 'Domicilio Completo', icon: 'home', value: c.address, moni: md(false) }
+    ];
+  }
+  function buroInfo(c) {
+    var n = String(c.status || '').toLowerCase(), dec = blazeDecision(c);
+    var score = c.score_buro != null ? Number(c.score_buro) : null;
+    var rej = String(c.rejection_reason || '').toLowerCase();
+    if (dec === 'APPROVED' || n === 'pre_approved' || n === 'preapproved' || n === 'approved') return { label: score !== null ? 'OK (' + score + ')' : 'Aprobado', cls: 'mm-ko__state--ok', icon: 'check-circle-2' };
+    if (dec === 'REJECTED' || (n.indexOf('reject') >= 0 && (score !== null || /bur[oó]|oferta|riesgo|pol[ií]tica|subestatus 15/.test(rej)))) return { label: score !== null ? 'Rechazado (' + score + ')' : 'Rechazado', cls: 'mm-ko__state--fail', icon: 'x-circle' };
+    if (n === 'in_review') return { label: 'En revisión', cls: 'mm-ko__state--review', icon: 'clock' };
+    if (score !== null) return { label: 'OK (' + score + ')', cls: 'mm-ko__state--ok', icon: 'check-circle-2' };
+    return { label: 'Pendiente', cls: 'mm-ko__state--pending', icon: 'clock' };
+  }
+
+  var STAGES = { info: ['Información', 'info'], pricing: ['Cotización', 'pricing'], eligibility: ['Elegibilidad', 'eligibility'], requirements: ['Requisitos', 'warning'], contact: ['Listo p/ Venta', 'contact'], in_process: ['En Proceso', 'neutral'], approved: ['Listo p/ Venta', 'success'], rejected: ['Rechazado', 'rejected'], not_interested: ['No Interesado', 'neutral'], in_review: ['En Revisión (Buró)', 'warning'] };
+  function predictionsHtml(c) {
+    var p = c.prediction;
+    var stage = p ? p.stage : 'info';
+    var st = STAGES[stage] || STAGES.info;
+    var off = approvedOffer(c);
+    var attitude, attCls;
+    if (blazeDecision(c) === 'APPROVED') { attitude = 'Aprobado / Listo p/ Formalizar'; attCls = 'success'; }
+    else if (isRejected(c)) { attitude = 'No Elegible / Rechazado'; attCls = 'rejected'; }
+    else if (isNotInterested(c)) { attitude = 'Sin Interés'; attCls = 'neutral'; }
+    else if (c.status === 'in_review') { attitude = 'Pendiente de Buró'; attCls = 'warning'; }
+    else { var sc = p ? p.score : 0; attitude = sc >= 75 ? 'Alto Interés' : sc >= 40 ? 'Dudoso / Evaluando' : 'Bajo Interés / Frío'; attCls = sc >= 75 ? 'success' : sc >= 40 ? 'warning' : 'neutral'; }
+    var nba;
+    if (blazeDecision(c) === 'APPROVED') nba = 'Crédito aprobado por ' + (off && off.creditLimit ? money(off.creditLimit) + ' MXN' : '$0 MXN') + '. Contactar de inmediato al cliente para formalizar el desembolso.';
+    else if (isRejected(c)) nba = 'Solicitud rechazada por políticas de crédito. No contactar para venta; podrá reintentar más adelante.';
+    else if (isNotInterested(c)) nba = 'El cliente indicó que no está interesado. Respetar su decisión y no insistir.';
+    else if (c.status === 'in_review') nba = 'Verificar evaluación en CRM Channel (/test/crm) y dar seguimiento al resultado de Buró.';
+    else nba = { contact: 'Llamar de inmediato al cliente para cerrar la venta.', requirements: 'Solicitar documentos pendientes (comprobantes/ID).', eligibility: 'Confirmar si cumple requisitos de edad o buró.', pricing: 'Enviar simulación de cuotas y tasa de interés.' }[stage] || 'Proporcionar beneficios y requisitos generales.';
+    var summary = (p && p.summary) || 'Pendiente de análisis. Haz click en Recalcular para procesar el chat con IA.';
+    return '<div class="mm-predict"><div class="mm-predict__chips"><span class="mm-pchip mm-pchip--' + st[1] + '">Etapa: ' + esc(st[0]) + '</span><span class="mm-pchip mm-pchip--' + attCls + '">' + esc(attitude) + '</span></div>' +
+      '<div class="mm-nba"><span class="mm-nba__label">Siguiente Acción Recomendada</span><span class="mm-nba__text">' + esc(nba) + '</span></div>' +
+      '<div><span class="mm-overline">Resumen de Diagnóstico</span><p class="mm-ai-summary" style="margin-top:.25rem">' + esc(summary) + '</p></div>' +
+      '<div class="mm-predict__foot"><span class="mm-stamp">' + (c.ai_updated_at ? esc(fmtStamp(c.ai_updated_at)) : '') + '</span><button type="button" class="mm-btn mm-btn--xs mm-recalc' + (S.recalc ? ' pb-loading' : '') + '" id="pb-recalc">' + I(S.recalc ? 'loader-2' : 'sparkles') + '<span>Recalcular IA</span></button></div></div>';
+  }
+
+  var CRIT = { initial_greeting_successful: 'Saludo Inicial', information_accuracy: 'Precisión de Info', data_collection: 'Datos Recopilados', data_saving: 'Guardado de Datos' };
+  function callsHtml(c) {
+    var calls = (c.calls || []).slice().sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
+    var h = '<div class="mm-section"><div class="mm-section__head"><div class="mm-section__title">' + I('headset') + '<h4 class="mm-section__label">Historial de llamadas</h4></div>' +
+      '<div style="display:flex;align-items:center;gap:.5rem">' + (calls.length ? '<span class="mm-count">' + calls.length + '</span>' : '') +
+      '<button type="button" class="mm-btn mm-btn--xs mm-btn--ghost pb-calltab-btn" id="pb-calls-refresh">' + I('refresh-cw', S.callsLoading ? 'pb-spin' : '') + '</button></div></div>';
+    if (!calls.length) return h + '<p class="mm-calls-empty">Este cliente no tiene llamadas aún.</p></div>';
+    h += '<div class="mm-accordion">';
+    calls.forEach(function (k) {
+      var open = !!S.callsOpen[k.id], s = k.ai_summary || {};
+      h += '<div class="mm-accordion__item' + (open ? ' is-open' : '') + '"><button type="button" class="mm-accordion__trigger" data-acc="' + k.id + '">' + I('phone') + '<span>' + esc(fmtCallLabel(k.created_at)) + '</span>' + I('chevron-down', 'mm-accordion__chev') + '</button>';
+      if (open) {
+        var sentColor = s.sentimiento ? (/positivo/i.test(s.sentimiento) ? 'success' : /negativo/i.test(s.sentimiento) ? 'error' : 'neutral') : null;
+        h += '<div class="mm-accordion__body"><div class="mm-call-card">' +
+          '<div style="display:flex;gap:.5rem;flex-wrap:wrap"><span class="mm-badge mm-badge--xs mm-badge--subtle-' + (k.ai_analysis_status === 'completed' ? 'success' : 'warning') + '">' + (k.ai_analysis_status === 'completed' ? 'Analizada' : 'Procesando') + '</span>' +
+          (s.sentimiento ? '<span class="mm-badge mm-badge--xs mm-badge--solid-' + sentColor + '">' + esc(s.sentimiento) + '</span>' : '') + '</div>' +
+          '<div class="mm-call-metrics"><div><span class="mm-call-metrics__k">Duración</span><span class="mm-call-metrics__v">' + (s.duration_secs ? s.duration_secs + ' seg' : 'N/D') + '</span></div>' +
+          (s.tts ? '<div><span class="mm-call-metrics__k">Caracteres TTS</span><span class="mm-call-metrics__v">' + Number(s.tts).toLocaleString('es-MX') + '</span></div>' : '') +
+          (s.termination_reason ? '<div><span class="mm-call-metrics__k">Motivo de término</span><span class="mm-call-metrics__v">' + esc(translateTermination(s.termination_reason)) + '</span></div>' : '') + '</div>';
+        if (s.criterios) {
+          h += '<div><span class="pb-crit-title">Evaluación de Criterios</span><div class="pb-crit">' + Object.keys(s.criterios).map(function (k2) {
+            var r = s.criterios[k2]; var col = r.result === 'success' ? 'success' : r.result === 'failure' ? 'error' : 'neutral';
+            return '<span class="mm-badge mm-badge--xs mm-badge--subtle-' + col + '" title="' + esc(r.rationale) + '">' + esc(CRIT[k2] || k2) + ': ' + (r.result === 'success' ? 'Cumplido' : r.result === 'failure' ? 'No cumplido' : 'N/A') + '</span>';
+          }).join('') + '</div></div>';
+        }
+        if (s.resumen) h += '<div class="pb-call-sep"></div><div class="pb-call-res"><b>' + I('sparkles') + 'Resumen</b><p>' + esc(s.resumen) + '</p></div>';
+        if (s.fricciones && s.fricciones.length) h += '<div class="pb-call-res pb-fric"><b>' + I('alert-triangle') + 'Fricciones</b><ul>' + s.fricciones.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
+        if (k.transcript && k.transcript.length) {
+          var txOpen = !!S.txOpen[k.id];
+          h += '<button type="button" class="mm-btn mm-btn--xs pb-tx-btn" data-tx="' + k.id + '">' + I(txOpen ? 'chevron-up' : 'message-square') + '<span>' + (txOpen ? 'Ocultar Transcripción' : 'Ver Transcripción') + '</span></button>';
+          if (txOpen) {
+            var more = !!S.txMore[k.id], turns = more ? k.transcript : k.transcript.slice(0, 4);
+            h += '<div class="pb-tx">' + turns.map(function (t) { var moni = /moni/i.test(t.speaker); return '<div class="pb-tx__turn' + (moni ? ' pb-tx__turn--moni' : '') + '"><span class="pb-tx__spk">' + esc(t.speaker) + '</span><div class="pb-tx__b">' + esc(t.text) + '</div></div>'; }).join('') +
+              (k.transcript.length > 4 ? '<button type="button" class="mm-btn mm-btn--xs mm-btn--ghost" data-txmore="' + k.id + '" style="align-self:center">' + I(more ? 'chevron-up' : 'chevron-down') + '<span>' + (more ? 'Ver menos' : 'Ver más') + '</span></button>' : '') + '</div>';
+          }
+        }
+        h += '</div></div>';
+      }
+      h += '</div>';
+    });
+    return h + '</div></div>';
+  }
+
+  function detailsHtml(c) {
+    var name = displayName(c), st = resolveBadge(c), temp = Number(c.temperature) || 0, comp = completeness(c);
+    if (S.detailsCollapsed) {
+      var dotCls = st ? (st.color === 'success' ? 'success' : st.color === 'error' ? 'error' : st.color === 'warning' ? 'warning' : 'neutral') : 'neutral';
+      return '<aside class="mm-details mm-glass mm-details--collapsed"><div class="mm-details__head"><button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" id="pb-collapse" title="Expandir Detalles">' + I('panel-right-open') + '</button></div>' +
+        '<div class="pb-rail"><span data-tip="' + esc(name) + '" data-tip-side="left">' + avatar(name, 'sm', 'mm-ring-primary', c) + '</span><div class="pb-rail__sep"></div>' +
+        (st ? '<div class="pb-rail__dot pb-rail__dot--' + dotCls + '" data-tip="Estado: ' + esc(st.label) + '" data-tip-side="left">' + I(st.icon) + '</div>' : '') +
+        '<div class="pb-rail__dot pb-rail__dot--warning pb-rail__dot--pct" data-tip="Temperatura: ' + temp + '%" data-tip-side="left">' + temp + '%</div>' +
+        '<div class="pb-rail__dot pb-rail__dot--neutral pb-rail__dot--pct" data-tip="Calidad del perfil: ' + comp + '%" data-tip-side="left">' + comp + '%</div><div class="pb-rail__sep"></div>' +
+        '<div class="pb-rail__sq" data-tip="Teléfono: ' + esc(c.phone) + '" data-tip-side="left">' + I('phone') + '</div>' +
+        (c.email ? '<div class="pb-rail__sq" data-tip="Email: ' + esc(c.email) + '" data-tip-side="left">' + I('mail') + '</div>' : '') +
+        (c.age ? '<div class="pb-rail__sq" data-tip="Edad: ' + c.age + ' años" data-tip-side="left"><b>' + c.age + '</b><small>Años</small></div>' : '') +
+        '</div></aside>';
+    }
+    var pillCls = st ? (st.color === 'error' ? 'error' : st.color === 'warning' ? 'warning' : st.color === 'success' ? 'success' : 'neutral') : '';
+    var h = '<aside class="mm-details mm-glass"><div class="mm-details__head"><span class="mm-details__title">Detalles del Cliente</span><button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" id="pb-collapse" title="Colapsar Detalles">' + I('panel-right-close') + '</button></div><div class="mm-details__body">';
+    // Tarjeta de perfil
+    h += '<div class="mm-profile-card"><svg class="mm-profile-card__mark" viewBox="0 0 40 40" style="opacity:.4"><use href="#mm-mark"/></svg><div class="mm-profile-card__row">' + avatar(name, 'md', 'mm-ring-primary', c) +
+      '<div style="flex:1;min-width:0"><h3 class="mm-profile-card__name">' + esc(name) + '</h3><div class="mm-profile-card__pills">' +
+      (st ? '<span class="mm-pill mm-pill--' + pillCls + '">' + I(st.icon) + esc(st.label) + '</span>' : '') +
+      (c.temperature ? '<span class="mm-pill mm-pill--' + (temp >= 70 ? 'temp-hot' : 'temp-warm') + '">' + I('flame', 'mm-pulse') + temp + '%</span>' : '') +
+      '<span class="mm-pill mm-pill--primary">' + I('check-square') + comp + '% Perfil</span></div></div></div></div>';
+    // Moni Inteligencia
+    if (c.ai_summary || c.suggested_message) {
+      h += '<div class="pb-ai-box"><div class="pb-ai-box__head"><div class="pb-ai-box__label">' + I('brain') + '<h4 class="mm-section__label">Moni Inteligencia</h4></div><span class="pb-sugerido">Sugerido</span></div>' +
+        (c.ai_summary ? '<p class="pb-ai-text">' + esc(c.ai_summary) + '</p>' : '') +
+        '<div class="pb-ai-stamp">' + esc(fmtStamp(c.updated_at)) + '</div>' +
+        (c.suggested_message ? '<div class="pb-suggest"><label class="mm-overline">Respuesta de Cierre Sugerida</label><div class="pb-suggest__msg">' + esc(c.suggested_message) +
+          '<button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost pb-suggest__copy" data-use-suggested>' + I('copy') + '</button></div>' +
+          '<button type="button" class="mm-btn mm-btn--xs mm-btn--primary mm-btn--block pb-use-btn" data-use-suggested>' + I('message-square-plus') + '<span>Usar este mensaje</span></button></div>' : '') + '</div>';
+    }
+    // Preguntas de perfilamiento
+    var items = prequalItems(c), vis = S.prequalExpanded ? items : items.slice(0, 4);
+    h += '<div class="mm-section"><div class="mm-section__head"><div class="mm-section__title">' + I('list-todo') + '<h4 class="mm-section__label">Preguntas de perfilamiento</h4></div></div><div class="mm-checklist">' +
+      vis.map(function (it) {
+        return '<div class="mm-check' + (it.value ? ' is-filled' : '') + '">' + I(it.icon) + '<div class="mm-check__main"><div class="mm-check__label-row"><span class="mm-check__label">' + esc(it.label) + '</span>' +
+          (it.value && it.moni ? '<span class="mm-data-moni" title="Dato recolectado por Moni que aún no está disponible en la CRM Channel API">Data Moni</span>' : '') + '</div>' +
+          (it.value ? '<span class="mm-check__value' + (it.money ? ' mm-check__value--money' : '') + '">' + esc(it.value) + '</span>' : '<span class="mm-check__pending">Pendiente</span>') + '</div>' +
+          (it.value ? '<span class="mm-check__ok">' + I('check') + '</span>' : '') + '</div>';
+      }).join('') +
+      '<div class="mm-more"><button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-more__btn" id="pb-more">' + I(S.prequalExpanded ? 'chevron-up' : 'chevron-down') + '<span>' + (S.prequalExpanded ? 'Ver menos' : 'Ver más') + '</span></button></div></div></div>';
+    h += '<div class="mm-details__divider"></div>';
+    // K.O.
+    var ageOk = c.age && c.age >= 24 && c.age <= 75, incOk = !!c.income, b = buroInfo(c), off = approvedOffer(c);
+    h += '<div class="mm-section"><div class="mm-section__head"><div class="mm-section__title">' + I('shield-check') + '<h4 class="mm-section__label">Validación de filtros K.O.</h4></div></div><div class="mm-ko">' +
+      '<div class="mm-ko__row"><span class="mm-ko__label">Edad (24-75)</span><span class="mm-ko__state mm-ko__state--' + (ageOk ? 'ok' : 'pending') + '">' + I(ageOk ? 'check-circle-2' : 'clock') + (ageOk ? 'OK' : 'Pendiente') + '</span></div>' +
+      '<div class="mm-ko__row"><span class="mm-ko__label">Ingresos Mínimos</span><span class="mm-ko__state mm-ko__state--' + (incOk ? 'ok' : 'pending') + '">' + I(incOk ? 'check-circle-2' : 'clock') + (incOk ? 'OK' : 'Pendiente') + '</span></div>' +
+      '<div class="mm-ko__row"><span class="mm-ko__label">Buró Crediticio</span><span class="mm-ko__state ' + b.cls + '">' + I(b.icon) + esc(b.label) + '</span></div></div>';
+    if (off) {
+      h += '<div class="mm-offer"><p class="mm-offer__title">' + I('badge-check', 'mm-icon--3-5') + (off.isBlazeApproved ? 'Crédito Aprobado' : 'Crédito Preaprobado') + '</p>' +
+        '<p class="mm-offer__amount">' + (off.creditLimit > 0 ? 'Línea aprobada: ' + money(off.creditLimit) + ' MXN' : 'Oferta aprobada pendiente de monto') + '</p>';
+      if (off.productName || off.monthlyPayment || off.termMonths || off.monthlyRate || off.cat) {
+        h += '<div class="mm-offer__detail">' + (off.productName ? '<p>Producto: <b>' + esc(off.productName) + '</b></p>' : '') +
+          (off.monthlyPayment || off.termMonths ? '<p>' + (off.monthlyPayment ? 'Pago mensual: <b>' + money(off.monthlyPayment) + ' MXN</b>' : '') + (off.monthlyPayment && off.termMonths ? ' · ' : '') + (off.termMonths ? 'Plazo: <b>' + off.termMonths + ' meses</b>' : '') + '</p>' : '') +
+          (off.monthlyRate || off.cat ? '<p>' + (off.monthlyRate ? 'Tasa mensual: <b>' + (off.monthlyRate * 100).toFixed(2) + '%</b>' : '') + (off.monthlyRate && off.cat ? ' · ' : '') + (off.cat ? 'CAT: <b>' + off.cat.toFixed(2) + '%</b>' : '') + '</p>' : '') + '</div>';
+      }
+      h += '</div>';
+    } else if (isRejected(c) && c.rejection_reason) {
+      h += '<div class="pb-reject"><p><b>' + I('alert-circle') + ' Motivo de Rechazo:</b>' + esc(c.rejection_reason) + '</p></div>';
+    } else if (c.status === 'in_review' && c.rejection_reason) {
+      h += '<div class="pb-review"><p><b>' + I('clock') + ' Motivo de Revisión:</b>' + esc(c.rejection_reason) + '</p></div>';
+    }
+    h += '</div><div class="mm-details__divider"></div>';
+    // Historial de llamadas
+    if (c.phone) h += callsHtml(c);
+    h += '<div class="mm-details__divider"></div>';
+    // Predicciones
+    h += '<div class="mm-section"><div class="mm-section__title">' + I('trending-up') + '<h4 class="mm-section__label">Predicciones (IA)</h4></div>' + predictionsHtml(c) +
+      (c.why ? '<div class="mm-why"><p class="pb-why-label">Razón / Requisitos</p><p class="mm-why__text">' + esc(c.why) + '</p></div>' : '') + '</div>';
+    // Asignado a
+    if (isAdmin && c.assigned_to) {
+      var an = sellerName(c.assigned_to);
+      h += '<div class="pb-assigned"><span class="pb-assigned__title">' + I('user-cog') + 'Asignado a</span><div class="pb-assigned__row">' + (an ? avatar(an, '2xs') : '') + '<span class="pb-assigned__name">' + esc(an || ('Agente ' + String(c.assigned_to).slice(0, 8))) + '</span></div></div>';
+    }
+    // Gestión
+    h += '<div class="pb-gestion"><div class="mm-section__title">' + I('sliders-horizontal', 'mm-icon--muted') + '<h4 class="mm-section__label">Gestión del Prospecto</h4></div><div class="pb-gestion__btns">' +
+      (isAdmin ? '<button type="button" class="mm-btn mm-btn--sm mm-btn--block mm-btn--panel' + (S.syncing ? ' pb-loading' : '') + '" id="pb-sync">' + (S.syncing ? I('loader-2') : '<svg class="mm-icon"><use href="#si-hubspot"/></svg>') + '<span>Sincronizar con HubSpot</span></button>' : '') +
+      (isAdmin ? '<button type="button" class="mm-btn mm-btn--sm mm-btn--block mm-btn--panel" id="pb-omit">' + I(c.skip_voice_queue ? 'phone-call' : 'phone-off') + '<span>' + (c.skip_voice_queue ? 'Restaurar en Cola de Voz' : 'Omitir de Cola de Voz') + '</span></button>' : '') +
+      '<button type="button" class="mm-btn mm-btn--sm mm-btn--block mm-btn--danger-outline" id="pb-del">' + I('trash-2') + '<span>Eliminar prospecto</span></button></div></div>';
+    return window.MMPropuesta ? MMPropuesta.details('v', c, h + '</div></aside>') : h + '</div></aside>'; // propuesta: gancho (paneles)
+  }
+
+  /* ================== Acciones del hilo ================== */
+  function sendMessage() {
+    var c = selected(); if (!c) return;
+    var txt = S.composer.trim(); if (!txt) return;
+    var lastUser = lastUserMessageAt(c);
+    S.composer = '';
+    if (lastUser && NOW - lastUser > D) {
+      // El servidor rechaza (ventana de 24h de WhatsApp)
+      renderComposer(c);
+      P.toast({ title: 'No se pudo enviar el mensaje', description: 'WhatsApp bloqueó el envío porque pasaron más de 24 horas desde que el usuario respondió.', color: 'error' });
+      return;
+    }
+    S.msgs[c.id].push({ role: 'assistant', tag: 'AGENTE', text: txt, at: new Date().toISOString() });
+    c.last_message_at = new Date().toISOString();
+    renderThreadBody(c, true); renderComposer(c); renderList();
+  }
+  function toggleBot(force) {
+    var c = selected(); if (!c) return;
+    var active = c.is_bot_active !== false;
+    if (active && !force) {
+      var lu = lastUserMessageAt(c);
+      if (!lu || NOW - lu > D) { P.openModal('pb-m-24h'); return; }
+    }
+    c.is_bot_active = !active;
+    if (c.is_bot_active) P.toast({ title: 'Bot Reactivado', description: 'Moni AI responderá automáticamente.', color: 'success' });
+    else P.toast({ title: 'Modo Humano Activado', description: 'Has tomado el control manual de la conversación.', color: 'warning' });
+    renderComposer(c); renderList();
+    $('pb-chat').querySelector('.mm-details') && ($('pb-chat').querySelector('.mm-details').outerHTML = detailsHtml(c));
+  }
+  $('pb-m-24h-ok').addEventListener('click', function () { P.closeModal('pb-m-24h'); toggleBot(true); });
+
+  function refreshDetails() { var c = selected(); var d = $('pb-chat').querySelector('.mm-details'); if (c && d) { var st = d.querySelector('.mm-details__body'); var top = st ? st.scrollTop : 0; d.outerHTML = detailsHtml(c); var nb = $('pb-chat').querySelector('.mm-details__body'); if (nb) nb.scrollTop = top; } }
+
+  $('pb-chat').addEventListener('click', function (e) {
+    var t = e.target, c = selected(), el;
+    if (!c) return;
+    if (t.closest('#pb-older')) { loadOlder(); return; }
+    if ((el = t.closest('[data-open-img]'))) { window.open(el.getAttribute('src'), '_blank'); return; }
+    if (t.closest('#pb-bot')) { toggleBot(false); return; }
+    if (t.closest('#pb-send')) { sendMessage(); return; }
+    if (t.closest('#pb-collapse')) { S.detailsCollapsed = !S.detailsCollapsed; refreshDetails(); return; }
+    if (t.closest('#pb-more')) { S.prequalExpanded = !S.prequalExpanded; refreshDetails(); return; }
+    if ((el = t.closest('[data-acc]'))) { var id = el.getAttribute('data-acc'); S.callsOpen[id] = !S.callsOpen[id]; refreshDetails(); return; }
+    if ((el = t.closest('[data-tx]'))) { var id2 = el.getAttribute('data-tx'); S.txOpen[id2] = !S.txOpen[id2]; refreshDetails(); return; }
+    if ((el = t.closest('[data-txmore]'))) { var id3 = el.getAttribute('data-txmore'); S.txMore[id3] = !S.txMore[id3]; refreshDetails(); return; }
+    if (t.closest('#pb-calls-refresh')) { S.callsLoading = true; refreshDetails(); setTimeout(function () { S.callsLoading = false; refreshDetails(); }, 800); return; }
+    if (t.closest('#pb-recalc')) { S.recalc = true; refreshDetails(); setTimeout(function () { S.recalc = false; c.ai_updated_at = new Date().toISOString(); refreshDetails(); }, 1500); return; }
+    if (t.closest('[data-use-suggested]')) {
+      S.composer = c.suggested_message || ''; renderComposer(c);
+      P.toast({ title: 'Mensaje sugerido copiado', description: 'El mensaje ha sido copiado al editor para que lo revises antes de enviar.', color: 'primary' });
+      var inp = $('pb-input'); if (inp) inp.focus();
+      return;
+    }
+    if (t.closest('#pb-call')) {
+      if (S.calling) return;
+      S.calling = true; renderChatHeadOnly();
+      P.toast({ title: 'Iniciando llamada', description: 'Estableciendo llamada con ' + displayName(c) + '...', color: 'info' });
+      setTimeout(function () { S.calling = false; renderChatHeadOnly(); P.toast({ title: 'Llamada Realizada', description: 'Se ha encolado/iniciado la llamada del agente a ' + displayName(c) + '.', color: 'success', icon: 'phone-call' }); }, 1500);
+      return;
+    }
+    if ((el = t.closest('#pb-assign'))) {
+      var html = '<div class="mm-menu"><div class="mm-menu__group">' + (SELLERS.length ? SELLERS.map(function (s) { return menuItem(s.id, s.full_name, 'user', { active: c.assigned_to === s.id }); }).join('') : '<div class="mm-menu__item is-disabled"><span>Sin ejecutivos disponibles</span></div>') + '</div><div class="mm-menu__group">' + menuItem('__none', 'Sin asignar', 'user-minus') + '</div></div>';
+      openFloat(el, html, 'end', function (v) {
+        if (v === '__none') { c.assigned_to = null; P.toast({ title: 'Desasignado', description: 'El prospecto quedó sin asignar', color: 'success' }); }
+        else { c.assigned_to = v; P.toast({ title: 'Reasignado', description: 'El prospecto ha sido reasignado correctamente', color: 'success' }); }
+        renderChat(false); renderList();
+      });
+      return;
+    }
+    if ((el = t.closest('#pb-status'))) {
+      var s = String(c.status || '').toLowerCase();
+      var html2 = '<div class="mm-menu"><div class="mm-menu__group">' +
+        menuItem('approved', 'Marcar como Pre Perfilado', 'check-circle', { color: 'success', disabled: s === 'approved' }) +
+        menuItem('rejected', 'Marcar como Rechazado', 'x-circle', { color: 'error' }) +
+        menuItem('not_interested', 'Marcar como No Interesado', 'user-x', { disabled: s === 'not_interested' || s === 'no_interesado' }) +
+        menuItem('stuck', 'Atención Humana', 'alert-triangle', { color: 'warning', disabled: s === 'stuck' || s === 'needs_attention' }) +
+        menuItem('pending', 'Marcar como En camino', 'clock') + '</div></div>';
+      openFloat(el, html2, 'end', function (v) {
+        c.status = v; if (v !== 'rejected' && c.credit_offer_decision === 'REJECTED') c.credit_offer_decision = '';
+        P.toast({ title: 'Estatus Actualizado', description: 'El cliente ahora está: ' + statusLabel(v), color: 'success' });
+        renderChat(false); renderList();
+      });
+      return;
+    }
+    if (t.closest('#pb-sync')) {
+      if (S.syncing) return;
+      S.syncing = true; refreshDetails();
+      setTimeout(function () {
+        S.syncing = false; refreshDetails();
+        P.toast({ title: 'Sincronización HubSpot Ejecutada', description: 'Resultado: ' + JSON.stringify({ success: true, contactId: '9' + c.id + '0417', dealUpdated: true }), color: 'success' });
+      }, 1200);
+      return;
+    }
+    if (t.closest('#pb-omit')) {
+      var om = !c.skip_voice_queue;
+      $('pb-m-omit-t').textContent = om ? 'Omitir de Cola de Voz' : 'Restaurar en Cola de Voz';
+      $('pb-m-omit-d').textContent = om ? 'Excluir este cliente de la cola de llamadas automáticas' : 'Restaurar este cliente en la cola de llamadas automáticas';
+      $('pb-m-omit-body').innerHTML = om
+        ? '¿Deseas omitir a <strong>' + esc(displayName(c)) + '</strong> para que el agente de voz no le realice llamadas automáticas ni intente precalificarlo por este canal?'
+        : '¿Deseas restaurar a <strong>' + esc(displayName(c)) + '</strong> en la lista de candidatos para llamadas de voz automáticas de perfilamiento?';
+      var ok = $('pb-m-omit-ok');
+      ok.className = 'mm-btn ' + (om ? 'mm-btn--warning-contrast' : 'mm-btn--success-solid');
+      ok.innerHTML = om ? I('phone-off') + '<span>Confirmar Omitir</span>' : I('phone-call') + '<span>Confirmar Restaurar</span>';
+      P.openModal('pb-m-omit');
+      return;
+    }
+    if (t.closest('#pb-del')) {
+      $('pb-m-del-body').innerHTML = 'Se eliminarán permanentemente el perfil de <strong>' + esc(displayName(c)) + '</strong> y todo su historial de conversaciones/mensajes de WhatsApp de la base de datos.';
+      P.openModal('pb-m-del');
+      return;
+    }
+  });
+  function renderChatHeadOnly() { var c = selected(); var b = $('pb-call'); if (!c || !b) return; b.classList.toggle('pb-loading', S.calling); b.innerHTML = I(S.calling ? 'loader-2' : 'phone'); }
+
+  $('pb-m-omit-ok').addEventListener('click', function () {
+    var c = selected(); if (!c) return;
+    c.skip_voice_queue = !c.skip_voice_queue;
+    P.closeModal('pb-m-omit');
+    P.toast({ title: 'Estado Actualizado', description: c.skip_voice_queue ? 'El cliente fue omitido de la cola de voz.' : 'El cliente fue restaurado en la cola de voz.', color: 'success' });
+    refreshDetails();
+  });
+  $('pb-m-del-ok').addEventListener('click', function () {
+    var c = selected(); if (!c) return;
+    CUSTOMERS.splice(CUSTOMERS.indexOf(c), 1);
+    P.closeModal('pb-m-del');
+    P.toast({ title: 'Cliente Eliminado', description: 'El cliente y sus mensajes fueron eliminados exitosamente.', color: 'success' });
+    var rest = filtered();
+    S.selectedId = null;
+    if (rest.length) selectCustomer(rest[0].id); else { renderList(); renderChat(); }
+  });
+
+  $('pb-chat').addEventListener('input', function (e) {
+    if (e.target.id !== 'pb-input') return;
+    S.composer = e.target.value;
+    var send = $('pb-send'); if (send) send.disabled = !S.composer.trim();
+    var ta = e.target; ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 192) + 'px';
+  });
+  $('pb-chat').addEventListener('keydown', function (e) {
+    if (e.target.id === 'pb-input' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  });
+  $('pb-chat').addEventListener('dblclick', function (e) {
+    var p = e.target.closest('[data-raw]'); if (!p) return;
+    var showing = p.getAttribute('data-showing') === '1';
+    if (showing) { p.textContent = p.getAttribute('data-txt'); p.title = 'Doble clic para ver metadata original'; p.setAttribute('data-showing', '0'); p.style.fontFamily = ''; p.style.fontSize = ''; }
+    else { p.textContent = p.getAttribute('data-raw'); p.title = 'Doble clic para ocultar metadata'; p.setAttribute('data-showing', '1'); p.style.fontFamily = 'var(--font-mono)'; p.style.fontSize = '11px'; }
+  });
+  $('pb-chat').addEventListener('scroll', function (e) {
+    if (e.target.id === 'pb-scroll' && e.target.scrollTop < 40) { var c = selected(); if (c && buildTimeline(c).hasMore && !S.loadingOlder) loadOlder(); }
+  }, true);
+
+  // propuesta: API para la capa nueva (no cambia el comportamiento de prod)
+  window.MMBandejaV = { S: S, list: CUSTOMERS, execs: SELLERS, refreshDetails: refreshDetails, selected: selected, select: selectCustomer, scoped: scoped, renderList: renderList, renderChat: renderChat,
+    renderComposer: function () { var c = selected(); if (c) renderComposer(c); }, renderThreadBody: function () { var c = selected(); if (c) renderThreadBody(c, true); },
+    rowHtml: rowHtml, displayName: displayName, lastUserAt: lastUserMessageAt, isAdmin: isAdmin, msgs: function (c) { return S.msgs[c.id] || []; },
+    pushTemplate: function (c, text) { S.msgs[c.id].push({ role: 'assistant', tag: 'TEMPLATE', text: text, at: new Date().toISOString() }); c.last_message_at = new Date().toISOString(); renderThreadBody(c, true); renderList(); } };
+  if (window.MMPropuesta) MMPropuesta.ready('v');
+
+  // Arranque: sin selección automática (prod). #id en la URL preselecciona (solo prototipo).
+  renderList();
+  var pre = Number((location.hash || '').replace('#', ''));
+  if (pre && scoped().some(function (c) { return c.id === pre; })) selectCustomer(pre); else renderChat();
+})();
+</script>
+</body>
+</html>

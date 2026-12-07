@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en"><!-- prod: app.vue lang="en" (bug a11y, se replica) -->
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- useSeoMeta title: 'Usuarios - MultiMoney' (admin/users.vue:~381) -->
+<title>Usuarios - MultiMoney</title>
+<link rel="stylesheet" href="assets/moni-prod.css">
+<link rel="stylesheet" href="assets/aj-extra.css">
+<link rel="stylesheet" href="assets/aj-tw.css">
+</head>
+<!-- Fuente: app/pages/admin/users.vue (10530e8). Título del topbar: layouts/default.vue:263 -->
+<body data-screen="p-usr" data-title="Gestión de Usuarios y Roles" data-espacio="leads">
+<!--AJ-SPRITE-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></symbol>
+<symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g></symbol>
+<symbol id="i-phone-forwarded" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6h8m-4-4l4 4l-4 4m-4.168 6.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-shield-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zm-8-5v4m0 4h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol>
+<symbol id="i-chevrons-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 17l-5-5l5-5m7 10l-5-5l5-5"/></symbol>
+<symbol id="i-chevrons-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 17l5-5l-5-5m7 10l5-5l-5-5"/></symbol>
+<symbol id="i-chevrons-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m17 11l-5-5l-5 5m10 7l-5-5l-5 5"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-panel-left-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m7-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m5-12l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18M8 9l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18m-5-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></g></symbol>
+<symbol id="i-bot-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.67 8H18a2 2 0 0 1 2 2v4.33M2 14h2m16 0h2m0 8L2 2m6 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 1.414-.586M9 13v2m.67-11H12v2.33"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-phone-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 2a9 9 0 0 1 9 9m-9-5a5 5 0 0 1 5 5m-4.168 5.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-send-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904zM6 12h16"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></g></symbol>
+<symbol id="i-user-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 15H6a4 4 0 0 0-4 4v2m12.305-4.47l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924m1.624-3.92l.924-.383m-.924 2.679l.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-check-circle-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-list-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4"/><rect width="6" height="6" x="3" y="4" rx="1"/></g></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></g></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 18V5m3 8a4.17 4.17 0 0 1-3-4a4.17 4.17 0 0 1-3 4m8.598-6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+<symbol id="i-message-square-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM12 8v6m-3-3h6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></g></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9l-6 6m0-6l6 6"/></g></symbol>
+<symbol id="i-pie-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></g></symbol>
+<symbol id="i-loader-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="i-corner-down-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10l-5 5l5 5"/></g></symbol>
+<symbol id="si-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
+<symbol id="si-hubspot" viewBox="0 0 24 24"><path fill="currentColor" d="M18.164 7.93V5.084a2.2 2.2 0 0 0 1.267-1.978v-.067A2.2 2.2 0 0 0 17.238.845h-.067a2.2 2.2 0 0 0-2.193 2.193v.067a2.2 2.2 0 0 0 1.252 1.973l.013.006v2.852a6.2 6.2 0 0 0-2.969 1.31l.012-.01l-7.828-6.095A2.497 2.497 0 1 0 4.3 4.656l-.012.006l7.697 5.991a6.2 6.2 0 0 0-1.038 3.446a6.2 6.2 0 0 0 1.147 3.607l-.013-.02l-2.342 2.343a2 2 0 0 0-.58-.095h-.002a2.033 2.033 0 1 0 2.033 2.033a2 2 0 0 0-.1-.595l.005.014l2.317-2.317a6.247 6.247 0 1 0 4.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 1 1 3.215-3.207v.002a3.206 3.206 0 0 1-3.207 3.207z"/></symbol>
+<symbol id="i-wand-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.64 3.64l-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72M14 7l3 3M5 6v4m14 4v4M10 2v2M7 8H3m18 8h-4M11 3H9"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575a1 1 0 0 1 0 .696a10.8 10.8 0 0 1-1.444 2.49m-6.41-.679a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 4.446-5.143M2 2l20 20"/></g></symbol>
+</svg>
+<!--/AJ-SPRITE-->
+<div class="mm-proto-app">
+  <aside id="mm-shell-sidebar"></aside>
+  <div id="mm-shell-main">
+    <header id="mm-shell-topbar"></header>
+    <main id="mm-shell-content">
+
+<div class="aj-proto-note">Prototipo · Si el rol no es admin/superadmin, users.vue:389-395 hace <code>router.push('/')</code> al montar. Estado de la tabla:
+  <span class="aj-proto-states" data-state-group="usr">
+    <button type="button" data-pstate="datos" aria-pressed="true">Con usuarios</button>
+    <button type="button" data-pstate="cargando">Cargando</button>
+  </span>
+</div>
+
+<!-- UContainer class="py-6 space-y-6" -->
+<div class="aj-container py-6 space-y-6">
+  <!-- Barra Superior de Acciones (Sin títulos duplicados) -->
+  <div class="flex items-center justify-end">
+    <button type="button" class="mm-btn mm-btn--primary bg-brand-success-bg hover:bg-[#a3e490] text-slate-900 dark:text-slate-900 font-extrabold shadow-sm border-none transition-all duration-200 cursor-pointer" data-open="usr-m-create"><svg class="mm-icon"><use href="#i-user-plus"/></svg><span>Nuevo Usuario</span></button>
+  </div>
+
+  <!-- Tabla de Usuarios Premium -->
+  <div class="premium-panel rounded-2xl overflow-hidden mb-8">
+    <div class="p-6 border-b border-gray-150 dark:border-zinc-800/80 bg-gray-50/50 dark:bg-zinc-950/20 flex justify-between items-center">
+      <div>
+        <h2 class="text-lg font-bold text-gray-900 dark:text-white">Usuarios del Sistema</h2>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Lista de administradores y asesores de venta activos en la plataforma.</p>
+      </div>
+      <span class="mm-badge aj-c-primary aj-soft font-extrabold" id="usr-count">8 Usuarios</span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <!-- UTable (root: relative overflow-auto + class w-full text-slate-700 dark:text-zinc-300) -->
+      <div class="relative overflow-auto w-full text-slate-700 dark:text-zinc-300">
+        <table class="min-w-full overflow-clip">
+          <thead class="relative" id="usr-thead">
+            <tr>
+              <th class="px-4 py-3.5 text-sm text-highlighted text-left font-semibold">Nombre</th>
+              <th class="px-4 py-3.5 text-sm text-highlighted text-left font-semibold">Email</th>
+              <th class="px-4 py-3.5 text-sm text-highlighted text-left font-semibold">Rol</th>
+              <th class="px-4 py-3.5 text-sm text-highlighted text-left font-semibold">Estado</th>
+              <th class="px-4 py-3.5 text-sm text-highlighted text-left font-semibold">Fecha Registro</th>
+              <th class="px-4 py-3.5 text-sm text-highlighted text-left font-semibold"></th>
+            </tr>
+            <tr class="absolute z-1 left-0 w-full h-px bg-(--ui-border-accented)"></tr>
+          </thead>
+          <tbody class="isolate divide-y divide-default" id="usr-tbody" data-state-view="usr:datos"></tbody>
+          <tbody data-state-view="usr:cargando" hidden>
+            <tr><td colspan="6" class="py-6 text-center">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Plantilla de fila (slots name/email/role/status/created_at/actions de users.vue:40-124) -->
+<template id="usr-row">
+  <tr>
+    <td class="p-4 text-sm text-muted whitespace-nowrap">
+      <div class="flex items-center gap-3 py-1.5 px-2">
+        <div class="w-8 h-8 rounded-full bg-brand-success-bg/85 text-slate-900 dark:bg-brand-cta/20 dark:text-brand-cta flex items-center justify-center font-bold text-xs shrink-0 border border-brand-success/20 dark:border-brand-cta/30" data-f="ini"></div>
+        <div class="flex flex-col">
+          <span class="font-bold text-gray-900 dark:text-white" data-f="name"></span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 sm:hidden" data-f="email"></span>
+        </div>
+      </div>
+    </td>
+    <td class="p-4 text-sm text-muted whitespace-nowrap"><span class="font-medium text-slate-600 dark:text-zinc-400" data-f="email"></span></td>
+    <td class="p-4 text-sm text-muted whitespace-nowrap"><span class="mm-badge aj-soft capitalize font-extrabold px-2.5 py-0.5" data-f="role"></span></td>
+    <td class="p-4 text-sm text-muted whitespace-nowrap"><span class="mm-badge aj-soft capitalize font-extrabold px-2.5 py-0.5" data-f="status"></span></td>
+    <td class="p-4 text-sm text-muted whitespace-nowrap"><span class="text-gray-500 dark:text-zinc-500 text-sm font-medium" data-f="date"></span></td>
+    <td class="p-4 text-sm text-muted whitespace-nowrap">
+      <div class="flex justify-end gap-2 px-2">
+        <button type="button" class="mm-btn mm-btn--square aj-c-warning aj-ghost hover:bg-amber-50 dark:hover:bg-amber-950/20 cursor-pointer" title="Configurar Disponibilidad" data-act="status"><svg class="mm-icon"><use href="#i-clock"/></svg></button>
+        <button type="button" class="mm-btn mm-btn--square mm-btn--ghost hover:bg-slate-50 dark:hover:bg-zinc-800/40 cursor-pointer" title="Editar Rol" data-act="edit"><svg class="mm-icon"><use href="#i-pencil"/></svg></button>
+        <button type="button" class="mm-btn mm-btn--square aj-c-error aj-ghost hover:bg-red-50 dark:hover:bg-red-950/20 cursor-pointer" title="Eliminar Usuario" data-act="delete"><svg class="mm-icon"><use href="#i-trash-2"/></svg></button>
+      </div>
+    </td>
+  </tr>
+</template>
+<div hidden data-tw="aj-c-primary aj-c-info aj-c-success aj-c-warning aj-c-secondary aj-c-error"></div>
+
+<!-- Modal Crear Usuario (users.vue:128-251) -->
+<div class="mm-overlay" id="usr-m-create" hidden>
+  <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="usr-m-create-t">
+    <div class="mm-modal__header">
+      <div><h2 class="mm-modal__title" id="usr-m-create-t">Crear Nuevo Usuario 👤</h2><p class="mm-modal__desc">Completa la información para registrar un nuevo administrador o vendedor.</p></div>
+      <button type="button" class="mm-btn mm-btn--ghost mm-btn--square mm-modal__close" aria-label="Close" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="mm-modal__body">
+      <form class="flex flex-col gap-4" id="usr-f-create" novalidate>
+        <div>
+          <label class="aj-ff__label" for="usr-c-name">Nombre Completo</label>
+          <div class="aj-ff__ctl"><input class="mm-input w-full" id="usr-c-name" placeholder="Ej: Juan Pérez"></div>
+          <p class="mt-2 text-sm text-error" data-err="name" hidden></p>
+        </div>
+        <div>
+          <label class="aj-ff__label" for="usr-c-email">Correo Electrónico</label>
+          <!-- placeholder con typo de prod: "muntimoney" (users.vue:154) -->
+          <div class="aj-ff__ctl"><input class="mm-input w-full" id="usr-c-email" type="email" placeholder="usuario@ejemplo.mx"></div>
+          <p class="mt-2 text-sm text-error" data-err="email" hidden></p>
+        </div>
+        <div>
+          <label class="aj-ff__label" for="usr-c-pass">Contraseña</label>
+          <div class="aj-ff__ctl">
+            <div class="flex flex-col gap-2 w-full">
+              <div class="flex gap-2 w-full items-center">
+                <div class="relative flex-1">
+                  <input class="mm-input w-full pr-10" id="usr-c-pass" type="password" placeholder="Contraseña del usuario" autocomplete="off">
+                  <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 z-10 cursor-pointer" id="usr-eye"><svg class="mm-icon mm-icon--4"><use href="#i-eye"/></svg></button>
+                </div>
+                <button type="button" class="mm-btn aj-n-subtle shrink-0 font-bold cursor-pointer" id="usr-gen"><svg class="mm-icon"><use href="#i-wand-2"/></svg><span>Generar</span></button>
+                <button type="button" class="mm-btn aj-n-subtle mm-btn--square shrink-0 cursor-pointer" id="usr-copy" title="Copiar contraseña" disabled><svg class="mm-icon"><use href="#i-copy"/></svg></button>
+              </div>
+              <p class="text-[10px] text-gray-400 dark:text-zinc-500 font-mono select-all" id="usr-pass-echo" hidden></p>
+            </div>
+          </div>
+          <p class="mt-2 text-sm text-error" data-err="password" hidden></p>
+        </div>
+        <div>
+          <label class="aj-ff__label" for="usr-c-role">Rol</label>
+          <div class="aj-ff__ctl">
+            <select class="mm-select w-full font-semibold" id="usr-c-role">
+              <option value="superadmin">Superadmin (Acceso Total)</option>
+              <option value="leads">Supervisor Leads (Ventas)</option>
+              <option value="clients">Supervisor Clientes (Post-Venta)</option>
+              <option value="ejecutivo_lead" selected>Ejecutivo Leads (Ventas Directas)</option>
+              <option value="ejecutivo_client">Ejecutivo Clientes (Welcome Calls)</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-800 mt-2">
+          <button type="button" class="mm-btn mm-btn--ghost cursor-pointer" data-close>Cancelar</button>
+          <button type="submit" class="mm-btn mm-btn--primary bg-brand-success-bg hover:bg-[#a3e490] text-slate-900 dark:text-slate-900 font-extrabold shadow-sm border-none transition-all duration-200 cursor-pointer">Crear Usuario</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar Rol (users.vue:254-313) -->
+<div class="mm-overlay" id="usr-m-edit" hidden>
+  <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="usr-m-edit-t">
+    <div class="mm-modal__header">
+      <div><h2 class="mm-modal__title" id="usr-m-edit-t">Editar Rol de Usuario 👤</h2><p class="mm-modal__desc">Cambia el rol asignado a este usuario.</p></div>
+      <button type="button" class="mm-btn mm-btn--ghost mm-btn--square mm-modal__close" aria-label="Close" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="mm-modal__body">
+      <form class="flex flex-col gap-4" id="usr-f-edit">
+        <div><label class="aj-ff__label">Nombre</label><div class="aj-ff__ctl"><input class="mm-input w-full" id="usr-e-name" disabled></div></div>
+        <div><label class="aj-ff__label">Correo Electrónico</label><div class="aj-ff__ctl"><input class="mm-input w-full" id="usr-e-email" disabled></div></div>
+        <div>
+          <label class="aj-ff__label" for="usr-e-role">Rol</label>
+          <div class="aj-ff__ctl">
+            <select class="mm-select w-full font-semibold" id="usr-e-role">
+              <option value="superadmin">Superadmin (Acceso Total)</option>
+              <option value="leads">Supervisor Leads (Ventas)</option>
+              <option value="clients">Supervisor Clientes (Post-Venta)</option>
+              <option value="ejecutivo_lead">Ejecutivo Leads (Ventas Directas)</option>
+              <option value="ejecutivo_client">Ejecutivo Clientes (Welcome Calls)</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-800 mt-2">
+          <button type="button" class="mm-btn mm-btn--ghost cursor-pointer" data-close>Cancelar</button>
+          <button type="submit" class="mm-btn mm-btn--primary bg-brand-success-bg hover:bg-[#a3e490] text-slate-900 dark:text-slate-900 font-extrabold shadow-sm border-none transition-all duration-200 cursor-pointer">Actualizar Rol</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Configurar Disponibilidad (users.vue:316-369) -->
+<div class="mm-overlay" id="usr-m-status" hidden>
+  <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="usr-m-status-t">
+    <div class="mm-modal__header">
+      <div><h2 class="mm-modal__title" id="usr-m-status-t">Configurar Disponibilidad</h2><p class="mm-modal__desc">Inactiva al ejecutivo para pausar la asignación de prospectos.</p></div>
+      <button type="button" class="mm-btn mm-btn--ghost mm-btn--square mm-modal__close" aria-label="Close" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="mm-modal__body">
+      <form class="flex flex-col gap-4" id="usr-f-status">
+        <!-- UAlert neutral solid + badge-warning-contrast -->
+        <div class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 items-start bg-inverted text-inverted badge-warning-contrast font-bold text-black border-0" id="usr-s-alert" hidden>
+          <svg class="mm-icon shrink-0 size-5"><use href="#i-alert-triangle"/></svg>
+          <div class="min-w-0 flex-1 flex flex-col">
+            <div class="text-sm font-medium">Atención</div>
+            <div class="text-sm opacity-90 mt-1">Los ejecutivos inactivos no recibirán nuevos prospectos hasta reanudar su actividad.</div>
+          </div>
+        </div>
+        <div>
+          <label class="aj-ff__label" for="usr-s-status">Estado</label>
+          <div class="aj-ff__ctl">
+            <select class="mm-select w-full font-semibold" id="usr-s-status"><option value="active">Activo</option><option value="inactive">Inactivo</option></select>
+          </div>
+        </div>
+        <div id="usr-s-dur-wrap" hidden>
+          <label class="aj-ff__label" for="usr-s-dur">Duración de Inactividad</label>
+          <div class="aj-ff__ctl">
+            <select class="mm-select w-full font-semibold" id="usr-s-dur">
+              <option value="indefinite">Indefinidamente</option>
+              <option value="1_day">1 día</option>
+              <option value="1_week">1 semana</option>
+              <option value="12_days">12 días</option>
+              <option value="15_days">15 días</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-800 mt-2">
+          <button type="button" class="mm-btn mm-btn--ghost cursor-pointer" data-close>Cancelar</button>
+          <button type="submit" class="mm-btn aj-n-solid btn-warning-contrast font-bold text-black border-0 cursor-pointer">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="assets/aj.js"></script>
+<script>
+(function () {
+  // Datos ficticios (los nombres de los 6 primeros coinciden con los usuarios del selector de rol de proto.js)
+  var USERS = [
+    { id: 'u1', name: 'Mariana Ortega Ruiz', email: 'mariana.ortega@ejemplo.mx', role: 'superadmin', status: 'active', created_at: '2025-03-14' },
+    { id: 'u2', name: 'Ricardo Salinas Pérez', email: 'ricardo.salinas@ejemplo.mx', role: 'leads', status: 'active', created_at: '2025-04-02' },
+    { id: 'u3', name: 'Daniela Fuentes Mora', email: 'daniela.fuentes@ejemplo.mx', role: 'clients', status: 'active', created_at: '2025-04-02' },
+    { id: 'u4', name: 'Jorge Navarro Ibarra', email: 'jorge.navarro@ejemplo.mx', role: 'ejecutivo_lead', status: 'active', created_at: '2025-06-19' },
+    { id: 'u5', name: 'Paola Cervantes Lugo', email: 'paola.cervantes@ejemplo.mx', role: 'ejecutivo_client', status: 'active', created_at: '2025-07-08' },
+    { id: 'u6', name: 'Andrés Tapia Solís', email: 'andres.tapia@ejemplo.mx', role: 'user', status: 'active', created_at: '2025-08-21' },
+    { id: 'u7', name: 'Fernanda Ríos Delgado', email: 'fernanda.rios@ejemplo.mx', role: 'seller', status: 'inactive', created_at: '2025-09-30' },
+    { id: 'u8', name: 'Luis Ángel Domínguez', email: 'luis.dominguez@ejemplo.mx', role: 'ejecutivo_lead', status: 'active', created_at: '2026-01-12' }
+  ];
+  // users.vue:474-505
+  function roleLabel(role) {
+    var r = (role || '').toLowerCase().trim();
+    if (r === 'superadmin' || r === 'admin') return 'Superadmin';
+    if (r === 'leads') return 'Supervisor Leads';
+    if (r === 'clients') return 'Supervisor Clientes';
+    if (r === 'ejecutivo_lead' || r === 'seller' || r === 'vendedor') return 'Ejecutivo Leads';
+    if (r === 'ejecutivo_client') return 'Ejecutivo Clientes';
+    return role || 'Usuario';
+  }
+  function roleColor(role) {
+    var r = (role || '').toLowerCase().trim();
+    if (r === 'superadmin' || r === 'admin') return 'primary';
+    if (r === 'leads') return 'info';
+    if (r === 'clients') return 'success';
+    if (r === 'ejecutivo_lead' || r === 'seller') return 'warning';
+    if (r === 'ejecutivo_client') return 'secondary';
+    return 'neutral'; // 'vendedor' cae aquí (bug: etiqueta Ejecutivo Leads pero color neutral)
+  }
+  function initials(n) { return n ? n.split(' ').filter(Boolean).map(function (x) { return x[0]; }).join('').toUpperCase().slice(0, 2) : 'U'; }
+  function fmt(d) { if (!d) return 'N/A'; var p = d.split('-'); return (+p[2]) + '/' + (+p[1]) + '/' + p[0]; } // toLocaleDateString() en es-MX
+  function me() { return (window.MMProto && MMProto.user && MMProto.user.email) || 'mariana.ortega@ejemplo.mx'; }
+
+  var tbody = document.getElementById('usr-tbody'), tpl = document.getElementById('usr-row');
+  var editing = null;
+  function render() {
+    tbody.innerHTML = '';
+    USERS.forEach(function (u) {
+      var tr = tpl.content.firstElementChild.cloneNode(true);
+      tr.querySelector('[data-f=ini]').textContent = initials(u.name);
+      tr.querySelector('[data-f=name]').textContent = u.name;
+      tr.querySelectorAll('[data-f=email]').forEach(function (e) { e.textContent = u.email; });
+      var rb = tr.querySelector('[data-f=role]'), c = roleColor(u.role);
+      rb.textContent = roleLabel(u.role);
+      if (c === 'neutral') { rb.classList.remove('aj-soft'); rb.classList.add('aj-n-soft'); } else rb.classList.add('aj-c-' + c);
+      var sb = tr.querySelector('[data-f=status]');
+      sb.textContent = u.status === 'inactive' ? 'Inactivo' : 'Activo';
+      sb.classList.add(u.status === 'inactive' ? 'aj-c-error' : 'aj-c-success');
+      tr.querySelector('[data-f=date]').textContent = fmt(u.created_at);
+      if (['ejecutivo_lead', 'ejecutivo_client', 'seller', 'vendedor'].indexOf(u.role) < 0) tr.querySelector('[data-act=status]').remove();
+      if (u.email === me()) tr.querySelector('[data-act=delete]').remove();
+      tr.querySelectorAll('[data-act]').forEach(function (b) { b.dataset.id = u.id; });
+      tbody.appendChild(tr);
+    });
+    document.getElementById('usr-count').textContent = USERS.length + ' ' + (USERS.length === 1 ? 'Usuario' : 'Usuarios');
+  }
+  function toast(t, d, c) { window.ajToast((c || 'success') + '|' + t + '|' + d); }
+
+  tbody.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var u = USERS.filter(function (x) { return x.id === b.dataset.id; })[0]; editing = u;
+    if (b.dataset.act === 'edit') {
+      document.getElementById('usr-e-name').value = u.name;
+      document.getElementById('usr-e-email').value = u.email;
+      document.getElementById('usr-e-role').value = u.role; // 'seller'/'user' no están en roleOptions: el select queda sin valor (igual que prod)
+      window.ajOpen('usr-m-edit');
+    } else if (b.dataset.act === 'status') {
+      document.getElementById('usr-s-status').value = u.status || 'active';
+      document.getElementById('usr-s-dur').value = 'indefinite';
+      syncStatus(); window.ajOpen('usr-m-status');
+    } else if (b.dataset.act === 'delete') {
+      if (!confirm('¿Estás seguro de que deseas eliminar este usuario?')) return;
+      USERS = USERS.filter(function (x) { return x !== u; }); render();
+      toast('Éxito', 'Usuario eliminado correctamente');
+    }
+  });
+
+  // Crear
+  var pass = document.getElementById('usr-c-pass'), echo = document.getElementById('usr-pass-echo'), copyBtn = document.getElementById('usr-copy'), eye = document.getElementById('usr-eye');
+  function syncPass() { echo.hidden = !pass.value; echo.textContent = 'Contraseña actual: ' + pass.value; copyBtn.disabled = !pass.value; }
+  function setShow(v) { pass.type = v ? 'text' : 'password'; eye.querySelector('use').setAttribute('href', v ? '#i-eye-off' : '#i-eye'); }
+  pass.addEventListener('input', syncPass);
+  eye.addEventListener('click', function () { setShow(pass.type === 'password'); });
+  document.getElementById('usr-gen').addEventListener('click', function () {
+    var ch = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*', p = '';
+    for (var i = 0; i < 12; i++) p += ch.charAt(Math.floor(Math.random() * ch.length));
+    pass.value = p; setShow(true); syncPass();
+    toast('Contraseña generada', 'Se ha generado una contraseña segura.');
+  });
+  copyBtn.addEventListener('click', function () { if (pass.value) toast('Copiado', 'Contraseña copiada al portapapeles'); });
+  document.getElementById('usr-f-create').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = { name: document.getElementById('usr-c-name').value.trim(), email: document.getElementById('usr-c-email').value.trim(), password: pass.value };
+    var errs = { name: f.name.length < 2 ? 'El nombre es muy corto' : '', email: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email) ? '' : 'Email inválido', password: f.password.length < 6 ? 'Mínimo 6 caracteres' : '' };
+    var ok = true;
+    Object.keys(errs).forEach(function (k) { var el = document.querySelector('[data-err=' + k + ']'); el.textContent = errs[k]; el.hidden = !errs[k]; if (errs[k]) ok = false; });
+    if (!ok) return;
+    USERS.push({ id: 'u' + Date.now(), name: f.name, email: f.email, role: document.getElementById('usr-c-role').value, status: 'active', created_at: '2026-12-03' });
+    render(); toast('Éxito', 'Usuario creado correctamente');
+    this.reset(); document.getElementById('usr-c-role').value = 'ejecutivo_lead'; setShow(false); syncPass();
+    document.getElementById('usr-m-create').hidden = true;
+  });
+  // Editar rol
+  document.getElementById('usr-f-edit').addEventListener('submit', function (e) {
+    e.preventDefault(); if (editing) editing.role = document.getElementById('usr-e-role').value;
+    render(); toast('Éxito', 'Rol actualizado correctamente'); document.getElementById('usr-m-edit').hidden = true;
+  });
+  // Disponibilidad
+  var st = document.getElementById('usr-s-status');
+  function syncStatus() { var inact = st.value === 'inactive'; document.getElementById('usr-s-alert').hidden = !inact; document.getElementById('usr-s-dur-wrap').hidden = !inact; }
+  st.addEventListener('change', syncStatus);
+  document.getElementById('usr-f-status').addEventListener('submit', function (e) {
+    e.preventDefault(); if (editing) editing.status = st.value;
+    render(); toast('Éxito', 'Disponibilidad actualizada correctamente'); document.getElementById('usr-m-status').hidden = true;
+  });
+
+  render();
+  document.addEventListener('mmproto:ready', render);
+})();
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>

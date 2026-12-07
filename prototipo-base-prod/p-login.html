@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en"><!-- prod: app.vue declara lang="en" (bug a11y, se replica) -->
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar Sesión - MultiMoney</title>
+<link rel="stylesheet" href="assets/moni-prod.css">
+<style>
+/* layouts/auth.vue + pages/(auth)/*.vue (10530e8) traducidos de Tailwind */
+body { margin: 0; }
+.au { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1rem; position: relative; overflow: hidden;
+  background-image: linear-gradient(to top right, #f8fafc, #ffffff, #e8fbf0); font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif); }
+.dark .au { background-image: linear-gradient(to top right, #030712, #0b1329, #022e1c); }
+@media (min-width: 640px) { .au { padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media (min-width: 1024px) { .au { padding-left: 2rem; padding-right: 2rem; } }
+.au-orb { position: absolute; border-radius: 9999px; pointer-events: none; z-index: 0; }
+.au-orb--1 { top: 20%; right: -100px; width: 450px; height: 450px; background: rgb(0 177 0 / .06); filter: blur(130px); }
+.au-orb--2 { bottom: 10%; left: -100px; width: 350px; height: 350px; background: rgb(0 177 0 / .04); filter: blur(100px); }
+.dark .au-orb--1 { background: rgb(0 177 0 / .05); } .dark .au-orb--2 { background: rgb(0 177 0 / .03); }
+.au-wm { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; user-select: none; }
+.au-wm > div { position: absolute; color: rgb(0 46 28 / .04); }
+.au-wm > div svg { width: 100%; height: 100%; }
+.au-wm .w1 { bottom: -11rem; left: -11rem; width: 600px; height: 600px; }
+.au-wm .w2 { top: -13rem; right: -13rem; width: 750px; height: 750px; color: rgb(0 46 28 / .03); }
+.au-wm .w3 { bottom: -12rem; right: -8rem; width: 480px; height: 480px; transform: rotate(12deg); }
+.au-wm .w4 { top: -9rem; left: -8rem; width: 420px; height: 420px; transform: rotate(-15deg); color: rgb(0 46 28 / .03); }
+.dark .au-wm .w1, .dark .au-wm .w3 { color: color-mix(in oklab, var(--slate-400) 15%, transparent); }
+.dark .au-wm .w2, .dark .au-wm .w4 { color: color-mix(in oklab, var(--slate-400) 10%, transparent); }
+.au-mode { position: absolute; top: 1.5rem; right: 1.5rem; z-index: 20; }
+.au-card { width: 100%; max-width: 420px; padding: 1.5rem; border-radius: 1.5rem; border: 1px solid rgb(255 255 255 / .6); background: rgb(255 255 255 / .85); backdrop-filter: blur(40px);
+  box-shadow: 0 25px 60px rgba(15,23,42,.03); position: relative; z-index: 10; box-sizing: border-box; }
+.dark .au-card { border-color: color-mix(in oklab, var(--zinc-800) 80%, transparent); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+@media (min-width: 640px) { .au-card { padding: 2.5rem; } }
+.au-brand { display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem; }
+.au-brand img { height: 2.75rem; width: auto; }
+.au-brand .on-dark { display: none; } .dark .au-brand .on-light { display: none; } .dark .au-brand .on-dark { display: block; }
+.au-ver { position: absolute; bottom: 1.5rem; right: 2rem; font-size: 10px; color: var(--slate-400); font-family: var(--font-mono, ui-monospace, monospace); user-select: none; z-index: 10; letter-spacing: .05em; text-align: right; }
+.dark .au-ver { color: color-mix(in oklab, var(--slate-500) 60%, transparent); }
+.au-ver div + div { font-size: 9px; opacity: .75; }
+
+.au-form { display: flex; flex-direction: column; }
+.au-form--6 > * + * { margin-top: 1.5rem; } .au-form--4 > * + * { margin-top: 1rem; }
+.au-h { text-align: center; }
+.au-h h2 { font-size: 1rem; font-weight: 700; color: var(--slate-800); letter-spacing: -0.025em; margin: 0; }
+.dark .au-h h2 { color: var(--slate-200); }
+.au-h p { font-size: .75rem; color: var(--slate-400); margin: .25rem 0 0; }
+.dark .au-h p { color: var(--slate-500); }
+.au-alert { padding: .75rem; border-radius: .75rem; font-size: .75rem; text-align: center; font-weight: 500; box-shadow: var(--shadow-xs); border: 1px solid; }
+.au-alert--err { background: var(--rose-50); border-color: var(--rose-100); color: var(--rose-600); animation: au-shake .4s; }
+.dark .au-alert--err { background: color-mix(in oklab, var(--rose-950) 15%, transparent); border-color: color-mix(in oklab, var(--rose-900) 30%, transparent); color: var(--rose-400); }
+.au-alert--ok { background: var(--emerald-50); border-color: var(--emerald-100); color: var(--emerald-600); }
+.dark .au-alert--ok { background: color-mix(in oklab, var(--emerald-950) 15%, transparent); border-color: color-mix(in oklab, var(--emerald-900) 30%, transparent); color: var(--emerald-400); }
+@keyframes au-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.au-field > * + * { margin-top: .375rem; } .au-field--sm > * + * { margin-top: .25rem; }
+.au-label-row { display: flex; justify-content: space-between; align-items: center; padding: 0 .25rem; }
+.au-label { display: block; font-size: 10px; font-weight: 700; color: var(--slate-400); text-transform: uppercase; letter-spacing: .05em; }
+.au-field--sm .au-label { padding: 0 .25rem; }
+.dark .au-label { color: var(--slate-500); }
+.au-input-wrap { position: relative; }
+.au-ico { position: absolute; left: .875rem; top: 50%; transform: translateY(-50%); height: 1.125rem; width: 1.125rem; color: var(--slate-400); pointer-events: none; }
+.dark .au-ico { color: var(--slate-600); }
+.au-input { display: block; width: 100%; box-sizing: border-box; border-radius: .75rem; border: 1px solid color-mix(in oklab, var(--slate-100) 80%, transparent); background: color-mix(in oklab, var(--slate-50) 50%, transparent);
+  padding: .75rem 1rem .75rem 2.75rem; color: var(--slate-900); font-size: .875rem; line-height: 1.25rem; transition: all .2s; font-family: inherit; }
+.au-input--pr { padding-right: 2.5rem; } .au-input--sm { padding-top: .625rem; padding-bottom: .625rem; }
+.au-input::placeholder { color: var(--slate-400); }
+.au-input:focus { outline: none; border-color: var(--brand-cta); box-shadow: 0 0 0 1px var(--brand-cta); background: #fff; }
+.au-input:disabled { opacity: .6; }
+.dark .au-input { border-color: color-mix(in oklab, var(--slate-800) 40%, transparent); background: color-mix(in oklab, var(--slate-950) 30%, transparent); color: #fff; }
+.dark .au-input::placeholder { color: var(--slate-600); }
+.dark .au-input:focus { background: color-mix(in oklab, var(--slate-950) 80%, transparent); }
+.au-eye { position: absolute; top: 0; bottom: 0; right: 0; display: flex; align-items: center; padding: 0 .875rem 0 0; color: var(--slate-400); background: none; border: 0; cursor: pointer; transition: color .15s; }
+.au-eye:hover { color: var(--brand-cta); }
+.dark .au-eye { color: var(--slate-500); }
+.au-eye svg { height: 1.125rem; width: 1.125rem; }
+.au-opts { display: flex; align-items: center; justify-content: space-between; font-size: .75rem; padding-top: .25rem; }
+.au-check { display: flex; align-items: center; cursor: pointer; user-select: none; }
+.au-check input, .au-terms input { height: 1rem; width: 1rem; border-radius: .25rem; accent-color: var(--brand-cta); cursor: pointer; margin: 0; }
+.au-check span { margin-left: .5rem; font-weight: 600; color: var(--slate-400); }
+.dark .au-check span { color: var(--slate-500); }
+.au-link { font-weight: 700; color: var(--slate-500); text-decoration: none; transition: color .15s; }
+.au-link:hover { color: var(--brand-cta); }
+.dark .au-link { color: var(--slate-400); }
+.au-submit-wrap--3 { padding-top: .75rem; } .au-submit-wrap--2 { padding-top: .5rem; }
+.au-submit { position: relative; display: flex; width: 100%; justify-content: center; border-radius: 9999px; background: var(--brand-cta); padding: .875rem 1rem; font-size: .875rem; font-weight: 800; color: var(--slate-950); border: 0; cursor: pointer;
+  box-shadow: var(--shadow-xs); transition: all .2s; font-family: inherit; }
+.au-submit:hover { background: var(--brand-cta-hover); box-shadow: 0 4px 6px -1px rgb(185 242 167 / .1), 0 2px 4px -2px rgb(185 242 167 / .1); }
+.au-submit:focus { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--brand-cta); }
+.au-submit:active { transform: scale(.99); }
+.au-submit:disabled { opacity: .5; }
+.au-submit .au-spin { display: flex; align-items: center; gap: .5rem; }
+.au-submit .au-spin svg { animation: au-rot 1s linear infinite; height: 1.25rem; width: 1.25rem; color: var(--slate-950); }
+@keyframes au-rot { to { transform: rotate(360deg); } }
+.au-terms { display: flex; align-items: flex-start; padding: .25rem .25rem 0; }
+.au-terms input { margin-top: .125rem; }
+.au-terms label { margin-left: .5rem; display: block; font-size: .75rem; color: var(--slate-400); line-height: 1.25; }
+.dark .au-terms label { color: var(--slate-500); }
+.au-terms a { font-weight: 700; color: var(--slate-500); text-decoration: none; }
+.au-terms a:hover { color: var(--brand-cta); }
+.au-foot { text-align: center; padding-top: 1rem; border-top: 1px solid color-mix(in oklab, var(--slate-100) 80%, transparent); }
+.dark .au-foot { border-top-color: color-mix(in oklab, var(--slate-800) 30%, transparent); }
+.au-foot > * + * { margin-top: .5rem; }
+.au-foot p { font-size: .75rem; color: var(--slate-400); font-weight: 500; margin: 0; }
+.dark .au-foot p { color: var(--slate-500); }
+.au-foot a { color: var(--slate-600); font-weight: 700; margin-left: .25rem; text-decoration: none; transition: color .15s; }
+.au-foot a:hover { color: var(--brand-cta); }
+.dark .au-foot a { color: var(--slate-300); }
+/* Selector de vista: solo prototipo */
+.au-proto { position: fixed; left: 12px; bottom: 12px; z-index: 80; display: flex; gap: 6px; align-items: center; padding: 6px 10px; border-radius: 10px; background: #fffbeb; color: #78350f; border: 2px dashed #f59e0b; font: 500 12px/1.4 ui-sans-serif, system-ui, sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.au-proto b { text-transform: uppercase; letter-spacing: .05em; font-size: 10px; }
+.au-proto a { color: #78350f; font-weight: 700; }
+.au-proto a[aria-current] { text-decoration: none; background: #fde68a; border-radius: 4px; padding: 0 4px; }
+.au-proto-note { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 80; max-width: 560px; padding: 8px 12px; border-radius: 10px; background: #fffbeb; color: #78350f; border: 2px dashed #f59e0b; font: 500 12px/1.4 ui-sans-serif, system-ui, sans-serif; }
+</style>
+</head>
+<body data-screen="p-login" data-title="" data-espacio="leads">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></symbol>
+<symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g></symbol>
+<symbol id="i-phone-forwarded" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6h8m-4-4l4 4l-4 4m-4.168 6.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-shield-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zm-8-5v4m0 4h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol>
+<symbol id="i-chevrons-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 17l-5-5l5-5m7 10l-5-5l5-5"/></symbol>
+<symbol id="i-chevrons-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 17l5-5l-5-5m7 10l5-5l-5-5"/></symbol>
+<symbol id="i-chevrons-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m17 11l-5-5l-5 5m10 7l-5-5l-5 5"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-panel-left-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m7-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m5-12l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18M8 9l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18m-5-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></g></symbol>
+<symbol id="i-bot-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.67 8H18a2 2 0 0 1 2 2v4.33M2 14h2m16 0h2m0 8L2 2m6 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 1.414-.586M9 13v2m.67-11H12v2.33"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-phone-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 2a9 9 0 0 1 9 9m-9-5a5 5 0 0 1 5 5m-4.168 5.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-send-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904zM6 12h16"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></g></symbol>
+<symbol id="i-user-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 15H6a4 4 0 0 0-4 4v2m12.305-4.47l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924m1.624-3.92l.924-.383m-.924 2.679l.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-check-circle-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-list-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4"/><rect width="6" height="6" x="3" y="4" rx="1"/></g></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></g></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 18V5m3 8a4.17 4.17 0 0 1-3-4a4.17 4.17 0 0 1-3 4m8.598-6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+<symbol id="i-message-square-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM12 8v6m-3-3h6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></g></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9l-6 6m0-6l6 6"/></g></symbol>
+<symbol id="i-pie-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></g></symbol>
+<symbol id="i-loader-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="i-corner-down-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10l-5 5l5 5"/></g></symbol>
+<symbol id="si-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
+<symbol id="si-hubspot" viewBox="0 0 24 24"><path fill="currentColor" d="M18.164 7.93V5.084a2.2 2.2 0 0 0 1.267-1.978v-.067A2.2 2.2 0 0 0 17.238.845h-.067a2.2 2.2 0 0 0-2.193 2.193v.067a2.2 2.2 0 0 0 1.252 1.973l.013.006v2.852a6.2 6.2 0 0 0-2.969 1.31l.012-.01l-7.828-6.095A2.497 2.497 0 1 0 4.3 4.656l-.012.006l7.697 5.991a6.2 6.2 0 0 0-1.038 3.446a6.2 6.2 0 0 0 1.147 3.607l-.013-.02l-2.342 2.343a2 2 0 0 0-.58-.095h-.002a2.033 2.033 0 1 0 2.033 2.033a2 2 0 0 0-.1-.595l.005.014l2.317-2.317a6.247 6.247 0 1 0 4.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 1 1 3.215-3.207v.002a3.206 3.206 0 0 1-3.207 3.207z"/></symbol>
+<symbol id="i-dollar-sign" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v20m5-17H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+<symbol id="i-thermometer" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0"/></symbol>
+<symbol id="i-snowflake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m10 20l-1.25-2.5L6 18m4-14L8.75 6.5L6 6m8 14l1.25-2.5L18 18M14 4l1.25 2.5L18 6"/><path d="m17 21l-3-6h-4m7-12l-3 6l1.5 3M2 12h6.5L10 9m10 1l-1.5 2l1.5 2"/><path d="M22 12h-6.5L14 15M4 10l1.5 2L4 14m3 7l3-6l-1.5-3M7 3l3 6h4"/></g></symbol>
+<symbol id="i-user-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8l5 5m0-5l-5 5"/></g></symbol>
+<symbol id="i-user-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 11l2 2l4-4m-6 12v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-user-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/></g></symbol>
+<symbol id="i-phone-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.1 13.9a14 14 0 0 0 3.732 2.668a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2a18 18 0 0 1-12.728-5.272M22 2L2 22m2.76-8.418A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 .244.473"/></symbol>
+<symbol id="i-phone-missed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 2l6 6m0-6l-6 6m-2.168 8.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-credit-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></g></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></g></symbol>
+<symbol id="i-calendar-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M9 16l2 2l4-4"/></g></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></g></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 19v3m7-12v2a7 7 0 0 1-14 0v-2"/><rect width="6" height="13" x="9" y="2" rx="3"/></g></symbol>
+<symbol id="i-maximize-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h6v6m0-6l-7 7M3 21l7-7m-1 7H3v-6"/></symbol>
+<symbol id="i-voicemail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><path d="M6 16h12"/></g></symbol>
+<symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M8 13h2m4 0h2m-8 4h2m4 0h2"/></g></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5m-10 4.5L8 15l2 2.5m4-5l2 2.5l-2 2.5"/></g></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></g></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575a1 1 0 0 1 0 .696a10.8 10.8 0 0 1-1.444 2.49m-6.41-.679a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 4.446-5.143M2 2l20 20"/></g></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></symbol>
+<symbol id="i-layout-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></g></symbol>
+<symbol id="mm-mark" viewBox="0 0 40 40"><path fill="currentColor" d="M19.3635 18.1825C19.3638 17.5345 19.1942 16.8979 18.8717 16.3367C18.5493 15.7755 18.0853 15.3094 17.5265 14.9854L5.51091 8.01938C4.83642 7.62941 4.03544 7.52402 3.28367 7.72634C2.53191 7.92866 1.89074 8.42216 1.50081 9.0986C1.11218 9.77554 1.00668 10.5796 1.20744 11.3345C1.40819 12.0894 1.89882 12.7336 2.57176 13.1258L10.5552 17.7527L0.0312285 23.8553L0 23.9826L2.84914 28.936L2.96855 28.9692L13.4907 22.8683V32.122C13.4907 32.9048 13.8004 33.6556 14.3516 34.2091C14.9028 34.7627 15.6504 35.0737 16.4299 35.0737C17.2094 35.0737 17.957 34.7627 18.5082 34.2091C19.0594 33.6556 19.369 32.9048 19.369 32.122L19.3635 18.1825Z"/><path fill="currentColor" d="M21.2004 14.9855C21.5903 15.6625 22.2318 16.1563 22.984 16.3587C23.7362 16.561 24.5377 16.4553 25.2123 16.0647L32.8211 11.6519C32.8468 11.6372 32.8707 11.6187 32.8945 11.604L29.9646 6.50488L29.8856 6.54547L22.275 10.9564C21.601 11.348 21.1092 11.9923 20.9077 12.7477C20.7062 13.5031 20.8115 14.308 21.2004 14.9855Z"/><path fill="currentColor" d="M16.4261 11.2533C17.2056 11.2533 17.9532 10.9423 18.5044 10.3888C19.0556 9.83522 19.3652 9.08444 19.3652 8.3016V0.442664C19.3652 0.413147 19.3652 0.385474 19.3652 0.355957H13.4961C13.4961 0.385474 13.4961 0.413147 13.4961 0.442664V8.3016C13.4961 9.08285 13.8045 9.83223 14.3537 10.3855C14.9029 10.9388 15.6481 11.2509 16.4261 11.2533Z"/><path fill="currentColor" d="M29.965 29.0006L32.895 23.9015L32.8215 23.8554L26.0247 19.9148C25.6902 19.7012 25.3161 19.5578 24.925 19.4932C24.5338 19.4286 24.1337 19.4441 23.7487 19.5389C23.3637 19.6336 23.0017 19.8055 22.6846 20.0444C22.3674 20.2832 22.1017 20.584 21.9033 20.9286C21.7049 21.2733 21.578 21.6547 21.5302 22.0499C21.4824 22.4451 21.5147 22.8459 21.6252 23.2282C21.7356 23.6106 21.9219 23.9665 22.1729 24.2746C22.4239 24.5828 22.7343 24.8368 23.0856 25.0213L29.8824 28.9618C29.9118 28.9766 29.943 28.9858 29.965 29.0006Z"/></symbol>
+</svg>
+<div class="au">
+  <div class="au-orb au-orb--1"></div>
+  <div class="au-orb au-orb--2"></div>
+  <div class="au-wm">
+    <svg width="0" height="0" style="position:absolute;opacity:0" aria-hidden="true">
+      <defs>
+        <g id="brand-symbol"><path d="M19.3635 18.1825C19.3638 17.5345 19.1942 16.8979 18.8717 16.3367C18.5493 15.7755 18.0853 15.3094 17.5265 14.9854L5.51091 8.01938C4.83642 7.62941 4.03544 7.52402 3.28367 7.72634C2.53191 7.92866 1.89074 8.42216 1.50081 9.0986C1.11218 9.77554 1.00668 10.5796 1.20744 11.3345C1.40819 12.0894 1.89882 12.7336 2.57176 13.1258L10.5552 17.7527L0.0312285 23.8553L0 23.9826L2.84914 28.936L2.96855 28.9692L13.4907 22.8683V32.122C13.4907 32.9048 13.8004 33.6556 14.3516 34.2091C14.9028 34.7627 15.6504 35.0737 16.4299 35.0737C17.2094 35.0737 17.957 34.7627 18.5082 34.2091C19.0594 33.6556 19.369 32.9048 19.369 32.122L19.3635 18.1825Z"/><path d="M21.2004 14.9855C21.5903 15.6625 22.2318 16.1563 22.984 16.3587C23.7362 16.561 24.5377 16.4553 25.2123 16.0647L32.8211 11.6519C32.8468 11.6372 32.8707 11.6187 32.8945 11.604L29.9646 6.50488L29.8856 6.54547L22.275 10.9564C21.601 11.348 21.1092 11.9923 20.9077 12.7477C20.7062 13.5031 20.8115 14.308 21.2004 14.9855Z"/><path d="M16.4261 11.2533C17.2056 11.2533 17.9532 10.9423 18.5044 10.3888C19.0556 9.83522 19.3652 9.08444 19.3652 8.3016V0.442664C19.3652 0.413147 19.3652 0.385474 19.3652 0.355957H13.4961C13.4961 0.385474 13.4961 0.413147 13.4961 0.442664V8.3016C13.4961 9.08285 13.8045 9.83223 14.3537 10.3855C14.9029 10.9388 15.6481 11.2509 16.4261 11.2533Z"/><path d="M29.965 29.0006L32.895 23.9015L32.8215 23.8554L26.0247 19.9148C25.6902 19.7012 25.3161 19.5578 24.925 19.4932C24.5338 19.4286 24.1337 19.4441 23.7487 19.5389C23.3637 19.6336 23.0017 19.8055 22.6846 20.0444C22.3674 20.2832 22.1017 20.584 21.9033 20.9286C21.7049 21.2733 21.578 21.6547 21.5302 22.0499C21.4824 22.4451 21.5147 22.8459 21.6252 23.2282C21.7356 23.6106 21.9219 23.9665 22.1729 24.2746C22.4239 24.5828 22.7343 24.8368 23.0856 25.0213L29.8824 28.9618C29.9118 28.9766 29.943 28.9858 29.965 29.0006Z"/></g>
+        <g id="brand-smiley">
+          <path d="M6 13h6m-2-2.5l2.5 2.5L10 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M26 13h-6m2-2.5L19.5 13l2.5 2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 19.5c4.5 5 13.5 5 18 0" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        </g>
+      </defs>
+    </svg>
+    <div class="w1"><svg viewBox="0 0 40 40" fill="none"><use href="#brand-symbol" stroke="currentColor" stroke-width="0.4" fill="none"/><use href="#brand-symbol" stroke="currentColor" stroke-width="0.2" stroke-dasharray="1 1" transform="translate(1, 1)"/></svg></div>
+    <div class="w2"><svg viewBox="0 0 40 40" fill="none"><use href="#brand-symbol" stroke="currentColor" stroke-width="0.3" transform="rotate(35 20 20)"/><use href="#brand-symbol" stroke="currentColor" stroke-width="0.15" stroke-dasharray="1.5 0.5" transform="rotate(35 20 20) translate(0.8, 0.8)"/></svg></div>
+    <div class="w3"><svg viewBox="0 0 32 32" fill="none"><use href="#brand-smiley"/></svg></div>
+    <div class="w4"><svg viewBox="0 0 32 32" fill="none"><use href="#brand-smiley"/></svg></div>
+  </div>
+
+  <div class="au-mode"><button type="button" class="mm-btn mm-btn--ghost mm-btn--square" id="au-mode" data-proto-theme></button></div>
+
+  <div class="au-card">
+    <div class="au-brand">
+      <img class="on-light" src="assets/img/logo-dark.svg" alt="MultiMoney Logo">
+      <img class="on-dark" src="assets/img/logo.svg" alt="MultiMoney Logo">
+    </div>
+
+    <!-- ===== /login ===== -->
+    <form class="au-form au-form--6" id="v-login">
+      <div class="au-alert au-alert--err" id="l-err" hidden></div>
+      <div class="au-field">
+        <div class="au-label-row"><label class="au-label">Email</label></div>
+        <div class="au-input-wrap">
+          <svg class="au-ico" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          <input id="email" class="au-input" type="email" autocomplete="off" required placeholder="ejecutivo@ejemplo.mx">
+        </div>
+      </div>
+      <div class="au-field">
+        <div class="au-label-row"><label class="au-label">Contraseña</label></div>
+        <div class="au-input-wrap">
+          <svg class="au-ico" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+          <input id="password" class="au-input au-input--pr" type="password" autocomplete="off" required placeholder="••••••••••••">
+          <!-- prod: botón sin aria-label; los <path> usan strokeWidth/strokeLinecap (sintaxis JSX) que Vue no traduce → trazo de 1px sin terminaciones redondas -->
+          <button type="button" class="au-eye" id="l-eye"></button>
+        </div>
+      </div>
+      <div class="au-opts">
+        <label class="au-check"><input type="checkbox" id="remember-me"><span>Recordar sesión</span></label>
+        <a class="au-link" href="p-login.html?vista=reset-password">¿Olvidaste tu contraseña?</a>
+      </div>
+      <div class="au-submit-wrap--3"><button type="submit" class="au-submit" id="l-btn"><span>Ingresar al Panel</span></button></div>
+    </form>
+
+    <!-- ===== /register ===== -->
+    <form class="au-form au-form--4" id="v-register" hidden>
+      <div class="au-h"><h2>Crear cuenta</h2><p>Únete a MultiMoney y gestiona tus operaciones</p></div>
+      <div class="au-alert au-alert--err" id="r-err" hidden></div>
+      <div class="au-alert au-alert--ok" id="r-ok" hidden></div>
+      <div class="au-field au-field--sm">
+        <label class="au-label">Nombre Completo</label>
+        <div class="au-input-wrap">
+          <svg class="au-ico" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+          <input id="fullName" class="au-input au-input--sm" type="text" required placeholder="Juan Pérez">
+        </div>
+      </div>
+      <div class="au-field au-field--sm">
+        <label class="au-label">Correo Electrónico</label>
+        <div class="au-input-wrap">
+          <svg class="au-ico" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          <input id="r-email" class="au-input au-input--sm" type="email" required placeholder="ejecutivo@ejemplo.mx">
+        </div>
+      </div>
+      <div class="au-field au-field--sm">
+        <label class="au-label">Contraseña</label>
+        <div class="au-input-wrap">
+          <svg class="au-ico" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+          <input id="r-password" class="au-input au-input--sm" type="password" required placeholder="Mínimo 8 caracteres">
+        </div>
+      </div>
+      <div class="au-field au-field--sm">
+        <label class="au-label">Confirmar Contraseña</label>
+        <div class="au-input-wrap">
+          <svg class="au-ico" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25ZM12 13.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
+          <input id="confirmPassword" class="au-input au-input--sm" type="password" required placeholder="Repite tu contraseña">
+        </div>
+      </div>
+      <div class="au-terms">
+        <input id="terms" type="checkbox" required>
+        <label>Acepto los <a href="#">Términos</a> y la <a href="#">Privacidad</a></label>
+      </div>
+      <div class="au-submit-wrap--2"><button type="submit" class="au-submit" id="r-btn"><span>Crear Cuenta</span></button></div>
+      <div class="au-foot"><p>¿Ya tienes una cuenta?<a href="p-login.html">Inicia sesión aquí</a></p></div>
+    </form>
+
+    <!-- ===== /reset-password ===== -->
+    <form class="au-form au-form--6" id="v-reset" hidden>
+      <div class="au-h"><h2>Recuperar contraseña</h2><p>Ingresa tu email para recibir un enlace de restauración</p></div>
+      <div class="au-alert au-alert--err" id="p-err" hidden></div>
+      <div class="au-alert au-alert--ok" id="p-ok" hidden></div>
+      <div class="au-field">
+        <div class="au-label-row"><label class="au-label">Email</label></div>
+        <div class="au-input-wrap">
+          <svg class="au-ico" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          <input id="p-email" class="au-input" type="email" required placeholder="ejecutivo@ejemplo.mx">
+        </div>
+      </div>
+      <div class="au-submit-wrap--2"><button type="submit" class="au-submit" id="p-btn"><span>Enviar Enlace</span></button></div>
+      <div class="au-foot">
+        <p>¿Recordaste tu contraseña?<a href="p-login.html">Inicia sesión</a></p>
+        <p>¿No tienes cuenta?<a href="p-login.html?vista=register">Regístrate aquí</a></p>
+      </div>
+    </form>
+  </div>
+
+  <div class="au-ver" title="Moni Portal v1.8.7 • Build 10530e8 • 03/12/2026 10:00 CST • main • (production)">
+    <div>Moni Portal • v1.8.7 · 10530e8</div>
+    <div>Build 03/12/2026 10:00</div>
+  </div>
+</div>
+
+<div class="au-proto"><b>Prototipo</b> Vista:
+  <a href="p-login.html" id="pv-login">/login</a>
+  <a href="p-login.html?vista=register" id="pv-register">/register</a>
+  <a href="p-login.html?vista=reset-password" id="pv-reset">/reset-password</a>
+  · <a href="index.html">Índice</a>
+</div>
+<div class="au-proto-note" id="au-note" hidden><b>Prototipo:</b> en prod esta ruta no es alcanzable: sin sesión, <code>auth.global.ts</code> redirige <code id="au-note-path"></code> a <code>/login</code>; con sesión, a <code>/</code>. Se muestra solo para documentar la pantalla.</div>
+
+<script src="assets/proto.js"></script>
+<script>
+(function () {
+  'use strict';
+  var P = window.MMProto;
+  function $(id) { return document.getElementById(id); }
+  var SPIN = '<svg fill="none" viewBox="0 0 24 24"><circle style="opacity:.25" cx="12" cy="12" r="10" stroke="currentColor"/><path style="opacity:.75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/></svg>';
+  // Ojo: atributos JSX (strokeWidth, strokeLinecap) copiados tal cual de prod; el navegador los ignora.
+  var EYE = '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>';
+  var EYE_OFF = '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"/></svg>';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Botón de modo (UColorModeButton): sol en claro, luna en oscuro
+  function paintMode() { var dark = P.theme() === 'dark'; $('au-mode').innerHTML = P.icon(dark ? 'moon' : 'sun'); $('au-mode').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); }
+  paintMode(); document.addEventListener('mmproto:theme', paintMode);
+
+  var vista = new URLSearchParams(location.search).get('vista') || 'login';
+  var views = { login: 'v-login', register: 'v-register', 'reset-password': 'v-reset' };
+  if (!views[vista]) vista = 'login';
+  Object.keys(views).forEach(function (k) { $(views[k]).hidden = k !== vista; });
+  $({ login: 'pv-login', register: 'pv-register', 'reset-password': 'pv-reset' }[vista]).setAttribute('aria-current', 'page');
+  document.title = vista === 'login' ? 'Iniciar Sesión - MultiMoney' : vista === 'register' ? 'Crear Cuenta - MultiMoney' : 'Recuperar Contraseña - MultiMoney';
+  if (vista !== 'login') { $('au-note').hidden = false; $('au-note-path').textContent = '/' + vista; }
+
+  function showErr(id, msg) { var e = $(id); e.textContent = msg; e.hidden = !msg; if (msg) { e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; } }
+  function setPending(btn, on, busy, idle) { btn.disabled = on; btn.innerHTML = on ? '<span class="au-spin">' + SPIN + '<span>' + busy + '</span></span>' : '<span>' + idle + '</span>'; }
+
+  /* /login */
+  var showPw = false;
+  function paintEye() { $('l-eye').innerHTML = showPw ? EYE_OFF : EYE; $('password').type = showPw ? 'text' : 'password'; }
+  paintEye(); $('l-eye').addEventListener('click', function () { showPw = !showPw; paintEye(); });
+  $('v-login').addEventListener('submit', function (e) {
+    e.preventDefault(); showErr('l-err', '');
+    var em = $('email').value, pw = $('password').value;
+    if (!em) return showErr('l-err', 'El email es requerido');
+    if (!EMAIL_RE.test(em)) return showErr('l-err', 'Ingresa un email válido');
+    if (pw.length < 6) return showErr('l-err', 'La contraseña debe tener al menos 6 caracteres');
+    var btn = $('l-btn'); setPending(btn, true, 'Iniciando sesión...', 'Ingresar al Panel');
+    ['email', 'password'].forEach(function (id) { $(id).disabled = true; });
+    // Prototipo: no hay autenticación real. Correos @ejemplo.mx pasan; otros devuelven "Credenciales inválidas".
+    setTimeout(function () {
+      ['email', 'password'].forEach(function (id) { $(id).disabled = false; });
+      setPending(btn, false, 'Iniciando sesión...', 'Ingresar al Panel');
+      if (!/@ejemplo\.mx$/i.test(em)) return showErr('l-err', 'Credenciales inválidas');
+      P.toast({ title: '¡Bienvenido de vuelta!', description: 'Has iniciado sesión correctamente', color: 'success', icon: 'check-circle' });
+      setTimeout(function () { location.href = 'p-met-v.html'; }, 900);
+    }, 900);
+  });
+
+  /* /register */
+  $('v-register').addEventListener('submit', function (e) {
+    e.preventDefault(); showErr('r-err', ''); $('r-ok').hidden = true;
+    var n = $('fullName').value, em = $('r-email').value, pw = $('r-password').value, cp = $('confirmPassword').value, t = $('terms').checked;
+    var msg = n.length < 2 ? 'El nombre debe tener al menos 2 caracteres' : n.length > 50 ? 'El nombre no puede exceder 50 caracteres'
+      : !EMAIL_RE.test(em) ? 'Ingresa un email válido' : pw.length < 8 ? 'La contraseña debe tener al menos 8 caracteres'
+      : !cp ? 'Confirma tu contraseña' : !t ? 'Debes aceptar los términos y condiciones' : pw !== cp ? 'Las contraseñas no coinciden' : '';
+    if (msg) return showErr('r-err', msg);
+    var btn = $('r-btn'); setPending(btn, true, 'Creando cuenta...', 'Crear Cuenta');
+    setTimeout(function () {
+      $('r-ok').textContent = 'Cuenta creada exitosamente. Revisa tu email para confirmar tu cuenta antes de iniciar sesión.'; $('r-ok').hidden = false;
+      btn.innerHTML = '<span>Crear Cuenta</span>'; btn.disabled = true;
+      $('v-register').querySelectorAll('input').forEach(function (i) { i.disabled = true; });
+      P.toast({ title: 'Cuenta creada', description: 'Revisa tu email para confirmar tu cuenta', color: 'success', icon: 'check-circle' });
+      setTimeout(function () { location.href = 'p-login.html'; }, 3000);
+    }, 900);
+  });
+
+  /* /reset-password */
+  $('v-reset').addEventListener('submit', function (e) {
+    e.preventDefault(); showErr('p-err', ''); $('p-ok').hidden = true;
+    var em = $('p-email').value;
+    if (!EMAIL_RE.test(em)) return showErr('p-err', 'Ingresa un email válido');
+    var btn = $('p-btn'); setPending(btn, true, 'Enviando enlace...', 'Enviar Enlace');
+    setTimeout(function () {
+      $('p-ok').textContent = 'Te hemos enviado un enlace de recuperación a tu email. Revisa tu bandeja de entrada y sigue las instrucciones.'; $('p-ok').hidden = false;
+      btn.innerHTML = '<span>Enviar Enlace</span>'; btn.disabled = true; $('p-email').disabled = true;
+      P.toast({ title: 'Enlace enviado', description: 'Revisa tu email para restablecer tu contraseña', color: 'success', icon: 'check-circle' });
+      setTimeout(function () { location.href = 'p-login.html'; }, 5000);
+    }, 900);
+  });
+})();
+</script>
+</body>
+</html>

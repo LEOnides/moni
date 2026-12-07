@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="en"><!-- prod: app.vue lang="en" (bug a11y, se replica) -->
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script>/* Tema antes de pintar (evita el destello claro): elección guardada, o el data-theme del visor, o el sistema */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('mmproto.theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=d.getAttribute('data-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.classList.toggle('dark',t==='dark');d.setAttribute('data-theme',t);d.style.colorScheme=t})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuración - MultiMoney</title>
+<link rel="stylesheet" href="assets/moni-prod.css">
+<link rel="stylesheet" href="assets/aj-extra.css">
+<link rel="stylesheet" href="assets/aj-tw.css">
+<style>
+  /* settings/index.vue <style scoped> (scrollbar-none del nav) */
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  /* Botones UButton primary solid: main.css fuerza fondo #b9f2a7 y texto negro con [data-color][data-variant] */
+  .aj-qr { width: 164px; height: 164px; background:
+    repeating-linear-gradient(90deg, #111 0 8px, #fff 8px 16px),
+    repeating-linear-gradient(0deg, #111 0 8px, #fff 8px 16px); background-blend-mode: difference; }
+</style>
+<!-- Masaya DS (2026-12-06): en <head> evita el parpadeo; proto.js las vuelve a anexar al final del body para ganar la cascada -->
+<link rel="stylesheet" href="assets/mm-tokens/enterprise-vars.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-espacio.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-conversaciones.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-campanas.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-admin.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-reportes.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-tipo.css" data-masaya-head>
+</head>
+<!-- Fuente: app/pages/settings/index.vue (10530e8) con sección clients. Título: layouts/default.vue:264-268 -->
+<body data-screen="p-aj-c" data-title="Configuración de Clientes" data-espacio="clients">
+<!--AJ-SPRITE-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></symbol>
+<symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g></symbol>
+<symbol id="i-phone-forwarded" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6h8m-4-4l4 4l-4 4m-4.168 6.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-shield-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zm-8-5v4m0 4h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol>
+<symbol id="i-chevrons-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 17l-5-5l5-5m7 10l-5-5l5-5"/></symbol>
+<symbol id="i-chevrons-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 17l5-5l-5-5m7 10l5-5l-5-5"/></symbol>
+<symbol id="i-chevrons-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m17 11l-5-5l-5 5m10 7l-5-5l-5 5"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-panel-left-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m7-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m5-12l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18M8 9l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18m-5-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></g></symbol>
+<symbol id="i-bot-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.67 8H18a2 2 0 0 1 2 2v4.33M2 14h2m16 0h2m0 8L2 2m6 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 1.414-.586M9 13v2m.67-11H12v2.33"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-phone-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 2a9 9 0 0 1 9 9m-9-5a5 5 0 0 1 5 5m-4.168 5.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-send-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904zM6 12h16"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></g></symbol>
+<symbol id="i-user-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 15H6a4 4 0 0 0-4 4v2m12.305-4.47l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924m1.624-3.92l.924-.383m-.924 2.679l.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-check-circle-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-list-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4"/><rect width="6" height="6" x="3" y="4" rx="1"/></g></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></g></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 18V5m3 8a4.17 4.17 0 0 1-3-4a4.17 4.17 0 0 1-3 4m8.598-6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+<symbol id="i-message-square-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM12 8v6m-3-3h6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></g></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9l-6 6m0-6l6 6"/></g></symbol>
+<symbol id="i-pie-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></g></symbol>
+<symbol id="i-loader-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="i-corner-down-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10l-5 5l5 5"/></g></symbol>
+<symbol id="si-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
+<symbol id="si-hubspot" viewBox="0 0 24 24"><path fill="currentColor" d="M18.164 7.93V5.084a2.2 2.2 0 0 0 1.267-1.978v-.067A2.2 2.2 0 0 0 17.238.845h-.067a2.2 2.2 0 0 0-2.193 2.193v.067a2.2 2.2 0 0 0 1.252 1.973l.013.006v2.852a6.2 6.2 0 0 0-2.969 1.31l.012-.01l-7.828-6.095A2.497 2.497 0 1 0 4.3 4.656l-.012.006l7.697 5.991a6.2 6.2 0 0 0-1.038 3.446a6.2 6.2 0 0 0 1.147 3.607l-.013-.02l-2.342 2.343a2 2 0 0 0-.58-.095h-.002a2.033 2.033 0 1 0 2.033 2.033a2 2 0 0 0-.1-.595l.005.014l2.317-2.317a6.247 6.247 0 1 0 4.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 1 1 3.215-3.207v.002a3.206 3.206 0 0 1-3.207 3.207z"/></symbol>
+<symbol id="i-message-square-quote" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 14a2 2 0 0 0 2-2V8h-2"/><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M8 14a2 2 0 0 0 2-2V8H8"/></g></symbol>
+<symbol id="i-webhook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17l3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6l3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></g></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m15.5 7.5l2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4m2-2l-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></g></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7"/></g></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g></symbol>
+<symbol id="si-meta" viewBox="0 0 24 24"><path fill="currentColor" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a7 7 0 0 0 .265.86a5.3 5.3 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927c1.497 0 2.633-.671 3.965-2.444c.76-1.012 1.144-1.626 2.663-4.32l.756-1.339l.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314c1.046.987 1.992 1.22 3.06 1.22c1.075 0 1.876-.355 2.455-.843a3.7 3.7 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745c0-2.72-.681-5.357-2.084-7.45c-1.282-1.912-2.957-2.93-4.716-2.93c-1.047 0-2.088.467-3.053 1.308c-.652.57-1.257 1.29-1.82 2.05c-.69-.875-1.335-1.547-1.958-2.056c-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999c1.132 1.748 1.647 4.195 1.647 6.4c0 1.548-.368 2.9-1.839 2.9c-.58 0-1.027-.23-1.664-1.004c-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a45 45 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327c1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446c.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338c-1.191 1.649-1.81 1.817-2.486 1.817c-.524 0-1.038-.237-1.383-.794c-.263-.426-.464-1.13-.464-2.046c0-2.221.63-4.535 1.66-6.088c.454-.687.964-1.226 1.533-1.533a2.26 2.26 0 0 1 1.088-.285"/></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="6" height="6" x="16" y="16" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="9" y="2" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8"/></g></symbol>
+<symbol id="si-slack" viewBox="0 0 24 24"><path fill="currentColor" d="M5.042 15.165a2.53 2.53 0 0 1-2.52 2.523A2.53 2.53 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52a2.527 2.527 0 0 1 2.521 2.52v6.313A2.53 2.53 0 0 1 8.834 24a2.53 2.53 0 0 1-2.521-2.522zM8.834 5.042a2.53 2.53 0 0 1-2.521-2.52A2.53 2.53 0 0 1 8.834 0a2.53 2.53 0 0 1 2.521 2.522v2.52zm0 1.271a2.53 2.53 0 0 1 2.521 2.521a2.53 2.53 0 0 1-2.521 2.521H2.522A2.53 2.53 0 0 1 0 8.834a2.53 2.53 0 0 1 2.522-2.521zm10.122 2.521a2.53 2.53 0 0 1 2.522-2.521A2.53 2.53 0 0 1 24 8.834a2.53 2.53 0 0 1-2.522 2.521h-2.522zm-1.268 0a2.53 2.53 0 0 1-2.523 2.521a2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.53 2.53 0 0 1 2.523 2.522zm-2.523 10.122a2.53 2.53 0 0 1 2.523 2.522A2.53 2.53 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522zm0-1.268a2.527 2.527 0 0 1-2.52-2.523a2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.53 2.53 0 0 1-2.522 2.523z"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m12 19l-7-7l7-7m7 7H5"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-layout-template" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></g></symbol>
+<symbol id="i-stethoscope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 2v2M5 2v2m0-1H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></g></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5m4-1v5l4 2"/></g></symbol>
+<symbol id="i-help-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3m.08 4h.01"/></g></symbol>
+<symbol id="i-settings-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 17H5M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></g></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2M6.453 15h11.094M8.5 2h7"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zm7.318-19.539l-10.94 10.939"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol>
+<symbol id="si-salesforce" viewBox="0 0 24 24"><path fill="currentColor" d="M10.006 5.415a4.2 4.2 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205c.63-.3 1.35-.45 2.1-.45c2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.176 5.22c-.345 0-.69-.044-1.02-.104a3.75 3.75 0 0 1-3.3 1.95c-.6 0-1.155-.15-1.65-.375A4.31 4.31 0 0 1 8.88 20.4a4.3 4.3 0 0 1-4.05-2.82c-.27.062-.54.076-.825.076c-2.204 0-4.005-1.8-4.005-4.05c0-1.5.811-2.805 2.01-3.51c-.255-.57-.39-1.2-.39-1.846c0-2.58 2.1-4.65 4.65-4.65c1.53 0 2.85.705 3.72 1.8"/></symbol>
+<symbol id="i-alert-octagon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 16h.01M12 8v4m3.312-10a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z"/></symbol>
+<symbol id="i-user-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 11l2 2l4-4m-6 12v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></g></symbol>
+</svg>
+<!--/AJ-SPRITE-->
+<div class="mm-proto-app">
+  <aside id="mm-shell-sidebar"></aside>
+  <div id="mm-shell-main">
+    <header id="mm-shell-topbar"></header>
+    <main id="mm-shell-content">
+
+<!-- UContainer class="py-6" -->
+<div class="aj-container py-6">
+  <div class="flex flex-col lg:flex-row gap-8">
+    <!-- Sidebar de Navegación (settings/index.vue:4-23; pestañas clients: :6247-6253) -->
+    <div class="w-full lg:w-64 shrink-0">
+      <nav class="flex lg:flex-col gap-1.5 overflow-x-auto pb-4 lg:pb-0 scrollbar-none" data-tabs="main" id="ajc-nav">
+        <button type="button" data-tab="greetings_clients" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap lg:whitespace-normal is-active"
+          data-on="bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 shadow-sm border-l-4 border-primary-500"
+          data-off="text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/40 hover:text-gray-900 dark:hover:text-white">
+          <svg class="mm-icon text-lg shrink-0 w-[1em] h-[1em]"><use href="#i-message-square-quote"/></svg><span>Mensajes Iniciales</span>
+        </button>
+        <button type="button" data-tab="webhook_clients" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap lg:whitespace-normal"
+          data-on="bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 shadow-sm border-l-4 border-primary-500"
+          data-off="text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/40 hover:text-gray-900 dark:hover:text-white">
+          <svg class="mm-icon text-lg shrink-0 w-[1em] h-[1em]"><use href="#i-webhook"/></svg><span>Webhooks e Integraciones</span>
+        </button>
+        <button type="button" data-tab="api_keys_clients" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap lg:whitespace-normal"
+          data-on="bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 shadow-sm border-l-4 border-primary-500"
+          data-off="text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/40 hover:text-gray-900 dark:hover:text-white">
+          <svg class="mm-icon text-lg shrink-0 w-[1em] h-[1em]"><use href="#i-key"/></svg><span>API Keys</span>
+        </button>
+        <button type="button" data-tab="security" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap lg:whitespace-normal"
+          data-on="bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 shadow-sm border-l-4 border-primary-500"
+          data-off="text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/40 hover:text-gray-900 dark:hover:text-white">
+          <svg class="mm-icon text-lg shrink-0 w-[1em] h-[1em]"><use href="#i-shield-check"/></svg><span>Seguridad y 2FA</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Área de Contenido -->
+    <div class="flex-1 w-full">
+
+<!-- ===================================================================== -->
+<!-- 11. MENSAJES INICIALES (CLIENTES FORMALIZADOS) · settings/index.vue:5170-5397 -->
+<!-- ===================================================================== -->
+<div data-panel="main:greetings_clients" class="space-y-6">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-gray-100 dark:border-gray-800">
+    <div>
+      <div class="flex items-center gap-2">
+        <h2 class="text-lg font-bold text-gray-900 dark:text-white">Mensajes Iniciales (Clientes Formalizados)</h2>
+        <span class="mm-badge mm-badge--xs aj-c-primary aj-subtle">Flujo Post-Venta</span>
+      </div>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Configura el mensaje inicial y las reglas de bienvenida enviadas a los clientes formalizados (Welcome Calls y WhatsApp).</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary cursor-pointer"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Actualizar</span></button>
+      <!-- class bg-emerald-600 text-white queda anulada por main.css (primary solid → #b9f2a7 + negro) -->
+      <button type="button" data-color="primary" data-variant="solid" class="mm-btn mm-btn--sm mm-btn--primary font-extrabold cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white"
+        data-toast="success|Flujos de Campaña Guardados|Se han actualizado los identificadores de Flowise, ElevenLabs y telefonía para Clientes."><svg class="mm-icon"><use href="#i-save"/></svg><span>Guardar Mensaje Inicial</span></button>
+    </div>
+  </div>
+
+  <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/50 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-3">
+    <svg class="mm-icon w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5"><use href="#i-message-square-quote"/></svg>
+    <div>
+      <p class="font-bold">Mensaje Inicial Único de Bienvenida</p>
+      <p class="mt-0.5 text-emerald-700/90 dark:text-emerald-400/90 leading-relaxed">Para <strong>Clientes Formalizados</strong>, el mensaje inicial es directo y no condicional. La IA utiliza este guion para confirmar de inmediato el número de cuenta, monto financiado, cuota mensual y fecha de corte.</p>
+    </div>
+  </div>
+
+  <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-zinc-800/80">
+      <div>
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2"><svg class="mm-icon w-4 h-4 text-emerald-600"><use href="#i-file-text"/></svg>Plantilla del Mensaje de Bienvenida</h3>
+          <span class="mm-badge mm-badge--xs mm-badge--subtle-success">First Message</span>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Inserta las variables dinámicas de la venta formalizada para personalizar el saludo.</p>
+      </div>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-[11px] font-bold text-slate-400 mr-1">Insertar variable:</span>
+        <button type="button" data-var="{{firstname}}" class="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300 border border-slate-200 dark:border-zinc-700 cursor-pointer transition-colors">+ Nombre</button>
+        <button type="button" data-var="{{account_number}}" class="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300 border border-slate-200 dark:border-zinc-700 cursor-pointer transition-colors">+ Cuenta</button>
+        <button type="button" data-var="{{loan_amount}}" class="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300 border border-slate-200 dark:border-zinc-700 cursor-pointer transition-colors">+ Monto</button>
+        <button type="button" data-var="{{monthly_payment}}" class="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300 border border-slate-200 dark:border-zinc-700 cursor-pointer transition-colors">+ Cuota</button>
+        <button type="button" data-var="{{first_payment_date}}" class="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300 border border-slate-200 dark:border-zinc-700 cursor-pointer transition-colors">+ Primer Pago</button>
+        <button type="button" data-var="{{cat}}" class="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300 border border-slate-200 dark:border-zinc-700 cursor-pointer transition-colors">+ CAT (54.27%)</button>
+      </div>
+    </div>
+    <div>
+      <textarea id="ajc-welcome" rows="4" class="w-full p-3 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-mono text-slate-800 dark:text-zinc-100 focus:ring-2 focus:ring-emerald-500 outline-none leading-relaxed" placeholder="Escribe el guion o mensaje de bienvenida...">Hola {{firstname}}, te damos la bienvenida a MultiMoney MX. Te confirmamos tu cuenta número {{account_number}}, crédito aprobado por ${{loan_amount}} a una cuota mensual de ${{monthly_payment}}. Tu primera fecha límite de pago es el {{first_payment_date}} con tasa de interés de {{interest_rate}}% y CAT promedio de 54.27% sin comisiones ocultas.</textarea>
+    </div>
+    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 text-xs text-slate-600 dark:text-zinc-400 space-y-1">
+      <span class="font-bold text-slate-700 dark:text-zinc-200 block text-[11px]">Vista previa renderizada:</span>
+      <p class="italic text-[11px] leading-relaxed" id="ajc-welcome-preview"></p>
+    </div>
+  </div>
+
+  <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-zinc-800/80">
+      <div>
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2"><svg class="mm-icon w-4 h-4 text-emerald-600"><use href="#i-activity"/></svg>Automatización y Pool de Campañas</h3>
+          <span class="mm-badge mm-badge--xs aj-c-info aj-subtle">Motor en Servidor</span>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Controla la frecuencia con la que el servidor escanea nuevos créditos y cómo reacciona ante cambios de filtros en vivo.</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="space-y-2">
+        <label class="text-xs font-bold text-slate-700 dark:text-zinc-200 flex items-center justify-between"><span>Intervalo del Pool de Actualización</span><span class="text-emerald-600 font-mono font-bold"><span data-mirror="ajc-pool">20</span> min</span></label>
+        <div class="flex items-center gap-3">
+          <input id="ajc-pool" type="number" min="2" max="60" value="20" placeholder="20" class="mm-input mm-input--sm w-32">
+          <span class="text-xs text-slate-500 dark:text-zinc-400">minutos (Recomendado: 10 a 30 min)</span>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">Frecuencia con la que el worker de fondo consulta HubSpot y la base de datos para incorporar nuevos clientes formalizados a las campañas activas.</p>
+      </div>
+      <div class="space-y-2">
+        <label class="text-xs font-bold text-slate-700 dark:text-zinc-200 flex items-center justify-between"><span>Límite de Llamadas Simultáneas</span><span class="text-emerald-600 font-mono font-bold"><span data-mirror="ajc-calls">5</span> llamadas</span></label>
+        <div class="flex items-center gap-3">
+          <input id="ajc-calls" type="number" min="1" max="20" value="5" placeholder="5" class="mm-input mm-input--sm w-32">
+          <span class="text-xs text-slate-500 dark:text-zinc-400">canales en paralelo</span>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">Protege el troncal SIP de Telnyx para evitar saturación de líneas y bloqueos de red.</p>
+      </div>
+    </div>
+    <div class="pt-4 border-t border-slate-100 dark:border-zinc-800/80 flex items-start justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold text-slate-800 dark:text-zinc-100 block">Reconciliación Inmediata al Mutar Filtros</span>
+        <p class="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 max-w-xl leading-relaxed">Si un supervisor edita los filtros de una campaña en transcurso, el motor re-evalúa inmediatamente la cola sin esperar a que transcurran los <span data-mirror="ajc-pool">20</span> minutos, sin duplicar clientes ya contactados.</p>
+      </div>
+      <button type="button" class="mm-switch" role="switch" aria-checked="true"><span></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- WEBHOOKS E INTEGRACIONES (CLIENTES) · settings/index.vue:3550-3877 -->
+<!-- ===================================================================== -->
+<div data-panel="main:webhook_clients" class="space-y-6" hidden>
+  <div class="flex items-center justify-between mb-4 mt-2">
+    <div>
+      <div class="flex items-center gap-2">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Webhooks e Integraciones (Clientes)</h2>
+        <span class="mm-badge mm-badge--xs aj-c-primary aj-subtle">Flujo Clientes Post-Venta</span>
+      </div>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Administra los webhooks de formalización, bots de Welcome Calls y sincronización de crédito.</p>
+    </div>
+    <button type="button" data-color="primary" data-variant="solid" class="mm-btn mm-btn--primary font-semibold bg-[#b9f2a7] hover:bg-[#a3e490] text-slate-900 px-4 py-2" data-open="ajc-modal-marketplace"><svg class="mm-icon"><use href="#i-plus"/></svg><span>Añadir integración</span></button>
+  </div>
+
+  <div class="px-4 py-3 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs flex items-center justify-between gap-4 mb-6">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border bg-emerald-50 text-emerald-600 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-800">
+        <svg class="mm-icon w-4 h-4"><use href="#i-layers"/></svg>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Entorno Activo:</span>
+        <span class="mm-badge mm-badge--sm mm-badge--subtle-success font-bold uppercase tracking-wide"><svg class="mm-icon w-3.5 h-3.5 mr-1"><use href="#i-shield-check"/></svg>Producción (Main)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-3">
+    <svg class="mm-icon w-5 h-5 shrink-0 text-primary-500 mt-0.5"><use href="#i-info"/></svg>
+    <div>
+      <p class="font-bold">Configuración de Integraciones para Clientes</p>
+      <p class="mt-0.5 text-slate-500 dark:text-slate-400 leading-relaxed">Los servicios configurados con <strong>Configuración Unificada</strong> utilizarán automáticamente las credenciales centrales del sistema. Si deseas credenciales o webhooks exclusivos para clientes, desactiva la opción unificada en la integración correspondiente.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <!-- 0. HubSpot CRM Clientes -->
+    <div data-sub="hubspot_clients" class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm hover:border-gray-300 dark:hover:border-gray-700 transition-all cursor-pointer group flex flex-col justify-between">
+      <div>
+        <div class="flex justify-between items-start mb-3">
+          <div class="w-10 h-10 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center border border-gray-100 dark:border-gray-700 shadow-sm"><svg class="mm-icon w-6 h-6 text-[#ff7a59]"><use href="#si-hubspot"/></svg></div>
+          <div class="flex items-center gap-1.5" data-stop>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" data-pill="hubspot" data-pill-on="bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" data-pill-off="bg-orange-100 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300" data-txt-on="Unificada" data-txt-off="Dedicada"
+              data-tw="bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 bg-orange-100 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300"></span>
+            <button type="button" class="mm-switch aj-switch-sm cursor-pointer shrink-0" role="switch" aria-checked="false" data-unify="hubspot" title="Activar/Desactivar Unificación con Clientes"><span></span></button>
+          </div>
+        </div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-1 text-sm group-hover:text-primary-500 transition-colors">HubSpot CRM (Clientes)</h4>
+        <p class="text-xs text-gray-500 leading-relaxed mb-3" data-txt="hubspot" data-txt-on="Utilizando credenciales centrales de HubSpot CRM." data-txt-off="Mapeo de variables y sincronización de clientes formalizados."></p>
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          <span class="bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-[10px] px-2 py-0.5 rounded-md font-medium border border-orange-100 dark:border-orange-800/40">Mapeo Atributos</span>
+          <span class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] px-2 py-0.5 rounded-md font-medium border border-slate-200 dark:border-slate-700">D+1 Formalizados</span>
+        </div>
+      </div>
+      <div class="pt-3 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between" data-stop>
+        <div class="space-y-0.5">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-bold text-gray-800 dark:text-gray-200">Sync Moni ➔ HubSpot</span>
+            <span class="mm-badge mm-badge--xs mm-badge--subtle-success" id="ajc-sync-badge">Activo</span>
+          </div>
+          <p class="text-[10px] text-gray-500 dark:text-gray-400">Actualizar clientes formalizados</p>
+        </div>
+        <button type="button" class="mm-switch aj-switch-sm cursor-pointer shrink-0" role="switch" aria-checked="true" id="ajc-sync-switch" title="Habilitar/Pausar sincronización hacia HubSpot"><span></span></button>
+      </div>
+    </div>
+
+    <!-- 1. Meta WhatsApp Clientes -->
+    <div data-sub="meta_clients" class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm hover:border-gray-300 dark:hover:border-gray-700 transition-all cursor-pointer group">
+      <div class="flex justify-between items-start mb-3">
+        <div class="w-10 h-10 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center border border-gray-100 dark:border-gray-700 shadow-sm"><svg class="mm-icon w-6 h-6 text-blue-600"><use href="#si-meta"/></svg></div>
+        <div class="flex items-center gap-1.5" data-stop>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" data-pill="meta" data-pill-on="bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" data-pill-off="bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300" data-txt-on="Unificada" data-txt-off="Número Exclusivo"
+            data-tw="bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"></span>
+          <button type="button" class="mm-switch aj-switch-sm cursor-pointer shrink-0" role="switch" aria-checked="false" data-unify="meta" title="Activar/Desactivar Unificación con Clientes"><span></span></button>
+        </div>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white mb-1 text-sm group-hover:text-primary-500 transition-colors">WhatsApp Post-Venta</h4>
+      <p class="text-xs text-gray-500 leading-relaxed mb-3" data-txt="meta" data-txt-on="Utilizando la cuenta central de WhatsApp Business." data-txt-off="Phone ID: 100000000000042"></p>
+      <div class="flex flex-wrap gap-1.5"><span class="bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-[10px] px-2 py-0.5 rounded-md font-medium border border-blue-100 dark:border-blue-800/40">WhatsApp Post-Venta</span></div>
+    </div>
+
+    <!-- 3. Flowise Chatbot Clientes -->
+    <div data-sub="flowise_clients" class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm hover:border-gray-300 dark:hover:border-gray-700 transition-all cursor-pointer group">
+      <div class="flex justify-between items-start mb-3">
+        <div class="w-10 h-10 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center border border-gray-100 dark:border-gray-700 shadow-sm"><svg class="mm-icon w-6 h-6 text-purple-600"><use href="#i-bot"/></svg></div>
+        <div class="flex items-center gap-1.5" data-stop>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" data-pill="flowise" data-pill-on="bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" data-pill-off="bg-purple-100 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300" data-txt-on="Unificada" data-txt-off="Flujo Clientes"
+            data-tw="bg-purple-100 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300"></span>
+          <button type="button" class="mm-switch aj-switch-sm cursor-pointer shrink-0" role="switch" aria-checked="true" data-unify="flowise" title="Activar/Desactivar Unificación con Clientes"><span></span></button>
+        </div>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white mb-1 text-sm group-hover:text-primary-500 transition-colors">Flowise Chatbot (Clientes)</h4>
+      <p class="text-xs text-gray-500 leading-relaxed mb-3" data-txt="flowise" data-txt-on="Utilizando el flujo central de Flowise." data-txt-off="Flow: 0f3c9a2e-demo-4c1..."></p>
+      <div class="flex flex-wrap gap-1.5"><span class="bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 text-[10px] px-2 py-0.5 rounded-md font-medium border border-purple-100 dark:border-purple-800/40">Moni Clientes</span></div>
+    </div>
+
+    <!-- 4. ElevenLabs Welcome Calls -->
+    <div data-sub="elevenlabs_clients" class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm hover:border-gray-300 dark:hover:border-gray-700 transition-all cursor-pointer group">
+      <div class="flex justify-between items-start mb-3">
+        <div class="w-10 h-10 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center border border-gray-100 dark:border-gray-700 shadow-sm"><svg class="mm-icon w-6 h-6 text-pink-600"><use href="#i-phone-call"/></svg></div>
+        <div class="flex items-center gap-1.5" data-stop>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" data-pill="elevenlabs" data-pill-on="bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" data-pill-off="bg-pink-100 text-pink-700 dark:bg-pink-950/40 dark:text-pink-300" data-txt-on="Unificada" data-txt-off="Agente Welcome Call"
+            data-tw="bg-pink-100 text-pink-700 dark:bg-pink-950/40 dark:text-pink-300"></span>
+          <button type="button" class="mm-switch aj-switch-sm cursor-pointer shrink-0" role="switch" aria-checked="false" data-unify="elevenlabs" title="Activar/Desactivar Unificación con Clientes"><span></span></button>
+        </div>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white mb-1 text-sm group-hover:text-primary-500 transition-colors">ElevenLabs (Llamadas de Voz a Clientes)</h4>
+      <p class="text-xs text-gray-500 leading-relaxed mb-3" data-txt="elevenlabs" data-txt-on="Utilizando la configuración central de ElevenLabs." data-txt-off="Agent ID: agent_demo_cli000..."></p>
+      <div class="flex flex-wrap gap-1.5"><span class="bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 text-[10px] px-2 py-0.5 rounded-md font-medium border border-pink-100 dark:border-pink-800/40">Voz Clientes</span></div>
+    </div>
+
+    <!-- 5. Telefonía Saliente Clientes (bug: ambos estados usan la misma clase) -->
+    <div data-sub="telnyx_clients" class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm hover:border-gray-300 dark:hover:border-gray-700 transition-all cursor-pointer group">
+      <div class="flex justify-between items-start mb-3">
+        <div class="w-10 h-10 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center border border-gray-100 dark:border-gray-700 shadow-sm"><svg class="mm-icon w-6 h-6 text-emerald-600"><use href="#i-network"/></svg></div>
+        <div class="flex items-center gap-1.5" data-stop>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" data-pill="telnyx" data-pill-on="bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" data-pill-off="bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" data-txt-on="Unificada" data-txt-off="Troncal Clientes"></span>
+          <button type="button" class="mm-switch aj-switch-sm cursor-pointer shrink-0" role="switch" aria-checked="true" data-unify="telnyx" title="Activar/Desactivar Unificación con Clientes"><span></span></button>
+        </div>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white mb-1 text-sm group-hover:text-primary-500 transition-colors">Telefonía SIP Saliente (Canal Clientes)</h4>
+      <p class="text-xs text-gray-500 leading-relaxed mb-3" data-txt="telnyx" data-txt-on="Utilizando la troncal de telefonía compartida." data-txt-off="Caller ID: +525500000000"></p>
+      <div class="flex flex-wrap gap-1.5"><span class="bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-[10px] px-2 py-0.5 rounded-md font-medium border border-emerald-100 dark:border-emerald-800/40">SIP Trunk Clientes</span></div>
+    </div>
+
+    <!-- 6. Google Gemini AI Clientes -->
+    <div data-sub="gemini_clients" class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm hover:border-gray-300 dark:hover:border-gray-700 transition-all cursor-pointer group">
+      <div class="flex justify-between items-start mb-3">
+        <div class="w-10 h-10 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center border border-gray-100 dark:border-gray-700 shadow-sm"><svg class="mm-icon w-6 h-6 text-amber-500"><use href="#i-sparkles"/></svg></div>
+        <div class="flex items-center gap-1.5" data-stop>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" data-pill="gemini" data-pill-on="bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" data-pill-off="bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300" data-txt-on="Unificada" data-txt-off="API Key Dedicada"
+            data-tw="bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"></span>
+          <button type="button" class="mm-switch aj-switch-sm cursor-pointer shrink-0" role="switch" aria-checked="true" data-unify="gemini" title="Activar/Desactivar Unificación con Clientes"><span></span></button>
+        </div>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white mb-1 text-sm group-hover:text-primary-500 transition-colors">Google Gemini AI</h4>
+      <p class="text-xs text-gray-500 leading-relaxed mb-3" data-txt="gemini" data-txt-on="Utilizando la API Key de Gemini central del sistema." data-txt-off="API Key exclusiva configurada."></p>
+      <div class="flex flex-wrap gap-1.5"><span class="bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 text-[10px] px-2 py-0.5 rounded-md font-medium border border-amber-100 dark:border-amber-800/40">Gemini 2.5 Flash</span></div>
+    </div>
+
+    <!-- 7. Slack Reportes QA Clientes -->
+    <div data-sub="slack_clients" class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm hover:border-gray-300 dark:hover:border-gray-700 transition-all cursor-pointer group">
+      <div class="flex justify-between items-start mb-3">
+        <div class="w-10 h-10 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center border border-gray-100 dark:border-gray-700 shadow-sm"><svg class="mm-icon w-6 h-6 text-[#4A154B] dark:text-[#e01e5a]"><use href="#si-slack"/></svg></div>
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Cron Activo</span>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white mb-1 text-sm group-hover:text-primary-500 transition-colors">Slack · QA Clientes</h4>
+      <p class="text-xs text-gray-500 leading-relaxed mb-3 line-clamp-2">Entre semana (Lun–Vie) · 09:00 hrs CDMX</p>
+      <div class="flex flex-wrap gap-1.5"><span class="bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-[10px] px-2 py-0.5 rounded-md font-medium border border-purple-100 dark:border-purple-800/40 font-mono">#ch-moni-bienvenida-mx</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- API KEYS (CLIENTES) · settings/index.vue:3880-4026 -->
+<!-- ===================================================================== -->
+<div data-panel="main:api_keys_clients" class="space-y-6" hidden>
+  <div class="aj-card">
+    <div class="aj-card__header">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center border border-gray-100 dark:border-gray-700 shadow-sm"><svg class="mm-icon w-5 h-5 text-primary-500"><use href="#i-key"/></svg></div>
+          <div>
+            <h2 class="text-xl font-bold text-gray-900 dark:text-white">API Keys (Clientes)</h2>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Genera y revoca llaves de acceso para las herramientas webhook de ElevenLabs y Flowise (get_customer_details, update_user_info).</p>
+          </div>
+        </div>
+        <button type="button" class="mm-btn mm-btn--sm aj-n-subtle font-bold text-xs" data-goto="webhook_clients"><svg class="mm-icon"><use href="#i-arrow-left"/></svg><span>Volver a Integraciones</span></button>
+      </div>
+    </div>
+    <div class="aj-card__body">
+      <div class="space-y-6">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-3">
+          <svg class="mm-icon w-5 h-5 shrink-0 text-primary-500 mt-0.5"><use href="#i-info"/></svg>
+          <div class="leading-relaxed">
+            <p class="font-bold">Estas llaves validan el header <code class="font-mono">X-API-Key</code></p>
+            <p class="mt-0.5 text-slate-500 dark:text-slate-400">Copia la llave generada en el campo <strong>Secreto X-API-Key</strong> de las herramientas de ElevenLabs. La llave solo se muestra una vez al crearla.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-end">
+              <div class="flex-1 w-full space-y-1.5">
+                <label class="text-xs font-bold text-gray-700 dark:text-gray-300">Descripción de la llave</label>
+                <input id="ajc-key-desc" class="mm-input mm-input--sm w-full" placeholder="Ej. ElevenLabs agente clientes">
+              </div>
+              <button type="button" id="ajc-key-gen" data-color="primary" data-variant="solid" class="mm-btn mm-btn--sm mm-btn--primary font-semibold bg-[#b9f2a7] hover:bg-[#a3e490] text-slate-900 px-4 py-2"><svg class="mm-icon"><use href="#i-plus"/></svg><span>Generar API Key</span></button>
+            </div>
+            <div id="ajc-key-new" class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 space-y-2" hidden>
+              <div class="flex items-center gap-2">
+                <svg class="mm-icon w-4 h-4 text-emerald-600 dark:text-emerald-400"><use href="#i-check-circle"/></svg>
+                <span class="text-xs font-bold text-emerald-800 dark:text-emerald-300">API Key generada correctamente (cópiala ahora):</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <!-- Prototipo: valor ficticio y enmascarado; prod muestra la llave completa una sola vez -->
+                <code class="flex-1 font-mono text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded px-3 py-2 break-all select-all">mmk_test_••••••••••••••••••••••••4f2a</code>
+                <button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--secondary shrink-0" title="Copiar" data-toast="success|Copiado|API Key copiada al portapapeles."><svg class="mm-icon"><use href="#i-copy"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-gray-700 dark:text-gray-300">Llaves existentes (<span id="ajc-key-count">2</span>)</span>
+              <button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" title="Refrescar"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg></button>
+            </div>
+            <div id="ajc-key-empty" class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900/40 border border-dashed border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400" hidden>No hay API Keys generadas todavía.</div>
+            <div id="ajc-key-list" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+              <div class="flex items-center justify-between gap-3 p-3 bg-white dark:bg-gray-900 hover:bg-slate-50 dark:hover:bg-gray-800/50 transition-colors">
+                <div class="min-w-0">
+                  <div class="font-mono text-xs text-slate-700 dark:text-slate-300 truncate">mmk_test_••••••••1234</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">ElevenLabs agente clientes · 14/11/2026</div>
+                </div>
+                <button type="button" class="mm-btn mm-btn--xs mm-btn--square aj-c-error aj-ghost shrink-0 text-red-500 hover:text-red-700" title="Revocar llave" data-revoke><svg class="mm-icon"><use href="#i-trash-2"/></svg></button>
+              </div>
+              <div class="flex items-center justify-between gap-3 p-3 bg-white dark:bg-gray-900 hover:bg-slate-50 dark:hover:bg-gray-800/50 transition-colors">
+                <div class="min-w-0">
+                  <div class="font-mono text-xs text-slate-700 dark:text-slate-300 truncate">mmk_test_••••••••9876</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Sin descripción · 02/10/2026</div>
+                </div>
+                <button type="button" class="mm-btn mm-btn--xs mm-btn--square aj-c-error aj-ghost shrink-0 text-red-500 hover:text-red-700" title="Revocar llave" data-revoke><svg class="mm-icon"><use href="#i-trash-2"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- v-else (rol no admin): inalcanzable porque /settings es solo SA -->
+        <div class="p-4 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/40 text-xs text-amber-700 dark:text-amber-300" hidden>Solo los administradores pueden generar y revocar API Keys.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- 7. SEGURIDAD & 2FA · settings/index.vue:3336-3423 -->
+<!-- ===================================================================== -->
+<div data-panel="main:security" class="space-y-6" hidden>
+  <div class="aj-proto-note">Prototipo · <code>handleEnrollMFA</code> está vacío ("Deshabilitado en modo local sin Supabase", index.vue:6461-6467): en prod el botón no hace nada y el bloque del QR nunca aparece.
+    <span class="aj-proto-states" data-state-group="mfa"><button type="button" data-pstate="prod" aria-pressed="true">Como prod</button><button type="button" data-pstate="dialogo">Mostrar bloque QR (inalcanzable)</button></span>
+  </div>
+  <div class="aj-card">
+    <div class="aj-card__header">
+      <div class="flex items-center gap-3">
+        <svg class="mm-icon text-primary-600 text-2xl shrink-0 w-[1em] h-[1em]"><use href="#i-shield-check"/></svg>
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white">Seguridad y 2FA</h2>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Protege tu cuenta con autenticación de doble factor.</p>
+        </div>
+      </div>
+    </div>
+    <div class="aj-card__body">
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-semibold text-gray-900 dark:text-white">Autenticación de Dos Factores (TOTP)</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Protege tu cuenta con un código temporal generado por aplicaciones como Google Authenticator o Authy.</p>
+          </div>
+          <button type="button" data-color="primary" data-variant="solid" class="mm-btn mm-btn--primary"><svg class="mm-icon"><use href="#i-plus"/></svg><span>Habilitar 2FA</span></button>
+        </div>
+        <div data-state-view="mfa:dialogo" class="p-4 bg-gray-50 dark:bg-gray-800/40 rounded-xl space-y-4 border border-gray-200 dark:border-gray-800" hidden>
+          <p class="text-xs font-semibold text-gray-900 dark:text-white">Escanea este código QR con tu aplicación de autenticación:</p>
+          <div class="flex justify-center bg-white p-3.5 rounded-xl w-fit mx-auto border border-gray-100"><div class="aj-qr" role="img" aria-label="QR ficticio"></div></div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Ingresa el código de 6 dígitos:</label>
+            <input class="mm-input" placeholder="000 000" maxlength="6">
+            <button type="button" data-color="primary" data-variant="solid" class="mm-btn mm-btn--primary mm-btn--block"><span>Verificar y Activar</span></button>
+          </div>
+        </div>
+        <div data-state-view="mfa:prod" hidden></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- SUB-PANTALLAS (activeTab sin entrada en el menú: ninguna pestaña queda resaltada) -->
+<!-- ===================================================================== -->
+
+<!-- 10.1 META API (WHATSAPP CLIENTES) · settings/index.vue:4028-4290 -->
+<div data-panel="main:meta_clients" class="space-y-6" hidden>
+  <div class="aj-card">
+    <div class="aj-card__header">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <!-- prod: <div class="i-simple-icons-meta …"> (clase de icono estilo UnoCSS); con @nuxt/icon en modo CSS no genera estilo → se ve vacío -->
+          <div class="i-simple-icons-meta text-blue-600 text-2xl shrink-0"></div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-xl font-bold text-gray-900 dark:text-white">Meta API (WhatsApp Clientes)</h2>
+              <span class="mm-badge mm-badge--xs aj-c-primary aj-subtle">Flujo Clientes Post-Venta</span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Configura la cuenta y el canal de WhatsApp Business exclusivo para clientes formalizados.</p>
+          </div>
+        </div>
+        <button type="button" class="mm-btn mm-btn--sm aj-n-subtle font-bold text-xs" data-goto="webhook_clients"><svg class="mm-icon"><use href="#i-arrow-left"/></svg><span>Volver a Integraciones</span></button>
+      </div>
+    </div>
+    <div class="aj-card__body">
+      <form class="space-y-6" data-save="meta">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-gray-900 dark:text-white">Compartir credenciales de Meta App con Prospectos</span>
+              <span class="mm-badge mm-badge--xs" data-badge="meta" data-txt-on="Misma App Meta" data-txt-off="App Meta Independiente"></span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Al activar esta opcion, Clientes comparte el Token permanente y Business Account ID de la Meta App principal. El Phone Number ID se mantiene independiente para identificar el numero de clientes.</p>
+          </div>
+          <button type="button" class="mm-switch aj-switch-lg cursor-pointer shrink-0" role="switch" aria-checked="false" data-unify="meta"><span></span></button>
+        </div>
+        <div data-if-on="meta" class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 flex items-start gap-2.5">
+          <svg class="mm-icon w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"><use href="#i-check-circle"/></svg>
+          <div>
+            <p class="text-xs font-bold text-emerald-900 dark:text-emerald-200">Meta App Compartida Activa</p>
+            <p class="text-xs text-emerald-800/90 dark:text-emerald-300/90 leading-relaxed mt-0.5">Token y Business Account ID compartidos con Prospectos. Ingresa abajo el Phone Number ID exclusivo del numero de WhatsApp para Clientes para asegurar que cada canal responda con su bot respectivo.</p>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">Token de Acceso Permanente (Clientes)
+            <span data-if-off="meta" class="text-red-500">*</span><span data-if-on="meta" class="text-gray-400 font-normal normal-case">(Opcional si comparte App)</span></label>
+          <input class="mm-input" type="password" value="EAAGtestdemo1234" data-ph="meta" data-ph-on="Heredado de Prospectos si se deja en blanco" data-ph-off="EAAB...">
+          <p class="text-xs text-red-500 mt-1" data-err hidden>El token de acceso de clientes es requerido si no se comparte la App</p>
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-1">Token del Sistema con permisos whatsapp_business_messaging para el canal de clientes.</p>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">Business Account ID (Clientes)
+            <span data-if-off="meta" class="text-red-500">*</span><span data-if-on="meta" class="text-gray-400 font-normal normal-case">(Opcional si comparte App)</span></label>
+          <input class="mm-input" value="" data-ph="meta" data-ph-on="200000000000077" data-ph-off="ej: 1234567890123456">
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">Phone Number ID Exclusivo (Clientes) <span class="text-red-500">*</span></label>
+          <input class="mm-input" value="100000000000042" placeholder="ej: 109876543210987" data-required="Phone Number ID de clientes es obligatorio para identificar el canal">
+          <p class="text-xs text-red-500 mt-1" data-err hidden>Phone Number ID de clientes es obligatorio para identificar el canal</p>
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-1">Identificador unico del numero de WhatsApp en Meta Cloud API exclusivo para clientes formalizados. Debe ser diferente al de Prospectos para evitar cruce de mensajes.</p>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">Webhook Verify Token (Opcional)</label>
+          <input class="mm-input" type="password" value="vt_test_demo_5678" placeholder="Token personalizado para validar webhooks de Meta Clientes">
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-1">Token secreto para verificar la suscripción del webhook en Meta for Developers.</p>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">App Secret (Firma Webhook Clientes)</label>
+          <input class="mm-input" type="password" value="" placeholder="App Secret de Meta para validar firma x-hub-signature-256">
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-1">Clave secreta de la app Meta para validar la autenticidad de los mensajes entrantes de clientes.</p>
+        </div>
+        <div class="pt-4 border-t border-gray-100 dark:border-gray-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2"><svg class="mm-icon text-emerald-500 w-[1em] h-[1em]"><use href="#i-layout-template"/></svg>Plantilla de Seguimiento Post-Llamada Clientes</h3>
+              <p class="text-xs text-gray-500">Selecciona o ingresa la plantilla de WhatsApp que se enviará automáticamente a clientes formalizados.</p>
+            </div>
+            <button type="button" class="mm-btn mm-btn--sm mm-btn--soft" id="ajc-meta-catalog"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Cargar Catálogo Meta</span></button>
+          </div>
+          <div id="ajc-meta-tpl-list" class="space-y-3" hidden>
+            <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 block">Plantilla Activa Seleccionada</label>
+            <select class="mm-select w-full">
+              <option>bienvenida_clientes (APPROVED - UTILITY)</option>
+              <option>recordatorio_pago_mx (APPROVED - UTILITY)</option>
+              <option>seguimiento_llamada (APPROVED - MARKETING)</option>
+            </select>
+            <p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">✓ 3 plantillas recuperadas directamente desde Meta Business API.</p>
+          </div>
+          <div id="ajc-meta-tpl-manual">
+            <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5 block">Nombre de la Plantilla (Manual)</label>
+            <input class="mm-input" value="bienvenida_clientes" placeholder="ej: bienvenida_clientes">
+            <p class="text-[10px] text-gray-500 mt-1">Haz clic en 'Cargar Catálogo Meta' para traer automáticamente todas tus plantillas creadas y aprobadas en Meta.</p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl text-sm font-medium bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 text-green-800 dark:text-green-200" data-status hidden>Credenciales de Meta (Clientes) actualizadas con exito</div>
+        <div class="flex gap-3 pt-2">
+          <button type="submit" data-color="primary" data-variant="solid" class="mm-btn mm-btn--primary bg-[#b9f2a7] hover:bg-[#a3e490] text-slate-900 dark:text-slate-900 font-extrabold shadow-sm border-none transition-all duration-200"><svg class="mm-icon"><use href="#i-save"/></svg><span>Guardar Meta Clientes</span></button>
+          <button type="button" class="mm-btn mm-btn--secondary" data-reset-meta><span>Restablecer</span></button>
+        </div>
+      </form>
+    </div>
+    <div class="aj-card__footer">
+      <div class="banner-info">
+        <svg class="mm-icon text-black text-xl shrink-0 mt-0.5 w-[1em] h-[1em]"><use href="#i-info"/></svg>
+        <div class="text-xs space-y-1">
+          <p class="font-bold">¿Dónde encontrar estos datos?</p>
+          <ul class="list-disc list-inside space-y-0.5 opacity-90">
+            <li>Token: Meta Business Suite → Configuración → Generador de tokens</li>
+            <li>Business ID: Configuración → Información comercial</li>
+            <li>Phone ID: WhatsApp Manager → Tu número para Clientes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 10.2 FLOWISE (CHATBOT CLIENTES) · settings/index.vue:4292-4474 -->
+<div data-panel="main:flowise_clients" class="space-y-6" hidden>
+  <div class="aj-card">
+    <div class="aj-card__header">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <svg class="mm-icon text-primary-600 text-2xl shrink-0 w-[1em] h-[1em]"><use href="#i-bot"/></svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-xl font-bold text-gray-900 dark:text-white">Flowise (Chatbot Clientes)</h2>
+              <span class="mm-badge mm-badge--xs aj-c-primary aj-subtle">Flujo Clientes Post-Venta</span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Administra las predicciones e integraciones de LLM exclusivas para clientes formalizados.</p>
+          </div>
+        </div>
+        <button type="button" class="mm-btn mm-btn--sm aj-n-subtle font-bold text-xs" data-goto="webhook_clients"><svg class="mm-icon"><use href="#i-arrow-left"/></svg><span>Volver a Integraciones</span></button>
+      </div>
+    </div>
+    <div class="aj-card__body">
+      <form class="space-y-6" data-save="flowise">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-gray-900 dark:text-white">Habilitar configuración Unificada</span>
+              <span class="mm-badge mm-badge--xs" data-badge="flowise" data-txt-on="Compartida con Prospectos" data-txt-off="Independiente"></span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Al activar esta opción, Clientes utilizará el mismo servidor y flujo de Flowise configurado en Prospectos.</p>
+          </div>
+          <button type="button" class="mm-switch aj-switch-lg cursor-pointer shrink-0" role="switch" aria-checked="true" data-unify="flowise"><span></span></button>
+        </div>
+        <div data-if-on="flowise" class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 flex items-start gap-2.5">
+          <svg class="mm-icon w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"><use href="#i-check-circle"/></svg>
+          <div>
+            <p class="text-xs font-bold text-emerald-900 dark:text-emerald-200">Configuración Unificada Activa</p>
+            <p class="text-xs text-emerald-800/90 dark:text-emerald-300/90 leading-relaxed mt-0.5">Este canal está compartiendo el flujo conversacional de Prospectos (Flow ID: 7a1d5e90-demo-4b2f-9c11-000000000001). Para usar un canvas independiente de Welcome Calls, desactiva el switch superior.</p>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">URL del Servidor de Flowise (Clientes) <span class="text-red-500">*</span></label>
+          <input class="mm-input" value="https://flowise.ejemplo-demo.mx/api/v1/prediction" placeholder="ej: https://flow.ejemplo-demo.mx/api/v1/prediction" data-required>
+          <p class="text-xs text-red-500 mt-1" data-err hidden>La URL del servidor es obligatoria</p>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">ID del Flujo de Chat (Chatflow ID Clientes) <span class="text-red-500">*</span></label>
+          <input class="mm-input" value="0f3c9a2e-demo-4c1b-8e77-000000000002" placeholder="ej: a1b2c3d4-e5f6-7890-abcd-ef1234567890" data-required>
+          <p class="text-xs text-red-500 mt-1" data-err hidden>El Chatflow ID es obligatorio</p>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">Nombre del Bot Virtual (Clientes)</label>
+          <input class="mm-input" value="Moni Clientes" placeholder="Moni Clientes">
+        </div>
+        <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/40 border border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+              <span>Estatus de Vinculación:</span>
+              <span id="ajc-fw-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1.5 bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400"
+                data-tw="bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300 bg-green-500"><span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span><span>No verificado</span></span>
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1" id="ajc-fw-msg">Verifica que la URL y el Chatflow ID de Clientes sean correctos.</p>
+          </div>
+          <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary" id="ajc-fw-check"><span>Verificar Conexión</span></button>
+        </div>
+        <div class="p-3.5 rounded-xl text-sm font-medium bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 text-green-800 dark:text-green-200" data-status hidden>✓ Configuración de Flowise (Clientes) guardada</div>
+        <div class="flex gap-3 pt-2">
+          <button type="submit" data-color="primary" data-variant="solid" class="mm-btn mm-btn--primary bg-[#b9f2a7] hover:bg-[#a3e490] text-slate-900 dark:text-slate-900 font-extrabold shadow-sm border-none transition-all duration-200"><svg class="mm-icon"><use href="#i-save"/></svg><span>Guardar Flowise Clientes</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 10.3 ELEVENLABS (VOZ CLIENTES) · settings/index.vue:4476-4686 -->
+<div data-panel="main:elevenlabs_clients" class="space-y-6" hidden>
+  <div class="aj-card">
+    <div class="aj-card__header">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <svg class="mm-icon text-primary-600 text-2xl shrink-0 w-[1em] h-[1em]"><use href="#i-phone-call"/></svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-xl font-bold text-gray-900 dark:text-white">ElevenLabs (Llamadas de Voz a Clientes)</h2>
+              <span class="mm-badge mm-badge--xs aj-c-primary aj-subtle">Canal Clientes</span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Configura la voz conversacional y el agente para llamadas automatizadas a clientes formalizados.</p>
+          </div>
+        </div>
+        <button type="button" class="mm-btn mm-btn--sm aj-n-subtle font-bold text-xs" data-goto="webhook_clients"><svg class="mm-icon"><use href="#i-arrow-left"/></svg><span>Volver a Integraciones</span></button>
+      </div>
+    </div>
+    <div class="aj-card__body">
+      <form class="space-y-6" data-save="elevenlabs">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-gray-900 dark:text-white">Habilitar configuración Unificada</span>
+              <span class="mm-badge mm-badge--xs" data-badge="elevenlabs" data-txt-on="Compartida con Prospectos" data-txt-off="Independiente"></span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Al activar esta opción, Clientes compartirá la misma API Key y agente base de ElevenLabs configurados en Prospectos.</p>
+          </div>
+          <button type="button" class="mm-switch aj-switch-lg cursor-pointer shrink-0" role="switch" aria-checked="false" data-unify="elevenlabs"><span></span></button>
+        </div>
+        <div data-if-on="elevenlabs" class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 flex items-start gap-2.5">
+          <svg class="mm-icon w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"><use href="#i-check-circle"/></svg>
+          <div>
+            <p class="text-xs font-bold text-emerald-900 dark:text-emerald-200">Configuración Unificada Activa</p>
+            <p class="text-xs text-emerald-800/90 dark:text-emerald-300/90 leading-relaxed mt-0.5">Este canal está compartiendo el agente de ElevenLabs de Prospectos (Agent ID: agent_demo_pros000000). Para un agente con guion exclusivo para clientes, desactiva el switch superior.</p>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">xi-api-key (API Key Clientes) <span class="text-red-500">*</span></label>
+          <input class="mm-input" type="password" value="sk_test_demo_1234" placeholder="Ingresa tu API Key de ElevenLabs para clientes (o deja vacío para heredar)">
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-1">Opcional: Si lo dejas vacío, el sistema utilizará la clave API principal configurada en Prospectos.</p>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">Agent ID (ID del Agente Conversacional Clientes) <span class="text-red-500">*</span></label>
+          <input class="mm-input" value="agent_demo_cli0001234" placeholder="ej: agent_abc123xyz789..." data-required>
+          <p class="text-xs text-red-500 mt-1" data-err hidden>El Agent ID de clientes es obligatorio</p>
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-1">Agente conversacional en ElevenLabs configurado con las variables y condiciones de Welcome Calls.</p>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">Phone Number ID (ID del Número Saliente Clientes)</label>
+          <input class="mm-input" value="" placeholder="ej: phnum_3001ktpdrnabe0a82pc0c7he...">
+        </div>
+        <div class="space-y-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 block">Agentes Adicionales de Campaña (Clientes)</label>
+              <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">Agrega IDs de otros agentes de ElevenLabs para seleccionarlos individualmente en los nodos de llamada de flujos de clientes.</p>
+            </div>
+            <button type="button" id="ajc-add-agent" class="mm-btn mm-btn--xs aj-c-primary aj-subtle font-bold cursor-pointer"><svg class="mm-icon"><use href="#i-plus"/></svg><span>Agregar Agente</span></button>
+          </div>
+          <div id="ajc-agents-empty" class="text-xs text-gray-400 p-2 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-lg" hidden>No hay agentes adicionales configurados. Los flujos usarán el Agent ID Principal de Clientes.</div>
+          <div id="ajc-agents" class="space-y-2">
+            <div class="flex flex-col sm:flex-row items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-2xs" data-agent-row>
+              <div class="w-full sm:w-1/4"><input class="mm-input mm-input--xs" value="Recordatorios" placeholder="Nombre / Alias (ej. Remiders)"></div>
+              <div class="w-full sm:w-2/5"><input class="mm-input mm-input--xs" value="agent_demo_rem000001" placeholder="Agent ID (ej. agent_5201...)"></div>
+              <div class="w-full sm:flex-1"><input class="mm-input mm-input--xs" value="" placeholder="Phone ID opcional (phnum_...)"></div>
+              <button type="button" class="mm-btn mm-btn--xs mm-btn--square aj-c-error aj-ghost text-red-500 hover:text-red-700 cursor-pointer shrink-0" title="Eliminar agente" data-del-agent><svg class="mm-icon"><use href="#i-trash-2"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl text-sm font-medium bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 text-green-800 dark:text-green-200" data-status hidden>✓ Credenciales de ElevenLabs (Clientes) actualizadas</div>
+        <div class="flex gap-3 pt-2">
+          <button type="submit" data-color="primary" data-variant="solid" class="mm-btn mm-btn--primary bg-[#b9f2a7] hover:bg-[#a3e490] text-slate-900 dark:text-slate-900 font-extrabold shadow-sm border-none transition-all duration-200"><svg class="mm-icon"><use href="#i-save"/></svg><span>Guardar ElevenLabs Clientes</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 10.4 TELNYX SIP (CLIENTES) · settings/index.vue:4688-4823 -->
+<div data-panel="main:telnyx_clients" class="space-y-6" hidden>
+  <div class="aj-card">
+    <div class="aj-card__header">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <svg class="mm-icon text-primary-600 text-2xl shrink-0 w-[1em] h-[1em]"><use href="#i-network"/></svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-xl font-bold text-gray-900 dark:text-white">Telnyx SIP &amp; Control (Clientes)</h2>
+              <span class="mm-badge mm-badge--xs aj-c-primary aj-subtle">Flujo Clientes Post-Venta</span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Configura las credenciales SIP y Caller ID saliente para llamadas a clientes formalizados.</p>
+          </div>
+        </div>
+        <button type="button" class="mm-btn mm-btn--sm aj-n-subtle font-bold text-xs" data-goto="webhook_clients"><svg class="mm-icon"><use href="#i-arrow-left"/></svg><span>Volver a Integraciones</span></button>
+      </div>
+    </div>
+    <div class="aj-card__body">
+      <form class="space-y-6" data-save="telnyx">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-gray-900 dark:text-white">Habilitar configuración Unificada</span>
+              <span class="mm-badge mm-badge--xs" data-badge="telnyx" data-txt-on="Compartida con Prospectos" data-txt-off="Independiente"></span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Al activar esta opción, Clientes compartirá la misma troncal y clave API de Telnyx configurada en Prospectos.</p>
+          </div>
+          <button type="button" class="mm-switch aj-switch-lg cursor-pointer shrink-0" role="switch" aria-checked="true" data-unify="telnyx"><span></span></button>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">Telnyx API Key (v2) (Clientes)</label>
+          <input class="mm-input" type="password" value="" placeholder="ej: KEY019ED... (deja vacío para heredar la clave de Prospectos)">
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-1">Opcional: Si lo dejas vacío, heredará la clave principal de Telnyx.</p>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">Caller ID Saliente Dedicado (Canal Clientes) <span class="text-red-500">*</span></label>
+          <input class="mm-input" value="+525500000000" placeholder="+525512345678" data-required>
+          <p class="text-xs text-red-500 mt-1" data-err hidden>El Caller ID es obligatorio</p>
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-1">Número con formato internacional E.164 mostrado en pantalla al cliente formalizado.</p>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5 block">URL del Webhook de Telnyx para el Portal SIP</label>
+          <div class="flex gap-2 items-center bg-gray-50 dark:bg-gray-800/40 p-2.5 rounded-xl border border-gray-200 dark:border-gray-800">
+            <!-- prod tiene la URL del entorno de desarrollo fija en el código (index.vue:4787); aquí un host ficticio -->
+            <code class="text-xs font-mono select-all break-all flex-1 text-gray-800 dark:text-gray-200">https://dev.ejemplo-demo.mx/moni-bo/api/voice/webhook-telnyx</code>
+            <button type="button" class="mm-btn mm-btn--sm mm-btn--square aj-c-primary aj-ghost" data-toast="success|URL del Webhook copiada|"><svg class="mm-icon"><use href="#i-copy"/></svg></button>
+          </div>
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-1.5">Registra este Webhook en tu conexión SIP de Telnyx para mapear llamadas en tiempo real.</p>
+        </div>
+        <div class="p-3.5 rounded-xl text-sm font-medium bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 text-green-800 dark:text-green-200" data-status hidden>✓ Telefonía SIP (Clientes) actualizada</div>
+        <div class="flex gap-3 pt-2">
+          <button type="submit" data-color="primary" data-variant="solid" class="mm-btn mm-btn--primary bg-[#b9f2a7] hover:bg-[#a3e490] text-slate-900 dark:text-slate-900 font-extrabold shadow-sm border-none transition-all duration-200"><svg class="mm-icon"><use href="#i-save"/></svg><span>Guardar Telnyx Clientes</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 10.5 GOOGLE GEMINI API (CLIENTES) · settings/index.vue:4825-4925 -->
+<div data-panel="main:gemini_clients" class="space-y-6" hidden>
+  <div class="aj-card">
+    <div class="aj-card__header">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <!-- text-primary-600 y text-brand-cta juntos: gana text-brand-cta (!important, #005a2b) -->
+          <svg class="mm-icon text-primary-600 text-2xl shrink-0 text-brand-cta animate-pulse w-[1em] h-[1em]"><use href="#i-sparkles"/></svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-xl font-bold text-gray-900 dark:text-white">Google Gemini API (Clientes)</h2>
+              <span class="mm-badge mm-badge--xs aj-c-primary aj-subtle">Flujo Clientes Post-Venta</span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Configura la clave API de Google Gemini para la normalización inteligente y análisis de expedientes crediticios de clientes.</p>
+          </div>
+        </div>
+        <button type="button" class="mm-btn mm-btn--sm aj-n-subtle font-bold text-xs" data-goto="webhook_clients"><svg class="mm-icon"><use href="#i-arrow-left"/></svg><span>Volver a Integraciones</span></button>
+      </div>
+    </div>
+    <div class="aj-card__body">
+      <form class="space-y-6" data-save="gemini">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-gray-900 dark:text-white">Habilitar configuración Unificada</span>
+              <span class="mm-badge mm-badge--xs" data-badge="gemini" data-txt-on="Compartida con Prospectos" data-txt-off="Independiente"></span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Al activar esta opción, se usará la misma API Key de Google Gemini para ambos perfiles (prospectos y clientes).</p>
+          </div>
+          <button type="button" class="mm-switch aj-switch-lg cursor-pointer shrink-0" role="switch" aria-checked="true" data-unify="gemini"><span></span></button>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 block">Gemini API Key (Clientes) <span class="text-red-500">*</span></label>
+          <input class="mm-input" type="password" value="AIzaTestDemo1234" placeholder="Ingresa tu Gemini API Key de Google AI Studio para clientes" data-required>
+          <p class="text-xs text-red-500 mt-1" data-err hidden>La API Key de Gemini es obligatoria</p>
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-1">Clave API utilizada para procesar y estructurar lotes de clientes formalizados.</p>
+        </div>
+        <div class="p-3.5 rounded-xl text-sm font-medium bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 text-green-800 dark:text-green-200" data-status hidden>✓ Gemini API (Clientes) actualizada</div>
+        <div class="flex gap-3 pt-2">
+          <button type="submit" data-color="primary" data-variant="solid" class="mm-btn mm-btn--primary bg-[#b9f2a7] hover:bg-[#a3e490] text-slate-900 dark:text-slate-900 font-extrabold shadow-sm border-none transition-all duration-200"><svg class="mm-icon"><use href="#i-save"/></svg><span>Guardar Gemini Clientes</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 10.6 HUBSPOT CRM (CLIENTES FORMALIZADOS) · settings/index.vue:4927-5168 -->
+<div data-panel="main:hubspot_clients" class="space-y-6" hidden>
+  <div class="aj-card">
+    <div class="aj-card__header">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center border border-gray-100 dark:border-gray-700 shadow-sm shrink-0"><svg class="mm-icon w-6 h-6 text-[#ff7a59]"><use href="#si-hubspot"/></svg></div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-xl font-bold text-gray-900 dark:text-white">HubSpot CRM (Clientes Formalizados)</h2>
+              <span class="mm-badge mm-badge--xs aj-c-primary aj-subtle">Flujo Clientes Post-Venta</span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Gestiona credenciales, webhooks y el mapeo de atributos de formalización para sincronización de clientes.</p>
+          </div>
+        </div>
+        <button type="button" class="mm-btn mm-btn--sm aj-n-subtle font-bold text-xs cursor-pointer" data-goto="webhook_clients"><svg class="mm-icon"><use href="#i-arrow-left"/></svg><span>Volver a Integraciones</span></button>
+      </div>
+    </div>
+    <div class="aj-card__body">
+      <div class="space-y-8">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-gray-900 dark:text-white">Compartir credenciales de HubSpot CRM con Prospectos</span>
+              <span class="mm-badge mm-badge--xs" data-badge="hubspot" data-txt-on="Compartida" data-txt-off="Independiente"></span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Al activar esta opción, Clientes y Prospectos comparten el mismo token de Private App y webhook receptor de HubSpot CRM.</p>
+          </div>
+          <button type="button" class="mm-switch aj-switch-lg cursor-pointer shrink-0" role="switch" aria-checked="false" data-unify="hubspot"><span></span></button>
+        </div>
+
+        <div class="space-y-4 p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-gray-900 dark:text-white">Credenciales de Acceso a HubSpot API</h3>
+              <p class="text-xs text-gray-500">Token de autenticación y endpoint receptor de eventos de contactos</p>
+            </div>
+            <span class="mm-badge mm-badge--xs" data-badge="hubspot" data-txt-on="Heredado de Configuración General" data-txt-off="Configuración Exclusiva"></span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div>
+              <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5 block">Private App Access Token</label>
+              <input class="mm-input" type="password" value="pat-na1-demo5678" data-disable-on="hubspot" data-ph="hubspot" data-ph-on="Token Unificado" data-ph-off="pat-na1-...">
+              <p class="text-[11px] text-gray-400 mt-1">Token privado con permisos 'crm.objects.contacts.read' y 'crm.schemas.contacts.read'.</p>
+            </div>
+            <div>
+              <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5 block">Webhook URL Receptor</label>
+              <input class="mm-input" value="https://api.ejemplo-demo.mx/webhook/hubspot-clients" data-disable-on="hubspot" data-ph="hubspot" data-ph-on="https://api.ejemplo-demo.mx/webhook/hubspot" data-ph-off="http://.../webhook/hubspot-clients">
+              <p class="text-[11px] text-gray-400 mt-1">URL a la que HubSpot notificará eventos de formalización de clientes.</p>
+            </div>
+          </div>
+          <div data-if-off="hubspot" class="flex justify-end pt-2">
+            <button type="button" data-color="primary" data-variant="solid" class="mm-btn mm-btn--xs mm-btn--primary" data-toast="success|Exito|Credenciales de HubSpot CRM para clientes guardadas correctamente."><svg class="mm-icon"><use href="#i-save"/></svg><span>Guardar Credenciales Dedicadas</span></button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-gray-100 dark:border-zinc-800">
+            <div>
+              <div class="flex items-center gap-2">
+                <svg class="mm-icon w-5 h-5 text-emerald-500"><use href="#i-sliders-horizontal"/></svg>
+                <h3 class="text-base font-bold text-gray-900 dark:text-white">Mapeo de Variables y Atributos HubSpot - Clientes</h3>
+              </div>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Define de qué propiedades de HubSpot CRM extraer las variables financieras, montos, cuotas y fechas de venta.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer" id="ajc-hs-reload"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Recargar Catálogo HubSpot</span></button>
+              <!-- runHubspotDiagnostic llena diagnosticResult, pero el panel de resultados solo existe en el modal de webhook (Prospectos): aquí solo hay toast -->
+              <button type="button" class="mm-btn mm-btn--xs aj-c-primary aj-subtle cursor-pointer" data-toast="warning|Atributo Rechazado por HubSpot|El valor &quot;Ampliación Q4&quot; no está entre las opciones permitidas de ciclo_ampliacion_mx. Usa una opción válida del enum."><svg class="mm-icon"><use href="#i-stethoscope"/></svg><span>Diagnosticar Compatibilidad</span></button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 text-xs text-amber-800 dark:text-amber-300 flex items-start gap-2.5">
+            <svg class="mm-icon w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400"><use href="#i-info"/></svg>
+            <div class="space-y-1">
+              <p class="font-bold">Reglas de Extracción y Desactivación de Filtros</p>
+              <p class="text-[11px] text-amber-700/90 dark:text-amber-400/80 leading-relaxed">Si deseas omitir la restricción de Ciclo de Ampliación para procesar cualquier formalización, selecciona la opción <code>-- Desactivar filtro / Sin asignar (none) --</code> en <code>HS_PROP_CICLO_AMPLIACION</code>.</p>
+            </div>
+          </div>
+
+          <div id="ajc-hs-loading" class="py-8 text-center space-y-2" hidden>
+            <svg class="mm-icon w-6 h-6 animate-spin mx-auto text-emerald-500"><use href="#i-refresh-cw"/></svg>
+            <p class="text-xs font-semibold text-slate-500">Cargando propiedades de HubSpot CRM...</p>
+          </div>
+
+          <!-- Grid: campos de server/api/clients/mapping-settings.get.ts (DEFAULT_CLIENT_MAPPINGS) -->
+          <div id="ajc-hs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+          <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-100 dark:border-zinc-800">
+            <button type="button" data-color="primary" data-variant="solid" class="mm-btn mm-btn--sm mm-btn--primary font-extrabold cursor-pointer" data-toast="success|Mapeo Guardado|Variables de HubSpot para Clientes actualizadas correctamente."><svg class="mm-icon"><use href="#i-save"/></svg><span>Guardar Mapeo de Clientes</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6C. SLACK QA CLIENTES · settings/index.vue:3315-3325 → components/integrations/SlackReportConfig.vue (scope="clients") -->
+<div data-panel="main:slack_clients" class="space-y-6" hidden>
+  <div class="space-y-6">
+    <div class="aj-card">
+      <div class="aj-card__header">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-elevated flex items-center justify-center border border-default shadow-xs shrink-0"><svg class="mm-icon w-6 h-6 text-[#4A154B] dark:text-[#e01e5a]"><use href="#si-slack"/></svg></div>
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h2 class="text-xl font-bold text-default">Slack · QA Clientes</h2>
+                <span class="mm-badge mm-badge--sm mm-badge--subtle-success" id="ajc-sl-badge">Cron Activo</span>
+              </div>
+              <p class="text-sm text-muted">Reporte delta priorizado con trazabilidad anti-duplicidad para <span data-chan>#ch-moni-bienvenida-mx</span>.</p>
+            </div>
+          </div>
+          <button type="button" class="mm-btn mm-btn--sm aj-n-subtle font-semibold cursor-pointer shrink-0" data-goto="webhook_clients"><svg class="mm-icon"><use href="#i-arrow-left"/></svg><span>Volver a Integraciones</span></button>
+        </div>
+      </div>
+      <div class="aj-card__body p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-2 border-b border-default">
+          <div class="inline-flex p-1 rounded-xl bg-elevated border border-default gap-1" data-tabs="slack">
+            <button type="button" data-tab="config" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer is-active" data-on="bg-default text-default shadow-xs font-semibold" data-off="text-muted hover:text-default"><svg class="mm-icon w-4 h-4"><use href="#i-sliders-horizontal"/></svg><span>Configuración</span></button>
+            <button type="button" data-tab="preview" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer" data-on="bg-default text-default shadow-xs font-semibold" data-off="text-muted hover:text-default"><svg class="mm-icon w-4 h-4"><use href="#i-eye"/></svg><span>Vista Previa</span></button>
+            <button type="button" data-tab="history" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer" data-on="bg-default text-default shadow-xs font-semibold" data-off="text-muted hover:text-default"><svg class="mm-icon w-4 h-4"><use href="#i-history"/></svg><span>Historial</span><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">3</span></button>
+          </div>
+          <span class="text-xs text-muted font-mono">Último envío real: 03 dic, 09:00</span>
+        </div>
+
+        <!-- PESTAÑA 1: CONFIGURACIÓN -->
+        <div data-panel="slack:config" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="p-5 rounded-xl border border-default bg-elevated/30 space-y-5">
+              <div class="flex items-center justify-between gap-4">
+                <div class="space-y-0.5">
+                  <h3 class="text-sm font-bold text-default">Envío automático a Slack</h3>
+                  <p class="text-xs text-muted">Activa los envíos programados hacia el canal configurado.</p>
+                </div>
+                <button type="button" class="mm-switch" role="switch" aria-checked="true" id="ajc-sl-enabled"><span></span></button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="min-w-0">
+                  <label class="aj-ff__label">Canal destino</label>
+                  <div class="aj-ff__ctl"><input id="ajc-sl-chan" class="mm-input w-full font-mono" value="#ch-moni-bienvenida-mx" placeholder="#ch-moni-bienvenida-mx"></div>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center justify-between gap-1"><label class="aj-ff__label">Webhook URL</label><span class="mm-badge mm-badge--xs mm-badge--subtle-success">Configurado</span></div>
+                  <div class="aj-ff__ctl"><input class="mm-input w-full font-mono" type="password" value="" placeholder="•••••••••••••••• (guardado · pega nueva URL para reemplazar)"></div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button type="button" id="ajc-sl-guide-btn" class="text-xs font-medium text-primary hover:underline flex items-center gap-1.5 cursor-pointer"><svg class="mm-icon w-4 h-4"><use href="#i-help-circle"/></svg><span>¿Cómo obtener la Webhook URL?</span></button>
+                <button type="button" class="mm-btn mm-btn--xs aj-c-error aj-ghost" data-toast="success|Webhook Slack eliminado|Entre semana (Lun–Vie) · 09:00 hrs CDMX"><span>Eliminar webhook</span></button>
+              </div>
+              <div id="ajc-sl-guide" class="p-4 rounded-lg bg-default border border-default text-xs text-muted space-y-2" hidden>
+                <p class="font-semibold text-default">Pasos en api.slack.com/apps:</p>
+                <ol class="list-decimal pl-4 space-y-1 leading-relaxed">
+                  <li>Crea o abre tu app en el workspace (ej. <code>Moni QA Report</code>).</li>
+                  <li>Activa <strong>Incoming Webhooks</strong> → <em>Add New Webhook to Workspace</em>.</li>
+                  <li>Selecciona el canal destino (por ejemplo <code data-chan>#ch-moni-bienvenida-mx</code>).</li>
+                  <li>Copia la URL <code>https://hooks.slack.com/services/...</code> y pégala arriba en <strong>Webhook URL</strong>.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-xl border border-default bg-default space-y-5">
+              <div class="space-y-0.5">
+                <h3 class="text-sm font-bold text-default">Programación y Corte de Datos</h3>
+                <p class="text-xs text-muted">Define cuándo se dispara el cron (CDMX) y qué rango temporal evalúa cada reporte.</p>
+              </div>
+              <div>
+                <label class="aj-ff__label">Frecuencia de envío (CDMX)</label>
+                <div class="aj-ff__ctl"><select id="ajc-sl-mode" class="mm-select w-full">
+                  <option value="daily">Todos los días (Lun–Dom)</option>
+                  <option value="weekdays" selected>Entre semana (Lun–Vie)</option>
+                  <option value="weekends">Fines de semana (Sáb–Dom)</option>
+                  <option value="custom">Días personalizados</option>
+                  <option value="after_audit">Al concluir cada auditoría QA</option>
+                </select></div>
+              </div>
+              <div id="ajc-sl-days" class="space-y-2" hidden>
+                <label class="text-xs font-medium text-default block">Días activos</label>
+                <div class="flex flex-wrap gap-2" data-tw="bg-emerald-500 text-slate-950 border-emerald-500 bg-elevated text-muted border-default hover:text-default">
+                  <button type="button" data-day="1" class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors bg-emerald-500 text-slate-950 border-emerald-500">Lun</button>
+                  <button type="button" data-day="2" class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors bg-emerald-500 text-slate-950 border-emerald-500">Mar</button>
+                  <button type="button" data-day="3" class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors bg-emerald-500 text-slate-950 border-emerald-500">Mié</button>
+                  <button type="button" data-day="4" class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors bg-emerald-500 text-slate-950 border-emerald-500">Jue</button>
+                  <button type="button" data-day="5" class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors bg-emerald-500 text-slate-950 border-emerald-500">Vie</button>
+                  <button type="button" data-day="6" class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors bg-elevated text-muted border-default hover:text-default">Sáb</button>
+                  <button type="button" data-day="0" class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors bg-elevated text-muted border-default hover:text-default">Dom</button>
+                </div>
+              </div>
+              <div id="ajc-sl-time" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="aj-ff__label">Hora (America/Mexico_City)</label>
+                  <div class="aj-ff__ctl"><select id="ajc-sl-hour" class="mm-select w-full"></select></div>
+                </div>
+                <div>
+                  <label class="aj-ff__label">Minuto</label>
+                  <div class="aj-ff__ctl"><select id="ajc-sl-min" class="mm-select w-full"><option value="0" selected>:00</option><option value="15">:15</option><option value="30">:30</option><option value="45">:45</option></select></div>
+                </div>
+              </div>
+              <div>
+                <label class="aj-ff__label">Corte de mensajes (Periodo evaluado)</label>
+                <p class="aj-ff__desc" id="ajc-sl-wdesc">Usa la fecha exacta del último envío real registrado en Slack (sin huecos ni duplicados). Si es el primer corte, toma 24h.</p>
+                <div class="aj-ff__ctl"><select id="ajc-sl-window" class="mm-select w-full">
+                  <option value="since_last" selected>Desde el último corte (Delta automático)</option>
+                  <option value="today_cdmx">Hoy desde 00:00 hrs CDMX</option>
+                  <option value="24h">Últimas 24 horas</option>
+                  <option value="48h">Últimas 48 horas</option>
+                  <option value="7d">Últimos 7 días</option>
+                </select></div>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-default bg-default">
+              <button type="button" id="ajc-sl-adv-btn" class="w-full p-4 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-elevated/40 rounded-xl transition-colors">
+                <div class="flex items-center gap-2.5">
+                  <svg class="mm-icon w-4 h-4 text-muted"><use href="#i-settings-2"/></svg>
+                  <span class="text-sm font-semibold text-default">Opciones avanzadas</span>
+                  <span class="mm-badge mm-badge--xs mm-badge--subtle-neutral"><span id="ajc-sl-adv-count">2</span>/3 activas</span>
+                </div>
+                <svg class="mm-icon w-4 h-4 text-muted" id="ajc-sl-adv-chev"><use href="#i-chevron-down"/></svg>
+              </button>
+              <div id="ajc-sl-adv" class="px-5 pb-5 pt-2 border-t border-default space-y-4" hidden>
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-0.5">
+                    <div class="text-sm font-medium text-default flex items-center gap-2"><span>Pre-auditoría QA automática</span><span class="mm-badge mm-badge--xs mm-badge--subtle-success">Recomendado</span></div>
+                    <p class="text-xs text-muted">Si el validador no corrió recientemente (última: 03 dic, 08:45), analiza antes la ventana para nunca enviar ceros.</p>
+                  </div>
+                  <button type="button" class="mm-switch" role="switch" aria-checked="true" data-adv><span></span></button>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-0.5">
+                    <div class="text-sm font-medium text-default">Alertas inmediatas de Circuit Breaker SIP</div>
+                    <p class="text-xs text-muted">Notifica al instante cuando Telnyx/carrier supera fallas SIP consecutivas.</p>
+                  </div>
+                  <button type="button" class="mm-switch" role="switch" aria-checked="true" data-adv><span></span></button>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-0.5">
+                    <div class="text-sm font-medium text-default">Omitir envío programado si no hay cambios</div>
+                    <p class="text-xs text-muted">Evita ruido en el canal cuando existen 0 bugs nuevos, 0 regresiones y 0 resueltos.</p>
+                  </div>
+                  <button type="button" class="mm-switch" role="switch" aria-checked="false" data-adv><span></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 lg:sticky lg:top-6">
+            <div class="p-5 rounded-xl border border-default bg-elevated/30 space-y-5">
+              <div class="space-y-0.5">
+                <h3 class="text-sm font-bold text-default">Resumen de operación</h3>
+                <p class="text-xs text-muted">Verifica cómo y cuándo saldrá el siguiente corte hacia Slack.</p>
+              </div>
+              <dl class="space-y-3 text-xs">
+                <div class="flex items-center justify-between gap-3 py-1.5 border-b border-default/60"><dt class="text-muted">Estado</dt><dd class="font-semibold text-default" id="ajc-sl-state">Envío automático activo</dd></div>
+                <div class="flex items-center justify-between gap-3 py-1.5 border-b border-default/60"><dt class="text-muted">Canal</dt><dd class="font-mono font-semibold text-default" data-chan>#ch-moni-bienvenida-mx</dd></div>
+                <div class="flex items-center justify-between gap-3 py-1.5 border-b border-default/60"><dt class="text-muted">Frecuencia</dt><dd class="font-medium text-default text-right" id="ajc-sl-sum">Entre semana (Lun–Vie) · 09:00 hrs CDMX</dd></div>
+                <div class="flex items-center justify-between gap-3 py-1.5 border-b border-default/60"><dt class="text-muted">Regla de corte</dt><dd class="font-medium text-default text-right" data-wlabel>Desde el último corte (Delta automático)</dd></div>
+                <div class="flex items-center justify-between gap-3 py-1.5 border-b border-default/60"><dt class="text-muted">Último corte real</dt><dd class="font-mono text-default">03 dic, 09:00</dd></div>
+                <div class="flex items-center justify-between gap-3 py-1.5"><dt class="text-muted">Última auditoría QA</dt><dd class="font-mono text-default">03 dic, 08:45</dd></div>
+              </dl>
+              <div class="space-y-2.5 pt-2 border-t border-default">
+                <button type="button" data-color="primary" data-variant="solid" class="mm-btn mm-btn--primary mm-btn--block font-bold bg-[#b9f2a7] hover:bg-[#a3e890] text-slate-950 border-none cursor-pointer" data-toast="success|Integración Slack guardada|Entre semana (Lun–Vie) · 09:00 hrs CDMX"><svg class="mm-icon"><use href="#i-save"/></svg><span>Guardar configuración</span></button>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary mm-btn--block" data-toast="success|Prueba enviada a Slack|Mensaje de prueba entregado en #ch-moni-bienvenida-mx."><svg class="mm-icon"><use href="#i-flask-conical"/></svg><span>Probar en Slack</span></button>
+                  <button type="button" class="mm-btn mm-btn--sm aj-n-solid mm-btn--block" data-toast="success|Reporte delta enviado a Slack|Corte real enviado a #ch-moni-bienvenida-mx."><svg class="mm-icon"><use href="#i-send"/></svg><span>Enviar corte real</span></button>
+                </div>
+                <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost mm-btn--block cursor-pointer" data-goto-slack="preview"><span>Abrir vista previa del mensaje</span><svg class="mm-icon"><use href="#i-arrow-right"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA 2: VISTA PREVIA (datos ficticios) -->
+        <div data-panel="slack:preview" class="max-w-3xl mx-auto space-y-5" hidden>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex p-1 rounded-xl bg-elevated border border-default" data-tabs="slackprev">
+              <button type="button" data-tab="real" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors is-active" data-on="bg-default text-default shadow-2xs" data-off="text-muted hover:text-default">Corte real actual (<span data-wlabel>Desde el último corte (Delta automático)</span>)</button>
+              <button type="button" data-tab="sample" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors" data-on="bg-default text-default shadow-2xs" data-off="text-muted hover:text-default">Ejemplo ilustrativo</button>
+            </div>
+            <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Actualizar vista</span></button>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-zinc-800 bg-[#1a1d21] text-zinc-100 shadow-lg">
+            <div class="px-5 py-3 bg-[#121417] border-b border-zinc-800 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2 font-bold text-white"><svg class="mm-icon w-3.5 h-3.5 text-zinc-400"><use href="#i-lock"/></svg><span>ch-moni-bienvenida-mx</span></div>
+              <span class="text-[11px] font-mono text-zinc-400">Simulador Slack Block Kit</span>
+            </div>
+            <div class="p-5 space-y-4 text-xs leading-relaxed">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <div class="w-7 h-7 rounded-md bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300 font-bold text-xs">M</div>
+                <span class="font-bold text-white">Moni QA Bot</span>
+                <span class="px-1.5 py-0.5 rounded bg-zinc-700 text-[10px] font-bold text-zinc-200">APP</span>
+                <span class="text-xs text-zinc-400">Desde el último corte (02 dic 09:00 → 03 dic 09:00)</span>
+              </div>
+              <div class="px-3 py-1.5 rounded-lg bg-[#222529] border border-zinc-800/80 text-[11px] text-zinc-300 flex flex-wrap items-center justify-between gap-2">
+                <span>Última auditoría QA: <strong class="text-white">03 dic 08:45 CDMX</strong></span>
+                <span class="font-mono text-zinc-400">62 evaluadas · 7 hallazgos</span>
+              </div>
+              <div class="pl-4 border-l-4 border-emerald-500 space-y-4">
+                <div class="text-sm font-bold text-white">📊 Moni QA Clientes (Welcome Calls)<span data-panel="slackprev:sample" class="ml-1.5 text-xs text-amber-300 font-normal" hidden>[EJEMPLO]</span></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-lg bg-[#222529] border border-zinc-800">
+                  <div class="space-y-0.5">
+                    <div class="text-xs font-bold text-zinc-300">Salud &amp; Calidad</div>
+                    <div class="text-zinc-100">Score: <strong>91%</strong> (62 ses.)</div>
+                    <div class="text-zinc-400">Checklist 4 datos: <strong>3.6/4</strong> (48 llam.)</div>
+                  </div>
+                  <div class="space-y-0.5">
+                    <div class="text-xs font-bold text-zinc-300">Telefonía SIP &amp; SAC</div>
+                    <div class="text-zinc-100">Llamadas: 74 · Exitosas: <strong>48</strong> (65%)</div>
+                    <div class="text-zinc-400">Buzón: 19 · Fallas SIP: <strong>7</strong> (9%) · Cola SAC: <strong>3</strong></div>
+                  </div>
+                </div>
+                <div class="p-3 rounded-lg bg-[#222529] border border-zinc-800 space-y-2">
+                  <div class="font-bold text-zinc-200 flex flex-wrap items-center justify-between gap-2"><span>📌 Operación Clientes y Bienvenida</span><span class="font-mono text-emerald-300">WA: 31 conv. (118 msgs)</span></div>
+                  <div class="flex flex-wrap gap-2 text-zinc-300">
+                    <span>Clientes: <strong>58</strong></span><span>· Datos fin.: <strong>55</strong></span><span>· Bienvenida ok: <strong class="text-emerald-300">44</strong></span><span>· 4/4 datos: <strong class="text-emerald-300">37</strong></span><span>· HS/CRM: <strong>52/49</strong></span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5"><span class="text-zinc-400">Welcome Call:</span><span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-200 font-mono text-[11px]">completed: 44</span><span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-200 font-mono text-[11px]">voicemail: 19</span><span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-200 font-mono text-[11px]">failed: 7</span></div>
+                  <div class="flex flex-wrap items-center gap-1.5"><span class="text-zinc-400">Welcome WA:</span><span class="px-1.5 py-0.5 rounded bg-blue-950/60 border border-blue-800/50 text-blue-200 font-mono text-[11px]">delivered: 29</span><span class="px-1.5 py-0.5 rounded bg-blue-950/60 border border-blue-800/50 text-blue-200 font-mono text-[11px]">read: 21</span></div>
+                </div>
+                <div class="space-y-2">
+                  <div class="font-bold text-rose-300">🔴 Prioridad Alta (1)</div>
+                  <div class="p-2.5 rounded bg-[#222529] border border-rose-900/50 space-y-1">
+                    <div class="flex flex-wrap items-center gap-1.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300">🆕 NUEVO</span><span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-zinc-700/80 text-zinc-200">Voz</span><span class="font-bold text-zinc-100">Agente no confirma fecha de primer pago</span><code class="text-[11px] text-zinc-400">CLI-VOZ-004</code></div>
+                    <div class="text-zinc-400">3 nuevo(s) / 5 abiertos · Prompt agente clientes · Revisar instrucción de cierre</div>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="font-bold text-amber-300">🟡 Prioridad Intermedia (0)</div>
+                  <div class="text-zinc-400 italic">Sin novedades intermedias en este periodo.</div>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="font-bold text-emerald-300">🟢 Prioridad Baja (1)</div>
+                  <div class="text-zinc-300">• <span>[WA]</span> <strong>Saludo duplicado en WhatsApp</strong> (<code class="text-zinc-400">CLI-WA-011</code>) — 1 caso(s)</div>
+                </div>
+                <div class="pt-3 border-t border-zinc-800 space-y-2">
+                  <div class="font-bold text-sky-300">📋 Incidencias Pendientes Activas (6 casos: 5 abiertos · 1 en progreso)</div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded bg-[#222529] border border-zinc-800/80">
+                    <div class="flex flex-wrap items-center gap-1.5 min-w-0"><span>🔴</span><span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-zinc-700/80 text-zinc-200">Voz</span><strong class="text-zinc-100">Agente no confirma fecha de primer pago</strong><code class="text-[11px] text-zinc-400">CLI-VOZ-004</code></div>
+                    <div class="flex items-center gap-2 shrink-0 text-[11px]"><span class="font-mono text-zinc-300">5 pend. (4 ab. / 1 prog.)</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300">NUEVO</span></div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded bg-[#222529] border border-zinc-800/80">
+                    <div class="flex flex-wrap items-center gap-1.5 min-w-0"><span>🟢</span><span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-zinc-700/80 text-zinc-200">WA</span><strong class="text-zinc-100">Saludo duplicado en WhatsApp</strong><code class="text-[11px] text-zinc-400">CLI-WA-011</code></div>
+                    <div class="flex items-center gap-2 shrink-0 text-[11px]"><span class="font-mono text-zinc-300">1 pend. (1 ab.)</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-zinc-700/80 text-zinc-300">PENDIENTE</span></div>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-zinc-800 space-y-1.5">
+                  <div class="font-bold text-emerald-400">✅ Resueltos — Última auditoría y corte (2 casos: 1 auto · 1 manual)</div>
+                  <div class="text-emerald-200 flex flex-wrap items-center gap-1.5"><span>• ✅</span><strong>Corte de llamada al decir monto</strong>(<code class="text-zinc-400">CLI-VOZ-002</code>)<span>— 2 caso/s (mitigado total)</span><span class="px-1.5 py-0.5 rounded bg-emerald-950/70 border border-emerald-800/50 text-[10px] text-emerald-300">última auditoría</span></div>
+                </div>
+                <div class="pt-3 border-t border-zinc-800 text-[11px] text-zinc-400 font-mono">Anti-duplicidad: 2 novedades (0 regresiones) · 6 pend. activos · 2 resueltos · 4 sin cambio en novedades</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA 3: HISTORIAL -->
+        <div data-panel="slack:history" class="space-y-4" hidden>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
+              <div class="mm-field mm-field--lead w-full sm:max-w-sm"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input class="mm-input" placeholder="Buscar por canal, tipo o contenido del mensaje..."></div>
+              <select class="mm-select w-full sm:w-48"><option>Todos los estados</option><option>Enviados</option><option>Omitidos</option><option>Con error</option></select>
+            </div>
+            <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Recargar</span></button>
+          </div>
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl border border-default bg-default space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2"><span class="mm-badge mm-badge--sm mm-badge--subtle-success">Enviado</span><span class="mm-badge mm-badge--sm aj-n-outline">Cron</span><span class="font-mono text-xs text-default">#ch-moni-bienvenida-mx</span></div>
+                <div class="flex items-center gap-3"><span class="text-xs text-muted font-mono">03 dic, 09:00</span><button type="button" class="mm-btn mm-btn--xs mm-btn--ghost" data-hist><span>Ver mensaje</span></button></div>
+              </div>
+              <div class="text-xs text-muted font-mono">Novedades: 2 · Resueltos: 2 · Omitidos: 4</div>
+              <pre class="p-3 rounded-lg bg-elevated text-xs whitespace-pre-wrap font-mono text-default border border-default" hidden>📊 Moni QA Clientes (Welcome Calls)
+🔴 Prioridad Alta (1) — CLI-VOZ-004 Agente no confirma fecha de primer pago
+✅ Resueltos (2) — CLI-VOZ-002</pre>
+            </div>
+            <div class="p-4 rounded-xl border border-default bg-default space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2"><span class="mm-badge mm-badge--sm aj-c-warning aj-subtle">Omitido</span><span class="mm-badge mm-badge--sm aj-n-outline">Cron</span><span class="font-mono text-xs text-default">#ch-moni-bienvenida-mx</span></div>
+                <div class="flex items-center gap-3"><span class="text-xs text-muted font-mono">02 dic, 09:00</span><button type="button" class="mm-btn mm-btn--xs mm-btn--ghost" data-hist><span>Ver mensaje</span></button></div>
+              </div>
+              <div class="text-xs text-muted font-mono">Novedades: 0 · Resueltos: 0 · Omitidos: 6</div>
+              <pre class="p-3 rounded-lg bg-elevated text-xs whitespace-pre-wrap font-mono text-default border border-default" hidden>Sin detalle</pre>
+            </div>
+            <div class="p-4 rounded-xl border border-default bg-default space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2"><span class="mm-badge mm-badge--sm aj-c-error aj-subtle">Error</span><span class="mm-badge mm-badge--sm aj-n-outline">Prueba</span><span class="font-mono text-xs text-default">#ch-moni-bienvenida-mx</span></div>
+                <div class="flex items-center gap-3"><span class="text-xs text-muted font-mono">28 nov, 17:12</span><button type="button" class="mm-btn mm-btn--xs mm-btn--ghost" data-hist><span>Ver mensaje</span></button></div>
+              </div>
+              <div class="text-xs text-muted font-mono">Novedades: 0 · Resueltos: 0 · Omitidos: 0</div>
+              <pre class="p-3 rounded-lg bg-elevated text-xs whitespace-pre-wrap font-mono text-default border border-default" hidden>invalid_token</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div><!-- /Área de Contenido -->
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODALES (settings/index.vue:5936-6226). Prod pasa :ui="{ width: … }", clave que UModal v4 no reconoce:
+     todos salen con el ancho por defecto sm:max-w-lg (32rem). -->
+<!-- ===================================================================== -->
+
+<!-- MODAL 1: Añadir Integración (Marketplace) -->
+<div class="mm-overlay" id="ajc-modal-marketplace" hidden>
+  <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="ajc-mk-t">
+    <div class="mm-modal__header"><h2 class="mm-modal__title" id="ajc-mk-t">Añadir integración</h2>
+      <button type="button" class="mm-btn mm-btn--ghost mm-btn--square mm-modal__close" aria-label="Close" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button></div>
+    <div class="mm-modal__body">
+      <div class="flex h-[60vh] -m-6 sm:-m-6">
+        <div class="w-1/4 border-r border-gray-100 dark:border-gray-800 p-4 space-y-1 overflow-y-auto">
+          <button class="w-full text-left px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-sm font-bold">Todas las integraciones</button>
+          <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-sm text-gray-600 dark:text-gray-400">CRM</button>
+          <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-sm text-gray-600 dark:text-gray-400">Mensajería</button>
+          <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-sm text-gray-600 dark:text-gray-400">Telefonía</button>
+        </div>
+        <div class="w-3/4 p-6 overflow-y-auto">
+          <div class="flex items-center justify-between mb-6">
+            <h4 class="font-bold text-gray-900 dark:text-white">Todas las integraciones</h4>
+            <div class="mm-field mm-field--lead w-64"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input class="mm-input" placeholder="Buscar integraciones..."></div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="border border-gray-200 dark:border-gray-800 rounded-xl p-4 cursor-pointer hover:border-gray-400 dark:hover:border-gray-600 transition-colors" data-close data-open="ajc-modal-webhook">
+              <div class="flex items-center gap-3 mb-2"><svg class="mm-icon w-6 h-6 text-[#ff7a59]"><use href="#si-hubspot"/></svg><h5 class="font-bold text-sm text-gray-900 dark:text-white">HubSpot</h5></div>
+              <p class="text-xs text-gray-500">Plataforma de marketing, ventas y servicio</p>
+            </div>
+            <div class="border border-gray-200 dark:border-gray-800 rounded-xl p-4 opacity-50">
+              <div class="flex items-center gap-3 mb-2"><svg class="mm-icon w-6 h-6 text-blue-500"><use href="#si-salesforce"/></svg><h5 class="font-bold text-sm text-gray-900 dark:text-white">Salesforce</h5></div>
+              <p class="text-xs text-gray-500">Plataforma de CRM y éxito del cliente</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: Configurar Integración Específica (HubSpot) · settings/index.vue:5985-6131 -->
+<div class="mm-overlay" id="ajc-modal-webhook" hidden>
+  <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="ajc-wh-t">
+    <div class="mm-modal__header"><div><h2 class="mm-modal__title" id="ajc-wh-t">HubSpot</h2><p class="mm-modal__desc">Configura tu integración de Webhook o App Privada</p></div>
+      <button type="button" class="mm-btn mm-btn--ghost mm-btn--square mm-modal__close" aria-label="Close" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button></div>
+    <div class="mm-modal__body">
+      <div class="space-y-6">
+        <div class="flex gap-4 border-b border-gray-100 dark:border-gray-800 mt-0">
+          <button class="pb-2 border-b-2 border-gray-900 dark:border-white font-bold text-sm text-gray-900 dark:text-white">Configurar</button>
+          <button class="pb-2 text-sm text-gray-500 font-medium hover:text-gray-900 dark:hover:text-white transition-colors">Herramientas</button>
+          <button class="pb-2 text-sm text-gray-500 font-medium hover:text-gray-900 dark:hover:text-white transition-colors">Acerca de</button>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-gray-900 dark:text-white">Habilitar configuración Unificada</span>
+              <span class="mm-badge mm-badge--xs" data-badge="hubspot" data-txt-on="Compartida" data-txt-off="Independiente"></span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Al activar esta opción, Prospectos y Clientes compartirán el mismo webhook y credenciales de HubSpot CRM.</p>
+          </div>
+          <button type="button" class="mm-switch aj-switch-lg cursor-pointer shrink-0" role="switch" aria-checked="false" data-unify="hubspot"><span></span></button>
+        </div>
+        <div><label class="text-sm font-bold text-gray-900 dark:text-white mb-2 block">Nombre</label><input class="mm-input mm-input--lg" value="HubSpot" placeholder="Ej: HubSpot - Private App Token"></div>
+        <div>
+          <label class="text-sm font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">Credencial <svg class="mm-icon w-4 h-4 text-gray-400"><use href="#i-info"/></svg></label>
+          <select class="mm-select mm-input--lg mb-3"><option selected>Private App Token</option><option>Webhook URL</option></select>
+          <p class="text-xs text-gray-500 leading-relaxed">Proporciona tu token de acceso de la aplicación privada de HubSpot. Crea uno en HubSpot Development -&gt; Legacy apps -&gt; Create legacy app -&gt; Private. Si usas Webhook URL, especifícalo debajo.</p>
+        </div>
+        <div><label class="text-sm font-bold text-gray-900 dark:text-white mb-2 block">Webhook URL *</label><input class="mm-input mm-input--lg" value="" placeholder="http://127.0.0.1:8000/webhook/hubspot"></div>
+        <div>
+          <label class="text-sm font-bold text-gray-900 dark:text-white mb-2 block">Private App Access Token</label>
+          <input class="mm-input mm-input--lg" type="password" value="" placeholder="pat-na1-xxxx...">
+          <p class="text-xs text-gray-500 mt-1">Tu token de aplicación privada de HubSpot (empieza por pat-...)</p>
+        </div>
+        <div>
+          <label class="text-sm font-bold text-gray-900 dark:text-white mb-3 block">Eventos a Escuchar</label>
+          <div class="space-y-3 bg-gray-50 dark:bg-gray-800/30 p-4 rounded-xl border border-gray-100 dark:border-gray-800">
+            <label class="aj-checkbox"><input type="checkbox" checked><span>Prospecto Perfilado por ejecutivo</span></label>
+            <label class="aj-checkbox"><input type="checkbox"><span>Prospecto Rechazado</span></label>
+            <label class="aj-checkbox"><input type="checkbox"><span>Prospecto Actualizado</span></label>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2"><svg class="mm-icon w-4 h-4 text-emerald-500"><use href="#i-activity"/></svg><span>Diagnóstico de Matriz de Atributos</span></h4>
+              <p class="text-xs text-gray-500">Prueba la compatibilidad en tiempo real de todos los atributos de la BD con HubSpot CRM para evitar rechazos de enums/tipos.</p>
+            </div>
+            <button type="button" class="mm-btn mm-btn--sm aj-c-primary aj-soft" id="ajc-diag-btn"><svg class="mm-icon"><use href="#i-stethoscope"/></svg><span>Ejecutar Diagnóstico</span></button>
+          </div>
+          <div id="ajc-diag" class="p-4 rounded-xl text-xs space-y-3 font-sans transition-all bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50" hidden>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 font-bold text-rose-800 dark:text-rose-300"><svg class="mm-icon w-5 h-5 text-lg"><use href="#i-alert-octagon"/></svg><span>Error de Compatibilidad detectado en HubSpot</span></div>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-300">14 Atributos Probados</span>
+            </div>
+            <p class="text-xs leading-relaxed text-rose-900 dark:text-rose-200">HubSpot rechazó el valor de un atributo de tipo enumeración.</p>
+            <div class="p-3 rounded-lg bg-white/80 dark:bg-zinc-900/80 border border-rose-200 dark:border-rose-900/60 space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-mono"><span class="font-bold text-rose-700 dark:text-rose-400">Atributo Rechazado por HubSpot:</span><span class="bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 px-2 py-0.5 rounded font-bold">ciclo_ampliacion_mx</span></div>
+              <p class="text-[11px] text-slate-700 dark:text-slate-300 font-mono bg-slate-50 dark:bg-zinc-950 p-2 rounded border border-slate-200 dark:border-zinc-800">Property values were not valid: "Ampliación Q4" was not one of the allowed options</p>
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase text-slate-500 block">Opciones Permitidas por HubSpot:</span>
+                <div class="flex flex-wrap gap-1 max-h-24 overflow-y-auto p-1.5 rounded bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 font-mono text-[10px]">
+                  <span class="bg-white dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-slate-200 dark:border-zinc-700 text-slate-800 dark:text-slate-200">ciclo_1</span>
+                  <span class="bg-white dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-slate-200 dark:border-zinc-700 text-slate-800 dark:text-slate-200">ciclo_2</span>
+                  <span class="bg-white dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-slate-200 dark:border-zinc-700 text-slate-800 dark:text-slate-200">ciclo_3</span>
+                </div>
+              </div>
+              <p class="text-[11px] font-medium text-amber-800 dark:text-amber-300 pt-1">💡 <strong>Recomendación:</strong> Usa una de las opciones permitidas o ajusta el mapeo.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
+          <!-- color="gray" no existe en @nuxt/ui v4 → botones sin estilos de color -->
+          <button type="button" class="mm-btn aj-nocolor" data-close data-open="ajc-modal-marketplace"><span>Atrás</span></button>
+          <button type="button" class="mm-btn aj-nocolor bg-gray-900 hover:bg-gray-800 text-white dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100 px-6 font-bold" data-close data-toast="success|Webhooks guardados|"><span>Conectar</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Conflicto al unificar · settings/index.vue:6133-6224 -->
+<div class="mm-overlay" id="ajc-modal-unify" hidden>
+  <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="ajc-un-t">
+    <div class="mm-modal__header"><div><h2 class="mm-modal__title" id="ajc-un-t">Unificar Configuración: Conflicto Detectado</h2><p class="mm-modal__desc">Existen configuraciones activas y diferentes en Prospectos y Clientes</p></div>
+      <button type="button" class="mm-btn mm-btn--ghost mm-btn--square mm-modal__close" aria-label="Close" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button></div>
+    <div class="mm-modal__body">
+      <div class="space-y-5">
+        <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start gap-3">
+          <svg class="mm-icon w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"><use href="#i-alert-triangle"/></svg>
+          <div class="text-xs space-y-1 text-amber-900 dark:text-amber-200">
+            <p class="font-bold">Se encontraron credenciales distintas para <span id="ajc-un-svc"></span></p>
+            <p class="leading-relaxed opacity-90">Al habilitar la <strong>Configuración Unificada</strong>, un solo perfil de credenciales debe aplicarse a ambos flujos (Prospectos y Clientes). Por favor selecciona cuál de las dos configuraciones deseas conservar y aplicar para ambos.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5"><svg class="mm-icon text-primary-500 w-[1em] h-[1em]"><use href="#i-user-check"/></svg>Configuración Prospectos</span>
+                <span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">Actual</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 font-mono text-[11px] text-slate-700 dark:text-slate-300 break-all space-y-1" id="ajc-un-pros"></div>
+            </div>
+            <button type="button" data-color="primary" data-variant="solid" class="mm-btn mm-btn--primary mm-btn--block font-bold text-xs cursor-pointer" data-apply="prospect"><svg class="mm-icon"><use href="#i-check"/></svg><span>Conservar de Prospectos (aplicar a ambos)</span></button>
+          </div>
+          <div class="p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5"><svg class="mm-icon text-emerald-500 w-[1em] h-[1em]"><use href="#i-users"/></svg>Configuración Clientes</span>
+                <span class="mm-badge mm-badge--xs mm-badge--subtle-success">Actual</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 font-mono text-[11px] text-slate-700 dark:text-slate-300 break-all space-y-1" id="ajc-un-cli"></div>
+            </div>
+            <button type="button" class="mm-btn mm-btn--block aj-c-primary aj-subtle font-bold text-xs cursor-pointer" data-apply="client"><svg class="mm-icon"><use href="#i-check"/></svg><span>Conservar de Clientes (aplicar a ambos)</span></button>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-gray-100 dark:border-gray-800 flex justify-end">
+          <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost cursor-pointer" id="ajc-un-cancel"><span>Cancelar (Mantener separados)</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div hidden data-tw="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300 bg-green-500 ring-2 ring-emerald-500/30 border-emerald-400 dark:border-emerald-700 bg-emerald-50/10 text-[10px] font-bold uppercase p-4 rounded-xl border-slate-200/80 dark:border-zinc-800 bg-slate-50/40 dark:bg-zinc-900/20 space-y-2.5 text-xs font-black text-slate-800 dark:text-zinc-200 text-slate-400 text-slate-500 dark:text-zinc-400 leading-relaxed pt-1 w-full font-mono rounded-lg dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer w-1.5 h-1.5 rounded-full truncate mt-0.5 min-w-0 text-[11px]"></div>
+<script src="assets/aj.js"></script>
+<script>
+/* Lógica propia de p-aj-c (réplica de settings/index.vue; datos ficticios). */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var toast = function (c, t, d) { window.ajToast(c + '|' + t + '|' + (d || '')); };
+
+  /* ---------- activeTab: pestañas del menú + sub-pantallas sin entrada en el menú ---------- */
+  var NAV_IDS = ['greetings_clients', 'webhook_clients', 'api_keys_clients', 'security'];
+  function setActive(id) {
+    if (NAV_IDS.indexOf(id) >= 0) { $('#ajc-nav [data-tab="' + id + '"]').click(); return; }
+    if (!$('[data-panel="main:' + id + '"]')) return;
+    $$('#ajc-nav [data-tab]').forEach(function (b) {
+      b.classList.remove.apply(b.classList, b.dataset.on.split(/\s+/));
+      b.classList.add.apply(b.classList, b.dataset.off.split(/\s+/));
+      b.classList.remove('is-active');
+    });
+    $$('[data-panel^="main:"]').forEach(function (p) { p.hidden = p.dataset.panel !== 'main:' + id; });
+    window.scrollTo({ top: 0 });
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-goto]'); if (g) { setActive(g.dataset.goto); return; }
+    var card = e.target.closest('[data-sub]');
+    if (card && !e.target.closest('[data-stop]')) setActive(card.dataset.sub);
+    var sg = e.target.closest('[data-goto-slack]'); if (sg) $('[data-tabs="slack"] [data-tab="' + sg.dataset.gotoSlack + '"]').click();
+  });
+  var q = new URLSearchParams(location.search).get('tab');
+  if (q && NAV_IDS.indexOf(q) < 0) setActive(q);
+
+  /* ---------- Estado de unificación (form.shared*Config) ---------- */
+  var shared = { hubspot: false, meta: false, flowise: true, elevenlabs: false, telnyx: true, gemini: true };
+  function render() {
+    Object.keys(shared).forEach(function (k) {
+      var on = shared[k];
+      $$('[data-unify="' + k + '"]').forEach(function (s) { s.setAttribute('aria-checked', String(on)); s.dataset.state = on ? 'checked' : 'unchecked'; });
+      $$('[data-pill="' + k + '"]').forEach(function (p) {
+        p.classList.remove.apply(p.classList, (p.dataset.pillOn + ' ' + p.dataset.pillOff).split(/\s+/));
+        p.classList.add.apply(p.classList, (on ? p.dataset.pillOn : p.dataset.pillOff).split(/\s+/));
+        p.textContent = on ? p.dataset.txtOn : p.dataset.txtOff;
+      });
+      $$('[data-txt="' + k + '"]').forEach(function (p) { p.textContent = on ? p.dataset.txtOn : p.dataset.txtOff; });
+      $$('[data-badge="' + k + '"]').forEach(function (b) {
+        b.classList.remove('aj-c-primary', 'aj-subtle', 'mm-badge--subtle-neutral');
+        if (on) b.classList.add('aj-c-primary', 'aj-subtle'); else b.classList.add('mm-badge--subtle-neutral');
+        b.textContent = on ? b.dataset.txtOn : b.dataset.txtOff;
+      });
+      $$('[data-if-on="' + k + '"]').forEach(function (x) { x.hidden = !on; });
+      $$('[data-if-off="' + k + '"]').forEach(function (x) { x.hidden = on; });
+      $$('[data-ph="' + k + '"]').forEach(function (i) { i.placeholder = on ? i.dataset.phOn : i.dataset.phOff; });
+      $$('[data-disable-on="' + k + '"]').forEach(function (i) { i.disabled = on; });
+    });
+  }
+  var CONFLICT = {
+    meta: { name: 'Meta WhatsApp Business (Credenciales de App)',
+      p: ['Business Account: 200000000000077', 'Token: EAAGprosde...', 'Nota: Los Phone Number IDs se mantienen independientes por canal'],
+      c: ['Business Account: 200000000000099', 'Token: EAAGtestde...', 'Nota: Los Phone Number IDs se mantienen independientes por canal'] },
+    elevenlabs: { name: 'ElevenLabs Conversational AI',
+      p: ['Agent ID: agent_demo_pros000000', 'API Key: Configurada (***)'],
+      c: ['Agent ID: agent_demo_cli0001234', 'API Key: Configurada (***)'] },
+    flowise: { name: 'Flowise Chatbot',
+      p: ['Chatflow ID: 7a1d5e90-demo-4b2f-9c11-000000000001', 'API URL: https://flowise.ejemplo-demo.mx/api/v1/prediction'],
+      c: ['Chatflow ID: 0f3c9a2e-demo-4c1b-8e77-000000000002', 'API URL: https://flowise.ejemplo-demo.mx/api/v1/prediction', 'Bot Name: Moni Clientes'] }
+  };
+  var LABEL = { hubspot: 'HubSpot CRM', meta: 'Meta WhatsApp', flowise: 'Flowise', elevenlabs: 'ElevenLabs', telnyx: 'Telnyx SIP', gemini: 'Google Gemini' };
+  var pending = '';
+  // aj.js ya invirtió aria-checked; aquí aplicamos la lógica de handleToggleUnification (index.vue:8662-8870)
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest('[data-unify]'); if (!s) return;
+    var k = s.dataset.unify;
+    if (shared[k]) {
+      shared[k] = false; render();
+      toast('info', 'Configuración Independiente Activada', 'Los flujos de Prospectos y Clientes ahora tendrán configuraciones separadas para ' + k.toUpperCase() + '.');
+      return;
+    }
+    if (CONFLICT[k]) {
+      render(); pending = k;
+      $('#ajc-un-svc').textContent = CONFLICT[k].name;
+      $('#ajc-un-pros').innerHTML = ''; $('#ajc-un-cli').innerHTML = '';
+      CONFLICT[k].p.forEach(function (l) { var p = document.createElement('p'); p.textContent = l; $('#ajc-un-pros').appendChild(p); });
+      CONFLICT[k].c.forEach(function (l) { var p = document.createElement('p'); p.textContent = l; $('#ajc-un-cli').appendChild(p); });
+      window.ajOpen('ajc-modal-unify');
+      return;
+    }
+    shared[k] = true; render();
+    toast('success', 'Configuración Unificada Habilitada', 'Ahora Prospectos y Clientes comparten la configuración de ' + LABEL[k] + '.');
+  });
+  $$('[data-apply]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!pending) return;
+      shared[pending] = true; render(); $('#ajc-modal-unify').hidden = true;
+      toast('success', 'Configuración Unificada Aplicada', 'Se homologaron las credenciales desde ' + (b.dataset.apply === 'prospect' ? 'Prospectos' : 'Clientes') + ' para ambos flujos.');
+      pending = '';
+    });
+  });
+  $('#ajc-un-cancel').addEventListener('click', function () {
+    $('#ajc-modal-unify').hidden = true; pending = '';
+    toast('info', 'Operación Cancelada', 'Se mantienen las configuraciones independientes de Prospectos y Clientes.');
+  });
+  render();
+
+  /* ---------- Sync Moni ➔ HubSpot (handleToggleSyncHubspot, index.vue:6740-6765) ---------- */
+  $('#ajc-sync-switch').addEventListener('click', function () {
+    var on = this.getAttribute('aria-checked') === 'true', b = $('#ajc-sync-badge');
+    b.className = 'mm-badge mm-badge--xs ' + (on ? 'mm-badge--subtle-success' : 'mm-badge--subtle-neutral');
+    b.textContent = on ? 'Activo' : 'Pausado';
+    if (on) toast('success', 'Sincronización a HubSpot Habilitada', 'Data Moni enviará prospectos y actualizaciones a HubSpot CRM.');
+    else toast('warning', 'Sincronización a HubSpot Pausada', 'Data Moni NO enviará datos hacia HubSpot (aislamiento de datos seguro).');
+  });
+
+  /* ---------- Mensaje inicial: variables y vista previa (index.vue:5232-5290, 6426-6428) ---------- */
+  var ta = $('#ajc-welcome');
+  function preview() {
+    $('#ajc-welcome-preview').textContent = '"' + (ta.value || '')
+      .replace(/\{\{firstname\}\}/g, 'Carlos').replace(/\{\{account_number\}\}/g, 'MM-99201')
+      .replace(/\{\{loan_amount\}\}/g, '45,000').replace(/\{\{monthly_payment\}\}/g, '2,150')
+      .replace(/\{\{first_payment_date\}\}/g, '25 de Septiembre').replace(/\{\{interest_rate\}\}/g, '3.2')
+      .replace(/\{\{cut_off_date\}\}/g, '15 de cada mes').replace(/\{\{cat\}\}/g, '54.27% sin IVA') + '"';
+  }
+  ta.addEventListener('input', preview);
+  $$('[data-var]').forEach(function (b) { b.addEventListener('click', function () { ta.value += ' ' + b.dataset.var; preview(); }); });
+  preview();
+  ['ajc-pool', 'ajc-calls'].forEach(function (id) {
+    var i = document.getElementById(id), def = id === 'ajc-pool' ? 20 : 5;
+    i.addEventListener('input', function () { $$('[data-mirror="' + id + '"]').forEach(function (m) { m.textContent = i.value || def; }); });
+  });
+
+  /* ---------- Formularios de sub-pantallas: validación mínima + mensaje de estado + toast ---------- */
+  var SAVE = {
+    meta: ['Exito', 'Meta API Clientes guardada correctamente sin alterar Prospectos'],
+    flowise: ['Éxito', 'Flowise Clientes guardado correctamente'],
+    elevenlabs: ['Éxito', 'Voz Welcome Calls guardada correctamente'],
+    telnyx: ['Éxito', 'Caller ID y credenciales Telnyx de Clientes guardadas'],
+    gemini: ['Éxito', 'Gemini Clientes guardado correctamente']
+  };
+  $$('form[data-save]').forEach(function (f) {
+    var okText = f.querySelector('[data-status]').textContent;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = false, st = f.querySelector('[data-status]');
+      $$('[data-required]', f).forEach(function (i) {
+        var err = i.parentElement.querySelector('[data-err]');
+        var empty = !i.value.trim(); if (err) err.hidden = !empty; if (empty) bad = true;
+      });
+      st.hidden = false;
+      st.className = 'p-3.5 rounded-xl text-sm font-medium ' + (bad
+        ? 'bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200'
+        : 'bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 text-green-800 dark:text-green-200');
+      st.textContent = bad ? 'Corrige los errores del formulario' : okText;
+      if (!bad) { toast('success', SAVE[f.dataset.save][0], SAVE[f.dataset.save][1]); setTimeout(function () { st.hidden = true; }, 3000); }
+    });
+  });
+  $('[data-reset-meta]').addEventListener('click', function () {
+    var f = $('form[data-save="meta"]');
+    $$('input', f).forEach(function (i) { i.value = ''; });
+    $$('[data-err]', f).forEach(function (x) { x.hidden = true; });
+    $('#ajc-meta-tpl-manual input').value = 'bienvenida_clientes';
+  });
+  $('#ajc-meta-catalog').addEventListener('click', function () {
+    $('#ajc-meta-tpl-list').hidden = false; $('#ajc-meta-tpl-manual').hidden = true;
+    toast('success', 'Catálogo de Meta Actualizado', 'Se recuperaron 3 plantillas oficialmente desde Meta API');
+  });
+  $('#ajc-fw-check').addEventListener('click', function () {
+    var pill = $('#ajc-fw-pill');
+    pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1.5 bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300';
+    pill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span><span>Conectado Exitosamente</span>';
+    $('#ajc-fw-msg').textContent = 'Flowise respondió correctamente al chatflow de clientes.';
+    toast('success', 'Conexión Exitosa', 'Flowise respondió correctamente al chatflow de clientes.');
+  });
+
+  /* ---------- ElevenLabs: agentes adicionales ---------- */
+  function agentsEmpty() { var n = $$('[data-agent-row]').length; $('#ajc-agents-empty').hidden = n > 0; $('#ajc-agents').hidden = n === 0; }
+  $('#ajc-add-agent').addEventListener('click', function () {
+    var row = $('[data-agent-row]') ? $('[data-agent-row]').cloneNode(true) : null;
+    if (!row) return;
+    $$('input', row).forEach(function (i) { i.value = ''; });
+    $('#ajc-agents').appendChild(row); agentsEmpty();
+  });
+  document.addEventListener('click', function (e) {
+    var d = e.target.closest('[data-del-agent]'); if (!d) return;
+    var rows = $$('[data-agent-row]');
+    if (rows.length === 1) { var keep = rows[0]; keep.dataset.template = '1'; keep.remove(); window.__ajcAgentTpl = keep; }
+    else d.closest('[data-agent-row]').remove();
+    agentsEmpty();
+  });
+  $('#ajc-add-agent').addEventListener('click', function () {
+    if (!$('[data-agent-row]') && window.__ajcAgentTpl) {
+      var r = window.__ajcAgentTpl.cloneNode(true); $$('input', r).forEach(function (i) { i.value = ''; });
+      $('#ajc-agents').appendChild(r); agentsEmpty();
+    }
+  });
+
+  /* ---------- HubSpot: grid de mapeo (DEFAULT_CLIENT_MAPPINGS) ---------- */
+  var FIELDS = [
+    ['HS_PROP_FECHA_VENTA', 'Fecha de Venta', 'Propiedad en HubSpot que almacena la fecha de cierre o venta formalizada del crédito', 'closedate'],
+    ['HS_PROP_CICLO_AMPLIACION', 'Ciclo / Filtro de Ampliación', 'Propiedad que identifica la lista de ampliaciones listas para sincronizar', 'ciclo_ampliacion_mx'],
+    ['HS_PROP_NUMERO_CUENTA', 'Número de Cuenta / Crédito', 'Número de contrato o cuenta de crédito formalizado', 'numero_cuenta'],
+    ['HS_PROP_APPROVED_AMOUNT', 'Límite Aprobado / Monto', 'Monto total de línea de crédito aprobada', 'limite_credito'],
+    ['HS_PROP_MONTHLY_PAYMENT', 'Cuota Mensual', 'Monto de la cuota recurrente mensual pactada', 'cuota'],
+    ['HS_PROP_TERM_MONTHS', 'Plazo en Meses', 'Plazo en meses del crédito', 'plazo_de_credito'],
+    ['HS_PROP_INTEREST_RATE', 'Tasa Mensual Ordinaria', 'Tasa de interés mensual aplicada al crédito', 'tasa_mensual_credito_mx'],
+    ['HS_PROP_FIRST_PAYMENT_DATE', 'Fecha de Primera Cuota', 'Fecha límite de pago de la primera cuota', 'fecha_primer_cuota'],
+    ['HS_PROP_CUT_OFF_DATE', 'Fecha de Corte / Cuota Corriente', 'Día de corte recurrente de facturación', 'fecha_cuota_corriente']
+  ];
+  var PROPS = [['Fecha de cierre', 'closedate'], ['Ciclo ampliación MX', 'ciclo_ampliacion_mx'], ['Número de cuenta', 'numero_cuenta'], ['Límite de crédito', 'limite_credito'], ['Cuota', 'cuota'], ['Plazo de crédito', 'plazo_de_credito'], ['Tasa mensual crédito MX', 'tasa_mensual_credito_mx'], ['Fecha primer cuota', 'fecha_primer_cuota'], ['Fecha cuota corriente', 'fecha_cuota_corriente'], ['Nombre', 'firstname'], ['Teléfono', 'phone']];
+  var grid = $('#ajc-hs-grid');
+  FIELDS.forEach(function (f) {
+    var key = f[0], isFecha = key === 'HS_PROP_FECHA_VENTA', isCiclo = key === 'HS_PROP_CICLO_AMPLIACION';
+    var d = document.createElement('div');
+    d.className = 'p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/40 dark:bg-zinc-900/20 space-y-2.5' + (isFecha ? ' ring-2 ring-emerald-500/30 border-emerald-400 dark:border-emerald-700 bg-emerald-50/10' : '');
+    var opts = (isCiclo ? '<option value="none">-- Desactivar filtro / Sin asignar (none) --</option>' : '') +
+      PROPS.map(function (p) { return '<option value="' + p[1] + '"' + (p[1] === f[3] ? ' selected' : '') + '>' + p[0] + ' (' + p[1] + ')</option>'; }).join('');
+    d.innerHTML = '<div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2"><span class="text-xs font-black text-slate-800 dark:text-zinc-200"></span>' +
+      (isFecha ? '<span class="mm-badge mm-badge--xs aj-c-primary aj-soft text-[10px] font-bold uppercase">Filtro D+1</span>' : '') +
+      (isCiclo ? '<span class="mm-badge mm-badge--xs aj-c-warning aj-soft text-[10px] font-bold uppercase">Opcional</span>' : '') +
+      '</div><span class="text-[10px] font-mono text-slate-400">' + key + '</span></div>' +
+      '<p class="text-[11px] text-slate-500 dark:text-zinc-400 leading-relaxed"></p>' +
+      '<div class="pt-1"><select class="w-full text-xs font-mono rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-slate-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">' + opts + '</select></div>';
+    d.querySelector('span.font-black').textContent = f[1];
+    d.querySelector('p').textContent = f[2];
+    grid.appendChild(d);
+  });
+  $('#ajc-hs-reload').addEventListener('click', function () {
+    grid.hidden = true; $('#ajc-hs-loading').hidden = false;
+    setTimeout(function () { grid.hidden = false; $('#ajc-hs-loading').hidden = true; }, 900);
+  });
+  $('#ajc-diag-btn').addEventListener('click', function () {
+    $('#ajc-diag').hidden = false;
+    toast('warning', 'Atributo Rechazado por HubSpot', 'Usa una de las opciones permitidas o ajusta el mapeo.');
+  });
+
+  /* ---------- API Keys (generateApiKey / revokeApiKey, index.vue:6554-6600) ---------- */
+  $('#ajc-key-gen').addEventListener('click', function () {
+    var d = $('#ajc-key-desc');
+    if (!d.value.trim()) { toast('error', 'Error', 'Por favor ingresa una descripción.'); return; }
+    $('#ajc-key-new').hidden = false;
+    var row = document.createElement('div');
+    row.className = 'flex items-center justify-between gap-3 p-3 bg-white dark:bg-gray-900 hover:bg-slate-50 dark:hover:bg-gray-800/50 transition-colors';
+    row.innerHTML = '<div class="min-w-0"><div class="font-mono text-xs text-slate-700 dark:text-slate-300 truncate">mmk_test_••••••••4f2a</div><div class="text-[11px] text-slate-400 mt-0.5"></div></div>' +
+      '<button type="button" class="mm-btn mm-btn--xs mm-btn--square aj-c-error aj-ghost shrink-0 text-red-500 hover:text-red-700" title="Revocar llave" data-revoke><svg class="mm-icon"><use href="#i-trash-2"/></svg></button>';
+    row.querySelector('.text-\\[11px\\]').textContent = d.value.trim() + ' · 03/12/2026';
+    $('#ajc-key-list').prepend(row); d.value = ''; keys();
+    toast('success', 'Éxito', 'API Key generada con éxito.');
+  });
+  function keys() { var n = $$('#ajc-key-list > div').length; $('#ajc-key-count').textContent = n; $('#ajc-key-empty').hidden = n > 0; $('#ajc-key-list').hidden = n === 0; }
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-revoke]'); if (!r) return;
+    if (!confirm('¿Estás seguro de que deseas revocar esta API Key? Esta acción no se puede deshacer y Flowise perderá el acceso.')) return;
+    r.closest('#ajc-key-list > div').remove(); keys();
+    toast('success', 'Revocada', 'API Key revocada exitosamente.');
+  });
+
+  /* ---------- Slack (SlackReportConfig.vue) ---------- */
+  var hourSel = $('#ajc-sl-hour');
+  for (var h = 0; h < 24; h++) { var o = document.createElement('option'); o.value = h; o.textContent = String(h).padStart(2, '0') + ' hrs CDMX'; if (h === 9) o.selected = true; hourSel.appendChild(o); }
+  var DAYL = { 1: 'Lun', 2: 'Mar', 3: 'Mié', 4: 'Jue', 5: 'Vie', 6: 'Sáb', 0: 'Dom' }, ORDER = [1, 2, 3, 4, 5, 6, 0];
+  var DAY_ON = 'bg-emerald-500 text-slate-950 border-emerald-500'.split(' '), DAY_OFF = 'bg-elevated text-muted border-default hover:text-default'.split(' ');
+  var WDESC = {
+    today_cdmx: 'Evalúa toda la actividad desde las 00:00 hrs CDMX del día en curso hasta el instante del envío.',
+    '24h': 'Ventana móvil de las últimas 24 horas respecto al momento exacto del envío o vista previa.',
+    '48h': 'Ventana móvil de las últimas 48 horas; útil si realizas cortes cada dos días o tras fines de semana.',
+    '7d': 'Resumen acumulado de los últimos 7 días calendario hasta el corte actual.',
+    since_last: 'Usa la fecha exacta del último envío real registrado en Slack (sin huecos ni duplicados). Si es el primer corte, toma 24h.'
+  };
+  function slSummary() {
+    var m = $('#ajc-sl-mode').value, hh = String(hourSel.value).padStart(2, '0'), mm = String($('#ajc-sl-min').value).padStart(2, '0'), s;
+    if (m === 'after_audit') s = 'Al concluir cada auditoría programada';
+    else if (m === 'daily') s = 'Todos los días · ' + hh + ':' + mm + ' hrs CDMX';
+    else if (m === 'weekdays') s = 'Entre semana (Lun–Vie) · ' + hh + ':' + mm + ' hrs CDMX';
+    else if (m === 'weekends') s = 'Fines de semana (Sáb–Dom) · ' + hh + ':' + mm + ' hrs CDMX';
+    else {
+      var labs = ORDER.filter(function (d) { return $('[data-day="' + d + '"]').classList.contains('bg-emerald-500'); }).map(function (d) { return DAYL[d]; });
+      s = (labs.length ? labs.join(', ') : 'Sin días') + ' · ' + hh + ':' + mm + ' hrs CDMX';
+    }
+    $('#ajc-sl-sum').textContent = s;
+    $('#ajc-sl-days').hidden = m !== 'custom';
+    $('#ajc-sl-time').hidden = m === 'after_audit';
+  }
+  ['#ajc-sl-mode', '#ajc-sl-min'].forEach(function (s) { $(s).addEventListener('change', slSummary); });
+  hourSel.addEventListener('change', slSummary);
+  $$('[data-day]').forEach(function (b) { b.addEventListener('click', function () {
+    var on = b.classList.contains('bg-emerald-500');
+    b.classList.remove.apply(b.classList, on ? DAY_ON : DAY_OFF); b.classList.add.apply(b.classList, on ? DAY_OFF : DAY_ON); slSummary();
+  }); });
+  $('#ajc-sl-window').addEventListener('change', function () {
+    var sel = this; $('#ajc-sl-wdesc').textContent = WDESC[sel.value];
+    $$('[data-wlabel]').forEach(function (w) { w.textContent = sel.options[sel.selectedIndex].text; });
+  });
+  $('#ajc-sl-chan').addEventListener('input', function () { var v = this.value; $$('[data-chan]').forEach(function (c) { c.textContent = v; }); });
+  $('#ajc-sl-enabled').addEventListener('click', function () {
+    var on = this.getAttribute('aria-checked') === 'true', b = $('#ajc-sl-badge');
+    b.className = 'mm-badge mm-badge--sm ' + (on ? 'mm-badge--subtle-success' : 'aj-c-warning aj-subtle');
+    b.textContent = on ? 'Cron Activo' : 'Pausado';
+    $('#ajc-sl-state').textContent = on ? 'Envío automático activo' : 'Conectado (Pausado)';
+  });
+  $('#ajc-sl-guide-btn').addEventListener('click', function () {
+    var g = $('#ajc-sl-guide'); g.hidden = !g.hidden;
+    this.querySelector('use').setAttribute('href', g.hidden ? '#i-help-circle' : '#i-chevron-up');
+  });
+  $('#ajc-sl-adv-btn').addEventListener('click', function () {
+    var a = $('#ajc-sl-adv'); a.hidden = !a.hidden;
+    $('#ajc-sl-adv-chev use').setAttribute('href', a.hidden ? '#i-chevron-down' : '#i-chevron-up');
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-adv]')) $('#ajc-sl-adv-count').textContent = $$('[data-adv][aria-checked="true"]').length;
+    var hb = e.target.closest('[data-hist]'); if (hb) {
+      var pre = hb.closest('.p-4').querySelector('pre'); pre.hidden = !pre.hidden;
+      hb.querySelector('span').textContent = pre.hidden ? 'Ver mensaje' : 'Ocultar';
+    }
+  });
+  slSummary();
+})();
+</script>
+<!-- propuesta: gancho -->
+<script>
+/* propuesta: gancho (grupo C, D-ADM-03). Las tarjetas de /admin abren esta pantalla con ?tab=; aquí la pestaña se refleja en la URL
+   (atrás/adelante del navegador regresan a la pestaña anterior). aj.js ya lee ?tab= al cargar. */
+(function () {
+  var fromPop = false;
+  document.addEventListener('aj:tab', function (e) {
+    if (!e.detail || e.detail.group !== 'main' || fromPop) return;
+    var u = new URL(location.href);
+    if (u.searchParams.get('tab') === e.detail.id) return;
+    var first = !u.searchParams.get('tab');
+    u.searchParams.set('tab', e.detail.id);
+    try { history[first ? 'replaceState' : 'pushState']({ tab: e.detail.id }, '', u.search + u.hash); } catch (x) {}
+  });
+  window.addEventListener('popstate', function () {
+    var id = new URLSearchParams(location.search).get('tab');
+    var b = id && document.querySelector('[data-tabs="main"] [data-tab="' + id + '"]');
+    if (!b) b = document.querySelector('[data-tabs="main"] [data-tab]');
+    if (b) { fromPop = true; b.click(); fromPop = false; }
+  });
+})();
+</script>
+<!-- /propuesta: gancho -->
+<script src="assets/proto.js"></script>
+</body>
+</html>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moni BO · Referencia de estilos de producción</title>
+<link rel="stylesheet" href="moni-prod.css">
+<style>
+  /* Estilos SOLO de la página de referencia (no son parte de moni-prod.css) */
+  body { background: #f4f4f5; }
+  html.dark body { background: #09090b; }
+  .ref-top { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: .75rem; padding: .75rem 1.5rem; background: #fff; border-bottom: 1px solid #e4e4e7; font-size: 13px; color: #18181b; }
+  .ref-top b { margin-right: auto; }
+  .ref-top button { padding: .375rem .75rem; border-radius: .5rem; border: 1px solid #d4d4d8; cursor: pointer; font-size: 12px; background: #fff; color: #18181b; }
+  .ref-top button[aria-pressed="true"] { background: #18181b; color: #fff; border-color: #18181b; }
+  .ref-wrap { max-width: 1440px; margin: 0 auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 2.5rem; }
+  .ref-section > h2 { font-size: 18px; font-weight: 700; color: #18181b; margin-bottom: .25rem; }
+  html.dark .ref-section > h2 { color: #fafafa; }
+  .ref-section > p.ref-note { font-size: 12px; color: #52525b; margin-bottom: .75rem; }
+  html.dark .ref-section > p.ref-note { color: #a1a1aa; }
+  .ref-stage { display: flex; flex-direction: column; gap: 1rem; }
+  .ref-pane { position: relative; border-radius: .75rem; padding: 1.5rem; background: var(--ui-bg); color: var(--ui-text); border: 1px dashed #d4d4d8; }
+  .ref-pane::before { content: attr(data-mode); position: absolute; top: .375rem; right: .625rem; font: 600 10px/1 ui-monospace, monospace; color: #a1a1aa; text-transform: uppercase; }
+  .ref-pane--app { background: var(--app-bg); }
+  .dark.ref-pane--app { background: var(--app-bg-dark-gradient); }
+  .ref-pane--flush { padding: 0; overflow: hidden; }
+  body[data-view="light"] .ref-pane.dark, body[data-view="dark"] .ref-pane:not(.dark) { display: none; }
+  .ref-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  .ref-col { display: flex; flex-direction: column; gap: .75rem; }
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; }
+  .ref-cap { font: 500 11px/1.4 ui-monospace, monospace; color: var(--ui-text-muted); }
+  .ref-sw { border-radius: .5rem; overflow: hidden; box-shadow: 0 0 0 1px var(--ui-border); font: 11px/1.3 ui-monospace, monospace; }
+  .ref-sw > i { display: block; height: 40px; }
+  .ref-sw > span { display: block; padding: .375rem .5rem; color: var(--ui-text); background: var(--ui-bg); }
+  .ref-box { width: 96px; height: 56px; background: var(--ui-bg); display: grid; place-items: center; font: 11px ui-monospace, monospace; color: var(--ui-text-muted); }
+  .ref-shell .mm-shell { height: 880px; }
+  .ref-shell .mm-nav { max-height: none; }
+</style>
+</head>
+<body data-view="both">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></symbol>
+<symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g></symbol>
+<symbol id="i-phone-forwarded" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6h8m-4-4l4 4l-4 4m-4.168 6.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-shield-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zm-8-5v4m0 4h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol>
+<symbol id="i-chevrons-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 17l-5-5l5-5m7 10l-5-5l5-5"/></symbol>
+<symbol id="i-chevrons-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 17l5-5l-5-5m7 10l5-5l-5-5"/></symbol>
+<symbol id="i-chevrons-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m17 11l-5-5l-5 5m10 7l-5-5l-5 5"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-panel-left-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m7-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m5-12l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18M8 9l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18m-5-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></g></symbol>
+<symbol id="i-bot-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.67 8H18a2 2 0 0 1 2 2v4.33M2 14h2m16 0h2m0 8L2 2m6 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 1.414-.586M9 13v2m.67-11H12v2.33"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-phone-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 2a9 9 0 0 1 9 9m-9-5a5 5 0 0 1 5 5m-4.168 5.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-send-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904zM6 12h16"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></g></symbol>
+<symbol id="i-user-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 15H6a4 4 0 0 0-4 4v2m12.305-4.47l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924m1.624-3.92l.924-.383m-.924 2.679l.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-check-circle-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-list-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4"/><rect width="6" height="6" x="3" y="4" rx="1"/></g></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></g></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 18V5m3 8a4.17 4.17 0 0 1-3-4a4.17 4.17 0 0 1-3 4m8.598-6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+<symbol id="i-message-square-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM12 8v6m-3-3h6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></g></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9l-6 6m0-6l6 6"/></g></symbol>
+<symbol id="i-pie-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></g></symbol>
+<symbol id="i-loader-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="i-corner-down-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10l-5 5l5 5"/></g></symbol>
+<symbol id="si-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
+<symbol id="si-hubspot" viewBox="0 0 24 24"><path fill="currentColor" d="M18.164 7.93V5.084a2.2 2.2 0 0 0 1.267-1.978v-.067A2.2 2.2 0 0 0 17.238.845h-.067a2.2 2.2 0 0 0-2.193 2.193v.067a2.2 2.2 0 0 0 1.252 1.973l.013.006v2.852a6.2 6.2 0 0 0-2.969 1.31l.012-.01l-7.828-6.095A2.497 2.497 0 1 0 4.3 4.656l-.012.006l7.697 5.991a6.2 6.2 0 0 0-1.038 3.446a6.2 6.2 0 0 0 1.147 3.607l-.013-.02l-2.342 2.343a2 2 0 0 0-.58-.095h-.002a2.033 2.033 0 1 0 2.033 2.033a2 2 0 0 0-.1-.595l.005.014l2.317-2.317a6.247 6.247 0 1 0 4.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 1 1 3.215-3.207v.002a3.206 3.206 0 0 1-3.207 3.207z"/></symbol>
+</svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="mm-mark" viewBox="0 0 40 40"><path fill="currentColor" d="M19.3635 18.1825C19.3638 17.5345 19.1942 16.8979 18.8717 16.3367C18.5493 15.7755 18.0853 15.3094 17.5265 14.9854L5.51091 8.01938C4.83642 7.62941 4.03544 7.52402 3.28367 7.72634C2.53191 7.92866 1.89074 8.42216 1.50081 9.0986C1.11218 9.77554 1.00668 10.5796 1.20744 11.3345C1.40819 12.0894 1.89882 12.7336 2.57176 13.1258L10.5552 17.7527L0.0312285 23.8553L0 23.9826L2.84914 28.936L2.96855 28.9692L13.4907 22.8683V32.122C13.4907 32.9048 13.8004 33.6556 14.3516 34.2091C14.9028 34.7627 15.6504 35.0737 16.4299 35.0737C17.2094 35.0737 17.957 34.7627 18.5082 34.2091C19.0594 33.6556 19.369 32.9048 19.369 32.122L19.3635 18.1825Z"/><path fill="currentColor" d="M21.2004 14.9855C21.5903 15.6625 22.2318 16.1563 22.984 16.3587C23.7362 16.561 24.5377 16.4553 25.2123 16.0647L32.8211 11.6519C32.8468 11.6372 32.8707 11.6187 32.8945 11.604L29.9646 6.50488L29.8856 6.54547L22.275 10.9564C21.601 11.348 21.1092 11.9923 20.9077 12.7477C20.7062 13.5031 20.8115 14.308 21.2004 14.9855Z"/><path fill="currentColor" d="M16.4261 11.2533C17.2056 11.2533 17.9532 10.9423 18.5044 10.3888C19.0556 9.83522 19.3652 9.08444 19.3652 8.3016V0.442664C19.3652 0.413147 19.3652 0.385474 19.3652 0.355957H13.4961C13.4961 0.385474 13.4961 0.413147 13.4961 0.442664V8.3016C13.4961 9.08285 13.8045 9.83223 14.3537 10.3855C14.9029 10.9388 15.6481 11.2509 16.4261 11.2533Z"/><path fill="currentColor" d="M29.965 29.0006L32.895 23.9015L32.8215 23.8554L26.0247 19.9148C25.6902 19.7012 25.3161 19.5578 24.925 19.4932C24.5338 19.4286 24.1337 19.4441 23.7487 19.5389C23.3637 19.6336 23.0017 19.8055 22.6846 20.0444C22.3674 20.2832 22.1017 20.584 21.9033 20.9286C21.7049 21.2733 21.578 21.6547 21.5302 22.0499C21.4824 22.4451 21.5147 22.8459 21.6252 23.2282C21.7356 23.6106 21.9219 23.9665 22.1729 24.2746C22.4239 24.5828 22.7343 24.8368 23.0856 25.0213L29.8824 28.9618C29.9118 28.9766 29.943 28.9858 29.965 29.0006Z"/></symbol>
+</svg>
+
+<div class="ref-top">
+  <b>moni-prod.css · referencia (prod 10530e8 · v1.8.7)</b>
+  <span>Vista:</span>
+  <button type="button" data-view="light">Claro</button>
+  <button type="button" data-view="dark">Oscuro</button>
+  <button type="button" data-view="both" aria-pressed="true">Ambos</button>
+</div>
+
+<main class="ref-wrap">
+
+<!-- ================================================================== -->
+<section class="ref-section">
+  <h2>1. Shell + Conversaciones (layout default + /messages)</h2>
+  <p class="ref-note">Sidebar con acordeones (vista superadmin), encabezado con "Espacio", bandeja, hilo y panel de detalles.</p>
+  <div class="ref-stage" data-clone>
+    <div class="ref-pane ref-pane--flush ref-shell" data-mode="claro">
+      <div class="mm-shell">
+        <aside class="mm-sidebar">
+          <div>
+            <div class="mm-sidebar__brand">
+              <div class="mm-sidebar__brand-row">
+                <img class="mm-sidebar__logo mm-sidebar__logo--light" src="img/logo-dark.svg" alt="MultiMoney Logo">
+                <img class="mm-sidebar__logo mm-sidebar__logo--dark" src="img/logo.svg" alt="MultiMoney Logo">
+                <div class="mm-sidebar__brand-sep"></div>
+                <span class="mm-sidebar__country">México</span>
+              </div>
+            </div>
+            <nav class="mm-nav">
+              <div class="mm-nav__group">
+                <button type="button" class="mm-nav__group-trigger">
+                  <span class="mm-nav__group-main"><svg class="mm-icon mm-nav__group-icon"><use href="#i-bar-chart-3"/></svg><span class="mm-nav__group-label">Métricas</span></span>
+                  <svg class="mm-icon mm-nav__group-chevron"><use href="#i-chevron-down"/></svg>
+                </button>
+                <div class="mm-nav__sub">
+                  <a class="mm-nav__subitem"><svg class="mm-icon"><use href="#i-users"/></svg><span class="mm-truncate">Métricas Prospectos</span></a>
+                  <a class="mm-nav__subitem"><svg class="mm-icon"><use href="#i-briefcase"/></svg><span class="mm-truncate">Métricas Clientes</span></a>
+                </div>
+              </div>
+              <div class="mm-nav__group is-open">
+                <button type="button" class="mm-nav__group-trigger is-active">
+                  <span class="mm-nav__group-main"><svg class="mm-icon mm-nav__group-icon"><use href="#i-message-square"/></svg><span class="mm-nav__group-label">Conversaciones</span></span>
+                  <svg class="mm-icon mm-nav__group-chevron"><use href="#i-chevron-down"/></svg>
+                </button>
+                <div class="mm-nav__sub">
+                  <a class="mm-nav__subitem is-active"><svg class="mm-icon"><use href="#i-message-square"/></svg><span class="mm-truncate">Conversaciones Prospectos</span></a>
+                  <a class="mm-nav__subitem"><svg class="mm-icon"><use href="#i-message-circle"/></svg><span class="mm-truncate">Conversaciones Clientes</span></a>
+                </div>
+              </div>
+              <div class="mm-nav__group">
+                <button type="button" class="mm-nav__group-trigger">
+                  <span class="mm-nav__group-main"><svg class="mm-icon mm-nav__group-icon"><use href="#i-megaphone"/></svg><span class="mm-nav__group-label">Campañas</span></span>
+                  <svg class="mm-icon mm-nav__group-chevron"><use href="#i-chevron-down"/></svg>
+                </button>
+              </div>
+              <div class="mm-nav__group">
+                <button type="button" class="mm-nav__group-trigger">
+                  <span class="mm-nav__group-main"><svg class="mm-icon mm-nav__group-icon"><use href="#i-database"/></svg><span class="mm-nav__group-label">Atributos</span></span>
+                  <svg class="mm-icon mm-nav__group-chevron"><use href="#i-chevron-down"/></svg>
+                </button>
+              </div>
+              <div class="mm-nav__group">
+                <button type="button" class="mm-nav__group-trigger">
+                  <span class="mm-nav__group-main"><svg class="mm-icon mm-nav__group-icon"><use href="#i-shield-alert"/></svg><span class="mm-nav__group-label">Auditoría QA</span></span>
+                  <svg class="mm-icon mm-nav__group-chevron"><use href="#i-chevron-down"/></svg>
+                </button>
+              </div>
+            </nav>
+          </div>
+          <div class="mm-sidebar__foot">
+            <div class="mm-sidebar__foot-links">
+              <a class="mm-nav__link mm-nav__link--settings"><svg class="mm-icon"><use href="#i-settings"/></svg><span class="mm-truncate">Ajustes</span></a>
+            </div>
+            <div class="mm-sidebar__profile">
+              <div class="mm-profile">
+                <div class="mm-profile__avatar">S</div>
+                <div class="mm-profile__info">
+                  <span class="mm-profile__name">Asesor MultiMoney</span>
+                  <span class="mm-profile__role">Superadmin</span>
+                </div>
+              </div>
+              <button type="button" class="mm-logout"><svg class="mm-icon"><use href="#i-log-out"/></svg><span>Cerrar Sesión</span></button>
+              <div class="mm-version" title="v1.8.7+10530e8">
+                <div>Moni Portal • v1.8.7+10530e8</div>
+                <div class="mm-version__build">Build 03/12/2026 10:00</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="mm-main">
+          <header class="mm-topbar">
+            <div class="mm-topbar__left">
+              <button type="button" class="mm-topbar__toggle" aria-label="Colapsar menú"><svg class="mm-icon"><use href="#i-panel-left-close"/></svg></button>
+              <div class="mm-space-chip"><svg class="mm-icon"><use href="#i-users"/></svg><span>Espacio: Prospectos</span></div>
+              <div class="mm-topbar__sep"></div>
+              <h1 class="mm-topbar__title">Conversaciones Prospectos</h1>
+            </div>
+            <div class="mm-topbar__right">
+              <button type="button" class="mm-btn mm-btn--ghost mm-btn--square" aria-label="Cambiar tema"><svg class="mm-icon"><use href="#i-moon"/></svg></button>
+              <div class="mm-topbar__sep mm-topbar__sep--tall"></div>
+              <div class="mm-user">
+                <span class="mm-avatar mm-avatar--sm">AM</span>
+                <span class="mm-user__name">Asesor</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="mm-content mm-content--chat">
+            <div class="mm-messages">
+              <!-- BANDEJA -->
+              <div class="mm-inbox mm-glass">
+                <div class="mm-inbox__head">
+                  <div class="mm-inbox__title-row">
+                    <h2 class="mm-inbox__title">Bandeja</h2>
+                    <div class="mm-inbox__actions">
+                      <button type="button" class="mm-btn mm-btn--sm mm-btn--square mm-btn--ghost" title="Buscar Conversación"><svg class="mm-icon"><use href="#i-search"/></svg></button>
+                      <button type="button" class="mm-btn mm-btn--sm mm-btn--square mm-btn--ghost is-active" title="Filtrar Conversaciones"><svg class="mm-icon"><use href="#i-filter"/></svg></button>
+                      <button type="button" class="mm-btn mm-btn--sm mm-btn--square mm-btn--ghost-primary" title="Asignación Aleatoria"><svg class="mm-icon"><use href="#i-shuffle"/></svg></button>
+                      <button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" title="Exportar"><svg class="mm-icon"><use href="#i-download"/></svg></button>
+                    </div>
+                  </div>
+                  <div class="mm-inbox__filters">
+                    <button type="button" class="mm-inbox__filter"><span class="mm-truncate">Estatus: Todos</span><svg class="mm-icon"><use href="#i-chevron-down"/></svg></button>
+                    <button type="button" class="mm-inbox__filter"><span class="mm-truncate">Temp.: Todas</span><svg class="mm-icon"><use href="#i-chevron-down"/></svg></button>
+                    <button type="button" class="mm-inbox__filter"><span class="mm-truncate">Fecha: Todo</span><svg class="mm-icon"><use href="#i-chevron-down"/></svg></button>
+                    <button type="button" class="mm-inbox__filter"><span class="mm-truncate">Canal: Todos</span><svg class="mm-icon"><use href="#i-chevron-down"/></svg></button>
+                  </div>
+                  <div class="mm-filter-tags">
+                    <span class="mm-badge mm-badge--xs mm-badge--soft-primary">WhatsApp <svg class="mm-icon mm-icon--3"><use href="#i-x"/></svg></span>
+                  </div>
+                </div>
+                <div class="mm-inbox__list">
+                  <button type="button" class="mm-conv is-selected">
+                    <div class="mm-conv__top">
+                      <div class="mm-conv__who">
+                        <span class="mm-avatar mm-avatar--xs mm-avatar--initials mm-av-c9">MG</span>
+                        <div class="mm-conv__name-row"><span class="mm-conv__name">María González</span></div>
+                      </div>
+                      <div class="mm-conv__meta">
+                        <span class="mm-conv__time">10:42</span>
+                        <span class="mm-conv__unread" title="Mensajes no leídos"><svg class="mm-icon"><use href="#i-mail"/></svg><span>3</span></span>
+                      </div>
+                    </div>
+                    <p class="mm-conv__snippet">Interesada en línea de crédito para su negocio</p>
+                    <div class="mm-conv__tags">
+                      <span class="mm-chip mm-chip--success"><svg class="mm-icon"><use href="#i-check-circle-2"/></svg><span>Perfilado</span></span>
+                      <span class="mm-channel mm-channel--wa" title="Traspaso por WhatsApp"><svg class="mm-icon"><use href="#si-whatsapp"/></svg></span>
+                    </div>
+                  </button>
+                  <button type="button" class="mm-conv">
+                    <div class="mm-conv__top">
+                      <div class="mm-conv__who">
+                        <span class="mm-avatar mm-avatar--xs mm-avatar--initials mm-av-c5">JR</span>
+                        <div class="mm-conv__name-row"><span class="mm-conv__name">José Ramírez</span><span class="mm-conv__alert" title="Requiere Atención Humana"></span></div>
+                      </div>
+                      <div class="mm-conv__meta"><span class="mm-conv__time">Ayer</span></div>
+                    </div>
+                    <p class="mm-conv__snippet mm-conv__snippet--bot-off">Pidió hablar con un asesor</p>
+                    <div class="mm-conv__tags">
+                      <span class="mm-chip mm-chip--error"><svg class="mm-icon"><use href="#i-bot-off"/></svg><span>Bot desactivado</span></span>
+                      <span class="mm-chip mm-chip--warning"><svg class="mm-icon"><use href="#i-alert-circle"/></svg><span>Requiere Atención</span></span>
+                      <span class="mm-channel mm-channel--voice" title="Traspaso por Llamada de Voz"><svg class="mm-icon"><use href="#i-phone"/></svg></span>
+                    </div>
+                  </button>
+                  <button type="button" class="mm-conv">
+                    <div class="mm-conv__top">
+                      <div class="mm-conv__who">
+                        <span class="mm-avatar mm-avatar--xs mm-avatar--initials mm-av-c15">LH</span>
+                        <div class="mm-conv__name-row"><span class="mm-conv__name">Lucía Hernández</span></div>
+                      </div>
+                      <div class="mm-conv__meta"><span class="mm-conv__time">Lun</span></div>
+                    </div>
+                    <p class="mm-conv__snippet">Sin mensajes o notas de perfilamiento</p>
+                    <div class="mm-conv__tags">
+                      <span class="mm-chip mm-chip--neutral"><svg class="mm-icon"><use href="#i-user"/></svg><span>Nuevo</span></span>
+                      <span class="mm-chip mm-chip--info"><svg class="mm-icon"><use href="#i-clock"/></svg><span>En revisión</span></span>
+                      <span class="mm-channel mm-channel--wa"><svg class="mm-icon"><use href="#si-whatsapp"/></svg></span>
+                    </div>
+                  </button>
+                </div>
+                <div class="mm-inbox__foot">
+                  <div class="mm-inbox__foot-group">
+                    <button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" disabled title="Primera Página"><svg class="mm-icon"><use href="#i-chevrons-left"/></svg></button>
+                    <button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" disabled title="Página Anterior"><svg class="mm-icon"><use href="#i-chevron-left"/></svg></button>
+                  </div>
+                  <span class="mm-inbox__page">Pág. 1 de 12</span>
+                  <div class="mm-inbox__foot-group">
+                    <button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" title="Página Siguiente"><svg class="mm-icon"><use href="#i-chevron-right"/></svg></button>
+                    <button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" title="Última Página"><svg class="mm-icon"><use href="#i-chevrons-right"/></svg></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- HILO + DETALLES -->
+              <div class="mm-chat">
+                <div class="mm-thread mm-glass">
+                  <div class="mm-thread__head">
+                    <div class="mm-thread__head-row">
+                      <div class="mm-thread__who">
+                        <span class="mm-avatar mm-avatar--md mm-avatar--initials mm-av-c9 mm-ring-1">MG</span>
+                        <div class="mm-thread__who-info">
+                          <div class="mm-thread__name-row">
+                            <h2 class="mm-thread__name">María González</h2>
+                            <span class="mm-id-crm" title="Identificador de Solicitud en CRM Channel API"><svg class="mm-icon"><use href="#i-badge-check"/></svg>APJ-110575</span>
+                            <span class="mm-id-bid" title="BID de Aplicación en CRM">BID: 136372</span>
+                          </div>
+                          <div class="mm-thread__meta">
+                            <span class="mm-thread__meta-item mm-thread__meta-item--phone"><svg class="mm-icon"><use href="#i-phone"/></svg>+52 55 1234 5678</span>
+                            <span class="mm-thread__dot">•</span>
+                            <span class="mm-thread__meta-item"><svg class="mm-icon"><use href="#i-clock"/></svg><span>03/12/2026, 10:42</span></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="mm-thread__actions">
+                        <button type="button" class="mm-btn mm-btn--sm mm-btn--square mm-btn--call" title="Llamar Agente Voz"><svg class="mm-icon"><use href="#i-phone"/></svg></button>
+                        <button type="button" class="mm-btn mm-btn--sm mm-btn--soft mm-btn--rounded-xl" style="font-weight:600"><svg class="mm-icon"><use href="#i-user-plus"/></svg><span>Asignar</span></button>
+                        <button type="button" class="mm-btn mm-btn--sm mm-btn--warning"><svg class="mm-icon"><use href="#i-chevron-down"/></svg><span>Estatus</span></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mm-thread__body">
+                    <div class="mm-wallpaper"></div>
+                    <div class="mm-messages-scroll">
+                      <span class="mm-thread-start"><svg class="mm-icon"><use href="#i-check-circle-2"/></svg><span>Inicio de la conversación</span></span>
+                      <div class="mm-session">
+                        <div class="mm-session__line">
+                          <div class="mm-session__rule"></div>
+                          <span class="mm-session__label"><svg class="mm-icon"><use href="#i-message-circle"/></svg>WhatsApp • 03/12/2026 10:30</span>
+                          <div class="mm-session__rule"></div>
+                        </div>
+                        <div class="mm-session__card">
+                          <div class="mm-session__icon"><svg class="mm-icon"><use href="#i-message-square"/></svg></div>
+                          <div>
+                            <h4 class="mm-session__title">Conversación de WhatsApp</h4>
+                            <p class="mm-session__desc">Mensajería directa y notificaciones interactivas de WhatsApp</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="mm-msg">
+                        <div class="mm-bubble">
+                          <div class="mm-bubble__tags"><span class="mm-tag mm-tag--template">TEMPLATE WABA</span></div>
+                          <div>
+                            <p class="mm-bubble__text">¡Hola María! Soy Moni de MultiMoney. ¿Te interesa conocer tu línea de crédito preaprobada?</p>
+                            <div class="mm-bubble__buttons">
+                              <div class="mm-wa-btn"><svg class="mm-icon"><use href="#i-corner-down-left"/></svg><span>Sí, me interesa</span></div>
+                            </div>
+                          </div>
+                          <span class="mm-bubble__time">10:30</span>
+                        </div>
+                      </div>
+                      <div class="mm-msg mm-msg--client">
+                        <div class="mm-bubble mm-bubble--client">
+                          <div class="mm-bubble__tags"></div>
+                          <p class="mm-bubble__text">Sí, me interesa. Tengo una tienda de abarrotes.</p>
+                          <span class="mm-bubble__time">10:35</span>
+                        </div>
+                      </div>
+                      <div class="mm-msg">
+                        <div class="mm-bubble">
+                          <div class="mm-bubble__tags"><span class="mm-tag mm-tag--ia">IA</span></div>
+                          <p class="mm-bubble__text">¡Excelente! Para avanzar, ¿cuáles son tus ingresos mensuales aproximados?</p>
+                          <span class="mm-bubble__time">10:36</span>
+                        </div>
+                      </div>
+                      <div class="mm-msg">
+                        <div class="mm-bubble">
+                          <div class="mm-bubble__tags"><span class="mm-tag mm-tag--agent">AGENTE</span></div>
+                          <p class="mm-bubble__text">Hola María, soy tu asesor. Te ayudo con el resto del trámite.</p>
+                          <span class="mm-bubble__time">10:41</span>
+                        </div>
+                      </div>
+                      <div class="mm-typing"><span class="mm-typing__label">Moni escribiendo</span><span class="mm-typing__dot"></span><span class="mm-typing__dot"></span><span class="mm-typing__dot"></span></div>
+                    </div>
+                    <div class="mm-composer-wrap">
+                      <div class="mm-composer">
+                        <button type="button" class="mm-btn mm-btn--lg mm-btn--soft-primary mm-composer__bot" title="Autorespuesta habilitada (Haga clic para pasar a modo manual)"><svg class="mm-icon"><use href="#i-bot"/></svg></button>
+                        <textarea class="mm-composer__input" rows="1" placeholder="Escribe un mensaje para responder..."></textarea>
+                        <button type="button" class="mm-btn mm-btn--lg mm-btn--primary mm-composer__send" aria-label="Enviar"><svg class="mm-icon"><use href="#i-send-horizontal"/></svg></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <aside class="mm-details mm-glass">
+                  <div class="mm-details__head">
+                    <span class="mm-details__title">Detalles del Cliente</span>
+                    <button type="button" class="mm-btn mm-btn--xs mm-btn--square mm-btn--ghost" title="Colapsar Detalles"><svg class="mm-icon"><use href="#i-panel-right-close"/></svg></button>
+                  </div>
+                  <div class="mm-details__body">
+                    <div class="mm-profile-card">
+                      <svg class="mm-profile-card__mark" viewBox="0 0 40 40" style="opacity:.4"><use href="#mm-mark"/></svg>
+                      <div class="mm-profile-card__row">
+                        <span class="mm-avatar mm-avatar--md mm-avatar--initials mm-av-c9 mm-ring-primary">MG</span>
+                        <div style="flex:1;min-width:0">
+                          <h3 class="mm-profile-card__name">María González</h3>
+                          <div class="mm-profile-card__pills">
+                            <span class="mm-pill mm-pill--success"><svg class="mm-icon"><use href="#i-check-circle-2"/></svg>Perfilado</span>
+                            <span class="mm-pill mm-pill--temp-hot"><svg class="mm-icon"><use href="#i-flame"/></svg>82%</span>
+                            <span class="mm-pill mm-pill--primary"><svg class="mm-icon"><use href="#i-check-square"/></svg>75% Perfil</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mm-section">
+                      <div class="mm-section__head"><div class="mm-section__title"><svg class="mm-icon"><use href="#i-list-todo"/></svg><h4 class="mm-section__label">Preguntas de perfilamiento</h4></div></div>
+                      <div class="mm-checklist">
+                        <div class="mm-check is-filled">
+                          <svg class="mm-icon"><use href="#i-briefcase"/></svg>
+                          <div class="mm-check__main">
+                            <div class="mm-check__label-row"><span class="mm-check__label">Giro del negocio</span><span class="mm-data-moni" title="Dato recolectado por Moni que aún no está disponible en la CRM Channel API">Data Moni</span></div>
+                            <span class="mm-check__value">Abarrotes</span>
+                          </div>
+                          <span class="mm-check__ok"><svg class="mm-icon"><use href="#i-check"/></svg></span>
+                        </div>
+                        <div class="mm-check is-filled">
+                          <svg class="mm-icon"><use href="#i-trending-up"/></svg>
+                          <div class="mm-check__main">
+                            <div class="mm-check__label-row"><span class="mm-check__label">Ingreso mensual</span></div>
+                            <span class="mm-check__value mm-check__value--money">$45,000 MXN</span>
+                          </div>
+                          <span class="mm-check__ok"><svg class="mm-icon"><use href="#i-check"/></svg></span>
+                        </div>
+                        <div class="mm-check">
+                          <svg class="mm-icon"><use href="#i-clock"/></svg>
+                          <div class="mm-check__main">
+                            <div class="mm-check__label-row"><span class="mm-check__label">Antigüedad</span></div>
+                            <span class="mm-check__pending">Pendiente</span>
+                          </div>
+                        </div>
+                        <div class="mm-more"><button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-more__btn"><svg class="mm-icon"><use href="#i-chevron-down"/></svg><span>Ver más</span></button></div>
+                      </div>
+                    </div>
+
+                    <div class="mm-details__divider"></div>
+
+                    <div class="mm-section">
+                      <div class="mm-section__head"><div class="mm-section__title"><svg class="mm-icon"><use href="#i-shield-check"/></svg><h4 class="mm-section__label">Validación de filtros K.O.</h4></div></div>
+                      <div class="mm-ko">
+                        <div class="mm-ko__row"><span class="mm-ko__label">Edad (24-75)</span><span class="mm-ko__state mm-ko__state--ok"><svg class="mm-icon"><use href="#i-check-circle-2"/></svg>OK</span></div>
+                        <div class="mm-ko__row"><span class="mm-ko__label">Ingresos Mínimos</span><span class="mm-ko__state mm-ko__state--ok"><svg class="mm-icon"><use href="#i-check-circle-2"/></svg>OK</span></div>
+                        <div class="mm-ko__row"><span class="mm-ko__label">Buró Crediticio</span><span class="mm-ko__state mm-ko__state--pending"><svg class="mm-icon"><use href="#i-clock"/></svg>Pendiente</span></div>
+                      </div>
+                      <div class="mm-offer">
+                        <p class="mm-offer__title"><svg class="mm-icon mm-icon--3-5"><use href="#i-badge-check"/></svg>Crédito Preaprobado</p>
+                        <p class="mm-offer__amount">Línea aprobada: $120,000 MXN</p>
+                        <div class="mm-offer__detail"><p>Plazo: <b>24 meses</b> · CAT: <b>65.20%</b></p></div>
+                      </div>
+                    </div>
+
+                    <div class="mm-details__divider"></div>
+
+                    <div class="mm-section">
+                      <div class="mm-section__head">
+                        <div class="mm-section__title"><svg class="mm-icon"><use href="#i-headset"/></svg><h4 class="mm-section__label">Historial de llamadas</h4></div>
+                        <div class="ref-row" style="gap:.375rem">
+                          <span class="mm-count">2</span>
+                          <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost" style="width:1.5rem;height:1.5rem;padding:.25rem"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg></button>
+                        </div>
+                      </div>
+                      <div class="mm-accordion">
+                        <div class="mm-accordion__item is-open">
+                          <button type="button" class="mm-accordion__trigger"><svg class="mm-icon"><use href="#i-phone"/></svg><span>02/12/2026, 05:14 p.m.</span><svg class="mm-icon mm-accordion__chev"><use href="#i-chevron-down"/></svg></button>
+                          <div class="mm-accordion__body">
+                            <div class="mm-call-card">
+                              <div class="ref-row" style="gap:.5rem"><span class="mm-badge mm-badge--xs mm-badge--subtle-success">Analizada</span><span class="mm-badge mm-badge--xs mm-badge--solid-success">Positivo</span></div>
+                              <div class="mm-call-metrics">
+                                <div><span class="mm-call-metrics__k">Duración</span><span class="mm-call-metrics__v">94 seg</span></div>
+                                <div><span class="mm-call-metrics__k">Caracteres TTS</span><span class="mm-call-metrics__v">1,240</span></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="mm-accordion__item">
+                          <button type="button" class="mm-accordion__trigger"><svg class="mm-icon"><use href="#i-phone"/></svg><span>01/12/2026, 11:02 a.m.</span><svg class="mm-icon mm-accordion__chev"><use href="#i-chevron-down"/></svg></button>
+                          <div class="mm-accordion__body"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mm-details__divider"></div>
+
+                    <div class="mm-section">
+                      <div class="mm-section__title"><svg class="mm-icon"><use href="#i-trending-up"/></svg><h4 class="mm-section__label">Predicciones (IA)</h4></div>
+                      <div class="mm-predict">
+                        <div class="mm-predict__chips"><span class="mm-pchip mm-pchip--contact">Etapa: Listo p/ Venta</span><span class="mm-pchip mm-pchip--success">Interesado</span></div>
+                        <div class="mm-nba"><span class="mm-nba__label">Siguiente Acción Recomendada</span><span class="mm-nba__text">Agendar llamada para firmar solicitud.</span></div>
+                        <div><span class="mm-overline">Resumen de Diagnóstico</span><p class="mm-ai-summary" style="margin-top:.25rem">Prospecta con negocio establecido, ingresos suficientes y buena disposición.</p></div>
+                        <div class="mm-predict__foot"><span class="mm-stamp">Actualizado 03/12 10:40</span><button type="button" class="mm-btn mm-btn--xs mm-recalc"><svg class="mm-icon"><use href="#i-sparkles"/></svg><span>Recalcular IA</span></button></div>
+                      </div>
+                    </div>
+
+                    <div class="mm-section" style="border-top:1px solid var(--mm-divider);padding-top:.75rem;gap:.5rem">
+                      <div class="mm-section__title"><svg class="mm-icon mm-icon--muted"><use href="#i-sliders-horizontal"/></svg><h4 class="mm-section__label">Gestión del Prospecto</h4></div>
+                      <button type="button" class="mm-btn mm-btn--sm mm-btn--block mm-btn--panel"><svg class="mm-icon"><use href="#si-hubspot"/></svg><span>Sincronizar con HubSpot</span></button>
+                      <button type="button" class="mm-btn mm-btn--sm mm-btn--block mm-btn--danger-outline"><svg class="mm-icon"><use href="#i-trash-2"/></svg><span>Eliminar prospecto</span></button>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="ref-section">
+  <h2>2. Variantes del hilo</h2>
+  <p class="ref-note">Burbujas de voz, recordatorio, eventos de sistema, robot apagado, "Espacio: Clientes", estado vacío.</p>
+  <div class="ref-stage" data-clone>
+    <div class="ref-pane ref-pane--app" data-mode="claro">
+      <div class="ref-col">
+        <div class="ref-row"><div class="mm-space-chip"><svg class="mm-icon"><use href="#i-users"/></svg><span>Espacio: Prospectos</span></div><div class="mm-space-chip mm-space-chip--clients"><svg class="mm-icon"><use href="#i-briefcase"/></svg><span>Espacio: Clientes</span></div></div>
+        <div class="mm-thread mm-glass" style="height:auto">
+          <div class="mm-thread__body" style="min-height:420px">
+            <div class="mm-wallpaper"></div>
+            <div class="mm-messages-scroll" style="padding-bottom:7rem">
+              <div class="mm-event-pill mm-event-pill--hubspot"><svg class="mm-icon"><use href="#si-hubspot"/></svg><span class="mm-event-pill__label">Sincronización HubSpot</span><span class="mm-event-pill__time">• 10:20</span></div>
+              <div class="mm-event-pill mm-event-pill--error"><svg class="mm-icon"><use href="#i-alert-circle"/></svg><span class="mm-event-pill__label">Error de Sincronización</span><span class="mm-event-pill__time">• 10:21</span></div>
+              <div class="mm-event-pill mm-event-pill--gemini"><svg class="mm-icon"><use href="#i-sparkles"/></svg><span class="mm-event-pill__label">Datos Rescatados por Gemini AI</span><span class="mm-event-pill__time">• 10:22</span></div>
+              <div class="mm-session"><div class="mm-session__line"><div class="mm-session__rule"></div><span class="mm-session__label mm-session__label--voice"><svg class="mm-icon"><use href="#i-phone-call"/></svg>Llamada ElevenLabs • 10:25</span><div class="mm-session__rule"></div></div></div>
+              <div class="mm-msg"><div class="mm-bubble mm-bubble--voice-ai"><div class="mm-bubble__tags"><span class="mm-tag mm-tag--voice-ai">VOZ (IA)</span></div><p class="mm-bubble__text">Hola, te llamo de MultiMoney.</p><span class="mm-bubble__time">10:25</span></div></div>
+              <div class="mm-msg mm-msg--client"><div class="mm-bubble mm-bubble--voice-client"><div class="mm-bubble__tags"><span class="mm-tag mm-tag--voice-client">VOZ (CLIENTE)</span></div><p class="mm-bubble__text">Sí, dígame.</p><span class="mm-bubble__time">10:25</span></div></div>
+              <div class="mm-msg"><div class="mm-bubble"><div class="mm-bubble__tags"><span class="mm-tag mm-tag--reminder">RECORDATORIO</span></div><p class="mm-bubble__text">Te recordamos completar tu solicitud.</p><span class="mm-bubble__time">10:30</span></div></div>
+            </div>
+            <div class="mm-composer-wrap">
+              <div class="mm-composer">
+                <button type="button" class="mm-btn mm-btn--lg mm-btn--outline-warning mm-composer__bot" title="Autorespuesta deshabilitada"><svg class="mm-icon"><use href="#i-bot-off"/></svg></button>
+                <textarea class="mm-composer__input" rows="1" placeholder="Escribe un mensaje para responder..."></textarea>
+                <button type="button" class="mm-btn mm-btn--lg mm-btn--primary mm-composer__send" disabled aria-label="Enviar"><svg class="mm-icon"><use href="#i-send-horizontal"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mm-glass" style="height:220px;display:flex;align-items:center;justify-content:center">
+          <div class="mm-empty"><svg class="mm-icon"><use href="#i-message-square"/></svg><h3 class="mm-empty__title">Selecciona un cliente</h3><p class="mm-empty__desc">Elige un cliente de la lista para ver sus mensajes</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="ref-section">
+  <h2>3. Botones, formularios y switch</h2>
+  <p class="ref-note">Primario = primary solid (#b9f2a7 + negro). Secundario = neutral outline. Ghost = neutral ghost. Peligro = .btn-danger-contrast.</p>
+  <div class="ref-stage" data-clone>
+    <div class="ref-pane" data-mode="claro">
+      <div class="ref-col">
+        <div class="ref-row">
+          <button type="button" class="mm-btn mm-btn--primary"><svg class="mm-icon"><use href="#i-plus"/></svg><span>Primario</span></button>
+          <button type="button" class="mm-btn mm-btn--secondary"><svg class="mm-icon"><use href="#i-sliders-horizontal"/></svg><span>Secundario</span></button>
+          <button type="button" class="mm-btn mm-btn--ghost"><span>Ghost</span></button>
+          <button type="button" class="mm-btn mm-btn--danger"><span>Sí, Desactivar Bot</span></button>
+          <button type="button" class="mm-btn mm-btn--soft"><svg class="mm-icon"><use href="#i-user-plus"/></svg><span>Soft</span></button>
+          <button type="button" class="mm-btn mm-btn--outline-primary"><svg class="mm-icon"><use href="#i-download"/></svg><span>Exportar</span></button>
+          <button type="button" class="mm-btn mm-btn--primary" disabled><span>Deshabilitado</span></button>
+        </div>
+        <div class="ref-row">
+          <button type="button" class="mm-btn mm-btn--xs mm-btn--primary"><span>xs</span></button>
+          <button type="button" class="mm-btn mm-btn--sm mm-btn--primary"><span>sm</span></button>
+          <button type="button" class="mm-btn mm-btn--primary"><span>md</span></button>
+          <button type="button" class="mm-btn mm-btn--lg mm-btn--primary"><span>lg</span></button>
+          <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary mm-btn--rounded-xl" style="font-weight:700"><svg class="mm-icon"><use href="#i-sliders-horizontal"/></svg><span>Regla de Atributos</span></button>
+          <button type="button" class="mm-btn mm-btn--sm mm-btn--square mm-btn--call"><svg class="mm-icon"><use href="#i-phone"/></svg></button>
+          <button type="button" class="mm-btn mm-btn--sm mm-btn--warning"><svg class="mm-icon"><use href="#i-chevron-down"/></svg><span>Estatus</span></button>
+        </div>
+        <div class="ref-row" style="align-items:flex-start">
+          <div style="width:260px"><label class="mm-label">Nombre</label><input class="mm-input" placeholder="Ej: HubSpot - Private App Token"><p class="mm-help">Texto de ayuda</p></div>
+          <div style="width:260px"><label class="mm-label">Buscar</label><div class="mm-field mm-field--block mm-field--lead"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input class="mm-input" placeholder="Buscar integraciones..."></div></div>
+          <div style="width:260px"><label class="mm-label">Bandeja (sm)</label><div class="mm-field mm-field--block mm-field--lead"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input class="mm-input mm-input--sm" placeholder="Buscar por nombre o teléfono..."></div></div>
+          <div style="width:200px"><label class="mm-label">Select</label><select class="mm-select"><option>Todos los estatus</option><option>Perfilado</option></select></div>
+          <div style="width:160px"><label class="mm-label">Select xs</label><select class="mm-select mm-input--xs"><option>Últimos 7 días</option></select></div>
+        </div>
+        <div class="ref-row" style="align-items:flex-start">
+          <div style="width:420px"><label class="mm-label">Textarea</label><textarea class="mm-textarea" rows="3" placeholder="Mensaje..."></textarea></div>
+          <div class="ref-col"><span class="mm-label">Switch</span><div class="ref-row"><button type="button" class="mm-switch" role="switch" aria-checked="true"><span></span></button><button type="button" class="mm-switch" role="switch" aria-checked="false"><span></span></button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="ref-section">
+  <h2>4. Badges, chips y banners</h2>
+  <div class="ref-stage" data-clone>
+    <div class="ref-pane" data-mode="claro">
+      <div class="ref-col">
+        <div class="ref-row"><span class="ref-cap">Chips bandeja:</span>
+          <span class="mm-chip mm-chip--success"><svg class="mm-icon"><use href="#i-check-circle-2"/></svg>Perfilado</span>
+          <span class="mm-chip mm-chip--warning"><svg class="mm-icon"><use href="#i-alert-circle"/></svg>Requiere Atención</span>
+          <span class="mm-chip mm-chip--error"><svg class="mm-icon"><use href="#i-x-circle"/></svg>Rechazado</span>
+          <span class="mm-chip mm-chip--info"><svg class="mm-icon"><use href="#i-clock"/></svg>En revisión</span>
+          <span class="mm-chip mm-chip--neutral"><svg class="mm-icon"><use href="#i-user"/></svg>Nuevo</span>
+          <span class="mm-channel mm-channel--wa"><svg class="mm-icon"><use href="#si-whatsapp"/></svg></span>
+          <span class="mm-channel mm-channel--voice"><svg class="mm-icon"><use href="#i-phone"/></svg></span>
+        </div>
+        <div class="ref-row"><span class="ref-cap">Píldoras detalle:</span>
+          <span class="mm-pill mm-pill--success">Perfilado</span><span class="mm-pill mm-pill--warning">En proceso</span><span class="mm-pill mm-pill--error">Rechazado</span><span class="mm-pill mm-pill--neutral">No interesado</span><span class="mm-pill mm-pill--temp-warm"><svg class="mm-icon"><use href="#i-flame"/></svg>55%</span>
+        </div>
+        <div class="ref-row"><span class="ref-cap">Predicciones:</span>
+          <span class="mm-pchip mm-pchip--info">Etapa: Información</span><span class="mm-pchip mm-pchip--pricing">Etapa: Cotización</span><span class="mm-pchip mm-pchip--eligibility">Etapa: Elegibilidad</span><span class="mm-pchip mm-pchip--contact">Etapa: Listo p/ Venta</span><span class="mm-pchip mm-pchip--rejected">Rechazado</span>
+        </div>
+        <div class="ref-row"><span class="ref-cap">Etiquetas burbuja:</span>
+          <span class="mm-tag mm-tag--ia">IA</span><span class="mm-tag mm-tag--agent">AGENTE</span><span class="mm-tag mm-tag--template">TEMPLATE WABA</span><span class="mm-tag mm-tag--reminder">RECORDATORIO</span>
+        </div>
+        <div class="ref-row"><span class="ref-cap">UBadge:</span>
+          <span class="mm-badge mm-badge--soft-primary">soft primary</span><span class="mm-badge mm-badge--subtle-success">subtle success</span><span class="mm-badge mm-badge--subtle-warning">subtle warning</span><span class="mm-badge mm-badge--subtle-error">subtle error</span><span class="mm-badge mm-badge--subtle-neutral">subtle neutral</span><span class="mm-badge mm-badge--solid-success">solid success</span><span class="mm-badge mm-badge--solid-neutral">solid neutral</span><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral">xs 8px</span>
+        </div>
+        <div class="ref-row"><span class="ref-cap">IDs:</span><span class="mm-id-crm"><svg class="mm-icon"><use href="#i-badge-check"/></svg>MON-49</span><span class="mm-id-bid">BID: 136372</span><span class="mm-data-moni">Data Moni</span><span class="mm-conv__unread"><svg class="mm-icon"><use href="#i-mail"/></svg><span>12</span></span></div>
+        <div class="mm-banner mm-banner--success"><svg class="mm-icon"><use href="#i-check-circle-2"/></svg><span>banner-success: operación completada.</span></div>
+        <div class="mm-banner mm-banner--info"><svg class="mm-icon"><use href="#i-info"/></svg><span>banner-info: información relevante.</span></div>
+        <div class="mm-banner mm-banner--warning"><svg class="mm-icon"><use href="#i-alert-triangle"/></svg><span>banner-warning: revisa antes de continuar.</span></div>
+        <div class="mm-banner mm-banner--danger"><svg class="mm-icon"><use href="#i-alert-circle"/></svg><span>banner-danger: algo falló.</span></div>
+        <div class="mm-banner mm-banner--action"><span>banner-action: acción sugerida</span><button type="button" class="mm-btn mm-btn--sm mm-btn--primary"><span>Ejecutar</span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="ref-section">
+  <h2>5. Tabs, selector de período y métricas</h2>
+  <div class="ref-stage" data-clone>
+    <div class="ref-pane ref-pane--app" data-mode="claro">
+      <div class="ref-col">
+        <div class="ref-row">
+          <div class="mm-tabs">
+            <button type="button" class="mm-tab is-active"><svg class="mm-icon"><use href="#i-database"/></svg><span>Data Moni</span></button>
+            <button type="button" class="mm-tab"><svg class="mm-icon"><use href="#i-file-text"/></svg><span>CRM MultiMoney</span></button>
+            <button type="button" class="mm-tab"><svg class="mm-icon"><use href="#si-hubspot"/></svg><span>HubSpot</span></button>
+          </div>
+          <div class="mm-tabs"><button type="button" class="mm-tab mm-tab--neutral is-active" style="padding:.375rem .75rem">Desde CRM</button><button type="button" class="mm-tab mm-tab--neutral" style="padding:.375rem .75rem">Desde Data Moni</button></div>
+          <div class="mm-period" style="margin-left:auto"><button type="button" class="mm-period__item">Hoy</button><button type="button" class="mm-period__item is-active">7 días</button><button type="button" class="mm-period__item">30 días</button></div>
+        </div>
+        <div class="mm-stats mm-premium-panel">
+          <div class="mm-stat"><div class="mm-stat__head"><h3 class="mm-stat__label">Prospectos</h3><div class="mm-stat__icon"><svg class="mm-icon"><use href="#i-users"/></svg></div></div><div class="mm-stat__value-row"><span class="mm-stat__value">1,284</span></div></div>
+          <div class="mm-stat"><div class="mm-stat__head"><h3 class="mm-stat__label">Contactados / En curso</h3><div class="mm-stat__icon"><svg class="mm-icon"><use href="#i-message-circle"/></svg></div></div><div class="mm-stat__value-row"><span class="mm-stat__value">842</span><span class="mm-stat__pct mm-stat__pct--brand">66%</span></div></div>
+          <div class="mm-stat"><div class="mm-stat__head"><h3 class="mm-stat__label">Aprobados / Perfilados</h3><div class="mm-stat__icon mm-stat__icon--success"><svg class="mm-icon"><use href="#i-check-circle-2"/></svg></div></div><div class="mm-stat__value-row"><span class="mm-stat__value mm-stat__value--success">213</span><span class="mm-stat__pct mm-stat__pct--success">17%</span></div></div>
+          <div class="mm-stat"><div class="mm-stat__head"><h3 class="mm-stat__label">Rechazados / No elegibles</h3><div class="mm-stat__icon mm-stat__icon--danger"><svg class="mm-icon"><use href="#i-x-circle"/></svg></div></div><div class="mm-stat__value-row"><span class="mm-stat__value">97</span><span class="mm-stat__pct mm-stat__pct--danger">8%</span></div></div>
+        </div>
+        <div class="mm-strip">
+          <div class="ref-row" style="gap:.5rem"><span style="width:.5rem;height:.5rem;border-radius:9999px;background:var(--slate-400)"></span><span>Prospectos sin interactuar / Sin respuesta:</span><strong class="mm-mono">442</strong></div>
+          <div class="ref-row" style="gap:.5rem"><span style="width:.5rem;height:.5rem;border-radius:9999px;background:var(--emerald-500)"></span><span>Tasa de respuesta efectiva:</span><strong class="mm-mono" style="color:var(--emerald-600)">66%</strong></div>
+        </div>
+        <div class="ref-row"><span class="ref-cap">Colores ECharts:</span>
+          <span class="ref-sw" style="width:110px"><i style="background:var(--chart-approved)"></i><span>aprobados</span></span>
+          <span class="ref-sw" style="width:110px"><i style="background:var(--chart-contacted)"></i><span>contactados</span></span>
+          <span class="ref-sw" style="width:110px"><i style="background:var(--chart-rejected)"></i><span>rechazados</span></span>
+          <span class="ref-sw" style="width:110px"><i style="background:var(--chart-idle)"></i><span>sin interactuar</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="ref-section">
+  <h2>6. Tabla y paginación</h2>
+  <div class="ref-stage" data-clone>
+    <div class="ref-pane ref-pane--app" data-mode="claro">
+      <div class="mm-table-card">
+        <div class="mm-table-scroll">
+          <table class="mm-table">
+            <thead><tr><th class="mm-mono">#</th><th>Nombre Completo</th><th>BID (Applicant CRM)</th><th>Teléfono</th><th>Correo</th><th class="mm-td-right">Detalles</th></tr></thead>
+            <tbody>
+              <tr><td class="mm-td-index">1</td><td class="mm-td-strong">María González</td><td class="mm-mono" style="font-size:11px"><span class="mm-id-crm" style="box-shadow:none"><svg class="mm-icon"><use href="#i-badge-check"/></svg>BID: 136372</span></td><td class="mm-td-mono">+52 55 1234 5678</td><td class="mm-td-muted">maria@ejemplo.mx</td><td class="mm-td-right"><button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--rounded-lg"><svg class="mm-icon"><use href="#i-eye"/></svg></button></td></tr>
+              <tr><td class="mm-td-index">2</td><td class="mm-td-strong">José Ramírez</td><td><span class="mm-td-pending" style="font-size:10px">Pendiente</span></td><td class="mm-td-mono">+52 33 9876 5432</td><td class="mm-td-muted">-</td><td class="mm-td-right"><button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--rounded-lg"><svg class="mm-icon"><use href="#i-eye"/></svg></button></td></tr>
+              <tr><td class="mm-td-index">3</td><td class="mm-td-strong">Lucía Hernández</td><td><span class="mm-td-pending" style="font-size:10px">Pendiente</span></td><td class="mm-td-mono">+52 81 5555 0101</td><td class="mm-td-muted">lucia@ejemplo.mx</td><td class="mm-td-right"><button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--rounded-lg"><svg class="mm-icon"><use href="#i-eye"/></svg></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mm-table-foot">
+          <p class="mm-table-foot__info">Mostrando página <strong>2</strong> de <strong>9</strong> (842 registros)</p>
+          <nav class="mm-pagination" aria-label="Paginación">
+            <button type="button" class="mm-page mm-page--icon" aria-label="Primera"><svg class="mm-icon"><use href="#i-chevrons-left"/></svg></button>
+            <button type="button" class="mm-page mm-page--icon" aria-label="Anterior"><svg class="mm-icon"><use href="#i-chevron-left"/></svg></button>
+            <button type="button" class="mm-page"><span>1</span></button>
+            <button type="button" class="mm-page is-active" aria-current="page"><span>2</span></button>
+            <button type="button" class="mm-page"><span>3</span></button>
+            <button type="button" class="mm-page"><span>4</span></button>
+            <span class="mm-page mm-page--ellipsis"><span>…</span></span>
+            <button type="button" class="mm-page"><span>9</span></button>
+            <button type="button" class="mm-page mm-page--icon" aria-label="Siguiente"><svg class="mm-icon"><use href="#i-chevron-right"/></svg></button>
+            <button type="button" class="mm-page mm-page--icon" aria-label="Última"><svg class="mm-icon"><use href="#i-chevrons-right"/></svg></button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="ref-section">
+  <h2>7. Modal, toast, tooltip y menú</h2>
+  <p class="ref-note">El modal se muestra con .mm-overlay--inline para la referencia; en prototipos usa .mm-overlay (fixed).</p>
+  <div class="ref-stage" data-clone>
+    <div class="ref-pane" data-mode="claro">
+      <div class="ref-row" style="align-items:flex-start">
+        <div class="mm-overlay mm-overlay--inline" style="flex:1 1 560px">
+          <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="m1">
+            <div class="mm-modal__header">
+              <div><h2 class="mm-modal__title" id="m1">Advertencia de Traspaso</h2><p class="mm-modal__desc">El prospecto está fuera de la ventana de 24 horas</p></div>
+              <button type="button" class="mm-btn mm-btn--ghost mm-btn--square mm-modal__close" aria-label="Cerrar"><svg class="mm-icon"><use href="#i-x"/></svg></button>
+            </div>
+            <div class="mm-modal__body">
+              <p style="font-size:14px;line-height:1.625">Este prospecto envió su último mensaje hace más de 24 horas. No podrás enviarle mensajes manuales de chat libre.</p>
+              <p style="font-size:14px;font-weight:700;color:var(--rose-600);margin-top:.75rem">Si desactivas el bot, solo podrá ser contactado por voz.</p>
+            </div>
+            <div class="mm-modal__footer">
+              <button type="button" class="mm-btn mm-btn--ghost"><span>Cancelar</span></button>
+              <button type="button" class="mm-btn mm-btn--danger"><span>Sí, Desactivar Bot</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="ref-col" style="flex:0 1 384px">
+          <div class="mm-toast mm-toast--success mm-toast--has-desc"><svg class="mm-icon mm-toast__icon"><use href="#i-check-circle-2"/></svg><div class="mm-toast__wrap"><div class="mm-toast__title">Campaña Lanzada</div><div class="mm-toast__desc">El flujo está operando en servidor 24/7.</div></div><button type="button" class="mm-toast__close" aria-label="Cerrar"><svg class="mm-icon"><use href="#i-x"/></svg></button><div class="mm-toast__progress"><span style="--mm-progress:65%"></span></div></div>
+          <div class="mm-toast mm-toast--error mm-toast--has-desc"><svg class="mm-icon mm-toast__icon"><use href="#i-alert-circle"/></svg><div class="mm-toast__wrap"><div class="mm-toast__title">Error</div><div class="mm-toast__desc">No se pudo exportar el reporte.</div></div><button type="button" class="mm-toast__close" aria-label="Cerrar"><svg class="mm-icon"><use href="#i-x"/></svg></button><div class="mm-toast__progress"><span style="--mm-progress:30%"></span></div></div>
+          <div class="ref-row"><span class="mm-tooltip">Cantidad total de leads únicos</span></div>
+          <div class="mm-menu" style="width:12rem">
+            <div class="mm-menu__group"><div class="mm-menu__item"><div><p style="font-size:10px;font-weight:600;color:var(--ui-text-muted)">Superadmin</p><p style="font-size:12px;font-weight:700;color:var(--ui-text-highlighted)">asesor@ejemplo.mx</p></div></div></div>
+            <div class="mm-menu__group"><button type="button" class="mm-menu__item"><svg class="mm-icon"><use href="#i-user-cog"/></svg><span>Reasignar</span></button><button type="button" class="mm-menu__item"><svg class="mm-icon"><use href="#i-log-out"/></svg><span>Cerrar sesión</span></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="ref-section">
+  <h2>8. Tokens</h2>
+  <div class="ref-stage" data-clone>
+    <div class="ref-pane" data-mode="claro">
+      <div class="ref-col">
+        <span class="ref-cap">Marca + verde primary (main.css)</span>
+        <div class="ref-grid" data-swatches="brand-cta brand-cta-hover brand-cta-dark brand-text-light brand-warning brand-warning-bg brand-danger brand-danger-bg brand-info brand-info-bg app-bg green-50 green-100 green-200 green-300 green-400 green-500 green-600 green-700 green-800 green-900 green-950"></div>
+        <span class="ref-cap">Semánticos Nuxt UI (cambian con .dark)</span>
+        <div class="ref-grid" data-swatches="ui-primary ui-warning ui-error ui-text-dimmed ui-text-muted ui-text ui-text-highlighted ui-bg ui-bg-muted ui-bg-elevated ui-bg-accented ui-border ui-border-accented"></div>
+        <span class="ref-cap">slate</span><div class="ref-grid" data-swatches="slate-50 slate-100 slate-200 slate-300 slate-400 slate-500 slate-600 slate-700 slate-800 slate-900 slate-950"></div>
+        <span class="ref-cap">zinc</span><div class="ref-grid" data-swatches="zinc-50 zinc-100 zinc-200 zinc-300 zinc-400 zinc-500 zinc-600 zinc-700 zinc-800 zinc-900 zinc-950"></div>
+        <span class="ref-cap">emerald</span><div class="ref-grid" data-swatches="emerald-50 emerald-100 emerald-200 emerald-300 emerald-400 emerald-500 emerald-600 emerald-700 emerald-800 emerald-900 emerald-950"></div>
+        <span class="ref-cap">Radios</span>
+        <div class="ref-row"><div class="ref-box" style="border-radius:var(--radius-md);box-shadow:0 0 0 1px var(--ui-border-accented)">md .375</div><div class="ref-box" style="border-radius:var(--radius-lg);box-shadow:0 0 0 1px var(--ui-border-accented)">lg .5</div><div class="ref-box" style="border-radius:var(--radius-xl);box-shadow:0 0 0 1px var(--ui-border-accented)">xl .75</div><div class="ref-box" style="border-radius:var(--radius-2xl);box-shadow:0 0 0 1px var(--ui-border-accented)">2xl 1</div><div class="ref-box" style="border-radius:9999px;box-shadow:0 0 0 1px var(--ui-border-accented)">full</div></div>
+        <span class="ref-cap">Sombras</span>
+        <div class="ref-row"><div class="ref-box" style="box-shadow:var(--shadow-2xs)">2xs</div><div class="ref-box" style="box-shadow:var(--shadow-xs)">xs</div><div class="ref-box" style="box-shadow:var(--shadow-sm)">sm</div><div class="ref-box" style="box-shadow:var(--shadow-md)">md</div><div class="ref-box" style="box-shadow:var(--shadow-lg)">lg</div><div class="ref-box" style="box-shadow:var(--shadow-2xl)">2xl</div></div>
+        <span class="ref-cap">Tipografía (tamaños usados en prod)</span>
+        <div class="ref-col" style="gap:.25rem;color:var(--ui-text-highlighted)">
+          <span style="font-size:30px;font-weight:900;line-height:2.25rem">30 black · KPI</span>
+          <span style="font-size:15px;font-weight:700">15 bold · nombre en hilo</span>
+          <span style="font-size:14px;font-weight:600">14 semibold · nav</span>
+          <span style="font-size:13px;font-weight:700">13 bold · nombre en bandeja</span>
+          <span style="font-size:12px;font-weight:700">12 bold · botones / tablas</span>
+          <span style="font-size:11px">11 · snippet / valores</span>
+          <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">10 bold uppercase · títulos de sección</span>
+          <span style="font-size:9px;font-weight:700">9 bold · hora / contador</span>
+          <span style="font-size:8px">8 · badge xs / build</span>
+          <span class="mm-mono" style="font-size:12px">ui-monospace · BID 136372</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  // Solo para la referencia: clona cada escenario en una versión .dark y pinta swatches.
+  document.querySelectorAll('[data-swatches]').forEach(function (g) {
+    g.dataset.swatches.split(' ').forEach(function (n) {
+      var d = document.createElement('div'); d.className = 'ref-sw';
+      d.innerHTML = '<i style="background:var(--' + n + ')"></i><span>--' + n + '<br><em class="v"></em></span>';
+      g.appendChild(d);
+    });
+  });
+  document.querySelectorAll('[data-clone] > .ref-pane').forEach(function (p) {
+    var c = p.cloneNode(true); c.classList.add('dark'); c.dataset.mode = 'oscuro';
+    c.querySelectorAll('[id]').forEach(function (el) { el.id = el.id + '-d'; });
+    c.querySelectorAll('[aria-labelledby]').forEach(function (el) { el.setAttribute('aria-labelledby', el.getAttribute('aria-labelledby') + '-d'); });
+    p.after(c);
+  });
+  function paintValues() {
+    document.querySelectorAll('.ref-sw').forEach(function (s) {
+      var i = s.querySelector('i'), v = s.querySelector('.v'); if (!v) return;
+      v.textContent = getComputedStyle(i).backgroundColor;
+    });
+  }
+  paintValues();
+  document.querySelectorAll('.ref-top button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.body.dataset.view = b.dataset.view;
+      document.documentElement.classList.toggle('dark', b.dataset.view === 'dark');
+      document.querySelectorAll('.ref-top button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+  // Acordeones de la barra lateral y del historial (demo)
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.mm-nav__group-trigger'); if (t) t.parentElement.classList.toggle('is-open');
+    var a = e.target.closest('.mm-accordion__trigger'); if (a) a.parentElement.classList.toggle('is-open');
+  });
+</script>
+</body>
+</html>

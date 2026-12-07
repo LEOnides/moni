@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Masaya · Design System for Internal & Enterprise Products → Moni back office
+   Capa de tokens compartida (2026-12-06). Se carga al FINAL de <body> (proto.js
+   la inyecta; p-call la enlaza a mano), así gana a moni-prod.css, a las hojas
+   Tailwind y a los <style> de cada página.
+
+   Alcance: SOLO tema claro (html:is(.dark,:not(.dark))). El DS Masaya no define modo oscuro;
+   el tema oscuro de Moni queda intacto hasta que Leo decida.
+
+   Fuente de verdad: ds-masaya-spec.md (en la carpeta de notas).
+   Desviaciones de accesibilidad (propuestas para el DS, ver gaps):
+   - --text3 #9E9A93 (2.8:1) solo para placeholder/disabled; el texto atenuado
+     legible usa --m-text-dim = ent-text-2 #6B6860 (5.56 blanco, 5.06 canvas, 4.72 sunken).
+   - Borde de controles --m-border-control = ent-border-control #888074 (3.90:1) en lugar de #D8D5CE (1.5:1).
+   - Texto ámbar sobre su -dim usa ent-primavera-text #8F6100 (5.02:1 sobre dim) en lugar de #B87D00 (3.3:1).
+   - Texto azul sobre su -dim usa ent-lago-text #006EB6 (4.89:1 sobre dim) en lugar de #0079C8 (4.0:1).
+   ========================================================================== */
+
+html:is(.dark,:not(.dark)) {
+  /* ---- Tokens Masaya (nombres del DS, prefijo m- para no chocar con Tailwind) ---- */
+  /* Opción b (Leo 2026-12-06): los --m-* consumen ent-* de mm-design-tokens (assets/mm-tokens/enterprise-vars.css). */
+  --m-canvas: var(--ent-canvas);
+  --m-surface: var(--ent-surface);
+  --m-surface-raised: var(--ent-surface-raised);
+  --m-surface-sunken: var(--ent-surface-sunken);
+  --m-border: var(--ent-border);
+  --m-border2: var(--ent-border-2);
+  --m-border-strong: var(--ent-border-strong);
+  --m-text: var(--ent-text);
+  --m-text2: var(--ent-text-2);
+  --m-text3: var(--ent-text-3);           /* placeholder / disabled únicamente */
+  --m-text-dim: var(--ent-text-2);           /* regla ent: texto legible = text-2 (AA); text-3 solo placeholders */
+  --m-border-control: var(--ent-border-control); /* #888074: 3.90 blanco, 3.54 canvas, 3.30 sunken */
+  --m-select-bg: var(--ent-surface-selected); /* D-1 (Leo dic-2026): fondo de selección propio, distinto de sunken; siempre con contorno */
+  --m-bubble-client: var(--ent-moni-bubble-client); --m-bubble-advisor: var(--ent-moni-bubble-advisor); --m-bubble-bot: var(--ent-moni-bubble-bot); /* D-2 */
+  --m-select-line: transparent;    /* Leo 2026-12-06: selección = solo fondo ent-surface-selected + aria-current; el contorno generaba ruido (se aparta de D-1 en mm-design-tokens) */
+  --m-ometepe: var(--ent-success);   --m-ometepe-dim: var(--ent-success-dim);   --m-ometepe-line: #9ECFC6;
+  --m-lago: var(--ent-lago);      --m-lago-dim: var(--ent-lago-dim);      --m-lago-line: #B3D6F0;   --m-lago-text: var(--ent-lago-text);
+  --m-masaya: var(--ent-masaya);    --m-masaya-dim: var(--ent-masaya-dim);    --m-masaya-line: var(--ent-border);   /* D4: masaya = tinta de marca (= ent-text) */
+  --m-pilar-rentabilidad: var(--ent-pilar-rentabilidad); --m-pilar-rentabilidad-dim: var(--ent-pilar-rentabilidad-dim); /* sin morado (Leo dic-2026): neutro */
+  --m-primavera: var(--ent-primavera); --m-primavera-dim: var(--ent-primavera-dim); --m-primavera-line: #F5D990; --m-primavera-text: var(--ent-primavera-text);
+  --m-danger: var(--ent-danger);    --m-danger-dim: var(--ent-danger-dim);    --m-danger-line: #F5B7B1;
+  /* Datos (Leo 2026-12-06): neutro de gráficas 3.6:1 y paso intermedio de escala secuencial ometepe */
+  --m-data-neutral: var(--m-data-5);
+  --m-ometepe-mid: #3C9A87;
+  --m-primary: var(--ent-text);   --m-primary-hover: #2E2E2C; --m-primary-active: #111110;
+  --m-on-accent: #FFFFFF;  /* texto sobre rellenos de acento (CTA, badges sólidos). DS: --on-accent */
+  --m-code-bg: #1C1C1A;   --m-code-text: #E5E5E5;
+  --m-ometepe-hover: #00866F; --m-danger-hover: #A93226; --m-danger-active: #922B21;
+  --m-text-toned: #4A4842;
+  --m-radius: 6px; --m-radius-sm: 4px; --m-radius-xs: 2px; --m-radius-lg: 6px; /* lámina: solo 2/4/6/999 */
+  --m-shadow-xs: 0 1px 2px color-mix(in srgb, var(--m-text) 6%, transparent);
+  --m-shadow-sm: 0 1px 4px color-mix(in srgb, var(--m-text) 8%, transparent), 0 0 0 1px color-mix(in srgb, var(--m-text) 4%, transparent);
+  --m-shadow-lg: var(--m-shadow-sm); /* lámina: solo flat, xs y sm; modales y menús usan sm */
+  --m-focus: 0 0 0 3px color-mix(in srgb, var(--m-text) 12%, transparent);
+  --m-font: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+
+  /* ---- Datos: Design System DataViz (2026-12-06). Categórica sin azul ni morado, orden fijo ---- */
+  --m-data-1: #74C247; --m-data-2: #B87D00; --m-data-3: #04936B; --m-data-4: #C0392B; --m-data-5: #9A948C;
+  --m-data-ink: #06432F;  /* serie única / identidad: verde oscuro */
+  --m-data-beige: #E2DCCB;
+  --m-data-seq-1: #E9FBF1; --m-data-seq-2: #A7ECC7; --m-data-seq-3: #35C77E; --m-data-seq-4: #04936B; --m-data-seq-5: #06432F;
+
+  /* ---- Nuxt UI (--ui-*) ---- */
+  --ui-primary: var(--m-primary);
+  --ui-secondary: var(--m-lago);
+  --ui-success: var(--m-ometepe);
+  --ui-info: var(--m-lago);
+  --ui-warning: var(--m-primavera);
+  --ui-error: var(--m-danger);
+  --ui-text-dimmed: var(--m-text-dim);
+  --ui-text-muted: var(--m-text2);
+  --ui-text-toned: var(--m-text-toned);
+  --ui-text: var(--m-text);
+  --ui-text-highlighted: var(--m-text);
+  --ui-text-inverted: var(--m-on-accent);
+  --ui-bg: var(--m-surface);
+  --ui-bg-muted: var(--m-surface-raised);
+  --ui-bg-elevated: var(--m-surface-sunken);
+  --ui-bg-accented: var(--m-border2);
+  --ui-bg-inverted: var(--m-text);
+  --ui-border: var(--m-border);
+  --ui-border-muted: var(--m-border2);
+  --ui-border-accented: var(--m-border-strong);
+  --ui-border-inverted: var(--m-text);
+  --ui-radius: 4px;
+
+  /* ---- Marca Moni (--brand-*) → semántica Masaya ----
+     CTA primario = negro cálido (#1C1C1A) con texto blanco (DS: "1 por pantalla"). */
+  --brand-cta: var(--m-primary);
+  --brand-cta-hover: var(--m-primary-hover);
+  --brand-cta-dark: var(--m-on-accent);  /* texto sobre el CTA */
+  --brand-cta-dark-hover: var(--m-on-accent);
+  --brand-bg-light: var(--m-surface);
+  --brand-bg-muted: var(--m-surface-sunken);
+  --brand-success: var(--m-ometepe);
+  --brand-success-bg: var(--m-ometepe-dim);
+  --brand-warning: var(--m-primavera-text);
+  --brand-warning-bg: var(--m-primavera-dim);
+  --brand-danger: var(--m-danger);
+  --brand-danger-bg: var(--m-danger-dim);
+  --brand-info: var(--m-lago-text);
+  --brand-info-bg: var(--m-lago-dim);
+  --brand-text-light: var(--m-ometepe);
+  --brand-green-chart: var(--m-data-ink);
+
+  /* ---- Shell Moni (--mm-*) ---- */
+  --mm-primary-text: var(--m-ometepe);
+  --mm-chrome-bg: var(--m-surface);
+  --mm-chrome-border: var(--m-border2);
+  --mm-chrome-divider: var(--m-border2);
+  --mm-nav-text: var(--m-text2);
+  --mm-nav-text-hover: var(--m-text);
+  --mm-nav-group-text-hover: var(--m-text);
+  --mm-nav-hover-bg: var(--m-canvas);
+  --mm-nav-group-active-text: var(--m-text);
+  --mm-nav-group-active-bg: transparent;
+  --mm-nav-active-bg: var(--m-select-bg);
+  --mm-nav-active-text: var(--m-masaya);
+  --mm-nav-rail: var(--m-border2);
+  --mm-sidefoot-bg: var(--m-surface);
+  --mm-glass-bg: var(--m-surface);
+  --mm-glass-border: var(--m-border2);
+  --mm-soft-panel-bg: var(--m-surface-raised);
+  --mm-row-bg: var(--m-surface-raised);
+  --mm-label: var(--m-text-dim);
+  --mm-body-strong: var(--m-text);
+  --mm-divider: var(--m-border2);
+
+  /* ---- Gráficas: paleta categórica Masaya (lago, ometepe, primavera, masaya; danger negativo) ---- */
+  --chart-text: var(--m-text2);
+  --chart-line: var(--m-border2);
+  --chart-approved: var(--m-data-3);
+  --chart-contacted: var(--m-data-1);
+  --chart-rejected: var(--m-data-4);
+  --chart-idle: var(--m-data-5);
+  --chart-empty: var(--m-surface-sunken);
+  --chart-tooltip-bg: var(--m-surface);
+  --chart-tooltip-border: var(--m-border);
+
+  /* ---- Radios y sombras de Tailwind → escala Masaya (2 / 4 / 6 / 8) ---- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
+  --shadow-2xs: none;
+  --shadow-xs: var(--m-shadow-xs);
+  --shadow-sm: var(--m-shadow-xs);
+  --shadow-md: var(--m-shadow-sm);
+  --shadow-lg: var(--m-shadow-sm);
+  --shadow-xl: var(--m-shadow-sm);
+  --shadow-2xl: var(--m-shadow-sm);
+
+  /* ---- Tipografía ---- */
+  --font-sans: var(--m-font);
+
+  /* ---- Neutros Tailwind (slate/zinc/gray/neutral/stone) → neutros cálidos Masaya ----
+     Las hojas aj-tw, mc-utilidades y atr-qa usan --color-*; moni-prod usa --slate-*. */
+  --slate-50: #FAFAF8;  --color-slate-50: #FAFAF8;  --color-zinc-50: #FAFAF8;  --color-gray-50: #FAFAF8;  --color-neutral-50: #FAFAF8;  --color-stone-50: #FAFAF8;
+  --slate-100: #F5F4F1; --color-slate-100: #F5F4F1; --color-zinc-100: #F5F4F1; --color-gray-100: #F5F4F1; --color-neutral-100: #F5F4F1; --color-stone-100: #F5F4F1;
+  --slate-200: #ECEAE5; --color-slate-200: #ECEAE5; --color-zinc-200: #ECEAE5; --color-gray-200: #ECEAE5; --color-neutral-200: #ECEAE5; --color-stone-200: #ECEAE5;
+  --slate-300: #D8D5CE; --color-slate-300: #D8D5CE; --color-zinc-300: #D8D5CE; --color-gray-300: #D8D5CE; --color-neutral-300: #D8D5CE; --color-stone-300: #D8D5CE;
+  --slate-400: var(--m-text-dim); --color-slate-400: var(--m-text-dim); --color-zinc-400: var(--m-text-dim); --color-gray-400: var(--m-text-dim); --color-neutral-400: var(--m-text-dim); --color-stone-400: var(--m-text-dim);
+  --slate-500: #6B6860; --color-slate-500: #6B6860; --color-zinc-500: #6B6860; --color-gray-500: #6B6860; --color-neutral-500: #6B6860; --color-stone-500: #6B6860;
+  --slate-600: #4A4842; --color-slate-600: #4A4842; --color-zinc-600: #4A4842; --color-gray-600: #4A4842; --color-neutral-600: #4A4842; --color-stone-600: #4A4842;
+  --slate-700: #33322E; --color-slate-700: #33322E; --color-zinc-700: #33322E; --color-gray-700: #33322E; --color-neutral-700: #33322E; --color-stone-700: #33322E;
+  --slate-800: #262523; --color-slate-800: #262523; --color-zinc-800: #262523; --color-gray-800: #262523; --color-neutral-800: #262523; --color-stone-800: #262523;
+  --slate-900: #1C1C1A; --color-slate-900: #1C1C1A; --color-zinc-900: #1C1C1A; --color-gray-900: #1C1C1A; --color-neutral-900: #1C1C1A; --color-stone-900: #1C1C1A;
+  --slate-950: #111110; --color-slate-950: #111110; --color-zinc-950: #111110; --color-gray-950: #111110; --color-neutral-950: #111110; --color-stone-950: #111110;
+}
+
+/* ---- Modo oscuro (DS «Fundamentos › Modo oscuro», enterprise.dark.json) ----
+   Solo cambian tokens. Derivados de accesibilidad propios (no están en el DS):
+   --m-text-dim = --text2 (≥5.4:1 en todos los fondos y -dim), --m-border-control #7A776F (≥3:1),
+   textos de acento = el acento mismo (5.5–7.8:1 sobre surface y sus -dim). */
+html.dark {
+  color-scheme: dark;
+  /* Colores semánticos: los --m-* ya resuelven a var(--ent-*) y mm-design-tokens los cambia con data-theme="dark"
+     (proto.js lo pone junto con html.dark). Aquí solo queda lo que ent no define. */
+  --m-text-toned: #C9C6BE;
+  --m-ometepe-line: color-mix(in srgb, var(--m-ometepe) 40%, var(--m-surface));
+  --m-lago-line: color-mix(in srgb, var(--m-lago) 40%, var(--m-surface));
+  --m-primavera-line: color-mix(in srgb, var(--m-primavera) 40%, var(--m-surface));
+  --m-danger-line: color-mix(in srgb, var(--m-danger) 40%, var(--m-surface));
+  --m-data-neutral: #8F8C84; --m-ometepe-mid: #2B7A69;
+  --m-primary-hover: #FFFFFF; --m-primary-active: #C9C9BD;
+  --m-on-accent: #141413;
+  --m-code-bg: #0F0F0E;   --m-code-text: #E5E5E5;
+  --m-ometepe-hover: color-mix(in srgb, #3FB59C 85%, white);
+  --m-danger-hover: color-mix(in srgb, #FF6B5E 85%, white); --m-danger-active: color-mix(in srgb, #FF6B5E 70%, white);
+  --m-shadow-xs: 0 1px 2px rgba(0,0,0,0.4);
+  --m-shadow-sm: 0 1px 4px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+  --m-focus: 0 0 0 3px rgba(236,235,230,0.16);
+  /* Datos en oscuro: DataViz no define series oscuras; rojo y verde oscuro ajustados a ≥3:1 sobre #1C1C1A (propuesta) */
+  --m-data-4: #FF6B5E; --m-data-ink: #35C77E; --m-data-beige: #4D4B46;
+  --m-data-seq-1: #242422; --m-data-seq-2: #06432F; --m-data-seq-3: #04936B; --m-data-seq-4: #35C77E; --m-data-seq-5: #A7ECC7;
+  /* Neutros Tailwind en oscuro: misma dirección (50 claro → 950 oscuro) para que las clases dark:* caigan en los tokens */
+  --slate-50: #F5F4F1; --color-slate-50: #F5F4F1; --color-zinc-50: #F5F4F1; --color-gray-50: #F5F4F1; --color-neutral-50: #F5F4F1; --color-stone-50: #F5F4F1;
+  --slate-100: #ECEBE6; --color-slate-100: #ECEBE6; --color-zinc-100: #ECEBE6; --color-gray-100: #ECEBE6; --color-neutral-100: #ECEBE6; --color-stone-100: #ECEBE6;
+  --slate-200: #D8D5CE; --color-slate-200: #D8D5CE; --color-zinc-200: #D8D5CE; --color-gray-200: #D8D5CE; --color-neutral-200: #D8D5CE; --color-stone-200: #D8D5CE;
+  --slate-300: #C9C6BE; --color-slate-300: #C9C6BE; --color-zinc-300: #C9C6BE; --color-gray-300: #C9C6BE; --color-neutral-300: #C9C6BE; --color-stone-300: #C9C6BE;
+  --slate-400: #A8A59D; --color-slate-400: #A8A59D; --color-zinc-400: #A8A59D; --color-gray-400: #A8A59D; --color-neutral-400: #A8A59D; --color-stone-400: #A8A59D;
+  --slate-500: #A8A59D; --color-slate-500: #A8A59D; --color-zinc-500: #A8A59D; --color-gray-500: #A8A59D; --color-neutral-500: #A8A59D; --color-stone-500: #A8A59D;
+  --slate-600: #8F8C84; --color-slate-600: #8F8C84; --color-zinc-600: #8F8C84; --color-gray-600: #8F8C84; --color-neutral-600: #8F8C84; --color-stone-600: #8F8C84;
+  --slate-700: #4D4B46; --color-slate-700: #4D4B46; --color-zinc-700: #4D4B46; --color-gray-700: #4D4B46; --color-neutral-700: #4D4B46; --color-stone-700: #4D4B46;
+  --slate-800: #33332F; --color-slate-800: #33332F; --color-zinc-800: #33332F; --color-gray-800: #33332F; --color-neutral-800: #33332F; --color-stone-800: #33332F;
+  --slate-900: #1C1C1A; --color-slate-900: #1C1C1A; --color-zinc-900: #1C1C1A; --color-gray-900: #1C1C1A; --color-neutral-900: #1C1C1A; --color-stone-900: #1C1C1A;
+  --slate-950: #141413; --color-slate-950: #141413; --color-zinc-950: #141413; --color-gray-950: #141413; --color-neutral-950: #141413; --color-stone-950: #141413;
+}
+
+/* ---------------- Base ---------------- */
+html:is(.dark,:not(.dark)) body {
+  font-family: var(--m-font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--m-text);
+  background: var(--m-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+html:is(.dark,:not(.dark)) #mm-shell-content,
+html:is(.dark,:not(.dark)) .mm-shell main,
+html:is(.dark,:not(.dark)) .mm-proto-app { background: var(--m-canvas); }
+
+html:is(.dark,:not(.dark)) ::placeholder { color: var(--m-text3); opacity: 1; }
+html:is(.dark,:not(.dark)) ::selection { background: var(--m-lago-dim); color: var(--m-text); }
+
+/* Foco visible global (el DS no lo define; propuesta en gaps): anillo negro cálido */
+html:is(.dark,:not(.dark)) :where(a, button, [role="button"], [role="tab"], [role="option"], [role="menuitem"], summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--m-text);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+html:is(.dark,:not(.dark)) :where(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--m-text) !important;
+  box-shadow: var(--m-focus) !important;
+}
+
+/* ---------------- Botones Moni → .btn Masaya ---------------- */
+html:is(.dark,:not(.dark)) .mm-btn:not(.mm-btn--rounded-full) { border-radius: var(--m-radius-sm); }
+html:is(.dark,:not(.dark)) .mm-btn { font-weight: 700; letter-spacing: .01em; }
+html:is(.dark,:not(.dark)) .mm-btn--primary,
+html:is(.dark,:not(.dark)) button[class*="bg-brand-cta"],
+html:is(.dark,:not(.dark)) a[class*="bg-brand-cta"] {
+  background: var(--m-primary) !important;
+  border-color: var(--m-primary) !important;
+  color: var(--m-on-accent) !important;
+  box-shadow: var(--m-shadow-xs);
+}
+html:is(.dark,:not(.dark)) .mm-btn--primary:hover,
+html:is(.dark,:not(.dark)) button[class*="bg-brand-cta"]:hover,
+html:is(.dark,:not(.dark)) a[class*="bg-brand-cta"]:hover { background: var(--m-primary-hover) !important; border-color: var(--m-primary-hover) !important; }
+html:is(.dark,:not(.dark)) .mm-btn--primary:active,
+html:is(.dark,:not(.dark)) button[class*="bg-brand-cta"]:active { background: var(--m-primary-active) !important; box-shadow: none; }
+html:is(.dark,:not(.dark)) :is(.mm-btn--primary, button[class*="bg-brand-cta"], a[class*="bg-brand-cta"]) :is(svg, .mm-icon) { color: currentColor !important; }
+
+/* Texto "primario" (antes verde menta como texto: 1.3:1) → ometepe legible */
+html:is(.dark,:not(.dark)) .text-primary,
+html:is(.dark,:not(.dark)) .text-brand-cta { color: var(--m-ometepe) !important; }
+
+/* ---------------- Controles activos (segment, tabs, paginación, switch) ---------------- */
+html:is(.dark,:not(.dark)) .mm-tab.is-active,
+html:is(.dark,:not(.dark)) .mm-period__item.is-active { color: var(--m-text) !important; }
+/* Página actual = selección → violeta Masaya (no es una acción, no usa el CTA negro) */
+html:is(.dark,:not(.dark)) .mm-page.is-active {
+  background: var(--m-select-bg) !important; border-color: var(--m-select-line) !important; color: var(--m-masaya) !important; font-weight: 700;
+}
+html:is(.dark,:not(.dark)) .mm-switch[aria-checked="true"] { background: var(--m-primary) !important; border-color: var(--m-primary) !important; }
+
+/* ---------------- Badges de éxito (antes blanco sobre menta: 1.3:1) ---------------- */
+html:is(.dark,:not(.dark)) .mm-badge--solid-success,
+html:is(.dark,:not(.dark)) .aj-solid.aj-c-success { background: var(--m-ometepe) !important; color: var(--m-on-accent) !important; border-color: var(--m-ometepe) !important; }
+html:is(.dark,:not(.dark)) .mm-badge--subtle-success,
+html:is(.dark,:not(.dark)) .mm-badge--soft-success,
+html:is(.dark,:not(.dark)) :is(.aj-soft, .aj-subtle, .aj-outline).aj-c-success {
+  background: var(--m-ometepe-dim) !important; color: var(--m-ometepe) !important; border-color: var(--m-ometepe-line) !important;
+}
+html:is(.dark,:not(.dark)) .aj-ghost.aj-c-success { color: var(--m-ometepe) !important; }
+html:is(.dark,:not(.dark)) :is(.mm-badge--subtle-warning, .mm-badge--soft-warning, .aj-soft.aj-c-warning, .aj-subtle.aj-c-warning, .aj-outline.aj-c-warning) {
+  background: var(--m-primavera-dim) !important; color: var(--m-primavera-text) !important; border-color: var(--m-primavera-line) !important;
+}
+html:is(.dark,:not(.dark)) :is(.mm-badge--solid-warning, .aj-solid.aj-c-warning) { background: var(--m-primavera-text) !important; color: var(--m-on-accent) !important; }
+html:is(.dark,:not(.dark)) .aj-ghost.aj-c-warning { color: var(--m-primavera-text) !important; }
+html:is(.dark,:not(.dark)) :is(.mm-badge--subtle-info, .mm-badge--soft-info, .aj-soft.aj-c-info, .aj-subtle.aj-c-info) {
+  background: var(--m-lago-dim) !important; color: var(--m-lago-text) !important; border-color: var(--m-lago-line) !important;
+}
+html:is(.dark,:not(.dark)) :is(.mm-badge--subtle-error, .mm-badge--soft-error, .aj-soft.aj-c-error, .aj-subtle.aj-c-error) {
+  background: var(--m-danger-dim) !important; color: var(--m-danger) !important; border-color: var(--m-danger-line) !important;
+}
+html:is(.dark,:not(.dark)) .mm-badge { border-radius: var(--m-radius-xs); }
+
+/* ---------------- Inputs ---------------- */
+html:is(.dark,:not(.dark)) :is(input[type="text"], input[type="search"], input[type="email"], input[type="number"], input[type="date"], input[type="password"], input[type="tel"], select, textarea):not([class*="sr-only"]) {
+  border-color: var(--m-border-control);
+  border-radius: var(--m-radius-sm);
+}
+html:is(.dark,:not(.dark)) :is(input, select, textarea):hover:not(:focus):not(:disabled) { border-color: var(--m-border-strong); }
+html:is(.dark,:not(.dark)) :is(input, select, textarea):disabled { background: var(--m-surface-sunken); color: var(--m-text3); }
+
+/* ---------------- Tablas → .res-table Masaya ---------------- */
+html:is(.dark,:not(.dark)) table thead tr { background: var(--m-surface-sunken); }
+html:is(.dark,:not(.dark)) table th { color: var(--m-text2); }
+html:is(.dark,:not(.dark)) table tbody tr:hover { background: var(--m-surface-raised); }
+
+
+/* ==========================================================================
+   Cierre global (2026-12-06): hallazgos de las 4 áreas + decisiones de Leo
+   ========================================================================== */
+
+/* Paleta --color-brand-* de las hojas Tailwind (mc-utilidades, aj-tw) */
+html:is(.dark,:not(.dark)) {
+  --color-brand-cta: var(--m-primary);
+  --color-brand-cta-hover: var(--m-primary-hover);
+  --color-brand-cta-dark: var(--m-on-accent);
+  --color-brand-cta-dark-hover: var(--m-on-accent);
+  --color-brand-bg-light: var(--m-surface);
+  --color-brand-bg-muted: var(--m-surface-sunken);
+  --color-brand-success: var(--m-ometepe);
+  --color-brand-success-bg: var(--m-ometepe-dim);
+  --color-brand-warning: var(--m-primavera-text);
+  --color-brand-warning-bg: var(--m-primavera-dim);
+  --color-brand-danger: var(--m-danger);
+  --color-brand-danger-bg: var(--m-danger-dim);
+  --color-brand-info: var(--m-lago-text);
+  --color-brand-info-bg: var(--m-lago-dim);
+  --color-brand-text-light: var(--m-ometepe);
+}
+/* --brand-cta-dark pasó a ser "texto sobre CTA" (blanco); los usos como texto sobre fondo claro se corrigen aquí */
+html:is(.dark,:not(.dark)) .mm-profile__name { color: var(--m-text); }
+html:is(.dark,:not(.dark)) .mm-space-chip { color: var(--m-ometepe); border-color: var(--m-ometepe-line); background: var(--m-ometepe-dim); }
+
+/* CTA primario: texto blanco garantizado aunque una hoja Tailwind ponga negro con !important
+   (aj-extra pintaba .aj-c-primary en menta; mc-utilidades/atr-qa dejaban texto negro sobre negro) */
+html:is(.dark,:not(.dark)) body button.mm-btn.aj-c-primary:not(.aj-link),
+html:is(.dark,:not(.dark)) body :is(.mm-btn--primary, .mm-btn--solid-primary, button[class*="bg-brand-cta"]:not([class*="bg-brand-cta/"]), a[class*="bg-brand-cta"]:not([class*="bg-brand-cta/"])) {
+  background-color: var(--m-primary) !important; border-color: var(--m-primary) !important; color: var(--m-on-accent) !important;
+}
+html:is(.dark,:not(.dark)) body button.mm-btn.aj-c-primary:not(.aj-link):hover { background-color: var(--m-primary-hover) !important; }
+html:is(.dark,:not(.dark)) body :is(button.mm-btn.aj-c-primary:not(.aj-link), .mm-btn--primary, .mm-btn--solid-primary, button[class*="bg-brand-cta"]:not([class*="bg-brand-cta/"]), a[class*="bg-brand-cta"]:not([class*="bg-brand-cta/"])) * { color: var(--m-on-accent) !important; }
+
+/* ---------- Botón primario: estados completos (DS + foco y carga) ---------- */
+html:is(.dark,:not(.dark)) :is(.mm-btn--primary, .mm-btn--solid-primary):focus-visible {
+  outline: 2px solid var(--m-primary); outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--m-surface), 0 0 0 4px var(--m-primary) !important;
+}
+html:is(.dark,:not(.dark)) .mm-btn:disabled,
+html:is(.dark,:not(.dark)) .mm-btn[aria-disabled="true"],
+html:is(.dark,:not(.dark)) .mm-btn.is-disabled { opacity: .38 !important; cursor: not-allowed; pointer-events: none; box-shadow: none !important; }
+html:is(.dark,:not(.dark)) .mm-btn.is-loading,
+html:is(.dark,:not(.dark)) .mm-btn[aria-busy="true"] { position: relative; color: transparent !important; pointer-events: none; }
+html:is(.dark,:not(.dark)) .mm-btn.is-loading > *,
+html:is(.dark,:not(.dark)) .mm-btn[aria-busy="true"] > * { visibility: hidden; }
+html:is(.dark,:not(.dark)) .mm-btn.is-loading::after,
+html:is(.dark,:not(.dark)) .mm-btn[aria-busy="true"]::after {
+  content: ''; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--m-text) 20%, transparent); border-top-color: var(--m-text); animation: m-spin .6s linear infinite;
+}
+html:is(.dark,:not(.dark)) :is(.mm-btn--primary, .mm-btn--solid-primary).is-loading::after,
+html:is(.dark,:not(.dark)) :is(.mm-btn--primary, .mm-btn--solid-primary)[aria-busy="true"]::after { border-color: color-mix(in srgb, var(--m-on-accent) 35%, transparent); border-top-color: var(--m-on-accent); }
+@keyframes m-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { html:is(.dark,:not(.dark)) .mm-btn.is-loading::after, html:is(.dark,:not(.dark)) .mm-btn[aria-busy="true"]::after { animation-duration: 1.6s; } }
+
+/* ---------- Dropdown / menú (propuesta Masaya; el DS no lo define) ----------
+   Superficie blanca, borde --m-border2, radio 6px, sombra lg, padding 4px.
+   Item 32px, 14px, hover canvas, activo = masaya-dim (neutro cálido), destructivo danger,
+   grupo con label 10px uppercase, separador border2. Teclado: flechas, Enter, Esc. */
+html:is(.dark,:not(.dark)) .mm-menu {
+  min-width: 200px; padding: 4px; gap: 1px;
+  background: var(--m-surface); border: 1px solid var(--m-border2); border-radius: var(--m-radius);
+  box-shadow: var(--m-shadow-lg); overflow: visible; z-index: 300;
+}
+html:is(.dark,:not(.dark)) .mm-menu__group { padding: 4px 0; }
+html:is(.dark,:not(.dark)) .mm-menu__group + .mm-menu__group { border-top: 1px solid var(--m-border2); margin-top: 4px; padding-top: 8px; }
+html:is(.dark,:not(.dark)) .mm-menu__label, html:is(.dark,:not(.dark)) .mm-menu__heading {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--m-text-dim); padding: 8px 12px 4px;
+}
+html:is(.dark,:not(.dark)) .mm-menu__item {
+  min-height: 32px; padding: 8px 12px; gap: 8px; font-size: 14px; line-height: 1.4; font-weight: 500;
+  color: var(--m-text); border-radius: var(--m-radius-sm); cursor: pointer;
+}
+html:is(.dark,:not(.dark)) .mm-menu__item .mm-icon { width: 16px; height: 16px; color: var(--m-text2); flex-shrink: 0; }
+html:is(.dark,:not(.dark)) .mm-menu__item:hover, html:is(.dark,:not(.dark)) .mm-menu__item:focus-visible { background: var(--m-canvas); color: var(--m-text); outline: none; }
+html:is(.dark,:not(.dark)) .mm-menu__item:focus-visible { box-shadow: inset 0 0 0 2px var(--m-text); }
+html:is(.dark,:not(.dark)) .mm-menu__item:hover .mm-icon { color: var(--m-text); }
+html:is(.dark,:not(.dark)) :is(.mm-menu__item.is-active, .mm-menu__item[aria-checked="true"], .mm-menu__item[aria-current="true"]) {
+  background: var(--m-select-bg); color: var(--m-masaya); font-weight: 600;
+}
+html:is(.dark,:not(.dark)) :is(.mm-menu__item.is-active, .mm-menu__item[aria-checked="true"], .mm-menu__item[aria-current="true"]) .mm-icon { color: var(--m-masaya); }
+html:is(.dark,:not(.dark)) :is(.mm-menu__item.is-danger, .mm-menu__item--danger, .mm-menu__item[data-danger]) { color: var(--m-danger); }
+html:is(.dark,:not(.dark)) :is(.mm-menu__item.is-danger, .mm-menu__item--danger, .mm-menu__item[data-danger]):hover { background: var(--m-danger-dim); color: var(--m-danger); }
+html:is(.dark,:not(.dark)) :is(.mm-menu__item.is-disabled, .mm-menu__item[aria-disabled="true"]) { color: var(--m-text3); cursor: not-allowed; background: none; }
+
+/* ---------- Varios ---------- */
+html:is(.dark,:not(.dark)) .mm-overlay { background: rgba(0,0,0,.45); z-index: 200; }
+html:is(.dark,:not(.dark)) .mm-badge--xs { font-size: 10px; line-height: 14px; }
+html:is(.dark,:not(.dark)) :is(input[type="checkbox"], input[type="radio"]):not([class*="sr-only"]) { accent-color: var(--m-primary); }
+html:is(.dark,:not(.dark)) .mm-switch:not([aria-checked="true"]) { border-color: var(--m-border-control); }
+/* Texto atenuado dentro de una selección violeta o de un chip -dim: usa text2 */
+html:is(.dark,:not(.dark)) :is(.is-selected, .is-active, [aria-current="true"]) :is(.text-dimmed, .text-slate-400, .text-\(--ui-text-dimmed\)) { color: var(--m-text-toned); } /* text-2 sobre surface-selected = 4.38:1 */
+
+/* Tipografía: mínimo 10px también en las marcas del prototipo (DS: 10px es el piso, solo para labels uppercase) */
+html:is(.dark,:not(.dark)) :is(.prop-new, .mm-pp-mark, .adm-new, .rp-new) { font-size: 10px !important; }
+html:is(.dark,:not(.dark)) .prop-ctl__row small { font-size: 12px; }
+
+/* ==========================================================================
+   Tamaños de componentes según la lámina del DS (Leo 2026-12-06: manda la visualización)
+   Botones: sm 32 · md 40 (default) · lg 48 · xl 56. Inputs/select: sm 32 · md 40 · lg 48.
+   Padding horizontal en la grilla de 4pt: sm 12 · md 16 · lg 20. Íconos cuadrados: ancho = alto.
+   Las capas por área se cargan después y pueden afinar casos puntuales.
+   ========================================================================== */
+html:is(.dark,:not(.dark)) .mm-btn { min-height: 40px; padding: 0 16px; font-size: 14px; line-height: 20px; gap: 8px; justify-content: center; }
+html:is(.dark,:not(.dark)) :is(.mm-btn--xs, .mm-btn--sm) { min-height: 32px; padding: 0 12px; font-size: 12px; line-height: 16px; gap: 4px; }
+html:is(.dark,:not(.dark)) .mm-btn--lg { min-height: 48px; padding: 0 20px; font-size: 15px; gap: 8px; }
+html:is(.dark,:not(.dark)) .mm-btn--square { padding: 0; width: 40px; min-width: 40px; }
+html:is(.dark,:not(.dark)) .mm-btn--square:is(.mm-btn--xs, .mm-btn--sm) { width: 32px; min-width: 32px; }
+html:is(.dark,:not(.dark)) .mm-btn--square.mm-btn--lg { width: 48px; min-width: 48px; }
+html:is(.dark,:not(.dark)) :is(input.mm-input, select.mm-input, .mm-select) { height: 40px; padding-top: 0; padding-bottom: 0; padding-inline: 12px; font-size: 14px; }
+html:is(.dark,:not(.dark)) :is(input.mm-input, select.mm-input, .mm-select):is(.mm-input--sm, .mm-input--xs) { height: 32px; padding-inline: 12px; font-size: 12px; }
+html:is(.dark,:not(.dark)) :is(input.mm-input, select.mm-input, .mm-select).mm-input--lg { height: 48px; font-size: 15px; }
+html:is(.dark,:not(.dark)) .mm-select { padding-inline-end: 32px; }
+html:is(.dark,:not(.dark)) .mm-field--lead input.mm-input { padding-inline-start: 32px; }
+html:is(.dark,:not(.dark)) textarea.mm-input, html:is(.dark,:not(.dark)) .mm-textarea { padding: 8px 12px; font-size: 14px; }
+
+/* ───────────────────────────────────────────────────────────────
+   Cierre de escala visual (2026-12-06) · la hoja visual del DS gana
+   - space-y de medio paso (Tailwind v4 anidado, el generador no lo leía)
+   - radios Tailwind: interactivos 4px, superficies 6px
+   - sombras Tailwind sueltas → xs / sm
+   ─────────────────────────────────────────────────────────────── */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .space-y-0\.5 > :not(:last-child) { margin-block-start: 0; margin-block-end: 4px; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .space-y-1\.5 > :not(:last-child) { margin-block-start: 0; margin-block-end: 8px; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(.space-y-2\.5, .space-y-3\.5) > :not(:last-child) { margin-block-start: 0; margin-block-end: 12px; }
+
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl) { border-radius: var(--m-radius-lg); }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(button, a, [role="button"], input, select, textarea, .mm-field, .relative.inline-flex.w-full):is(.rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl) { border-radius: var(--m-radius-sm); }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rounded-sm { border-radius: 2px; }
+
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(.shadow, .shadow-2xs, .shadow-xs) { --tw-shadow: var(--m-shadow-xs); }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl) { --tw-shadow: var(--m-shadow-sm); }
+/* Se fija --tw-shadow (no box-shadow) para no borrar los ring-* que Tailwind v4 compone en la misma propiedad. */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .banner-info { border-radius: var(--m-radius-lg); }
+html:is(.dark,:not(.dark)) .mm-switch > span { box-shadow: var(--m-shadow-sm); }
+
+/* Modo oscuro: texto fijo en negro dentro de banners informativos (aj-tw) → tinta del tema */
+html.dark .banner-info, html.dark .banner-info :is(p, span, strong) { color: var(--m-text); }

@@ -1,0 +1,110 @@
+/* aj-extra.css — Componentes @nuxt/ui 4.3.0 que moni-prod.css no trae y que usan
+   Ajustes, Usuarios, Simulador, Consola, Bitácora y Llamada.
+   Fuente: @nuxt/ui/dist/shared/ui.DegC4tw1.mjs (temas Button, Badge, Card, Checkbox, Switch, Container, Modal).
+   Cargar DESPUÉS de moni-prod.css y ANTES de aj-tw.css (utilidades). */
+
+/* ---------- Colores genéricos para UButton / UBadge (color = X) ---------- */
+.aj-c-primary   { --c: var(--ui-primary);   --ct: var(--mm-primary-text); }
+.aj-c-secondary { --c: var(--ui-secondary); --ct: var(--ui-secondary); }
+.aj-c-success   { --c: var(--ui-success);   --ct: var(--ui-success); }
+.aj-c-info      { --c: var(--ui-info);      --ct: var(--ui-info); }
+.aj-c-warning   { --c: var(--ui-warning);   --ct: var(--ui-warning); }
+.aj-c-error     { --c: var(--ui-error);     --ct: var(--ui-error); }
+
+/* variant (color != neutral) */
+.mm-btn.aj-solid   { background: var(--c); color: var(--ui-text-inverted); }
+.mm-btn.aj-solid:hover:not(:disabled) { background: color-mix(in oklab, var(--c) 75%, transparent); }
+.mm-btn.aj-c-primary.aj-solid { background: #b9f2a7; color: #000; }            /* main.css:93-124 */
+.mm-btn.aj-c-primary.aj-solid:hover:not(:disabled) { background: #a3e890; }
+.mm-btn.aj-outline { color: var(--ct); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 50%, transparent); }
+.mm-btn.aj-outline:hover:not(:disabled) { background: color-mix(in oklab, var(--c) 10%, transparent); }
+.mm-btn.aj-soft    { color: var(--ct); background: color-mix(in oklab, var(--c) 10%, transparent); }
+.mm-btn.aj-soft:hover:not(:disabled) { background: color-mix(in oklab, var(--c) 15%, transparent); }
+.mm-btn.aj-subtle  { color: var(--ct); background: color-mix(in oklab, var(--c) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 25%, transparent); }
+.mm-btn.aj-subtle:hover:not(:disabled) { background: color-mix(in oklab, var(--c) 15%, transparent); }
+.mm-btn.aj-ghost   { color: var(--ct); background: transparent; }
+.mm-btn.aj-ghost:hover:not(:disabled) { background: color-mix(in oklab, var(--c) 10%, transparent); }
+.mm-btn.aj-link    { color: var(--ct); background: transparent; padding-inline: 0; }
+.mm-btn.aj-link:hover:not(:disabled) { color: color-mix(in oklab, var(--ct) 75%, transparent); }
+
+/* neutral */
+.mm-btn.aj-n-solid  { color: var(--ui-text-inverted); background: var(--ui-bg-inverted); }
+.mm-btn.aj-n-solid:hover:not(:disabled) { background: color-mix(in oklab, var(--ui-bg-inverted) 90%, transparent); }
+.mm-btn.aj-n-subtle { color: var(--ui-text); background: var(--ui-bg-elevated); box-shadow: inset 0 0 0 1px var(--ui-border-accented); }
+.mm-btn.aj-n-subtle:hover:not(:disabled) { background: color-mix(in oklab, var(--ui-bg-accented) 75%, transparent); }
+.mm-btn.aj-n-link   { color: var(--ui-text-muted); background: transparent; padding-inline: 0; }
+.mm-btn.aj-n-link:hover { color: var(--ui-text); }
+/* color="gray" no existe en @nuxt/ui v4: el botón sale sin clases de color (transparente, texto heredado) */
+.mm-btn.aj-nocolor { background: transparent; color: inherit; }
+.mm-btn--xl { padding: .5rem .75rem; font-size: var(--text-base); line-height: var(--text-base--lh); gap: .5rem; }
+.mm-btn--xl .mm-icon { width: 1.5rem; height: 1.5rem; }
+.mm-btn.is-loading { pointer-events: none; opacity: .75; }
+
+/* UBadge extra */
+.mm-badge.aj-solid   { background: var(--c); color: var(--ui-text-inverted); }
+.mm-badge.aj-outline { color: var(--ct); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 50%, transparent); }
+.mm-badge.aj-soft    { color: var(--ct); background: color-mix(in oklab, var(--c) 10%, transparent); }
+.mm-badge.aj-subtle  { color: var(--ct); background: color-mix(in oklab, var(--c) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 25%, transparent); }
+.mm-badge.aj-n-soft    { color: var(--ui-text); background: var(--ui-bg-elevated); }
+.mm-badge.aj-n-outline { color: var(--ui-text); background: var(--ui-bg); box-shadow: inset 0 0 0 1px var(--ui-border-accented); }
+.mm-badge--lg { font-size: var(--text-sm); line-height: var(--text-sm--lh); padding: .25rem .5rem; gap: .375rem; }
+
+/* UCard */
+.aj-card { background: var(--ui-bg); border-radius: var(--radius-lg); box-shadow: 0 0 0 1px var(--ui-border); overflow: hidden; }
+.aj-card > * + * { border-top: 1px solid var(--ui-border); }
+.aj-card__header, .aj-card__footer { padding: 1rem; }
+.aj-card__body { padding: 1rem; }
+@media (min-width: 640px) { .aj-card__header, .aj-card__footer { padding: 1rem 1.5rem; } .aj-card__body { padding: 1.5rem; } }
+
+/* UCheckbox (md) */
+.aj-checkbox { position: relative; display: flex; align-items: flex-start; gap: .5rem; font-size: var(--text-sm); line-height: var(--text-sm--lh); cursor: pointer; }
+.aj-checkbox input { appearance: none; flex-shrink: 0; width: 1rem; height: 1rem; margin-top: .125rem; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1px var(--ui-border-accented); background: var(--ui-bg); cursor: pointer; display: grid; place-items: center; }
+.aj-checkbox input:checked { background: var(--ui-primary); box-shadow: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); background-size: .75rem; background-position: center; background-repeat: no-repeat; }
+.aj-checkbox span { font-weight: var(--fw-medium); color: var(--ui-text); }
+
+/* USwitch tamaños */
+.mm-switch.aj-switch-sm { width: 1.75rem; height: 1rem; }
+.mm-switch.aj-switch-sm > span { width: .75rem; height: .75rem; }
+.mm-switch.aj-switch-sm[aria-checked="true"] > span { transform: translateX(.75rem); }
+.mm-switch.aj-switch-lg { width: 2.5rem; height: 1.5rem; }
+.mm-switch.aj-switch-lg > span { width: 1.25rem; height: 1.25rem; }
+.mm-switch.aj-switch-lg[aria-checked="true"] > span { transform: translateX(1rem); }
+.aj-switch-row { display: inline-flex; align-items: flex-start; gap: .625rem; }
+.aj-switch-row__label { font-size: var(--text-sm); font-weight: var(--fw-medium); color: var(--ui-text); }
+.aj-switch-row__desc { font-size: var(--text-sm); color: var(--ui-text-muted); }
+
+/* UContainer */
+.aj-container { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
+@media (min-width: 640px) { .aj-container { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .aj-container { padding-inline: 2rem; } }
+
+/* UFormField */
+.aj-ff__label { display: block; font-size: var(--text-sm); line-height: var(--text-sm--lh); font-weight: var(--fw-medium); color: var(--ui-text); }
+.aj-ff__label.is-required::after { content: '*'; margin-inline-start: .125rem; color: var(--ui-error); }
+.aj-ff__help { margin-top: .5rem; font-size: var(--text-sm); color: var(--ui-text-muted); }
+.aj-ff__desc { font-size: var(--text-sm); color: var(--ui-text-muted); }
+.aj-ff__ctl { margin-top: .25rem; position: relative; }
+
+/* Modal: tamaños usados por prod (sm:max-w-*) y fullscreen */
+.mm-modal.aj-max-md { max-width: 28rem; } .mm-modal.aj-max-xl { max-width: 36rem; } .mm-modal.aj-max-2xl { max-width: 42rem; }
+.mm-modal.aj-max-3xl { max-width: 48rem; } .mm-modal.aj-max-4xl { max-width: 56rem; } .mm-modal.aj-max-5xl { max-width: 64rem; } .mm-modal.aj-max-6xl { max-width: 72rem; }
+.mm-modal { max-height: calc(100dvh - 2rem); }
+.mm-overlay[hidden] { display: none; }
+.mm-toaster:empty { display: none; }
+
+/* Vistas ocultas del prototipo */
+[hidden] { display: none !important; }
+
+/* Nota de prototipo (no existe en prod) */
+.aj-proto-note { font: 500 11px/1.4 ui-monospace, monospace; color: #7c3aed; background: #f5f3ff; border: 1px dashed #c4b5fd; border-radius: .5rem; padding: .375rem .625rem; margin: .5rem 0; }
+.dark .aj-proto-note { background: #1e1b4b; color: #c4b5fd; border-color: #4c1d95; }
+.aj-proto-states { display: inline-flex; gap: .25rem; flex-wrap: wrap; }
+.aj-proto-states button { font: 500 10px/1 ui-monospace, monospace; padding: .25rem .5rem; border-radius: .375rem; border: 1px dashed #c4b5fd; color: #6d28d9; background: transparent; cursor: pointer; }
+.aj-proto-states button[aria-pressed="true"] { background: #ede9fe; }
+
+/* main.css:93-124 pinta button[class*="bg-primary"] de #b9f2a7 con texto negro (!important).
+   En UButton color=primary las variantes solid/outline/soft/subtle/ghost llevan "bg-primary…" en sus clases
+   (p. ej. hover:bg-primary/10), así que en prod TODAS salen verde sólido con texto negro. Se replica. */
+button.mm-btn.aj-c-primary:not(.aj-link), button.mm-btn.aj-c-primary:not(.aj-link) * { color: #000 !important; }
+button.mm-btn.aj-c-primary:not(.aj-link) { background-color: #b9f2a7 !important; }
+button.mm-btn.aj-c-primary:not(.aj-link):hover { background-color: #a3e890 !important; }

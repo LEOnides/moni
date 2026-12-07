@@ -1,0 +1,500 @@
+/* ==========================================================================
+   Masaya · capa de área: CAMPAÑAS (2026-12-06)
+   Páginas: p-camp-v, p-camp-c, p-camp-v-detalle, p-flujos, p-met-v, p-met-c,
+            p-met-todos, p-automatizaciones (+ segmento .mm-pp-linebar de proto.js).
+   Carga después de masaya.css (proto.js la inyecta al final de <body>).
+   Solo tema claro: todo cuelga de html:is(.dark,:not(.dark)). El tema oscuro no se toca.
+   Fuente de verdad: ds-masaya-spec.md. Notas y huecos: notas-masaya-campanas.md.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Segmento por equipo (.mm-pp-linebar, lo pinta proto.js en Métricas,
+      Campañas, Flujos y Automatizaciones). HUECO DS: segmented control.
+      Propuesta: grupo de .filter-btn unidos; activo = patrón de selección
+      Masaya (masaya-dim + masaya + borde masaya-line).
+   -------------------------------------------------------------------------- */
+html:is(.dark,:not(.dark)) .mm-pp-linebar .mm-tabs {
+  gap: 4px;
+  padding: 4px;
+  background: var(--m-surface-sunken);
+  border: 1px solid var(--m-border2);
+  border-radius: var(--m-radius-sm);
+}
+html:is(.dark,:not(.dark)) .mm-pp-linebar .mm-tab {
+  height: 28px;
+  padding: 0 12px;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--m-text2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--m-radius-xs);
+  box-shadow: none;
+  transition: background .12s, border-color .12s, color .12s;
+}
+html:is(.dark,:not(.dark)) .mm-pp-linebar .mm-tab:hover { color: var(--m-text); background: var(--m-surface-raised); }
+html:is(.dark,:not(.dark)) .mm-pp-linebar .mm-tab.is-active,
+html:is(.dark,:not(.dark)) .mm-pp-linebar .mm-tab[aria-current="page"] {
+  color: var(--m-masaya) !important;
+  background: var(--m-select-bg);
+  border-color: var(--m-select-line);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--m-select-line);
+}
+html:is(.dark,:not(.dark)) .mm-pp-linebar .mm-tab .mm-icon { color: currentColor; }
+html:is(.dark,:not(.dark)) .mm-pp-linebar .mm-tab:focus-visible { outline: 2px solid var(--m-text); outline-offset: 2px; }
+
+/* --------------------------------------------------------------------------
+   1. Alcance de página + remapeo de escalas cromáticas de Tailwind a la
+      semántica Masaya (solo en estas pantallas; las hojas mc-utilidades y
+      aj-tw son compartidas y de solo lectura).
+      emerald/green/teal → ometepe · amber/yellow/orange → primavera
+      rose/red/pink → danger · indigo/violet/purple/fuchsia → masaya
+      sky/blue/cyan → lago. Los tonos 600-800 (texto) usan la variante
+      accesible (--m-primavera-text, --m-lago-text).
+   -------------------------------------------------------------------------- */
+html:is(.dark,:not(.dark)) body:is([data-screen^="p-camp"], [data-screen="p-flujos"], [data-screen^="p-met"], [data-screen="p-automatizaciones"]) {
+  --mmc-ometepe-50: #F2F9F7; --mmc-ometepe-400: #2E8B78; --mmc-ometepe-800: #00483B;
+  --mmc-primavera-50: #FEFBF2; --mmc-primavera-400: #D29A22; --mmc-primavera-800: #6A4800;
+  --mmc-danger-50: #FEF6F5; --mmc-danger-400: #D8665B; --mmc-danger-700: var(--m-danger-hover); --mmc-danger-800: var(--m-danger-active);
+  --mmc-masaya-50: #FAFAF8; --mmc-masaya-400: #6B6860; --mmc-masaya-700: #2E2E2C; --mmc-masaya-800: #111110;
+  --mmc-lago-50: #F3F8FD; --mmc-lago-400: #3A95D3; --mmc-lago-800: #00578F;
+
+  --color-emerald-50: var(--mmc-ometepe-50); --color-emerald-100: var(--m-ometepe-dim); --color-emerald-200: var(--m-ometepe-line); --color-emerald-300: var(--m-ometepe-line); --color-emerald-400: var(--mmc-ometepe-400); --color-emerald-500: var(--m-ometepe); --color-emerald-550: var(--m-ometepe); --color-emerald-600: var(--m-ometepe); --color-emerald-700: var(--m-ometepe); --color-emerald-800: var(--mmc-ometepe-800); --color-emerald-900: var(--mmc-ometepe-800); --color-emerald-950: var(--mmc-ometepe-800);
+  --color-green-50: var(--mmc-ometepe-50); --color-green-100: var(--m-ometepe-dim); --color-green-200: var(--m-ometepe-line); --color-green-300: var(--m-ometepe-line); --color-green-400: var(--mmc-ometepe-400); --color-green-500: var(--m-ometepe); --color-green-600: var(--m-ometepe); --color-green-700: var(--m-ometepe); --color-green-800: var(--mmc-ometepe-800); --color-green-900: var(--mmc-ometepe-800);
+  --color-teal-50: var(--mmc-ometepe-50); --color-teal-100: var(--m-ometepe-dim); --color-teal-200: var(--m-ometepe-line); --color-teal-500: var(--m-ometepe); --color-teal-600: var(--m-ometepe); --color-teal-700: var(--m-ometepe);
+  --color-amber-50: var(--mmc-primavera-50); --color-amber-100: var(--m-primavera-dim); --color-amber-200: var(--m-primavera-line); --color-amber-300: var(--m-primavera-line); --color-amber-400: var(--mmc-primavera-400); --color-amber-500: var(--m-primavera); --color-amber-600: var(--m-primavera-text); --color-amber-700: var(--m-primavera-text); --color-amber-800: var(--mmc-primavera-800); --color-amber-900: var(--mmc-primavera-800); --color-amber-950: var(--mmc-primavera-800);
+  --color-yellow-50: var(--mmc-primavera-50); --color-yellow-100: var(--m-primavera-dim); --color-yellow-200: var(--m-primavera-line); --color-yellow-400: var(--mmc-primavera-400); --color-yellow-500: var(--m-primavera); --color-yellow-600: var(--m-primavera-text); --color-yellow-700: var(--m-primavera-text); --color-yellow-800: var(--mmc-primavera-800);
+  --color-orange-50: var(--mmc-primavera-50); --color-orange-100: var(--m-primavera-dim); --color-orange-200: var(--m-primavera-line); --color-orange-400: var(--mmc-primavera-400); --color-orange-500: var(--m-primavera); --color-orange-600: var(--m-primavera-text); --color-orange-700: var(--m-primavera-text); --color-orange-800: var(--mmc-primavera-800); --color-orange-900: var(--mmc-primavera-800);
+  --color-rose-50: var(--mmc-danger-50); --color-rose-100: var(--m-danger-dim); --color-rose-200: var(--m-danger-line); --color-rose-300: var(--m-danger-line); --color-rose-400: var(--mmc-danger-400); --color-rose-500: var(--m-danger); --color-rose-600: var(--m-danger); --color-rose-700: var(--mmc-danger-700); --color-rose-800: var(--mmc-danger-800); --color-rose-900: var(--mmc-danger-800);
+  --color-red-50: var(--mmc-danger-50); --color-red-100: var(--m-danger-dim); --color-red-200: var(--m-danger-line); --color-red-300: var(--m-danger-line); --color-red-400: var(--mmc-danger-400); --color-red-500: var(--m-danger); --color-red-600: var(--m-danger); --color-red-700: var(--mmc-danger-700); --color-red-800: var(--mmc-danger-800); --color-red-900: var(--mmc-danger-800);
+  --color-pink-50: var(--mmc-danger-50); --color-pink-100: var(--m-danger-dim); --color-pink-200: var(--m-danger-line); --color-pink-400: var(--mmc-danger-400); --color-pink-500: var(--m-danger); --color-pink-600: var(--m-danger); --color-pink-700: var(--mmc-danger-700); --color-pink-900: var(--mmc-danger-800);
+  --color-indigo-50: var(--mmc-masaya-50); --color-indigo-100: var(--m-masaya-dim); --color-indigo-200: var(--m-masaya-line); --color-indigo-300: var(--m-masaya-line); --color-indigo-400: var(--mmc-masaya-400); --color-indigo-500: var(--m-masaya); --color-indigo-600: var(--m-masaya); --color-indigo-700: var(--mmc-masaya-700); --color-indigo-800: var(--mmc-masaya-800);
+  --color-violet-50: var(--mmc-masaya-50); --color-violet-100: var(--m-masaya-dim); --color-violet-200: var(--m-masaya-line); --color-violet-500: var(--m-masaya); --color-violet-600: var(--m-masaya); --color-violet-700: var(--mmc-masaya-700);
+  --color-purple-50: var(--mmc-masaya-50); --color-purple-100: var(--m-masaya-dim); --color-purple-200: var(--m-masaya-line); --color-purple-300: var(--m-masaya-line); --color-purple-400: var(--mmc-masaya-400); --color-purple-500: var(--m-masaya); --color-purple-600: var(--m-masaya); --color-purple-700: var(--mmc-masaya-700); --color-purple-800: var(--mmc-masaya-800); --color-purple-900: var(--mmc-masaya-800);
+  --color-fuchsia-500: var(--m-masaya); --color-fuchsia-600: var(--m-masaya);
+  --color-sky-50: var(--mmc-lago-50); --color-sky-100: var(--m-lago-dim); --color-sky-200: var(--m-lago-line); --color-sky-300: var(--m-lago-line); --color-sky-400: var(--mmc-lago-400); --color-sky-500: var(--m-lago); --color-sky-600: var(--m-lago-text); --color-sky-700: var(--m-lago-text); --color-sky-800: var(--mmc-lago-800);
+  --color-blue-50: var(--mmc-lago-50); --color-blue-100: var(--m-lago-dim); --color-blue-200: var(--m-lago-line); --color-blue-300: var(--m-lago-line); --color-blue-400: var(--mmc-lago-400); --color-blue-500: var(--m-lago); --color-blue-600: var(--m-lago-text); --color-blue-700: var(--m-lago-text); --color-blue-800: var(--mmc-lago-800); --color-blue-900: var(--mmc-lago-800);
+  --color-cyan-500: var(--m-lago); --color-cyan-600: var(--m-lago-text); --color-cyan-700: var(--m-lago-text);
+
+  /* Marca Moni en Tailwind (--color-brand-*; masaya.css solo mapea --brand-*).
+     brand-cta como TINTE/hover/borde = marca Masaya (violeta). El botón sólido
+     bg-brand-cta ya lo pinta masaya.css en negro. */
+  --color-brand-cta: var(--m-masaya);
+  --color-brand-cta-hover: var(--mmc-masaya-700);
+  --color-brand-cta-dark: var(--m-text);
+  --color-brand-success: var(--m-ometepe);
+  --color-brand-success-bg: var(--m-ometepe-dim);
+  --color-brand-warning: var(--m-primavera-text);
+  --color-brand-warning-bg: var(--m-primavera-dim);
+  --color-brand-danger: var(--m-danger);
+  --color-brand-danger-bg: var(--m-danger-dim);
+  --color-brand-info: var(--m-lago-text);
+  --color-brand-info-bg: var(--m-lago-dim);
+}
+
+/* Todo lo de abajo vive dentro del alcance de estas pantallas */
+html:is(.dark,:not(.dark)) body:is([data-screen^="p-camp"], [data-screen="p-flujos"], [data-screen^="p-met"], [data-screen="p-automatizaciones"]) {
+
+  /* Overlay de modal del DS: rgba(0,0,0,.45) */
+  .mm-overlay:not(.mm-overlay--inline) { background: rgba(0,0,0,.45); }
+
+  /* ---------- 2. Superficies: cards y paneles (Base / panel del DS) ---------- */
+  .premium-panel,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.rounded-2xl, .rounded-3xl).bg-white,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-2xl.border:where(:not([class*="bg-amber"]):not([class*="bg-blue"]):not([class*="bg-emerald"]):not([class*="bg-rose"]):not([class*="bg-red"])) {
+    background-color: var(--m-surface);
+    border: 1px solid var(--m-border2) !important;
+    border-radius: var(--m-radius) !important;
+    box-shadow: var(--m-shadow-xs) !important;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .hover\:shadow-md:hover,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .hover\:shadow-sm:hover { box-shadow: var(--m-shadow-sm) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .hover\:-translate-y-0\.5:hover { transform: none; }
+  /* Card hover: borde enfatizado neutro (no tinte verde) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) [class*="hover:border-emerald"]:hover,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) [class*="hover:border-brand-cta"]:hover { border-color: var(--m-border-strong) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .group:hover .group-hover\:text-emerald-600 { color: var(--m-text) !important; }
+
+  /* Paneles internos (bloques grises dentro de cards) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.bg-slate-50\/40, .bg-slate-50\/50, .bg-slate-50\/70, .bg-slate-50\/80) {
+    background-color: var(--m-surface-raised);
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.rounded-xl, .rounded-lg).border { border-radius: var(--m-radius); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.border-slate-100, .border-slate-200\/40, .border-slate-200\/50, .border-slate-200\/60, .border-slate-200\/70, .border-slate-200\/80) { border-color: var(--m-border2); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.divide-slate-100, .divide-slate-200) > :not(:last-child) { border-color: var(--m-border2); }
+
+  /* Fondo decorativo: iconos gigantes al 5 % y blur (DS: el color nunca es decorativo) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .absolute.-right-4.-bottom-4.pointer-events-none,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) [class*="blur-[80px]"] { display: none; }
+
+  /* ---------- 3. Tipografía de pantalla ---------- */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) h2.text-lg,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) h2.text-base { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--m-text); line-height: 1.3; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) h3.text-base { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--m-text); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .font-black { font-weight: 700; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .font-extrabold { font-weight: 700; }
+  /* Mínimo legible: nada por debajo de 10px */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.text-\[9px\], .text-\[8px\]) { font-size: 10px; }
+  /* Texto atenuado: slate-400 ya es --m-text-dim (#6F6B63); slate-300 como texto no pasa → dim */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) span.text-slate-300 { color: var(--m-text3); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-muted-foreground { color: var(--m-text-dim); }
+
+  /* ---------- 4. KPI → Funnel card / Stat box del DS ----------
+     Número grande en --m-text (el color va en el delta pill, no en la cifra),
+     label 12/500 --m-text2, delta pill 11/600 radio 99px. */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-3xl.font-black {
+    font-size: 30px; font-weight: 700; letter-spacing: -0.5px; line-height: 1;
+    color: var(--m-text) !important;
+  }
+  /* Labels de KPI (h3 con tooltip, o span uppercase-ish) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .premium-panel :is(h3, span).font-semibold.text-xs.tracking-wider,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .p-5.rounded-2xl span.font-semibold.text-xs.tracking-wider,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .p-5.rounded-2xl > .space-y-1\.5 > span.text-xs.font-semibold {
+    font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--m-text2) !important;
+  }
+  /* Unidad junto al número ("intentos", "contactos"): metadato 12px dim, sin mono */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-3xl.font-black + .font-mono { font-family: inherit; font-size: 12px; color: var(--m-text-dim); }
+  /* Delta pill (Funnel card) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-xs.font-bold.rounded-full.px-2 {
+    font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 999px; line-height: 1.4;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-xs.font-bold.rounded-full.px-2.text-brand-success,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-xs.font-bold.rounded-full.px-2.text-emerald-700 {
+    background: var(--m-ometepe-dim) !important; color: var(--m-ometepe) !important;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-xs.font-bold.rounded-full.px-2.text-rose-700 {
+    background: var(--m-danger-dim) !important; color: var(--m-danger) !important;
+  }
+  /* Caja de icono del KPI: 32px, radio 4px, surface-sunken + border2 (DS journey step) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.premium-panel, .rounded-2xl) .w-8.h-8.rounded-lg {
+    border-radius: var(--m-radius-sm);
+    border-color: var(--m-border2) !important;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .premium-panel .w-8.h-8.rounded-lg:is(.bg-slate-50, .bg-slate-100) { background: var(--m-surface-sunken); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .group:hover .group-hover\:bg-brand-cta\/10 { background: var(--m-masaya-dim) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .group:hover .group-hover\:text-brand-cta { color: var(--m-masaya) !important; }
+  /* La cifra no cambia de color al pasar el mouse (antes verde menta) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .group:hover :is(.group-hover\:text-brand-cta, .group-hover\:text-slate-900).text-3xl,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .group:hover .text-2xl.group-hover\:text-slate-900 { color: var(--m-text) !important; }
+  /* KPI de celdas en panel: padding Funnel (18px 22px) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .premium-panel > .group.p-6 { padding: 16px 20px; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .premium-panel > .group.p-6 > .mb-4 { margin-bottom: 12px; }
+
+  /* KPI de Campañas (cifra con palabra: "2 Activas") → Funnel compacto 24/700 */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .p-5.rounded-2xl .text-xl.font-bold {
+    font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--m-text) !important;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .p-5.rounded-2xl .text-xl.font-bold .text-sm { font-size: 14px; letter-spacing: 0; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .p-5.rounded-2xl p.text-xs { color: var(--m-text-dim); }
+
+  /* Stat box (tarjetas por agente en Rendimiento Comercial y similares) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-xl.p-4:is(.bg-slate-50\/50) {
+    background: var(--m-surface-raised); border: 1px solid var(--m-border2) !important;
+    border-radius: var(--m-radius); padding: 16px 16px; box-shadow: none !important;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-xl.p-4.bg-slate-50\/50 > .text-\[11px\] {
+    font-size: 10px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--m-text-dim) !important;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-xl.p-4.bg-slate-50\/50 > .text-2xl {
+    font-size: 30px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; color: var(--m-text) !important;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-xl.p-4.bg-slate-50\/50:hover { background: var(--m-surface); border-color: var(--m-border-strong) !important; }
+
+  /* Métricas · Todos: tarjeta KPI → Funnel compacto (cifra 28/700 neutra, unidad 12px dim) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .p-5.rounded-2xl .text-2xl.font-bold {
+    font-size: 30px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; color: var(--m-text) !important;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .p-5.rounded-2xl .text-2xl.font-bold + .text-xs { color: var(--m-text-dim); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) section > .flex > .flex > svg.text-slate-500 { color: var(--m-text-dim); }
+
+  /* Stat box del detalle de campaña (Respuesta / Buzón / Colgó / No respuesta y variante WABA) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-3xl.p-5.bg-white {
+    background: var(--m-surface-raised); box-shadow: none !important; padding: 16px 16px; border-color: var(--m-border2) !important;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-3xl.p-5 :is(span.uppercase, h4.uppercase) {
+    font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--m-text-dim) !important;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-3xl.p-5 .text-3xl.font-black { font-size: 30px; font-family: inherit; font-variant-numeric: tabular-nums; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-3xl.p-5 .w-9.h-9.rounded-2xl { border-radius: var(--m-radius-sm); background: var(--m-surface-sunken); }
+
+  /* Franja de resumen bajo los KPI (dot + label + valor) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-xl.bg-slate-50\/80.px-5.py-3 {
+    background: var(--m-surface-raised); border-color: var(--m-border2) !important; border-radius: var(--m-radius);
+    font-size: 12px;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-xl.bg-slate-50\/80.px-5.py-3 strong.font-mono { font-family: inherit; font-weight: 700; font-variant-numeric: tabular-nums; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-xl.bg-slate-50\/80.px-5.py-3 .text-\[11px\].font-bold { font-weight: 600; }
+
+  /* ---------- 5. Pestañas con subrayado (Listado / Cola / Historial / Flujos)
+     HUECO DS: tabs con subrayado. Activo = masaya (selección) + barra 2px. ---------- */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.cv-tab, .cc-tab, [data-proto-flowtab], [data-proto-flowstrip] > a) {
+    font-size: 14px; font-weight: 500; color: var(--m-text2);
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.cv-tab, .cc-tab, [data-proto-flowtab], [data-proto-flowstrip] > a):hover { color: var(--m-text); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is([data-proto-flowtab], [data-proto-flowstrip] > a) { text-decoration: none; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.cv-tab, .cc-tab, [data-proto-flowstrip] > a).text-brand-cta,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) [data-proto-flowstrip] > a[aria-current="page"] {
+    color: var(--m-masaya) !important; font-weight: 600;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .bg-\[\#005a2b\] { background-color: var(--m-masaya) !important; border-radius: 0; height: 2px; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) [role="tablist"].border-b,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) [data-proto-flowstrip].border-b { border-color: var(--m-border) !important; }
+
+  /* ---------- 6. Botones ----------
+     Primario (negro) lo pinta masaya.css. Aquí: acciones de apoyo → secundario
+     Masaya; "soft/subtle primary" (antes verde menta) → secundario. */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.mm-btn--soft-primary, .mm-btn--subtle-primary, .mm-btn--outline-primary, .mc-btn-subtle-success),
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) button.bg-brand-cta\/15:not(.border-brand-cta) {
+    background: var(--m-surface) !important;
+    color: var(--m-text) !important;
+    box-shadow: var(--m-shadow-xs) !important;
+    border: 1px solid var(--m-border-strong) !important;
+    border-radius: var(--m-radius-sm) !important;
+    font-weight: 700;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.mm-btn--soft-primary, .mm-btn--subtle-primary, .mm-btn--outline-primary, .mc-btn-subtle-success):hover:not(:disabled),
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) button.bg-brand-cta\/15:not(.border-brand-cta):hover { background: var(--m-surface-sunken) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mc-btn-subtle-success.rounded-full { border-radius: var(--m-radius-sm) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .hover\:scale-105:hover { transform: none; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn--secondary { border-radius: var(--m-radius-sm); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn.rounded-xl,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn.rounded-full:not(.mm-btn--square) { border-radius: var(--m-radius-sm); }
+  /* Destructivo de baja jerarquía (ghost-error) y pausar (warning) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn--ghost-error { color: var(--m-danger) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn--ghost-error:hover:not(:disabled) { background: var(--m-danger-dim); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn--outline-warning { color: var(--m-primavera-text); box-shadow: inset 0 0 0 1px var(--m-primavera-line); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn--outline-warning:hover:not(:disabled) { background: var(--m-primavera-dim); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn.text-warning { color: var(--m-primavera-text) !important; }
+  /* Detalle de campaña: Volver = ghost; Reporte (exportar) = secundario; Eliminar = destructivo
+     secundario (HUECO DS: solo existe el destructivo sólido). */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) a.mm-btn.bg-elevated[href^="p-camp"] {
+    background: transparent !important; box-shadow: none !important; color: var(--m-text2) !important;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) a.mm-btn.bg-elevated[href^="p-camp"]:hover { background: var(--m-surface-sunken) !important; color: var(--m-text) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) [data-menu$="-export"].bg-success,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) button.mm-btn.bg-elevated.ring-accented {
+    background: var(--m-surface) !important; color: var(--m-text) !important;
+    box-shadow: inset 0 0 0 1px var(--m-border-strong), var(--m-shadow-xs) !important; border-radius: var(--m-radius-sm);
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) [data-menu$="-export"].bg-success:hover,
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) button.mm-btn.bg-elevated.ring-accented:hover { background: var(--m-surface-sunken) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn.text-error:is(.bg-error\/10, .ring-error\/50, .ring-error\/25),
+  .mm-modal .mm-btn.text-error:is(.bg-error\/10, .ring-error\/50, .ring-error\/25) {
+    background: var(--m-surface); color: var(--m-danger) !important;
+    box-shadow: inset 0 0 0 1px var(--m-danger-line), var(--m-shadow-xs); border-radius: var(--m-radius-sm);
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn.text-error:is(.bg-error\/10, .ring-error\/50, .ring-error\/25):hover,
+  .mm-modal .mm-btn.text-error:is(.bg-error\/10, .ring-error\/50, .ring-error\/25):hover { background: var(--m-danger-dim); }
+  /* Reanudar (success suave) → texto ometepe sobre ometepe-dim con borde línea */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn.text-success.bg-success\/10,
+  .mm-modal .mm-btn.text-success.bg-success\/10 { background: var(--m-ometepe-dim); box-shadow: inset 0 0 0 1px var(--m-ometepe-line); border-radius: var(--m-radius-sm); }
+  /* Chips de metadatos del detalle (ID, archivo): badge-date del DS, sin mono pill */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .px-2\.5.py-1.rounded-full.text-xs.font-mono {
+    border-radius: var(--m-radius-xs); background: var(--m-surface-sunken); border-color: var(--m-border2) !important; color: var(--m-text2);
+    font-size: 12px; padding: 4px 8px;
+  }
+  /* Sólido de advertencia: blanco sobre #B87D00 = 3.5:1 → fondo --m-primavera-text (5.9:1) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn.bg-warning { background-color: var(--m-primavera-text); }
+  /* Tarjetas de opción seleccionables (modo de creación, tipo de campaña, plantilla):
+     seleccionada = patrón de selección Masaya (masaya-dim + borde masaya). */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .border-brand-cta:is(.bg-brand-cta\/10, .bg-brand-cta\/15, .bg-brand-cta\/20) {
+    background: var(--m-select-bg) !important; border-color: var(--m-select-line) !important; color: var(--m-text) !important;
+    box-shadow: inset 0 0 0 1px var(--m-select-line) !important;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .border-brand-cta:is(.bg-brand-cta\/10, .bg-brand-cta\/15, .bg-brand-cta\/20) * { color: inherit !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .border-brand-cta:is(.bg-brand-cta\/10, .bg-brand-cta\/15, .bg-brand-cta\/20) .text-brand-cta { color: var(--m-masaya) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.cvl-mode, .cvl-ctype):not(.border-brand-cta) { border-color: var(--m-border) !important; background: var(--m-surface) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.cvl-mode, .cvl-ctype):not(.border-brand-cta):hover { border-color: var(--m-border-strong) !important; }
+  /* :is(#mm-shell-content, .mm-overlay, .mm-slideover) astilla "Actualizando en vivo" y similares (texto brand sobre tinte brand) → masaya */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-brand-cta[class*="bg-brand-cta/"] { color: var(--m-masaya) !important; border-color: var(--m-masaya-line) !important; }
+  /* Campaña en ejecución resaltada (borde brand/40 + ring) → borde masaya-line */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-2xl.border-brand-cta\/40 { border-color: var(--m-masaya-line) !important; --tw-ring-color: transparent; }
+  /* mc-utilidades fuerza `button[class*="bg-brand-cta"] * { color:#000 !important }`: sobre el
+     primario negro el texto quedaba negro (1.2:1). Texto blanco en el primario y sus hijos. */
+  button:is(.mm-btn--primary, .bg-brand-cta, .bg-\[\#b9f2a7\]):not(.bg-brand-cta\/15) *,
+  button:is(.mm-btn--primary, .bg-\[\#b9f2a7\]):not(.bg-brand-cta\/15) { color: var(--m-on-accent) !important; }
+  button.bg-\[\#b9f2a7\] { background-color: var(--m-primary) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-badge.bg-primary\/10,
+  .mm-modal .mm-badge.bg-primary\/10 { background: var(--m-masaya-dim); color: var(--m-masaya) !important; --tw-ring-color: var(--m-masaya-line); }
+  /* Botón primario dentro de modales y barras: sin sombra md */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn--primary.shadow-md { box-shadow: var(--m-shadow-xs); }
+  /* Disabled del DS: opacity .38 */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn:disabled { opacity: .38; }
+
+  /* ---------- 7. Badges y status ----------
+     .mm-badge--xs de prod mide 8px: DS = 10px/700 uppercase .03em, radio 2px. */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-badge--xs,
+  .mm-modal .mm-badge--xs {
+    font-size: 10px; font-weight: 700; line-height: 14px; padding: 1px 8px;
+    border-radius: var(--m-radius-xs); letter-spacing: .03em;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-badge--xs.font-mono { font-family: inherit; text-transform: uppercase; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-badge--subtle-neutral,
+  .mm-modal .mm-badge--subtle-neutral {
+    background: var(--m-surface-sunken); color: var(--m-text2); box-shadow: none; border: 1px solid var(--m-border);
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.mm-badge--subtle-primary, .mm-badge--subtle-secondary) {
+    background: var(--m-masaya-dim); color: var(--m-masaya); box-shadow: none; border: 1px solid var(--m-masaya-line);
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-badge--subtle-info { box-shadow: none; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mc-badge-soft-success { background: var(--m-ometepe-dim); color: var(--m-ometepe); border: 1px solid var(--m-ometepe-line); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mc-badge-soft-neutral { background: var(--m-surface-sunken); color: var(--m-text2); border: 1px solid var(--m-border); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mc-badge-soft-info { background: var(--m-lago-dim); color: var(--m-lago-text); border: 1px solid var(--m-lago-line); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mc-badge-soft-warning { background: var(--m-primavera-dim); color: var(--m-primavera-text); border: 1px solid var(--m-primavera-line); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mc-badge-soft-error { background: var(--m-danger-dim); color: var(--m-danger); border: 1px solid var(--m-danger-line); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mc-badge-soft-secondary { background: var(--m-masaya-dim); color: var(--m-masaya); border: 1px solid var(--m-masaya-line); }
+  /* Badge "Finalizada" (bg-info/10 text-info ring): lago accesible */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-badge.bg-info\/10 { background: var(--m-lago-dim); color: var(--m-lago-text); --tw-ring-color: var(--m-lago-line); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-info { color: var(--m-lago-text); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-success { color: var(--m-ometepe); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-warning { color: var(--m-primavera-text); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-error { color: var(--m-danger); }
+  /* Pill sólido "Perfilado": sin animación de pulso (ruido) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .animate-pulse-subtle { animation: none; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-badge--solid-success { border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+  /* Avatares de iniciales (cola CSV): 16 colores Material con blanco (1.8–3.7:1) → colores de
+     pilar Masaya con blanco ≥ 5.2:1; iniciales 11/700 (DS comment feed / topbar). */
+  .mm-avatar--initials { font-family: var(--m-font); font-weight: 700; font-size: 12px; letter-spacing: .01em; }
+  .mm-avatar--initials:is(.mm-av-c1, .mm-av-c2, .mm-av-c16) { background: var(--m-danger); }
+  .mm-avatar--initials:is(.mm-av-c3, .mm-av-c4, .mm-av-c5) { background: var(--m-masaya); }
+  .mm-avatar--initials:is(.mm-av-c6, .mm-av-c7, .mm-av-c8) { background: var(--m-lago-text); }
+  .mm-avatar--initials:is(.mm-av-c9, .mm-av-c10, .mm-av-c11, .mm-av-c12) { background: var(--m-ometepe); }
+  .mm-avatar--initials:is(.mm-av-c13, .mm-av-c14, .mm-av-c15) { background: var(--m-primavera-text); }
+
+  /* ---------- 8. IA = masaya (DS: marca / AI) ---------- */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-\[\#002e1c\] { color: var(--m-masaya) !important; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) svg.text-brand-cta { color: var(--m-masaya) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .group:hover .group-hover\:bg-brand-cta { background: var(--m-masaya-dim) !important; border-color: var(--m-masaya-line) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .group:hover .group-hover\:text-\[\#002e1c\] { color: var(--m-masaya) !important; }
+
+  /* Calidez del lead (antes #00b100 2.9:1): ometepe, barra de progreso DS */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .text-\[\#00b100\] { color: var(--m-ometepe) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mc-progress { height: 6px; background: var(--m-surface-sunken); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mc-progress--success > span { background: var(--m-ometepe); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mc-progress--neutral > span { background: var(--m-text); }
+  /* Barras de progreso de campañas (bg-brand-cta / emerald) */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .h-2.rounded-full:is(.bg-slate-100, .bg-slate-200) { height: 6px; background: var(--m-surface-sunken); }
+
+  /* ---------- 9. Gráficas (SVG estático de ECharts) → paleta categórica ---------- */
+  .mc-c-approved { fill: var(--m-data-3); }
+  .mc-c-contacted { fill: var(--m-data-1); }
+  .mc-c-rejected { fill: var(--m-data-4); }
+  .mc-c-idle, .mc-c-others { fill: var(--m-data-5); }
+  .mc-c-empty { fill: var(--m-surface-sunken); }
+  .mc-c-bar { fill: var(--m-data-ink); }
+  .mc-c-bar:hover { fill: var(--m-data-3); }
+  .mc-c-border { stroke: var(--m-surface); }
+  .mc-c-text { fill: var(--m-text2); }
+  .mc-c-line { stroke: var(--m-border2); }
+  .mc-c-title { fill: var(--m-text); }
+  .mc-chart text { font-family: var(--m-font); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .premium-panel h3.font-bold.text-xs { font-size: 14px; font-weight: 600; color: var(--m-text); }
+
+  /* ---------- 10. Alertas / banners de página (HUECO DS: solo callout lago) ----------
+     Patrón dim + borde línea + texto accesible. */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-2xl.border.bg-amber-500\/10 {
+    background: var(--m-primavera-dim); border: 1px solid var(--m-primavera-line); color: var(--m-primavera-text);
+    border-radius: var(--m-radius); padding: 12px 16px;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-2xl.border.bg-blue-500\/10 {
+    background: var(--m-lago-dim); border: 1px solid var(--m-lago-line); color: var(--m-lago-text);
+    border-radius: var(--m-radius); padding: 12px 16px;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.text-amber-900, .text-amber-950, .text-amber-800) { color: var(--m-primavera-text); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.text-blue-900) { color: var(--m-lago-text); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .rounded-xl.border:is(.bg-amber-50, .bg-amber-50\/60, .bg-amber-50\/80, .bg-amber-500\/10) {
+    background: var(--m-primavera-dim); border-color: var(--m-primavera-line) !important; border-radius: var(--m-radius);
+  }
+
+  /* Nota de prototipo de Métricas (ámbar) se respeta: es anotación, no UI */
+
+  /* ---------- 11. Tablas → .res-table ---------- */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) table { font-size: 14px; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) table thead tr { background: var(--m-surface-sunken); border-bottom: 2px solid var(--m-border); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) table th { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--m-text2) !important; } /* text-dim sobre surface-sunken = 4.49:1; text2 = 4.65:1 */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) table td { border-color: var(--m-border2); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) table td.font-mono, :is(#mm-shell-content, .mm-overlay, .mm-slideover) table td .font-mono { font-variant-numeric: tabular-nums; }
+
+  /* ---------- 12. Inputs (búsqueda, select, fechas) ---------- */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.mm-input, .mm-select, .mm-textarea) {
+    border-radius: var(--m-radius-sm); box-shadow: inset 0 0 0 1px var(--m-border); background-color: var(--m-surface);
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.mm-input, .mm-select, .mm-textarea):hover:not(:focus) { box-shadow: inset 0 0 0 1px var(--m-border-strong); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) :is(.mm-input, .mm-select, .mm-textarea):focus-visible { box-shadow: inset 0 0 0 1px var(--m-text), var(--m-focus) !important; }
+
+  /* ---------- 13. Automatizaciones (aj-*: color=primary pintado verde con !important en aj-extra) ---------- */
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) [role="tab"].mm-btn.aj-c-primary.aj-solid {
+    background: var(--m-select-bg) !important; color: var(--m-masaya) !important;
+    box-shadow: inset 0 0 0 1px var(--m-select-line) !important; font-weight: 600;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) [role="tab"].mm-btn.aj-c-primary.aj-solid * { color: var(--m-masaya) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) [role="tab"].mm-btn.mm-btn--ghost { color: var(--m-text2); font-weight: 500; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) [role="tab"].mm-btn.mm-btn--ghost:hover { color: var(--m-text); background: var(--m-surface-raised); }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) button.mm-btn.aj-c-primary.aj-solid:not([role="tab"]),
+  .mm-modal button.mm-btn.aj-c-primary.aj-solid {
+    background-color: var(--m-primary) !important; color: var(--m-on-accent) !important; box-shadow: var(--m-shadow-xs);
+    border-radius: var(--m-radius-sm); font-weight: 700;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) button.mm-btn.aj-c-primary.aj-solid:not([role="tab"]) *,
+  .mm-modal button.mm-btn.aj-c-primary.aj-solid * { color: var(--m-on-accent) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) button.mm-btn.aj-c-primary.aj-solid:not([role="tab"]):hover,
+  .mm-modal button.mm-btn.aj-c-primary.aj-solid:hover { background-color: var(--m-primary-hover) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) button.mm-btn.aj-c-primary:is(.aj-soft, .aj-subtle, .aj-outline, .aj-ghost),
+  .mm-modal button.mm-btn.aj-c-primary:is(.aj-soft, .aj-subtle, .aj-outline, .aj-ghost) {
+    background-color: var(--m-surface) !important; color: var(--m-text) !important;
+    box-shadow: inset 0 0 0 1px var(--m-border-strong), var(--m-shadow-xs) !important; border-radius: var(--m-radius-sm); font-weight: 700;
+  }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) button.mm-btn.aj-c-primary:is(.aj-soft, .aj-subtle, .aj-outline, .aj-ghost) *,
+  .mm-modal button.mm-btn.aj-c-primary:is(.aj-soft, .aj-subtle, .aj-outline, .aj-ghost) * { color: var(--m-text) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) button.mm-btn.aj-c-primary:is(.aj-soft, .aj-subtle, .aj-outline, .aj-ghost):hover,
+  .mm-modal button.mm-btn.aj-c-primary:is(.aj-soft, .aj-subtle, .aj-outline, .aj-ghost):hover { background-color: var(--m-surface-sunken) !important; }
+  :is(#mm-shell-content, .mm-overlay, .mm-slideover) .mm-btn.aj-c-error:is(.aj-ghost, .aj-link) { color: var(--m-danger); }
+  /* Lienzo del editor de flujos */
+  .au-canvas { background-color: var(--m-canvas); background-image: radial-gradient(circle, color-mix(in srgb, var(--m-text) 14%, transparent) 1px, transparent 1px); }
+  .au-canvas__hint, .au-canvas__zoom { background: var(--m-surface); border-color: var(--m-border2); border-radius: var(--m-radius-sm); color: var(--m-text2); }
+  .au-canvas__hint .mm-icon { color: var(--m-masaya); }
+  .au-canvas__pct { color: var(--m-text2); }
+  .au-canvas__sep { background: var(--m-border2); }
+  .au-canvas__wires path { stroke: var(--m-border-strong); }
+  .au-node { border-radius: var(--m-radius); border-color: var(--m-border); box-shadow: var(--m-shadow-xs); }
+  .au-node.is-selected { border-color: var(--m-masaya); box-shadow: 0 0 0 2px var(--m-masaya-line); }
+  .au-node__stripe { border-radius: var(--m-radius) var(--m-radius) 0 0; }
+  .au-node__in { background: var(--m-border-strong); }
+  .au-node__out { background: var(--m-masaya); }
+  .au-dot--indigo { background: var(--m-masaya); }
+  .au-inspector { border-color: var(--m-border2); }
+  .bg-indigo-500 { background-color: var(--m-masaya); } .text-indigo-500 { color: var(--m-masaya); }
+  .bg-sky-500 { background-color: var(--m-lago); } .text-sky-700 { color: var(--m-lago-text); }
+  .bg-slate-300 { background-color: var(--m-border-strong); }
+  .bg-teal-50 { background-color: var(--m-ometepe-dim); } .bg-teal-500 { background-color: var(--m-ometepe); } .text-teal-700 { color: var(--m-ometepe); }
+
+  /* ---------- 14. Modales, slideover, menús y tooltips de estas pantallas ---------- */
+  .mm-modal { border-radius: var(--m-radius-lg); box-shadow: var(--m-shadow-lg); border: 1px solid var(--m-border); }
+  .mm-modal > * + * { border-top-color: var(--m-border2); }
+  .mm-modal :is(.rounded-2xl, .rounded-3xl, .rounded-xl) { border-radius: var(--m-radius); }
+  .mm-slideover-overlay { background: rgba(0,0,0,.45); }
+  .mm-tooltip { background: var(--m-text); color: var(--m-on-accent); border-radius: var(--m-radius-sm); font-size: 12px; box-shadow: var(--m-shadow-sm); }
+  .mm-menu { border-radius: var(--m-radius); border: 1px solid var(--m-border); box-shadow: var(--m-shadow-lg); }
+
+  /* ---------- 15. Notas de prototipo (violeta de anotación) → tokens Masaya ---------- */
+  .mm-proto-note { border-color: var(--m-masaya-line) !important; color: var(--m-masaya) !important; background: var(--m-masaya-dim) !important; border-radius: var(--m-radius-sm) !important; }
+}
+
+/* Tipografía DS (2026-12-06) */
+/* Títulos de sección de Métricas: DS --text-xl 20/700/-0.015em (antes 17px) */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-met-v"],[data-screen="p-met-c"]) #mm-shell-content h2.tracking-tight { font-size: 20px; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
+/* Cifra central de donas: escala 24px (antes 22) */
+html:is(.dark,:not(.dark)) .mc-chart .mc-c-title { font-size: 24px; }
+
+/* Modo oscuro: escalas locales → tokens oscuros (50 = -dim, 400 = acento, 700-800 = acento legible) */
+html.dark body:is([data-screen^="p-camp"], [data-screen="p-flujos"], [data-screen^="p-met"], [data-screen="p-automatizaciones"]) {
+  --mmc-ometepe-50: var(--m-ometepe-dim); --mmc-ometepe-400: var(--m-ometepe); --mmc-ometepe-800: var(--m-ometepe);
+  --mmc-primavera-50: var(--m-primavera-dim); --mmc-primavera-400: var(--m-primavera); --mmc-primavera-800: var(--m-primavera);
+  --mmc-danger-50: var(--m-danger-dim); --mmc-danger-400: var(--m-danger); --mmc-danger-700: var(--m-danger); --mmc-danger-800: var(--m-danger);
+  --mmc-masaya-50: var(--m-surface-raised); --mmc-masaya-400: var(--m-text2); --mmc-masaya-700: var(--m-text); --mmc-masaya-800: var(--m-text);
+  --mmc-lago-50: var(--m-lago-dim); --mmc-lago-400: var(--m-lago); --mmc-lago-800: var(--m-lago);
+}

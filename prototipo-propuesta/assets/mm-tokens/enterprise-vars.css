@@ -1,0 +1,223 @@
+/* Copia sin editar de multimoney-mx/mm-design-tokens · build/enterprise/vars.css
+   main @ 187eef7 (incluye PR #6, merge 1027cc8, y PR #7). D-1, D-2 y modo oscuro de Leo (dic-2026).
+   El prototipo activa el tema oscuro con data-theme="dark" en <html> (proto.js lo sincroniza con html.dark).
+   No editar a mano: reemplazar con el archivo generado. */
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --mm-green: #03e56a; /** Verde de marca (signal). CTA primario, acento. Confirmado por cliente jun-2026. */
+  --mm-green-hover: #02c95c; /** Hover del verde signal (-12%). */
+  --mm-green-deep: #0b6b3a; /** Verde para texto sobre blanco con contraste AA. */
+  --mm-green-soft: #c2f7d8; /** Tint: fondos suaves, hover states. */
+  --mm-green-mist: #e9fbf1; /** Tint muy suave: superficie verde apenas perceptible. */
+  --mm-black: #000000; /** Negro puro. Texto/íconos sobre el verde de marca. */
+  --mm-ink: #111d18; /** Tinta / texto principal (negro verdoso). */
+  --mm-ink-2: #2c3631; /** Texto secundario, labels. */
+  --mm-ink-3: #5c645f; /** Texto terciario, captions. */
+  --mm-ink-4: #8b918d; /** Muted, placeholder. */
+  --mm-paper: #ffffff; /** Blanco — superficie default. */
+  --mm-warm: #f3f1e7; /** Crema cálida — fondo de marca (customer). */
+  --mm-warm-2: #eae7da; /** Crema más profunda. */
+  --mm-canvas: #f5f4f1; /** Canvas neutro — fondo de productos internos (enterprise). */
+  --mm-line: #e5e6e0; /** Hairline / borde sutil. */
+  --mm-line-2: #d4d7d0; /** Divisor más fuerte. */
+  --mm-success: #00c765; /** Éxito / completado (distinto del verde de marca). */
+  --mm-warning: #e8a317; /** Advertencia / pendiente. */
+  --mm-danger: #d7372a; /** Error / destructivo. */
+  --mm-info: #1f6feb; /** Información / enlaces. */
+  --mm-night-1: #17251f; /** Dark: superficie 1 (cards, secundario) sobre mm-ink. Verde-tintada, misma familia que la tinta de marca. */
+  --mm-night-2: #1f2f28; /** Dark: superficie 2 (elevated: modales, popovers). */
+  --mm-night-3: #263a31; /** Dark: superficie 3 (hover de card, mayor elevación). */
+  --mm-cream-dim: #c9c9bd; /** Dark: texto secundario (crema atenuada). 10.4:1 sobre mm-ink. */
+  --mm-green-lift: #3df08c; /** Dark: hover del verde signal (aclara en vez de oscurecer). */
+  --mm-info-lift: #5b9bff; /** Dark: info/enlaces legibles sobre fondos oscuros (6.3:1 sobre mm-ink). */
+  --mm-danger-lift: #ff6b5e; /** Dark: error legible sobre fondos oscuros (6.2:1 sobre mm-ink). */
+  --mm-carbon-0: #141413; /** Dark neutro: canvas (fondo global enterprise). */
+  --mm-carbon-1: #1c1c1a; /** Dark neutro: superficie (cards, inputs). */
+  --mm-carbon-2: #242422; /** Dark neutro: superficie elevada / hover. */
+  --mm-carbon-sunken: #0f0f0e; /** Dark neutro: superficie hundida (table headers). */
+  --mm-carbon-line: #2a2a27; /** Dark neutro: separadores internos. */
+  --mm-carbon-line-2: #33332f; /** Dark neutro: borde estándar de card. */
+  --mm-carbon-line-strong: #4d4b46; /** Dark neutro: bordes de input. */
+  --mm-fog: #ecebe6; /** Dark: texto principal (14.3:1 sobre mm-carbon-1). */
+  --mm-fog-2: #a8a59d; /** Dark: texto secundario (6.9:1 sobre mm-carbon-1). */
+  --mm-fog-3: #8f8c84; /** Dark: placeholder / terciario (5.1:1 sobre mm-carbon-1). */
+  --mm-teal-lift: #3fb59c; /** Dark: éxito institucional legible (6.8:1 sobre mm-carbon-1). */
+  --mm-amber-lift: #e0a526; /** Dark: advertencia / pilar AI-First (7.8:1 sobre mm-carbon-1). */
+  --mm-teal-deep: #12302a; /** Dark: fondo tenue de éxito. */
+  --mm-blue-deep: #10283a; /** Dark: fondo tenue de info. */
+  --mm-amber-deep: #33280d; /** Dark: fondo tenue de advertencia. */
+  --mm-red-deep: #3a1916; /** Dark: fondo tenue de error. */
+  --mm-teal-line-dark: #2b6d5f; /** Dark: borde/divisor de estado éxito (sobre mm-teal-deep). 2.8:1 sobre mm-carbon-1. */
+  --mm-amber-line-dark: #6b5419; /** Dark: borde/divisor de estado advertencia (sobre mm-amber-deep). 2.4:1 sobre mm-carbon-1. */
+  --mm-danger-line-dark: #7a3029; /** Dark: borde/divisor de estado error (sobre mm-red-deep). 1.9:1 sobre mm-carbon-1; es decorativo, el estado lo lleva el texto/ícono. */
+  --mm-carbon-fill: #6e7067; /** Dark: relleno/barra neutro sobre mm-carbon-0/1/2. ≥3.1:1 en las tres superficies (el #33352f anterior daba 1.4:1). */
+  --mm-carbon-mid: #46453f; /** Dark: punto medio de escalas divergentes (gris cálido oscuro; sustituye al #eceae5 claro que se ve como hueco). */
+  --mm-line-soft: #eceae5; /** Separador interno / punto medio neutro cálido. Compartido: enterprise (border-2) y data (div-mid). */
+  --mm-ometepe: #006b57; /** Verde institucional (ometepe). Éxito/completado. Compartido: enterprise (success), data (cat/status-good). */
+  --mm-gold: #b87d00; /** Oro (primavera). Pilar AI-First / advertencia interna. Compartido: enterprise (primavera) y data (cat-2, div-pos). */
+  --mm-gold-soft: #e6c781; /** Tint de oro. Divergente suave polo cálido (data). */
+  --mm-red: #c0392b; /** Rojo sobrio (danger interno). Compartido: enterprise (danger) y data (cat-4). */
+  --mm-emerald: #04936b; /** Esmeralda (ometepe claro). Data: cat-3 y seq-4. */
+  --mm-green-mint: #a7ecc7; /** Verde menta. Rampa secuencial (data seq-2). */
+  --mm-green-mid: #35c77e; /** Verde medio. Rampa secuencial (data seq-3). */
+  --mm-green-forest: #06432f; /** Verde bosque. Rampa secuencial (data seq-5). */
+  --mm-lime: #74c247; /** Verde lima. Data: cat-1 (exige etiqueta directa). Tinta sobre este relleno. */
+  --mm-gray-warm: #9a948c; /** Gris cálido recesivo. Data: cat-other 'Otros' (solo overflow). */
+  --mm-teal: #0e7f6f; /** Teal. Data: polo frío divergente. */
+  --mm-teal-soft: #9fccc4; /** Tint de teal. Data: divergente suave polo frío. */
+  --mm-beige: #e2dccb; /** Beige. Data: par por defecto de gráficas/tablas junto a mm-green-forest. */
+  --mm-line-control: #888074; /** Borde de controles interactivos (inputs, select, segmented), neutro cálido: 3.90:1 blanco, 3.54 canvas, 3.30 sunken (WCAG 1.4.11, >=3:1). */
+  --mm-amber-text: #8f6100; /** Ámbar para TEXTO (light): >=4.5:1 sobre blanco/canvas/-dim. Renombrado desde mm-amber-deep de Moni para no chocar con la familia dark *-deep (fondos tenues). */
+  --mm-blue-text: #006eb6; /** Azul para TEXTO (light): >=4.5:1 sobre blanco/canvas/-dim. Renombrado desde mm-blue-deep de Moni (misma razón). */
+  --mm-paper-warm: #faf9f5; /** Hover de card sobre crema (customer bg-card-hover). Promovido desde literal, sin cambio visual. */
+  --mm-paper-raised: #fafaf8; /** Sub-superficie / hover neutro (enterprise surface-raised). Promovido desde literal. */
+  --mm-canvas-sunken: #eeece8; /** Superficie hundida: encabezados de tabla (enterprise surface-sunken, masaya-dim, pilar-dim). Promovido desde literal. */
+  --mm-line-warm: #d8d5ce; /** Borde de card estándar, neutro cálido (enterprise border). Decorativo; para controles usar mm-line-control. */
+  --mm-line-warm-strong: #b5b0a8; /** Borde fuerte decorativo (enterprise border-strong). 2.2:1: NO sirve como borde de control (usar mm-line-control). */
+  --mm-teal-mist: #dff0ec; /** Fondo tenue de éxito institucional (enterprise success-dim). */
+  --mm-lago: #0079c8; /** Azul lago: pilar Producto Digital / info interno (enterprise lago). Solo UI; nunca serie de datos (decisión: categórica sin azul). */
+  --mm-blue-mist: #e6f2fb; /** Fondo tenue azul (enterprise lago-dim; burbuja del asesor en Moni). */
+  --mm-gold-mist: #fdf6e3; /** Fondo tenue ámbar (enterprise primavera-dim). */
+  --mm-red-mist: #fdecea; /** Fondo tenue de error (enterprise danger-dim). */
+  --mm-select: #e0dacd; /** Fondo de selección (light), D-1 Leo dic-2026. ΔE 8.0 vs encabezado (canvas-sunken), 14.7 vs blanco; ink 12.4:1. Siempre con contorno mm-line-control + aria-current. */
+  --mm-carbon-select: #34322b; /** Fondo de selección (dark). ΔE 11.1 vs carbon-1, 7.5 vs carbon-2 (hover); fog 10.8:1. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+  --r-xs: 4px; /** Chips, status pills. */
+  --r-sm: 8px; /** Botones, inputs. */
+  --r-md: 12px; /** Cards y objetos — proporción áurea; especialmente en sistemas internos. */
+  --r-lg: 16px; /** Modales, contenedores grandes, hero. */
+  --r-pill: 999px; /** Pills, toggles. */
+  --shadow-sm: 0 1px 2px rgba(17,29,24,0.06), 0 0 0 1px rgba(17,29,24,0.04);
+  --shadow-md: 0 8px 24px -8px rgba(17,29,24,0.18);
+  --shadow-lg: 0 24px 48px -12px rgba(17,29,24,0.22);
+  --font-sans: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Tipografía única de marca. Confirmada por cliente jun-2026. */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fw-black: 900;
+  --fs-display-xl: 96px;
+  --fs-display-lg: 72px;
+  --fs-h1: 56px;
+  --fs-h2: 40px;
+  --fs-h3: 28px;
+  --fs-h4: 22px;
+  --fs-h5: 18px;
+  --fs-lead: 20px;
+  --fs-body: 16px;
+  --fs-sm: 14px;
+  --fs-2xs: 10px; /** SOLO ejes y ticks de gráfica (edición data). Excepción aprobada por Leo (dic-2026) al mínimo de 12px. Nunca en UI. */
+  --fs-xs: 12px; /** Caption / nota. MÍNIMO para cualquier texto de UI. Única excepción: fs-2xs (10px) en ejes/ticks de gráfica. */
+  --edition: enterprise; /** Edición interna/PM (OKRs, dashboards, backoffice). Deriva de los primitivos mm-*. D3: verde de marca como ACENTO + ometepe #006B57 como éxito. D4 (actualizada dic-2026): --masaya = tinta de marca; sin morado (pilar-rentabilidad neutro, igual que en dark). Texto unificado con la tinta de marca (decisión 8B). Neutral-dominante 60-30-10, flat, canvas cálido. */
+  --ent-canvas: var(--mm-canvas); /** Fondo global interno (#f5f4f1). */
+  --ent-surface: var(--mm-paper); /** Cards, inputs. */
+  --ent-surface-raised: var(--mm-paper-raised); /** Hover / sub-superficies. */
+  --ent-surface-sunken: var(--mm-canvas-sunken); /** Table headers, fondos deprimidos. */
+  --ent-surface-selected: var(--mm-select); /** D-1: fila/opción/columna seleccionada. Distinto de surface-sunken (encabezado). Siempre con contorno border-control + aria-current; nunca solo fondo. */
+  --ent-border: var(--mm-line-warm); /** Borde de card estándar (decorativo). */
+  --ent-border-2: var(--mm-line-soft); /** Separadores internos. */
+  --ent-border-strong: var(--mm-line-warm-strong); /** Borde fuerte decorativo. NO usar como borde de control (2.2:1): para inputs/select/segmented usar border-control. */
+  --ent-text: var(--mm-ink); /** Texto principal / CTA. Tinta de marca (decisión 8B). */
+  --ent-text-2: var(--mm-ink-3); /** Texto secundario, labels. AA: 6.0 blanco · 5.2 sunken. */
+  --ent-text-3: var(--mm-ink-4); /** Placeholders, eyebrows, decorativo (3.2:1 sobre blanco). NUNCA como única etiqueta de un input ni para texto que deba leerse: para eso, text-2. */
+  --ent-border-control: var(--mm-line-control); /** Borde de control con contraste >=3:1 (inputs, select, segmented, contorno de selección). */
+  --ent-primavera-text: var(--mm-amber-text); /** Texto ámbar con AA sobre primavera-dim. */
+  --ent-lago-text: var(--mm-blue-text); /** Texto azul con AA sobre lago-dim. */
+  --ent-accent-brand: var(--mm-green); /** D3: acento de marca (logo, 1 CTA primario). NO relleno. */
+  --ent-success: var(--mm-ometepe); /** D3: éxito/completado (ometepe). Verde institucional, separado del signal. */
+  --ent-success-dim: var(--mm-teal-mist);
+  --ent-masaya: var(--mm-ink); /** Tinta/neutro (= ent.text). */
+  --ent-masaya-dim: var(--mm-canvas-sunken); /** Fondo neutro tenue. NO usar para selección (= surface-sunken): para eso, surface-selected. */
+  --ent-pilar-rentabilidad: var(--mm-ink-3); /** Sin morado (decisión Leo dic-2026): neutro, igual que en dark. */
+  --ent-pilar-rentabilidad-dim: var(--mm-canvas-sunken);
+  --ent-lago: var(--mm-lago); /** Pilar Producto Digital / info interno. Solo UI. */
+  --ent-lago-dim: var(--mm-blue-mist);
+  --ent-primavera: var(--mm-gold); /** Pilar AI-First / advertencia interna. */
+  --ent-primavera-dim: var(--mm-gold-mist);
+  --ent-danger: var(--mm-red); /** Error / bloqueado (rojo interno, más sobrio que el customer). */
+  --ent-danger-dim: var(--mm-red-mist);
+  --ent-moni-bubble-client: var(--mm-paper); /** Moni: burbuja del cliente (con borde ent.border). */
+  --ent-moni-bubble-advisor: var(--mm-blue-mist); /** Moni: burbuja del asesor — azul suave (D-2, Leo dic-2026). No verde: verde = éxito. */
+  --ent-moni-bubble-bot: var(--mm-canvas-sunken); /** Moni: burbuja del bot (texto ent.text-2). */
+}
+
+/* Modo oscuro — override de las mismas claves semánticas */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ent-canvas: var(--mm-carbon-0); /** Fondo global interno (#f5f4f1). */
+  --ent-surface: var(--mm-carbon-1); /** Cards, inputs. */
+  --ent-surface-raised: var(--mm-carbon-2); /** Hover / sub-superficies. */
+  --ent-surface-sunken: var(--mm-carbon-sunken); /** Table headers, fondos deprimidos. */
+  --ent-surface-selected: var(--mm-carbon-select); /** D-1: fila/opción/columna seleccionada. Distinto de surface-sunken (encabezado). Siempre con contorno border-control + aria-current; nunca solo fondo. */
+  --ent-border: var(--mm-carbon-line-2); /** Borde de card estándar (decorativo). */
+  --ent-border-2: var(--mm-carbon-line); /** Separadores internos. */
+  --ent-border-strong: var(--mm-carbon-line-strong); /** Borde fuerte decorativo. NO usar como borde de control (2.2:1): para inputs/select/segmented usar border-control. */
+  --ent-text: var(--mm-fog); /** Texto principal / CTA. Tinta de marca (decisión 8B). */
+  --ent-text-2: var(--mm-fog-2); /** Texto secundario, labels. AA: 6.0 blanco · 5.2 sunken. */
+  --ent-text-3: var(--mm-fog-3); /** Placeholders, eyebrows, decorativo (3.2:1 sobre blanco). NUNCA como única etiqueta de un input ni para texto que deba leerse: para eso, text-2. */
+  --ent-primavera-text: var(--mm-amber-lift); /** Texto ámbar legible sobre primavera-dim dark (el #8f6100 light da 2.7:1). */
+  --ent-lago-text: var(--mm-info-lift); /** Texto azul legible sobre lago-dim dark (el #006eb6 light da 2.8:1). */
+  --ent-success: var(--mm-teal-lift); /** D3: éxito/completado (ometepe). Verde institucional, separado del signal. */
+  --ent-success-dim: var(--mm-teal-deep);
+  --ent-masaya: var(--mm-fog); /** Tinta/neutro: en dark = ent.text. */
+  --ent-masaya-dim: var(--mm-carbon-line); /** Fondo neutro tenue. NO usar para selección (= surface-sunken): para eso, surface-selected. */
+  --ent-pilar-rentabilidad: var(--mm-fog-2); /** Sin morado en dark: neutro claro. */
+  --ent-pilar-rentabilidad-dim: var(--mm-carbon-sunken);
+  --ent-lago: var(--mm-info-lift); /** Pilar Producto Digital / info interno. Solo UI. */
+  --ent-lago-dim: var(--mm-blue-deep);
+  --ent-primavera: var(--mm-amber-lift); /** Pilar AI-First / advertencia interna. */
+  --ent-primavera-dim: var(--mm-amber-deep);
+  --ent-danger: var(--mm-danger-lift); /** Error / bloqueado (rojo interno, más sobrio que el customer). */
+  --ent-danger-dim: var(--mm-red-deep);
+  --ent-moni-bubble-client: var(--mm-carbon-2); /** Moni: burbuja del cliente (con borde ent.border). */
+  --ent-moni-bubble-advisor: var(--mm-blue-deep); /** Moni: burbuja del asesor — azul suave (D-2, Leo dic-2026). No verde: verde = éxito. */
+  --ent-moni-bubble-bot: var(--mm-carbon-sunken); /** Moni: burbuja del bot (texto ent.text-2). */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ent-canvas: var(--mm-carbon-0); /** Fondo global interno (#f5f4f1). */
+    --ent-surface: var(--mm-carbon-1); /** Cards, inputs. */
+    --ent-surface-raised: var(--mm-carbon-2); /** Hover / sub-superficies. */
+    --ent-surface-sunken: var(--mm-carbon-sunken); /** Table headers, fondos deprimidos. */
+    --ent-surface-selected: var(--mm-carbon-select); /** D-1: fila/opción/columna seleccionada. Distinto de surface-sunken (encabezado). Siempre con contorno border-control + aria-current; nunca solo fondo. */
+    --ent-border: var(--mm-carbon-line-2); /** Borde de card estándar (decorativo). */
+    --ent-border-2: var(--mm-carbon-line); /** Separadores internos. */
+    --ent-border-strong: var(--mm-carbon-line-strong); /** Borde fuerte decorativo. NO usar como borde de control (2.2:1): para inputs/select/segmented usar border-control. */
+    --ent-text: var(--mm-fog); /** Texto principal / CTA. Tinta de marca (decisión 8B). */
+    --ent-text-2: var(--mm-fog-2); /** Texto secundario, labels. AA: 6.0 blanco · 5.2 sunken. */
+    --ent-text-3: var(--mm-fog-3); /** Placeholders, eyebrows, decorativo (3.2:1 sobre blanco). NUNCA como única etiqueta de un input ni para texto que deba leerse: para eso, text-2. */
+    --ent-primavera-text: var(--mm-amber-lift); /** Texto ámbar legible sobre primavera-dim dark (el #8f6100 light da 2.7:1). */
+    --ent-lago-text: var(--mm-info-lift); /** Texto azul legible sobre lago-dim dark (el #006eb6 light da 2.8:1). */
+    --ent-success: var(--mm-teal-lift); /** D3: éxito/completado (ometepe). Verde institucional, separado del signal. */
+    --ent-success-dim: var(--mm-teal-deep);
+    --ent-masaya: var(--mm-fog); /** Tinta/neutro: en dark = ent.text. */
+    --ent-masaya-dim: var(--mm-carbon-line); /** Fondo neutro tenue. NO usar para selección (= surface-sunken): para eso, surface-selected. */
+    --ent-pilar-rentabilidad: var(--mm-fog-2); /** Sin morado en dark: neutro claro. */
+    --ent-pilar-rentabilidad-dim: var(--mm-carbon-sunken);
+    --ent-lago: var(--mm-info-lift); /** Pilar Producto Digital / info interno. Solo UI. */
+    --ent-lago-dim: var(--mm-blue-deep);
+    --ent-primavera: var(--mm-amber-lift); /** Pilar AI-First / advertencia interna. */
+    --ent-primavera-dim: var(--mm-amber-deep);
+    --ent-danger: var(--mm-danger-lift); /** Error / bloqueado (rojo interno, más sobrio que el customer). */
+    --ent-danger-dim: var(--mm-red-deep);
+    --ent-moni-bubble-client: var(--mm-carbon-2); /** Moni: burbuja del cliente (con borde ent.border). */
+    --ent-moni-bubble-advisor: var(--mm-blue-deep); /** Moni: burbuja del asesor — azul suave (D-2, Leo dic-2026). No verde: verde = éxito. */
+    --ent-moni-bubble-bot: var(--mm-carbon-sunken); /** Moni: burbuja del bot (texto ent.text-2). */
+  }
+}

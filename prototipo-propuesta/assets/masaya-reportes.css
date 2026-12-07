@@ -1,0 +1,584 @@
+/* Masaya · capa de área: reportes (2026-12-06). Solo tema claro: anteponer html:is(.dark,:not(.dark)). Carga después de masaya.css. */
+/* ==========================================================================
+   Páginas: p-reportes, p-qa-v, p-qa-c, p-atr-v, p-atr-c, p-bitacora, p-log.
+   Todo selector va acotado por body[data-screen] para no tocar p-ficha-c (que
+   también carga atr-qa.css) ni las páginas de otras áreas que comparten
+   moni-prod.css / aj-tw.css / admin-propuesta.css.
+   Fuente: ds-masaya-spec.md. Notas y huecos: notas-masaya-reportes.md.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Paleta semántica por página: las utilidades Tailwind (atr-qa.css, aj-tw.css)
+   y los componentes de moni-prod leen --color-<tono>-<n> y --<tono>-<n>. Se
+   re-mapean a los 5 semánticos Masaya solo en estas páginas y solo en claro.
+   Patrón: 50/100 → -dim · 200/300 → -line · 400/500 → saturado (dots, fills)
+   · 600-900 → saturado legible como texto (ámbar y azul usan su variante -text).
+   -------------------------------------------------------------------------- */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) {
+  /* danger: rose / red */
+  --color-rose-50: var(--m-danger-dim); --color-rose-100: var(--m-danger-dim); --color-rose-200: var(--m-danger-line); --color-rose-300: var(--m-danger-line);
+  --color-rose-400: var(--m-danger); --color-rose-500: var(--m-danger); --color-rose-600: var(--m-danger); --color-rose-700: var(--m-danger); --color-rose-800: var(--m-danger); --color-rose-900: var(--m-danger);
+  --color-red-50: var(--m-danger-dim); --color-red-100: var(--m-danger-dim); --color-red-200: var(--m-danger-line); --color-red-300: var(--m-danger-line);
+  --color-red-400: var(--m-danger); --color-red-500: var(--m-danger); --color-red-600: var(--m-danger); --color-red-700: var(--m-danger); --color-red-800: var(--m-danger); --color-red-900: var(--m-danger);
+  --rose-50: var(--m-danger-dim); --rose-100: var(--m-danger-dim); --rose-200: var(--m-danger-line); --rose-300: var(--m-danger-line);
+  --rose-400: var(--m-danger); --rose-500: var(--m-danger); --rose-600: var(--m-danger); --rose-700: var(--m-danger); --rose-800: var(--m-danger);
+  --red-50: var(--m-danger-dim); --red-100: var(--m-danger-dim); --red-500: var(--m-danger); --red-600: var(--m-danger); --red-700: var(--m-danger);
+  /* primavera: amber / yellow / orange */
+  --color-amber-50: var(--m-primavera-dim); --color-amber-100: var(--m-primavera-dim); --color-amber-200: var(--m-primavera-line); --color-amber-300: var(--m-primavera-line);
+  --color-amber-400: var(--m-primavera); --color-amber-500: var(--m-primavera); --color-amber-600: var(--m-primavera-text); --color-amber-700: var(--m-primavera-text); --color-amber-800: var(--m-primavera-text); --color-amber-900: var(--m-primavera-text);
+  --color-yellow-50: var(--m-primavera-dim); --color-yellow-100: var(--m-primavera-dim); --color-yellow-200: var(--m-primavera-line); --color-yellow-400: var(--m-primavera); --color-yellow-500: var(--m-primavera); --color-yellow-600: var(--m-primavera-text); --color-yellow-700: var(--m-primavera-text); --color-yellow-800: var(--m-primavera-text);
+  --color-orange-50: var(--m-primavera-dim); --color-orange-100: var(--m-primavera-dim); --color-orange-400: var(--m-primavera); --color-orange-500: var(--m-primavera); --color-orange-600: var(--m-primavera-text); --color-orange-700: var(--m-primavera-text);
+  --amber-50: var(--m-primavera-dim); --amber-100: var(--m-primavera-dim); --amber-200: var(--m-primavera-line); --amber-300: var(--m-primavera-line);
+  --amber-400: var(--m-primavera); --amber-500: var(--m-primavera); --amber-600: var(--m-primavera-text); --amber-700: var(--m-primavera-text); --amber-800: var(--m-primavera-text);
+  --yellow-50: var(--m-primavera-dim); --yellow-100: var(--m-primavera-dim); --yellow-500: var(--m-primavera); --yellow-600: var(--m-primavera-text); --yellow-700: var(--m-primavera-text);
+  /* ometepe: emerald / green / teal / primary (verde Nuxt) */
+  --color-emerald-50: var(--m-ometepe-dim); --color-emerald-100: var(--m-ometepe-dim); --color-emerald-200: var(--m-ometepe-line); --color-emerald-300: var(--m-ometepe-line);
+  --color-emerald-400: var(--m-ometepe); --color-emerald-500: var(--m-ometepe); --color-emerald-600: var(--m-ometepe); --color-emerald-700: var(--m-ometepe); --color-emerald-800: var(--m-ometepe); --color-emerald-900: var(--m-ometepe);
+  --color-green-50: var(--m-ometepe-dim); --color-green-100: var(--m-ometepe-dim); --color-green-200: var(--m-ometepe-line); --color-green-300: var(--m-ometepe-line);
+  --color-green-400: var(--m-ometepe); --color-green-500: var(--m-ometepe); --color-green-600: var(--m-ometepe); --color-green-700: var(--m-ometepe); --color-green-800: var(--m-ometepe);
+  --color-teal-50: var(--m-ometepe-dim); --color-teal-100: var(--m-ometepe-dim); --color-teal-200: var(--m-ometepe-line); --color-teal-500: var(--m-ometepe); --color-teal-600: var(--m-ometepe); --color-teal-700: var(--m-ometepe); --color-teal-800: var(--m-ometepe);
+  --color-primary-50: var(--m-ometepe-dim); --color-primary-100: var(--m-ometepe-dim); --color-primary-200: var(--m-ometepe-line); --color-primary-300: var(--m-ometepe-line);
+  --color-primary-500: var(--m-ometepe); --color-primary-600: var(--m-ometepe); --color-primary-700: var(--m-ometepe); --color-primary-800: var(--m-ometepe);
+  --emerald-50: var(--m-ometepe-dim); --emerald-100: var(--m-ometepe-dim); --emerald-200: var(--m-ometepe-line); --emerald-300: var(--m-ometepe-line);
+  --emerald-400: var(--m-ometepe); --emerald-500: var(--m-ometepe); --emerald-600: var(--m-ometepe); --emerald-700: var(--m-ometepe); --emerald-800: var(--m-ometepe);
+  --green-500: var(--m-ometepe); --green-600: var(--m-ometepe);
+  /* lago: sky / blue / cyan */
+  --color-sky-50: var(--m-lago-dim); --color-sky-100: var(--m-lago-dim); --color-sky-200: var(--m-lago-line); --color-sky-300: var(--m-lago-line);
+  --color-sky-400: var(--m-lago); --color-sky-500: var(--m-lago); --color-sky-600: var(--m-lago-text); --color-sky-700: var(--m-lago-text); --color-sky-800: var(--m-lago-text); --color-sky-900: var(--m-lago-text);
+  --color-blue-50: var(--m-lago-dim); --color-blue-100: var(--m-lago-dim); --color-blue-200: var(--m-lago-line); --color-blue-300: var(--m-lago-line);
+  --color-blue-400: var(--m-lago); --color-blue-500: var(--m-lago); --color-blue-600: var(--m-lago-text); --color-blue-700: var(--m-lago-text); --color-blue-800: var(--m-lago-text);
+  --sky-50: var(--m-lago-dim); --sky-100: var(--m-lago-dim); --sky-200: var(--m-lago-line); --sky-300: var(--m-lago-line);
+  --sky-400: var(--m-lago); --sky-500: var(--m-lago); --sky-600: var(--m-lago-text); --sky-700: var(--m-lago-text); --sky-800: var(--m-lago-text);
+  --blue-500: var(--m-lago); --blue-600: var(--m-lago-text); --blue-700: var(--m-lago-text);
+  /* masaya: indigo / violet / purple (marca, IA) */
+  --color-indigo-50: var(--m-masaya-dim); --color-indigo-100: var(--m-masaya-dim); --color-indigo-200: var(--m-masaya-line); --color-indigo-300: var(--m-masaya-line);
+  --color-indigo-500: var(--m-masaya); --color-indigo-600: var(--m-masaya); --color-indigo-700: var(--m-masaya); --color-indigo-800: var(--m-masaya);
+  --color-purple-50: var(--m-masaya-dim); --color-purple-100: var(--m-masaya-dim); --color-purple-200: var(--m-masaya-line); --color-purple-500: var(--m-masaya); --color-purple-600: var(--m-masaya); --color-purple-700: var(--m-masaya); --color-purple-800: var(--m-masaya);
+  --color-violet-50: var(--m-masaya-dim); --color-violet-100: var(--m-masaya-dim); --color-violet-500: var(--m-masaya); --color-violet-600: var(--m-masaya); --color-violet-700: var(--m-masaya);
+  --indigo-50: var(--m-masaya-dim); --indigo-100: var(--m-masaya-dim); --indigo-200: var(--m-masaya-line); --indigo-500: var(--m-masaya); --indigo-600: var(--m-masaya); --indigo-700: var(--m-masaya);
+  --purple-500: var(--m-masaya); --purple-600: var(--m-masaya); --purple-700: var(--m-masaya);
+  /* Nuxt UI (aj-tw, p-log): error / success / warning / info */
+  --ui-color-error-50: var(--m-danger-dim); --ui-color-error-100: var(--m-danger-dim); --ui-color-error-200: var(--m-danger-line); --ui-color-error-300: var(--m-danger-line);
+  --ui-color-error-400: var(--m-danger); --ui-color-error-500: var(--m-danger); --ui-color-error-600: var(--m-danger); --ui-color-error-700: var(--m-danger);
+  --ui-color-success-500: var(--m-ometepe); --ui-color-success-600: var(--m-ometepe);
+  --ui-color-warning-500: var(--m-primavera); --ui-color-warning-600: var(--m-primavera-text);
+  --ui-color-info-500: var(--m-lago); --ui-color-info-600: var(--m-lago-text);
+  /* Gráficas: serie secundaria y categóricas (orden Masaya: lago, ometepe, primavera, masaya) */
+  --mz-chart-1: var(--m-data-1); --mz-chart-2: var(--m-data-3); --mz-chart-3: var(--m-data-2); --mz-chart-4: var(--m-data-5); /* DataViz */
+  --mz-chart-2-soft: var(--m-data-seq-2);
+}
+
+/* --------------------------------------------------------------------------
+   1. Componentes compartidos de moni-prod en las 7 páginas
+   -------------------------------------------------------------------------- */
+
+/* 1.1 Overlay y modal (DS §4.15: overlay rgba(0,0,0,.45), radio 8 [inferido], sombra lg) */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-overlay {
+  background: rgba(0,0,0,.45);
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-modal {
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius-lg);
+  box-shadow: var(--m-shadow-lg);
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-modal > * + * { border-top-color: var(--m-border2); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-modal__title {
+  font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: var(--m-text);
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-modal__desc { font-size: 14px; color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-modal__close {
+  width: 28px; height: 28px; padding: 0; border-radius: 999px; background: var(--m-surface-sunken); color: var(--m-text2);
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-modal__close:hover { background: var(--m-border2); color: var(--m-text); }
+
+/* 1.2 Botones (DS §4.1). xs/sm → .btn--sm 32px (botón en tablas e inline). */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-btn {
+  border-radius: var(--m-radius-sm) !important; font-weight: 700; letter-spacing: .01em;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) :is(.mm-btn--xs, .mm-btn--sm):not(.mm-btn--square) {
+  min-height: 32px; padding-block: 0; padding-inline: 12px; font-size: 12px; line-height: 1;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) :is(.mm-btn--xs, .mm-btn--sm).mm-btn--square { width: 32px; height: 32px; padding: 0; justify-content: center; }
+/* Secundario: blanco + borde --border-strong + sombra xs. Los "outline/soft primary" verdes de prod no existen en Masaya → secundario. */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) :is(.mm-btn--secondary, .mm-btn--outline-primary, .mm-btn--soft-primary) {
+  color: var(--m-text) !important; background: var(--m-surface) !important;
+  box-shadow: inset 0 0 0 1px var(--m-border-strong), var(--m-shadow-xs) !important; border-color: transparent !important;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) :is(.mm-btn--secondary, .mm-btn--outline-primary, .mm-btn--soft-primary):hover:not(:disabled) {
+  background: var(--m-surface-sunken) !important;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) :is(.mm-btn--outline-primary, .mm-btn--soft-primary) .mm-icon { color: currentColor; }
+/* Ghost: texto --text2, hover sunken */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-btn--ghost:not(.is-active) { color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-btn--ghost:hover:not(:disabled) { color: var(--m-text); background: var(--m-surface-sunken); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-btn:disabled { opacity: .38; cursor: not-allowed; }
+
+/* 1.3 Inputs, selects y búsqueda (DS §4.2 .input-field; filtros = --sm 32px / 13px) */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) :is(.mm-input, .mm-select, .mm-textarea) {
+  background-color: var(--m-surface); color: var(--m-text);
+  box-shadow: inset 0 0 0 1px var(--m-border); border-radius: var(--m-radius-sm) !important;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) :is(.mm-input, .mm-select, .mm-textarea):hover:not(:focus):not(:disabled) { box-shadow: inset 0 0 0 1px var(--m-border-strong); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) :is(.mm-input, .mm-select, .mm-textarea):focus-visible {
+  box-shadow: inset 0 0 0 1px var(--m-text), var(--m-focus) !important;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) :is(.mm-input, .mm-select):is(.mm-input--xs, .mm-input--sm) {
+  min-height: 32px; font-size: 14px; line-height: 1.2;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-field__lead { color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-label { font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: var(--m-text); }
+
+/* 1.4 Tabla → .res-table (DS §4.11): thead sunken + borde inferior 2px, th 11/700 uppercase .07em,
+   filas 14px ~42px (escala DS de 9 niveles), hover raised, primera columna 600 --text, resto --text2, números a la derecha.
+   th en --text2 (4.7:1 sobre sunken) en lugar de --text3 (2.4:1, no pasa AA). */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table-card {
+  border: 1px solid var(--m-border2); border-radius: var(--m-radius); box-shadow: var(--m-shadow-xs);
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table { font-size: 14px; line-height: 1.4; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table thead tr {
+  background: var(--m-surface-sunken); border-bottom: 2px solid var(--m-border);
+  text-transform: uppercase; font-weight: 700; color: var(--m-text2);
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table th {
+  padding: 12px 12px; font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--m-text2); white-space: nowrap;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table td { padding: 12px 12px; color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table :is(th, td):first-child { padding-left: 16px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table :is(th, td):last-child { padding-right: 16px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table tbody { font-weight: 400; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table tbody tr + tr { border-top: 1px solid var(--m-border2); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table tbody tr:hover { background: var(--m-surface-raised); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table tbody td:first-child,
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table :is(.mm-td-strong, .adm-strong) { font-weight: 600; color: var(--m-text); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table .mm-td-mono { color: var(--m-text2); font-variant-numeric: tabular-nums; font-size: 12px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table tbody td.mm-td-mono:first-child { color: var(--m-text); font-weight: 500; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table .mm-td-muted { color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table .mm-td-pending { color: var(--m-text-dim); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table-foot { border-top-color: var(--m-border2); padding: 12px 16px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table-foot__info { color: var(--m-text2); font-family: inherit; font-size: 12px; font-variant-numeric: tabular-nums; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-table-foot__info strong { color: var(--m-text); }
+
+/* 1.5 Paginación (DS no la define → adaptada; ver huecos). 32px, radio 4, número actual en negro (masaya.css global). */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-pagination { gap: 4px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-page {
+  min-width: 32px; height: 32px; padding: 0 8px; justify-content: center; border-radius: var(--m-radius-sm);
+  font-size: 12px; font-weight: 600; color: var(--m-text2); font-variant-numeric: tabular-nums;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-page:hover:not(:disabled):not(.is-active) { background: var(--m-surface-sunken); color: var(--m-text); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-page:disabled { opacity: .38; }
+
+/* 1.6 Badges → .kr-status (DS §4.5): 10px/700 uppercase .03em, padding 2px 8px, radio 2px, borde de 1px */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-badge:is(.mm-badge--sm, .mm-badge--xs) {
+  font-size: 10px; line-height: 14px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+  padding: 4px 8px; border-radius: var(--m-radius-xs); box-shadow: none; border: 1px solid transparent;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-badge--subtle-neutral {
+  background: var(--m-surface-sunken) !important; color: var(--m-text2) !important; border-color: var(--m-border) !important; box-shadow: none !important;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) :is(.mm-badge--subtle-error, .mm-badge--soft-error, .aj-soft.aj-c-error) {
+  background: var(--m-danger-dim) !important; color: var(--m-danger) !important; border-color: var(--m-danger-line) !important; box-shadow: none !important;
+}
+
+/* 1.7 Estados vacíos (DS §4.16): ícono en círculo 56px, título 15/700, descripción 13 --text2 */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-empty { gap: 12px; padding: 24px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-empty > .mm-icon {
+  width: 56px; height: 56px; padding: 16px; box-sizing: border-box; opacity: 1; margin: 0;
+  border-radius: 999px; background: var(--m-surface-sunken); color: var(--m-text2);
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-empty__title { font-size: 15px; line-height: 1.35; font-weight: 700; color: var(--m-text); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-bitacora"]) .mm-empty__desc { font-size: 14px; line-height: 1.5; color: var(--m-text2); max-width: 30rem; }
+
+/* 1.8 Menú desplegable (Exportar; el DS no lo define → adaptado) */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-menu {
+  border-radius: var(--m-radius); box-shadow: var(--m-shadow-sm), 0 0 0 1px var(--m-border); background: var(--m-surface);
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-menu__item {
+  min-height: 32px; padding: 0 12px; font-size: 14px; color: var(--m-text); border-radius: var(--m-radius-sm);
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-menu__item:is(:hover, :focus-visible) { background: var(--m-surface-raised); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .mm-menu__item .mm-icon { width: 16px; height: 16px; color: var(--m-text2); }
+
+/* 1.9 Skeleton (DS §4.17): shimmer sunken→raised; respeta prefers-reduced-motion */
+@keyframes mz-shimmer { 0% { background-position: -600px 0; } 100% { background-position: 600px 0; } }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) :is(.animate-pulse :is(.bg-slate-100, .bg-slate-200), .animate-pulse:is(.bg-slate-100, .bg-slate-200), .mm-skeleton, .adm-skel, .rp-skel) {
+  background: linear-gradient(90deg, var(--m-surface-sunken) 0%, var(--m-surface-raised) 40%, var(--m-surface-sunken) 80%) !important;
+  background-size: 600px 100% !important; animation: mz-shimmer 1.4s ease-in-out infinite; border-radius: var(--m-radius-sm);
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) .animate-pulse:has(:is(.bg-slate-100, .bg-slate-200)) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  html:is(.dark,:not(.dark)) body:is([data-screen="p-reportes"],[data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"],[data-screen="p-bitacora"],[data-screen="p-log"]) :is(.animate-pulse, .animate-pulse *, .animate-spin, .animate-bounce, .mm-skeleton, .adm-skel, .rp-skel) { animation: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   2. p-reportes (Reportes de WhatsApp)
+   -------------------------------------------------------------------------- */
+/* Título en contenido (el H1 vive en la topbar del shell): 24/700/-0.02em, "título de sección grande" */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-h2 { font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -.025em; color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-sub { font-size: 12px; color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-sub__dot { color: var(--m-text-dim); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-h3 { font-size: 15px; line-height: 1.35; font-weight: 700; color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] :is(.rp-muted, .rp-why, .rp-gloss dd, .rp-chart__sub, .rp-stat__foot) { color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .mm-chart-card__title { font-size: 14px; line-height: 1.35; font-weight: 600; letter-spacing: 0; color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-fresh { color: var(--m-text2); font-family: inherit; font-size: 12px; font-variant-numeric: tabular-nums; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-live { background: var(--m-ometepe); box-shadow: 0 0 0 3px var(--m-ometepe-dim); }
+
+/* Pestañas y segmentos de periodo → .filter-btn (DS §4.4); activo = masaya-dim + masaya + borde masaya-line */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] :is(.mm-tabs, .mm-period) {
+  background: transparent; border: 0; box-shadow: none; padding: 0; gap: 8px;
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] :is(.mm-tab, .mm-period__item) {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 12px;
+  font-size: 12px; line-height: 1.2; font-weight: 500; color: var(--m-text2);
+  background: var(--m-surface); border: 1px solid var(--m-border); border-radius: var(--m-radius); box-shadow: none;
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] :is(.mm-tab, .mm-period__item):hover:not(.is-active) { background: var(--m-surface-raised); border-color: var(--m-border-strong); color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] :is(.mm-tab, .mm-period__item).is-active,
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .mm-tab[aria-selected="true"] {
+  background: var(--m-select-bg) !important; border-color: var(--m-select-line) !important; color: var(--m-masaya) !important; font-weight: 600; box-shadow: inset 0 0 0 1px var(--m-select-line) !important;
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .mm-tab .mm-icon { width: 14px; height: 14px; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-tabsbar { border-bottom: 1px solid var(--m-border2); padding-bottom: 12px; }
+
+/* Filtros */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-filters .mm-select { min-height: 32px; font-size: 14px; border-radius: var(--m-radius-sm) !important; }
+/* Rango de fechas (DS no define date picker → contenedor .input-field--sm con dos <input type=date> nativos) */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-dates {
+  min-height: 32px; padding: 0 12px; gap: 8px; background: var(--m-surface); border: 1px solid var(--m-border); border-radius: var(--m-radius-sm);
+  font-size: 14px; color: var(--m-text2);
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-dates:hover { border-color: var(--m-border-strong); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-dates:focus-within { border-color: var(--m-text); box-shadow: var(--m-focus); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-dates input { color: var(--m-text); font-variant-numeric: tabular-nums; border: 0 !important; box-shadow: none !important; min-height: 0; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-dates input:focus-visible { outline: 2px solid var(--m-text); outline-offset: 1px; box-shadow: none !important; }
+
+/* Aviso informativo → callout lago (DS §4.19): lago-dim + borde lago + texto 13/500 (lago-text por contraste) */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-banner {
+  background: var(--m-lago-dim); border: 1px solid var(--m-lago); color: var(--m-lago-text);
+  font-size: 14px; line-height: 1.5; font-weight: 500; padding: 12px 16px; border-radius: var(--m-radius); box-shadow: none;
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-banner b { color: var(--m-lago-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-banner .mm-icon { color: var(--m-lago); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-banner--warning { background: var(--m-primavera-dim); border-color: var(--m-primavera); color: var(--m-primavera-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-banner--warning :is(b, .mm-icon) { color: var(--m-primavera-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-banner--danger { background: var(--m-danger-dim); border-color: var(--m-danger); color: var(--m-danger); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-banner--danger :is(b, .mm-icon) { color: var(--m-danger); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-banner--success { background: var(--m-ometepe-dim); border-color: var(--m-ometepe); color: var(--m-ometepe); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-banner--success :is(b, .mm-icon) { color: var(--m-ometepe); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .mm-strip { border-radius: var(--m-radius); }
+
+/* KPI → Stat Box (DS §4.9): cajas raised con borde border2, padding 16/18, gap 12, número 28/700/-0.5px, label 11 uppercase .06em */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stats {
+  background: transparent; border: 0; box-shadow: none; gap: 12px; overflow: visible; border-radius: 0;
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stat {
+  background: var(--m-surface-raised); border: 1px solid var(--m-border2) !important; border-radius: var(--m-radius); padding: 16px 16px;
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stat:hover { background: var(--m-surface); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stat__head { margin-bottom: 12px; align-items: flex-start; gap: 8px; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stat__label {
+  font-size: 10px; line-height: 1.35; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--m-text-dim);
+  border-bottom-color: var(--m-border-strong);
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stat__value { font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -.5px; color: var(--m-text); font-variant-numeric: tabular-nums; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stat__value--success { color: var(--m-ometepe) !important; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .rp-stat__value--danger { color: var(--m-danger) !important; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .rp-stat__unit { color: var(--m-text2); font-family: inherit; font-size: 12px; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stat__icon {
+  width: 28px; height: 28px; border-radius: var(--m-radius-sm); background: var(--m-surface-sunken); border: 1px solid var(--m-border2); color: var(--m-text2);
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stat:hover .mm-stat__icon { background: var(--m-surface-sunken); color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stat__icon--success { background: var(--m-ometepe-dim) !important; border-color: var(--m-ometepe-line) !important; color: var(--m-ometepe) !important; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stat__icon--danger { background: var(--m-danger-dim) !important; border-color: var(--m-danger-line) !important; color: var(--m-danger) !important; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .rp-stat__icon--warning { background: var(--m-primavera-dim) !important; border-color: var(--m-primavera-line) !important; color: var(--m-primavera-text) !important; }
+/* Delta = pill 11/600 (DS funnel/td-delta) */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stat__pct { font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 999px; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp :is(.mm-stat__pct--success, .mm-stat__pct--brand) { color: var(--m-ometepe); background: var(--m-ometepe-dim); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-stat__pct--danger { color: var(--m-danger); background: var(--m-danger-dim); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .rp-stat__pct--neutral { color: var(--m-text2); background: var(--m-surface-sunken); }
+
+/* Paneles de gráficas (cards base) y colores de serie fuera de token */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-premium-panel:not(.mm-stats) { border: 1px solid var(--m-border2); border-radius: var(--m-radius); box-shadow: var(--m-shadow-xs); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-chart { border-right-color: var(--m-border2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-chart__head .mm-icon { color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-chart:hover .rp-chart__head .mm-icon { color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-c-cta { fill: var(--mz-chart-2-soft); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-s-cta { stroke: var(--mz-chart-2-soft); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-c-amber { fill: var(--mz-chart-3); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-s-amber { stroke: var(--mz-chart-3); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-c-indigo { fill: var(--mz-chart-4); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-s-indigo { stroke: var(--mz-chart-4); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-sw.rp-c-cta { background: var(--mz-chart-2-soft); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-sw.rp-c-amber { background: var(--mz-chart-3); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-sw.rp-c-indigo { background: var(--mz-chart-4); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-c-title { fill: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-c-border { stroke: var(--m-surface); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-data > summary { color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-data > summary:hover { color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-data .mm-table-scroll { border-color: var(--m-border2); border-radius: var(--m-radius); }
+/* Tabla equivalente de gráfica = variante compacta (spec-table): th 10px, td 12px */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-data .mm-table th { padding: 8px 12px; font-size: 10px; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-data .mm-table td { padding: 8px 12px; font-size: 12px; }
+
+/* Celdas especiales */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-table tr.rp-row-group { background: var(--m-surface-raised); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp .mm-table tr.rp-row-group td { color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-masked { color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-link { color: var(--m-lago-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-empty-row td { color: var(--m-text2); font-style: normal; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-state__dot { background: var(--m-border-strong); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-state__dot--on { background: var(--m-ometepe); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-state__dot--pause { background: var(--m-primavera); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-state__dot--off { background: var(--m-danger); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-gloss dt { color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-locked { border: 1px solid var(--m-border); border-radius: var(--m-radius); min-height: 240px; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-locked .mm-empty > .mm-icon { background: var(--m-primavera-dim); color: var(--m-primavera-text); }
+
+/* Tags (IA / agente) en el hilo */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .mm-tag { border-radius: var(--m-radius-xs); font-size: 10px; font-weight: 700; letter-spacing: .03em; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .mm-tag--ia { background: var(--m-masaya-dim); color: var(--m-masaya); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .mm-tag--agent { background: var(--m-surface-sunken); color: var(--m-text2); }
+
+/* Modal de conversación */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-thread { background: var(--m-canvas); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-event { color: var(--m-text2); background: var(--m-surface); border-color: var(--m-border2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-kv dt { color: var(--m-text-dim); font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-kv dd { color: var(--m-text); font-size: 14px; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-pre { background: var(--m-surface-raised); border-color: var(--m-border2); border-radius: var(--m-radius-sm); }
+
+/* Bitácora de descargas → Timeline (DS §4.14): línea 2px --border a 10px, dot 12px con halo, fecha 11/500, título 14/700, desc 13 --text2.
+   Color del dot por resultado: ometepe = permitido; danger = denegado (si el texto lo indica, ver JS). */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-log { position: relative; gap: 0; padding-left: 32px; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-log::before {
+  content: ""; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 2px; background: var(--m-border); border-radius: 2px;
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-log li {
+  position: relative; padding: 0 0 20px; border: 0; border-radius: 0; font-size: 14px; line-height: 1.5; color: var(--m-text2); background: transparent;
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-log li:last-child { padding-bottom: 0; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-log li::before {
+  content: ""; position: absolute; left: -26px; top: 4px; width: 12px; height: 12px; border-radius: 999px;
+  background: var(--m-lago); border: 2px solid var(--m-surface); box-shadow: 0 0 0 2px var(--m-lago); box-sizing: border-box;
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-log li.rp-log--deny::before { background: var(--m-danger); box-shadow: 0 0 0 2px var(--m-danger); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-log li.rp-log--ok::before { background: var(--m-ometepe); box-shadow: 0 0 0 2px var(--m-ometepe); }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-log:has(.rp-log--empty) { padding-left: 0; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-log:has(.rp-log--empty)::before,
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-log li.rp-log--empty::before { display: none; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-log li b { color: var(--m-text); font-size: 14px; font-weight: 700; }
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-log p { color: var(--m-text2); font-size: 14px; margin-top: 4px; }
+
+/* Anotaciones del prototipo (.rp-proto, .rp-new): se respetan; solo radio Masaya */
+html:is(.dark,:not(.dark)) body[data-screen="p-reportes"] .rp-proto { border-radius: var(--m-radius); }
+
+/* --------------------------------------------------------------------------
+   3. Páginas Tailwind (QA, Atributos): superficies, títulos, segmentos, tablas
+   -------------------------------------------------------------------------- */
+/* Cards: radio 6, borde border2, sombra xs (rounded-2xl/xl de prod → 6px) */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content :is(.rounded-2xl, .rounded-xl):is(.bg-white, .border) { border-radius: var(--m-radius); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content .bg-white.border:is(.rounded-2xl, .rounded-xl) { border-color: var(--m-border2); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content .bg-white.rounded-2xl { box-shadow: var(--m-shadow-xs); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) :is(.rounded-lg, .rounded-md):is(.border, [class*="bg-"]) { border-radius: var(--m-radius-sm); }
+
+/* Segmentos [data-seg] (pestañas de prod como "segmented") → .filter-btn; activo = masaya (aria-pressed lo pone atr-qa.js) */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) [data-seg] {
+  background: transparent !important; border: 0 !important; padding: 0 !important; gap: 8px !important; box-shadow: none !important;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) [data-seg] > button {
+  min-height: 32px; padding: 4px 12px !important; gap: 8px; font-size: 12px !important; line-height: 1.2; font-weight: 500 !important;
+  color: var(--m-text2) !important; background: var(--m-surface) !important; border: 1px solid var(--m-border) !important;
+  border-radius: var(--m-radius) !important; box-shadow: none !important; transition: background .12s, border-color .12s, color .12s;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) [data-seg] > button:hover:not([aria-pressed="true"]):not(:disabled) {
+  background: var(--m-surface-raised) !important; border-color: var(--m-border-strong) !important; color: var(--m-text) !important;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) [data-seg] > button[aria-pressed="true"] {
+  background: var(--m-select-bg) !important; border-color: var(--m-select-line) !important; color: var(--m-masaya) !important; font-weight: 600 !important;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) [data-seg] > button[aria-pressed="true"] [class*="text-slate"] { color: var(--m-masaya) !important; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) [data-seg] > button .mm-icon { width: 14px; height: 14px; }
+
+/* Tablas Tailwind → .res-table (thead sunken + 2px, th 11/700 uppercase .07em --text2, td 13px 11/14, hover raised) */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content table thead tr,
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content table thead {
+  background: var(--m-surface-sunken) !important;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content table thead tr { border-bottom: 2px solid var(--m-border) !important; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content table th {
+  padding: 12px 12px !important; font-size: 10px !important; font-weight: 700 !important; letter-spacing: .07em; text-transform: uppercase; color: var(--m-text2) !important;
+  font-family: inherit; vertical-align: bottom;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content table th :is(span, .mm-badge) { color: inherit !important; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content table th .mm-badge { background: transparent !important; border: 1px solid var(--m-border-strong) !important; font-size: 10px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content table td { padding: 12px 12px !important; font-size: 14px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content table tbody tr { border-color: var(--m-border2); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content table tbody tr:hover { background: var(--m-surface-raised) !important; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content table :is(.font-mono, .text-\[11px\]) { font-variant-numeric: tabular-nums; }
+/* Tablas compactas dentro de modales (contraste de variables) = spec-table */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) .mm-overlay table thead { background: var(--m-surface-sunken) !important; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) .mm-overlay table th { font-size: 10px !important; font-weight: 700 !important; letter-spacing: .07em; text-transform: uppercase; color: var(--m-text2) !important; }
+
+/* Paginación de texto ("Página 1 de 1") sin monoespaciada */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) :is(#f-page, #h-page, #r-pg, #pg-cur, #pg-tot) { font-variant-numeric: tabular-nums; }
+
+/* --------------------------------------------------------------------------
+   4. QA (p-qa-v, p-qa-c)
+   -------------------------------------------------------------------------- */
+/* KPI de la cinta → Stat Box: label 11 uppercase .06em --text-dim, número 28/700 sans tabular, foot 12 --text2 */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #kpis:not(.animate-pulse) {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; gap: 12px; overflow: visible !important;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #kpis:not(.animate-pulse) > div {
+  background: var(--m-surface-raised); border: 1px solid var(--m-border2) !important; border-radius: var(--m-radius); padding: 16px 16px;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #kpis > div > div:first-child { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--m-text-dim); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #kpis > div > div:nth-child(2) { font-family: inherit; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -.5px; font-variant-numeric: tabular-nums; color: var(--m-text); margin-top: 8px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #kpis > div > div:nth-child(3) { font-size: 12px; color: var(--m-text2); margin-top: 4px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #kpis.animate-pulse { border-radius: var(--m-radius); border-color: var(--m-border2); }
+
+/* Títulos de cards de gráficas: 14/600 */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #mm-shell-content h2.text-xs { font-size: 14px; line-height: 1.35; font-weight: 600; color: var(--m-text); }
+
+/* Chip de Slack y contadores → pill de estado 11/600 */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #slack-chip { border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #sac-count { padding: 1px 8px; font-family: inherit; font-weight: 700; font-variant-numeric: tabular-nums; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) [data-seg] [data-dc] { font-family: inherit; font-variant-numeric: tabular-nums; }
+
+/* Alerta de Circuit Breaker → banner danger (dim + borde saturado; DS lo deja [inferido]) */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #cb { border-color: var(--m-danger) !important; border-radius: var(--m-radius); }
+
+/* Grupos de incidencias: header = thead (sunken, 11/700 uppercase .07em) */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #groups > div { border-radius: var(--m-radius); border-color: var(--m-border2); box-shadow: var(--m-shadow-xs); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #groups [data-grp] { background: var(--m-surface-sunken) !important; border-bottom: 2px solid var(--m-border); padding-block: 12px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #groups [data-grp]:hover { background: var(--m-border2) !important; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #groups [data-grp] > div:first-child { font-size: 14px; font-weight: 700; color: var(--m-text); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #groups [data-grp] > div:first-child .font-mono { font-family: inherit; color: var(--m-text2) !important; font-variant-numeric: tabular-nums; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #groups [data-grp] > div:last-child { font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--m-text2) !important; }
+/* Filas: 13px, hover raised, foco visible (filas ahora son botones de teclado; ver JS) */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #groups [data-fid] { padding-block: 12px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #groups [data-fid]:hover { background: var(--m-surface-raised) !important; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #groups [data-fid]:focus-visible { outline: 2px solid var(--m-text); outline-offset: -2px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #groups [data-fid] :is(.text-xs) { font-size: 14px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #groups [data-fid] .md\:w-\[52\%\] > div:last-child { font-family: inherit; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--m-text2) !important; }
+/* Badge de tipo (Bug/Error/Mejora) → status pill 11/600; capa (System Prompt…) → chip neutro 2px */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #mm-shell-content span.rounded-full.text-\[10px\].font-semibold,
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) .mm-overlay span.rounded-full.px-2.py-0\.5 { font-size: 12px; font-weight: 600; padding: 1px 8px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #mm-shell-content span.rounded.text-\[10px\].bg-slate-100 { border-radius: var(--m-radius-xs); border: 1px solid var(--m-border); background: var(--m-surface-sunken) !important; color: var(--m-text2) !important; }
+/* Mapeo de estado de resolución (KR Row, DS §4.5): ganchos .mz-st--* puestos en RES_B (solo afectan tema claro) */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) .mz-st { border: 1px solid transparent; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) .mz-st--open { background: var(--m-lago-dim) !important; color: var(--m-lago-text) !important; border-color: var(--m-lago-line); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) .mz-st--progress { background: var(--m-primavera-dim) !important; color: var(--m-primavera-text) !important; border-color: var(--m-primavera-line); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) .mz-st--done { background: var(--m-ometepe) !important; color: var(--m-on-accent) !important; border-color: var(--m-ometepe); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) .mz-st--neutral { background: var(--m-surface-sunken) !important; color: var(--m-text2) !important; border-color: var(--m-border); }
+
+/* Cards de servicios: dot de salud con borde */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #services > div { border-color: var(--m-border2); border-radius: var(--m-radius); }
+
+/* Consola de prompt (textarea oscuro) → bloque de código Masaya: #1C1C1A / #E5E5E5 */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) #me-prompt { background: var(--m-code-bg) !important; color: var(--m-code-text) !important; border-color: var(--m-code-bg) !important; border-radius: var(--m-radius); }
+
+/* --------------------------------------------------------------------------
+   5. Atributos (p-atr-v, p-atr-c)
+   -------------------------------------------------------------------------- */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content > div > div:first-child { border-bottom-color: var(--m-border2); }
+/* Chip "BID: 123" (verde marca #7FD668 sobre verde claro, 1.7:1) → chip ometepe 2px */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #table-wrap span.rounded-md.font-bold {
+  background: var(--m-ometepe-dim) !important; color: var(--m-ometepe) !important; border-color: var(--m-ometepe-line) !important;
+  border-radius: var(--m-radius-xs); font-size: 12px; font-variant-numeric: tabular-nums;
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #table-wrap .italic { color: var(--m-text-dim) !important; }
+/* Columna numérica (ingreso, montos): derecha + tabular. Se marca en el JS con .mz-num */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #table-wrap :is(td, th).mz-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #table-wrap td:nth-child(2) { color: var(--m-text); font-weight: 600; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #table-wrap td:first-child { color: var(--m-text-dim); font-variant-numeric: tabular-nums; }
+/* Aviso de fallback HubSpot → banner primavera */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #hs-fallback { border-color: var(--m-primavera) !important; color: var(--m-primavera-text) !important; border-radius: var(--m-radius); }
+/* Estado vacío de la tabla → empty "sin resultados" (ícono en círculo sunken) */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #empty > .mm-icon {
+  width: 56px; height: 56px; padding: 16px; box-sizing: border-box; opacity: 1; border-radius: 999px; background: var(--m-surface-sunken); color: var(--m-text2);
+}
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #empty h4 { font-size: 15px; font-weight: 700; color: var(--m-text); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #empty p { font-size: 14px; color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #pager-wrap p { font-family: inherit; color: var(--m-text2); font-variant-numeric: tabular-nums; }
+/* Títulos de modal Atributos 16/700; labels de formulario 13/600 */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) .mm-atr-modal h3 { font-size: 15px; font-weight: 700; color: var(--m-text); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) .mm-atr-modal label.font-bold { font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: var(--m-text); }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) .mm-atr-modal .text-rose-500 { color: var(--m-danger); font-weight: 700; }
+
+/* --------------------------------------------------------------------------
+   6. Bitácora de auditoría (p-bitacora; markup de admin-propuesta.js, solo se re-viste aquí)
+   -------------------------------------------------------------------------- */
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-title { font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-desc { font-size: 14px; line-height: 1.6; color: var(--m-text2); max-width: 46rem; }
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-crumbs { font-size: 12px; color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-crumbs a { color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-crumbs a:hover { color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-crumbs [aria-current] { color: var(--m-text); font-weight: 600; }
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-muted { color: var(--m-text2); font-size: 12px; }
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-note { color: var(--m-text2); font-size: 12px; }
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-toolbar .mm-select,
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-toolbar .mm-input { min-height: 40px; font-size: 14px; }
+/* Cabecera de la card de registros: título 15/700 + contador en chip neutro */
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-card-head :is(h3, .adm-card-title, b),
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .mm-table-card > :first-child :is(h3, h2) { font-size: 15px; font-weight: 700; color: var(--m-text); }
+/* Detalle: lista dt/dd y antes/después */
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-kv dt { color: var(--m-text-dim); font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-kv dd { color: var(--m-text); font-size: 14px; font-weight: 600; }
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-diff .mm-label { font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-diff > div:first-child pre { background: var(--m-danger-dim); border: 1px solid var(--m-danger-line); color: var(--m-text); border-radius: var(--m-radius-sm); }
+html:is(.dark,:not(.dark)) body[data-screen="p-bitacora"] .adm-diff > div:last-child pre { background: var(--m-ometepe-dim); border: 1px solid var(--m-ometepe-line); color: var(--m-text); border-radius: var(--m-radius-sm); }
+
+/* --------------------------------------------------------------------------
+   7. Bitácora técnica (p-log; aj-tw.css)
+   -------------------------------------------------------------------------- */
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-log] {
+  background: var(--m-surface); border: 1px solid var(--m-border2); border-radius: var(--m-radius); box-shadow: var(--m-shadow-xs);
+  transition: background .12s, border-color .12s; transform: none !important;
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-log]:hover { background: var(--m-surface-raised); border-color: var(--m-border); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-log]:focus-visible { outline: 2px solid var(--m-text); outline-offset: 2px; }
+/* Seleccionado = masaya (DS: selección/activo) */
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-log].ring-2 { background: var(--m-select-bg); border-color: var(--m-select-line); --tw-ring-color: transparent; box-shadow: inset 0 0 0 1px var(--m-select-line); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-log] > div:first-child > span:first-child { font-size: 12px; color: var(--m-text2); font-variant-numeric: tabular-nums; }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-log] h4 { font-size: 14px; font-weight: 700; color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-log] p { color: var(--m-danger); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-state-view="log:vacio"],
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-empty {
+  border: 1px solid var(--m-border); border-radius: var(--m-radius); background: var(--m-surface); opacity: 1;
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-empty p { font-family: inherit; text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-empty .mm-icon {
+  width: 56px; height: 56px; padding: 16px; box-sizing: border-box; border-radius: 999px; background: var(--m-surface-sunken); color: var(--m-text2);
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-state-view="log:vacio"] .mm-icon {
+  width: 56px; height: 56px; padding: 16px; box-sizing: border-box; border-radius: 999px; opacity: 1; background: var(--m-masaya-dim); color: var(--m-masaya);
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-state-view="log:vacio"] h3 { font-size: 15px; font-weight: 700; color: var(--m-text); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-state-view="log:vacio"] p { font-size: 14px; color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-state-view="log:cargando"] p { font-family: inherit; font-size: 14px; color: var(--m-text2); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] [data-state-view="log:cargando"] .mm-icon { color: var(--m-text); }
+/* Consola de detalle → bloque de código Masaya (#1C1C1A / #E5E5E5 / acentos #C9BDF5 y #9ECFC6) */
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-detail {
+  background: var(--m-code-bg); color: var(--m-code-text) !important; border: 1px solid var(--m-code-bg); border-radius: var(--m-radius); box-shadow: var(--m-shadow-sm);
+}
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-detail > div:first-child { border-bottom-color: rgba(255,255,255,.12); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-detail .text-green-900 { color: #B5B0A8 !important; font-size: 12px; font-weight: 700; letter-spacing: .07em; }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-detail .text-yellow-500 { color: #F5D990; }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-detail .text-blue-400 { color: #B3D6F0; }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-detail [data-f="err"] { background: rgba(192,57,43,.18); border-color: rgba(245,183,177,.35); color: #F5B7B1; }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-detail pre { color: #9ECFC6; background: rgba(255,255,255,.05); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-detail .bg-red-500 { background: var(--m-danger); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-detail .bg-yellow-500 { background: var(--m-primavera); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] #log-detail .bg-green-500 { background: var(--m-ometepe-mid); }
+html:is(.dark,:not(.dark)) body[data-screen="p-log"] pre { scrollbar-color: #6B6860 transparent; }
+
+/* Ajustes tras verificación */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content table td span.rounded-full { white-space: nowrap; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #table-wrap td.mz-num > div { flex-direction: row-reverse; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #table-wrap td[data-cell]:focus-visible { outline: 2px solid var(--m-text); outline-offset: -2px; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #table-wrap td[data-cell]:hover { background: var(--m-masaya-dim) !important; }
+/* atr-qa.css fuerza `button[class*="bg-brand-cta"] * { color:#000 !important }` → texto negro sobre el CTA negro (1.2:1). */
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"],[data-screen="p-atr-v"],[data-screen="p-atr-c"]) :is(button[class*="bg-brand-cta"], .mm-btn--primary) * { color: var(--m-on-accent) !important; }
+/* Atributos de Clientes: tabla densa sin cortes de línea (scroll horizontal ya existe); importes en sans tabular; la cuota no se colorea (el color es semántico, no decorativo) */
+html:is(.dark,:not(.dark)) body[data-screen="p-atr-c"] #card table :is(td, th) { white-space: nowrap; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-atr-v"],[data-screen="p-atr-c"]) #mm-shell-content table td.text-right.font-mono { font-family: inherit; font-variant-numeric: tabular-nums; }
+html:is(.dark,:not(.dark)) body[data-screen="p-atr-c"] #card table td.text-right.text-emerald-600 { color: var(--m-text); }

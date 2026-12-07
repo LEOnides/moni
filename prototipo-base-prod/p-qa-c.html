@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en"><!-- prod: app.vue lang="en" (bug a11y, se replica) -->
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-QA-C · Auditoría QA de Clientes (/clients/lead-validator) · prod 10530e8</title>
+<link rel="stylesheet" href="assets/moni-prod.css">
+<link rel="stylesheet" href="assets/atr-qa.css">
+</head>
+<!-- Título del topbar: activePageTitle en app/layouts/default.vue:245-271 para /clients/lead-validator -->
+<body data-screen="p-qa-c" data-title="Auditoría QA (Clientes)" data-espacio="clients">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></symbol>
+<symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g></symbol>
+<symbol id="i-phone-forwarded" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6h8m-4-4l4 4l-4 4m-4.168 6.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-shield-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zm-8-5v4m0 4h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol>
+<symbol id="i-chevrons-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 17l-5-5l5-5m7 10l-5-5l5-5"/></symbol>
+<symbol id="i-chevrons-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 17l5-5l-5-5m7 10l5-5l-5-5"/></symbol>
+<symbol id="i-chevrons-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m17 11l-5-5l-5 5m10 7l-5-5l-5 5"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-panel-left-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m7-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m5-12l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18M8 9l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18m-5-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></g></symbol>
+<symbol id="i-bot-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.67 8H18a2 2 0 0 1 2 2v4.33M2 14h2m16 0h2m0 8L2 2m6 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 1.414-.586M9 13v2m.67-11H12v2.33"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-phone-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 2a9 9 0 0 1 9 9m-9-5a5 5 0 0 1 5 5m-4.168 5.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-send-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904zM6 12h16"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></g></symbol>
+<symbol id="i-user-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 15H6a4 4 0 0 0-4 4v2m12.305-4.47l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924m1.624-3.92l.924-.383m-.924 2.679l.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-check-circle-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-list-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4"/><rect width="6" height="6" x="3" y="4" rx="1"/></g></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></g></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 18V5m3 8a4.17 4.17 0 0 1-3-4a4.17 4.17 0 0 1-3 4m8.598-6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+<symbol id="i-message-square-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM12 8v6m-3-3h6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></g></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9l-6 6m0-6l6 6"/></g></symbol>
+<symbol id="i-pie-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></g></symbol>
+<symbol id="i-loader-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="i-corner-down-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10l-5 5l5 5"/></g></symbol>
+<symbol id="si-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
+<symbol id="si-hubspot" viewBox="0 0 24 24"><path fill="currentColor" d="M18.164 7.93V5.084a2.2 2.2 0 0 0 1.267-1.978v-.067A2.2 2.2 0 0 0 17.238.845h-.067a2.2 2.2 0 0 0-2.193 2.193v.067a2.2 2.2 0 0 0 1.252 1.973l.013.006v2.852a6.2 6.2 0 0 0-2.969 1.31l.012-.01l-7.828-6.095A2.497 2.497 0 1 0 4.3 4.656l-.012.006l7.697 5.991a6.2 6.2 0 0 0-1.038 3.446a6.2 6.2 0 0 0 1.147 3.607l-.013-.02l-2.342 2.343a2 2 0 0 0-.58-.095h-.002a2.033 2.033 0 1 0 2.033 2.033a2 2 0 0 0-.1-.595l.005.014l2.317-2.317a6.247 6.247 0 1 0 4.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 1 1 3.215-3.207v.002a3.206 3.206 0 0 1-3.207 3.207z"/></symbol>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" id="mm-sprite-atr-qa">
+<symbol id="i-share-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51l6.83 3.98m-.01-10.98l-6.82 3.98"/></g></symbol>
+<symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M8 13h2m4 0h2m-8 4h2m4 0h2"/></g></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5m-10 4.5L8 15l2 2.5m4-5l2 2.5l-2 2.5"/></g></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></symbol>
+<symbol id="i-plus-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8m-4-4v8"/></g></symbol>
+<symbol id="i-pencil-line" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 21h8M15 5l4 4m2.174-2.188a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></g></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 19v3m7-12v2a7 7 0 0 1-14 0v-2"/><rect width="6" height="13" x="9" y="2" rx="3"/></g></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01M6 18h.01"/></g></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m12 19l-7-7l7-7m7 7H5"/></symbol>
+<symbol id="i-user-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 11l2 2l4-4m-6 12v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-badge-percent" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76M15 9l-6 6m0-6h.01M15 15h.01"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5m4-1v5l4 2"/></g></symbol>
+<symbol id="i-phone-incoming" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 2v6h6m0-6l-6 6m-2.168 8.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="i-phone-missed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 2l6 6m0-6l-6 6m-2.168 8.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-circle-dashed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.1 2.182a10 10 0 0 1 3.8 0m0 19.636a10 10 0 0 1-3.8 0m7.509-18.097a10 10 0 0 1 2.69 2.7M2.182 13.9a10 10 0 0 1 0-3.8m18.097 7.509a10 10 0 0 1-2.7 2.69M21.818 10.1a10 10 0 0 1 0 3.8M3.721 6.391a10 10 0 0 1 2.7-2.69m-.03 16.578a10 10 0 0 1-2.69-2.7"/></symbol>
+<symbol id="i-play-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-flag-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528M2 2l20 20M4 22V4m3.656-2H8c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10.347"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4.929 4.929L19.07 19.071"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-loader" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4m4.2 1.8l2.9-2.9M18 12h4m-5.8 4.2l2.9 2.9M12 18v4m-7.1-2.9l2.9-2.9M2 12h4M4.9 4.9l2.9 2.9"/></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-check-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L7 17l-5-5m20-2l-7.5 7.5L13 16"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol id="si-slack" viewBox="0 0 24 24"><path fill="currentColor" d="M5.042 15.165a2.53 2.53 0 0 1-2.52 2.523A2.53 2.53 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52a2.527 2.527 0 0 1 2.521 2.52v6.313A2.53 2.53 0 0 1 8.834 24a2.53 2.53 0 0 1-2.521-2.522zM8.834 5.042a2.53 2.53 0 0 1-2.521-2.52A2.53 2.53 0 0 1 8.834 0a2.53 2.53 0 0 1 2.521 2.522v2.52zm0 1.271a2.53 2.53 0 0 1 2.521 2.521a2.53 2.53 0 0 1-2.521 2.521H2.522A2.53 2.53 0 0 1 0 8.834a2.53 2.53 0 0 1 2.522-2.521zm10.122 2.521a2.53 2.53 0 0 1 2.522-2.521A2.53 2.53 0 0 1 24 8.834a2.53 2.53 0 0 1-2.522 2.521h-2.522zm-1.268 0a2.53 2.53 0 0 1-2.523 2.521a2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.53 2.53 0 0 1 2.523 2.522zm-2.523 10.122a2.53 2.53 0 0 1 2.523 2.522A2.53 2.53 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522zm0-1.268a2.527 2.527 0 0 1-2.52-2.523a2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.53 2.53 0 0 1-2.522 2.523z"/></symbol>
+</svg>
+<div class="mm-proto-app"><aside id="mm-shell-sidebar"></aside><div id="mm-shell-main"><header id="mm-shell-topbar"></header><main id="mm-shell-content">
+<!-- Fuente: app/pages/clients/lead-validator/index.vue (template) + components/qa/{SacQueuePanel,EngineBrainModal,RemediationPlaybookCard,ScriptChecklistCard}.vue. Clases copiadas tal cual. -->
+<div class="space-y-5 max-w-7xl mx-auto">
+  <!-- 1. BARRA DE PROGRAMACIÓN, PERÍODO Y EJECUCIÓN -->
+  <div class="bg-white dark:bg-zinc-950 p-4 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center gap-3.5 text-xs text-slate-600 dark:text-zinc-400">
+      <div class="flex items-center gap-2.5">
+        <button type="button" role="switch" class="mm-switch" id="sw-auto" aria-checked="true" aria-label="Ejecución automática"><span></span></button>
+        <span class="font-semibold text-slate-900 dark:text-zinc-100">Ejecución automática</span>
+        <span class="text-[11px] text-slate-400" id="sw-auto-l">(Activo)</span>
+      </div>
+      <div class="h-4 w-px bg-slate-200 dark:bg-zinc-800 hidden sm:block"></div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-500">Frecuencia:</span>
+        <select id="s-freq" class="mm-select mm-input--sm w-44">
+          <option value="1440">1 vez al día (Diario)</option><option value="720">Cada 12 horas</option><option value="360">Cada 6 horas</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-500">Hora:</span>
+        <select id="s-hour" class="mm-select mm-input--sm w-36">
+          <option value="1">01:00 hrs CDMX</option><option value="2">02:00 hrs CDMX</option><option value="3">03:00 hrs CDMX</option><option value="4">04:00 hrs CDMX</option><option value="6">06:00 hrs CDMX</option><option value="8">08:00 hrs CDMX</option><option value="12">12:00 hrs CDMX</option><option value="18">18:00 hrs CDMX</option><option value="22">22:00 hrs CDMX</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-500">Periodo:</span>
+        <select id="s-window" class="mm-select mm-input--sm w-40">
+          <option value="24h">Últimas 24 horas</option><option value="48h">Últimos 2 días</option><option value="7d">Últimos 7 días</option><option value="30d">Últimos 30 días</option>
+        </select>
+      </div>
+      <button type="button" id="btn-save" class="mm-btn mm-btn--xs mm-btn--secondary font-semibold px-3 py-1.5 rounded-lg border-slate-200 dark:border-zinc-800 cursor-pointer">Guardar</button>
+    </div>
+
+    <div class="flex items-center justify-between xl:justify-end gap-3 shrink-0 pt-2 xl:pt-0 border-t xl:border-t-0 border-slate-100 dark:border-zinc-800">
+      <span class="text-[11px] text-slate-400 font-mono" id="last-run">Última: Hace 6 h</span>
+      <div class="flex items-center gap-2">
+        <!-- Bug prod: el tooltip dice "Configuración" pero la sección del menú se llama "Ajustes" -->
+        <span id="slack-chip" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium select-none" title="Se configura desde Configuración → Integraciones → Slack">
+          <svg class="mm-icon w-3.5 h-3.5 shrink-0"><use href="#si-slack"/></svg>
+          <span id="slack-l">Slack activo</span>
+          <span class="w-1.5 h-1.5 rounded-full shrink-0" id="slack-dot"></span>
+        </span>
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--secondary rounded-xl border-slate-200 dark:border-zinc-800 cursor-pointer" data-open="m-engine"><svg class="mm-icon"><use href="#i-settings"/></svg><span>Motor QA</span></button>
+        <button type="button" id="btn-refresh" class="mm-btn mm-btn--sm mm-btn--secondary rounded-xl border-slate-200 dark:border-zinc-800 cursor-pointer"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Actualizar</span></button>
+        <button type="button" id="btn-run" class="mm-btn mm-btn--sm mm-btn--primary font-extrabold px-4 rounded-xl cursor-pointer bg-[#b9f2a7] hover:bg-[#a3e890] text-slate-950 border-none"><svg class="mm-icon"><use href="#i-play"/></svg><span>Ejecutar auditoría</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alerta de Circuit Breaker SIP (#cb=abierto) -->
+  <div id="cb" hidden class="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="flex items-start gap-3">
+      <svg class="mm-icon w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5"><use href="#i-alert-triangle"/></svg>
+      <div class="text-xs space-y-1">
+        <div class="font-bold text-rose-800 dark:text-rose-200">Circuit Breaker de Voz ABIERTO (Clientes): marcaciones salientes pausadas</div>
+        <p class="text-rose-700 dark:text-rose-300">3/3 fallas técnicas SIP consecutivas (503). Reanudación automática en 9 min (512s).</p>
+        <p class="font-mono text-[11px] text-rose-600 dark:text-rose-400">Último error: SIP 503 Service Unavailable (troncal saliente)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CINTA DE MÉTRICAS -->
+  <div id="kpis"></div>
+
+  <!-- 3. GRÁFICAS -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <div class="lg:col-span-7 bg-white dark:bg-zinc-950 p-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="text-xs font-semibold text-slate-900 dark:text-zinc-100">Plasma de ejecución de eventos (Clientes)</h2>
+          <p class="text-[11px] text-slate-400">Densidad de actividad e incidencias por capa de clientes en <span data-win-lower>últimas 24 horas</span></p>
+        </div>
+        <span class="text-[11px] font-mono text-slate-400"><span id="auto-exec">0</span> pasos flujos</span>
+      </div>
+      <!-- Aproximación estática del heatmap ECharts (VChart) -->
+      <div id="plasma" class="h-56"></div>
+    </div>
+    <div class="lg:col-span-5 bg-white dark:bg-zinc-950 p-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-xs font-semibold text-slate-900 dark:text-zinc-100">Clientes vs Cobertura Welcome / HubSpot</h2>
+            <p class="text-[11px] text-slate-400">Integridad financiera y entregas en <span data-win-lower>últimas 24 horas</span></p>
+          </div>
+          <span class="text-[11px] font-mono text-slate-400">HubSpot: <span id="mirror">0</span></span>
+        </div>
+        <!-- Aproximación estática del bar chart ECharts (VChart) -->
+        <div id="bars" class="h-48"></div>
+      </div>
+      <div class="pt-3 mt-2 border-t border-slate-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-zinc-400" id="bars-foot"></div>
+    </div>
+  </div>
+
+  <!-- 4. PESTAÑAS DE AUDITORÍA -->
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-zinc-800/80 pb-3">
+    <div class="bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl flex flex-wrap items-center gap-1 border border-slate-200/60 dark:border-zinc-800" data-seg="tab"
+      data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-2xs" data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+      <button type="button" data-val="automation" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-workflow"/></svg><span>Automatización</span><span class="text-[11px] font-mono text-slate-400" data-dc="automation">0</span></button>
+      <button type="button" data-val="crm_channel" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-database"/></svg><span>HubSpot / CRM</span><span class="text-[11px] font-mono text-slate-400" data-dc="crm_channel">0</span></button>
+      <button type="button" data-val="services" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-server"/></svg><span>Servicios</span><span class="text-[11px] font-mono text-slate-400" data-dc="services">0</span></button>
+      <button type="button" data-val="sac_queue" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-phone-missed"/></svg><span>Cola SAC</span>
+        <!-- Bug prod: py-0.2 no existe en Tailwind (sin padding vertical) -->
+        <span class="text-[11px] font-mono px-1.5 py-0.2 rounded-full" id="sac-count">0</span></button>
+      <button type="button" data-val="history" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-history"/></svg><span>Historial de Auditorías</span></button>
+    </div>
+    <div class="text-xs text-slate-400 hidden md:block"><span id="tab-sub"></span></div>
+  </div>
+
+  <!-- 5. PANEL DE SERVICIOS -->
+  <div id="services" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" hidden></div>
+
+  <!-- 6. LISTADO DE INCIDENCIAS (tabs automation / crm_channel / services) -->
+  <div id="findings-wrap" class="space-y-3">
+    <div class="space-y-2.5">
+      <div class="mm-field mm-field--block mm-field--lead w-full"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input id="f-q" class="mm-input" autocomplete="off" placeholder="Buscar incidencias de clientes por teléfono, nombre, código o componente..."></div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="f-status" class="mm-select mm-input--xs w-36"><option value="all">Todos</option><option value="open">Pendiente</option><option value="in_progress">En progreso</option><option value="resolved">Resuelto</option><option value="false_positive">Falso positivo</option><option value="cancelled">Cancelado</option></select>
+          <select id="f-channel" class="mm-select mm-input--xs w-40"><option value="all">Canal: Todos</option><option value="whatsapp">WhatsApp</option><option value="voice">Voz (ElevenLabs)</option></select>
+          <select id="f-sev" class="mm-select mm-input--xs w-40"><option value="all">Severidad: Todas</option><option value="critical">Crítica</option><option value="high">Alta</option><option value="medium">Media</option></select>
+          <select id="f-type" class="mm-select mm-input--xs w-44"><option value="all">Tipo: Todos</option><option value="bug">Bug técnico</option><option value="error">Error operativo</option><option value="improvement">Oportunidad de mejora</option><option value="internal_process">Proceso interno (Pings)</option></select>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-500">
+          <span>Ordenar</span>
+          <select id="f-sort" class="mm-select mm-input--xs w-36"><option value="newest">Más reciente</option><option value="oldest">Más antiguo</option><option value="severity">Mayor severidad</option></select>
+        </div>
+      </div>
+    </div>
+    <div id="groups" class="space-y-2.5"></div>
+    <div class="flex items-center justify-between pt-2 text-xs text-slate-500">
+      <span id="f-info">Mostrando 0 de 0 incidencias</span>
+      <div class="flex items-center gap-2">
+        <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary" id="f-prev">Anterior</button>
+        <span class="font-mono px-2" id="f-page">Página 1 de 1</span>
+        <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary" id="f-next">Siguiente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6B. TAB COLA SAC (QaSacQueuePanel) -->
+  <div id="sac" hidden>
+    <div class="space-y-3">
+      <div class="bg-white dark:bg-zinc-950 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
+          <div class="mm-field mm-field--lead w-full sm:w-80"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input id="sac-q" class="mm-input mm-input--sm" autocomplete="off" placeholder="Buscar por nombre, teléfono, email, cuenta o motivo SIP..."></div>
+          <select id="sac-status" class="mm-select mm-input--sm w-48"><option value="pending">Pendientes SAC</option><option value="resolved">Resueltos SAC</option><option value="all">Todos los escalados</option></select>
+          <div class="flex items-center gap-2 text-[11px] font-mono text-slate-500">
+            <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">Pendientes: <span id="sac-pc">0</span></span>
+            <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Resueltos: <span id="sac-rc">0</span></span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 justify-end shrink-0">
+          <button type="button" id="sac-refresh" class="mm-btn mm-btn--sm mm-btn--secondary"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Actualizar</span></button>
+          <button type="button" id="sac-csv" class="mm-btn mm-btn--sm mm-btn--primary font-bold bg-[#b9f2a7] hover:bg-[#a3e890] text-slate-950 border-none cursor-pointer"><svg class="mm-icon"><use href="#i-download"/></svg><span>Exportar CSV SAC</span></button>
+        </div>
+      </div>
+      <div id="sac-body"></div>
+    </div>
+  </div>
+
+  <!-- 7. TAB HISTORIAL -->
+  <div id="history" class="space-y-3" hidden>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-zinc-950 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800">
+      <div class="w-full sm:w-80"><div class="mm-field mm-field--block mm-field--lead w-full"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input id="h-q" class="mm-input mm-input--sm" autocomplete="off" placeholder="Buscar en historial de auditorías de clientes..."></div></div>
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <select id="h-trigger" class="mm-select mm-input--sm w-44"><option value="all">Disparador: Todos</option><option value="scheduled">Automático</option><option value="manual">Manual</option></select>
+      </div>
+    </div>
+    <div class="bg-white dark:bg-zinc-950 rounded-xl border border-slate-200/80 dark:border-zinc-800 overflow-hidden">
+      <div id="h-body"></div>
+      <div class="flex items-center justify-between p-4 border-t border-slate-200/80 dark:border-zinc-800 text-xs text-slate-500">
+        <span id="h-info">Mostrando 0 de 0 ejecuciones</span>
+        <div class="flex items-center gap-2">
+          <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary" id="h-prev">Anterior</button>
+          <span class="font-mono px-2" id="h-page">Página 1 de 1</span>
+          <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary" id="h-next">Siguiente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main></div></div>
+<script src="assets/atr-qa.js"></script>
+<!-- 8. MODAL DE INSPECCIÓN FORENSE (UModal max-w-5xl) -->
+<div class="mm-overlay" id="m-finding" hidden data-dismissible role="dialog" aria-modal="true" aria-labelledby="mf-t">
+  <div class="mm-modal mm-atr-modal max-w-5xl">
+    <div class="mm-modal__header"><div class="min-w-0"><h2 class="mm-modal__title" id="mf-t">Incidencia</h2><p class="mm-modal__desc" id="mf-d"></p></div>
+      <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost mm-btn--square mm-modal__close" data-close aria-label="Cerrar"><svg class="mm-icon"><use href="#i-x"/></svg></button></div>
+    <div class="mm-modal__body" id="mf-body"></div>
+    <div class="mm-modal__footer"><div class="flex justify-end w-full"><button type="button" class="mm-btn mm-btn--secondary px-4" data-close>Cerrar</button></div></div>
+  </div>
+</div>
+
+<!-- Modal de gestión SAC (QaSacQueuePanel) -->
+<div class="mm-overlay" id="m-sac" hidden data-dismissible role="dialog" aria-modal="true" aria-labelledby="ms-t">
+  <div class="mm-modal mm-atr-modal">
+    <div class="mm-modal__header"><h2 class="mm-modal__title" id="ms-t">Resolver caso en Cola SAC</h2>
+      <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost mm-btn--square mm-modal__close" data-close aria-label="Cerrar"><svg class="mm-icon"><use href="#i-x"/></svg></button></div>
+    <div class="mm-modal__body">
+      <div class="space-y-4 text-xs">
+        <div class="p-3 rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-1">
+          <div class="font-semibold text-slate-900 dark:text-zinc-100" id="ms-name"></div>
+          <div class="font-mono text-slate-500" id="ms-contact"></div>
+          <div class="text-amber-700 dark:text-amber-300" id="ms-reason"></div>
+        </div>
+        <div class="space-y-1">
+          <label class="font-medium text-slate-700 dark:text-zinc-300 block" for="ms-by">Responsable SAC</label>
+          <!-- Prod trae un nombre real en el placeholder; aquí se sustituye por uno ficticio -->
+          <input id="ms-by" class="mm-input mm-input--sm w-full" placeholder="Ej. Ernesto Galván / Asesor SAC">
+        </div>
+        <div class="space-y-1">
+          <label class="font-medium text-slate-700 dark:text-zinc-300 block" for="ms-notes">Notas de gestión (contacto manual / motivo de cierre o reapertura)</label>
+          <textarea id="ms-notes" class="mm-textarea w-full" rows="3" placeholder="Describe el resultado de la llamada manual SAC o envío por correo/WhatsApp..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="mm-modal__footer"><div class="flex justify-end gap-2 w-full">
+      <button type="button" class="mm-btn mm-btn--secondary" data-close>Cancelar</button>
+      <button type="button" class="mm-btn mm-btn--primary" id="ms-ok"><span>Confirmar Resolución SAC</span></button>
+    </div></div>
+  </div>
+</div>
+
+<!-- QaEngineBrainModal (sm:max-w-5xl) -->
+<div class="mm-overlay" id="m-engine" hidden data-dismissible role="dialog" aria-modal="true" aria-labelledby="me-t">
+  <div class="mm-modal mm-atr-modal max-w-5xl">
+    <div class="mm-modal__header">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full pr-6">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center justify-center"><svg class="mm-icon w-4 h-4 text-slate-700 dark:text-zinc-200"><use href="#i-settings"/></svg></div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white" id="me-t">Motor QA &amp; Aprendizaje (Leads + Clientes)</h3>
+            <p class="text-[11px] text-slate-500 dark:text-zinc-400">Estado de los motores QA, prompt compilado y memoria de falsos positivos</p>
+          </div>
+        </div>
+        <button type="button" id="me-refresh" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer self-start sm:self-auto"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Actualizar</span></button>
+      </div>
+      <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost mm-btn--square mm-modal__close" data-close aria-label="Cerrar"><svg class="mm-icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="mm-modal__body">
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-zinc-800 pb-3">
+          <div class="bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl flex flex-wrap items-center gap-1 border border-slate-200/70 dark:border-zinc-800" data-seg="brain"
+            data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-2xs" data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+            <button type="button" data-val="status" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-activity"/></svg><span>Estado Dual Motores</span></button>
+            <button type="button" data-val="prompt" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-sparkles"/></svg><span>Prompt Generado</span></button>
+            <button type="button" data-val="memory" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-brain"/></svg><span>Falsos Positivos Agrupados</span></button>
+          </div>
+          <div id="me-scope-wrap" class="flex items-center gap-1 bg-slate-100 dark:bg-zinc-900 p-1 rounded-lg border border-slate-200/70 dark:border-zinc-800" data-seg="escope"
+            data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-2xs" data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+            <button type="button" data-val="leads" class="px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer transition-colors">Leads</button>
+            <button type="button" data-val="clients" class="px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer transition-colors">Clientes</button>
+          </div>
+        </div>
+        <div id="me-body"></div>
+      </div>
+    </div>
+    <div class="mm-modal__footer"><div class="flex justify-end w-full"><button type="button" class="mm-btn mm-btn--secondary px-4 cursor-pointer" data-close>Cerrar</button></div></div>
+  </div>
+</div>
+
+<script>window.QA_CFG = {"scope":"clients","hour":3,"runToast":"Auditoría de Clientes iniciada","kpi3":"Variables / Guion","kpi3a":" variables/---- · ","kpi3b":" fuera de guion","kpi4":"Clientes vs Bienvenida","kpi4s":"% cobertura bienvenida","foot":["Datos completos","Bienvenida OK","Fallas Sync/Datos"],"series":["Clientes Formalizados","Datos Financieros OK","Bienvenida Completada"],"layers":["Automatización","WhatsApp (WABA)","Voz (ElevenLabs)","HubSpot / CRM","Auditoría QA"],"subs":{"automation":"Welcome Calls, plantillas WABA con placeholders, primer pago vencido y envíos duplicados","crm_channel":"Sincronización de clientes formalizados, discrepancias de monto, cuota, cuenta y fechas","services":"Salud no bloqueante de Flowise Clientes, WABA Clientes, ElevenLabs Welcome, HubSpot y CRM","sac_queue":"Clientes con 2+ fallas técnicas SIP o reintentos agotados escalados a seguimiento manual SAC","history":"Registro persistente de corridas programadas y manuales de Clientes"},"services":[["Flowise Clientes","No bloqueante · timeout 15s",620,0],["WABA Clientes","Cola con reintentos",884,2],["ElevenLabs Welcome","Circuit breaker SIP",233,4],["HubSpot","Sync asíncrono",301,1],["CRM Channel API","Sync asíncrono",118,0]],"agentVoice":"Moni Voz (Clientes)","agentWa":"Moni WhatsApp (Clientes)","flow":"Flujo Clientes","findTitle":"Incidencia Cliente: ","findFallback":"Cliente","loadingDetail":"Cargando transcripción y contraste financiero...","chatHref":"p-bandeja-c.html","userRole":"Cliente","noTurnT":"Auditoría sobre registros de Clientes (sin chat/voz disponible)","noTurnD":"Esta incidencia proviene de validación de BD Clients, HubSpot o campañas outbound y no tiene turnos de conversación registrados.","contrastT":"Contraste de variables (Dicho vs BD Clients vs HubSpot/CRM)","colBD":"BD Clients","colHS":"HubSpot / CRM","histEmpty":"Sin auditorías registradas en el historial de Clientes"};</script>
+<script>
+(function () {
+  var M = window.MMATR, $ = M.$, $$ = M.$$, esc = M.esc, S = window.QA_CFG, hp = M.hashParams();
+  var CL = S.scope === 'clients';
+
+  /* ================= Datos ficticios ================= */
+  var NAMES = ['Lucía Hernández Ríos','Óscar Medina Paz','Fernanda Ortiz Gil','Raúl Domínguez Sosa','Adriana Salas Núñez','Héctor Villalobos Cruz','Gabriela Esquivel Mora','Iván Robles Aguilar','Daniela Figueroa Lugo','Marco Antonio Ruiz','Paola Treviño León','Jorge Iglesias Peña','Claudia Montiel Báez','Sergio Cárdenas Uribe','Verónica Olvera Silva'];
+  function ph(i) { return '+5255' + String(31000000 + i * 104729 % 68999999).slice(0, 8); }
+  var CODES = CL
+    ? { automation: [['TEMPLATE_PLACEHOLDER_EXPOSED'], ['EXPIRED_FIRST_PAYMENT_DISPATCH'], ['DUPLICATE_OUTBOUND_DISPATCH'], ['VOICEMAIL_NO_RETRY'], ['PARTIAL_INFO_DELIVERY', 'EARLY_HANGUP_NO_DATA'], ['CALL_AFTER_COMPLETED']],
+        crm_channel: [['FINANCIAL_DATA_MISMATCH'], ['HUBSPOT_SYNC_ERROR'], ['HUBSPOT_DATA_MISMATCH'], ['CRM_DATA_MISMATCH']],
+        services: [['WEBHOOK_DELIVERY_ERROR'], ['FLOWISE_TOOL_ERROR'], ['CALL_NO_RING_TECH_ERROR'], ['VOICE_TRANSCRIPT_MISSING']] }
+    : { automation: [['DATA_NOT_PERSISTED'], ['POLICY_OR_SCRIPT_VIOLATION'], ['DUPLICATE_OUTBOUND_DISPATCH'], ['FLOW_LOOP'], ['INVALID_PHONE_FORMAT', 'MALFORMED_VARIABLE'], ['AMBIGUOUS_OPENING_THIRD_PARTY'], ['TTS_STAGE_DIRECTION_OR_EMPTY_TURN']],
+        crm_channel: [['CRM_SYNC_MISSING'], ['CRM_DATA_MISMATCH'], ['CONTRADICTORY_CRM_EMPLOYER'], ['CRM_API_ERROR'], ['HUBSPOT_SYNC_ERROR']],
+        services: [['WEBHOOK_DELIVERY_ERROR'], ['FLOWISE_TOOL_ERROR'], ['CALL_NO_RING_TECH_ERROR'], ['FLOW_STALLED_NO_RESPONSE']] };
+  var CODE_LABEL = {DATA_NOT_PERSISTED:'Variable no guardada',MALFORMED_VARIABLE:'Variable mal formada',INVALID_PHONE_FORMAT:'Teléfono sin +52 / 10 dígitos',DUPLICATE_OUTBOUND_DISPATCH:'Envío/Llamada duplicada',INAPPROPRIATE_RESPONSE:'Respuesta fuera de política',POLICY_OR_SCRIPT_VIOLATION:'Fuera de contexto/guion',FLOW_LOOP:'Bucle o repetición',CRM_SYNC_MISSING:'Falta alta en CRM',CRM_DATA_MISMATCH:'Discrepancia BD vs CRM',CONTRADICTORY_CRM_EMPLOYER:'Empleador contradictorio CRM',CRM_API_ERROR:'Falla API CRM Channel',HUBSPOT_SYNC_ERROR:'Error sync HubSpot',HUBSPOT_DATA_MISMATCH:'Discrepancia HubSpot',FLOW_STALLED_NO_RESPONSE:'Bot sin respuesta',WEBHOOK_DELIVERY_ERROR:'Error Webhook WABA',FLOWISE_TOOL_ERROR:'Falla herramienta Flowise',VOICE_TRANSCRIPT_MISSING:'Transcripción ausente',CALL_NO_RING_TECH_ERROR:'No timbró (falla técnica/SIP)',VOICEMAIL_NO_RETRY:'Buzón sin reintento',RETRY_EXHAUSTED_NO_CONTACT:'Reintentos agotados sin contacto',REPEATED_TECH_FAILURE_NEED_SAC:'Fallas técnicas repetidas (pasar a SAC)',EARLY_HANGUP_NO_DATA:'Colgó antes de completar datos',CALL_AFTER_COMPLETED:'Llamada tras gestión completada',AMBIGUOUS_OPENING_THIRD_PARTY:'Apertura ambigua / posible tercero',PARTIAL_INFO_DELIVERY:'Entrega parcial de información',TTS_STAGE_DIRECTION_OR_EMPTY_TURN:'Acotación TTS [...] o turno vacío',TEMPLATE_PLACEHOLDER_EXPOSED:'Placeholder (----) expuesto',EXPIRED_FIRST_PAYMENT_DISPATCH:'Envío con 1er pago vencido',FINANCIAL_DATA_MISMATCH:'Discrepancia monto/cuota/fecha'};
+  if (CL) delete CODE_LABEL.CONTRADICTORY_CRM_EMPLOYER;
+  function codeLabel(c) { return CODE_LABEL[c] || c; }
+  var LAYER_BY_DOMAIN = { automation: ['system_prompt', 'automation_campaign', 'waba_template'], crm_channel: ['data_crm'], services: ['backend_code', 'infra_sip', 'internal_probe'] };
+  var COMPONENT = { automation: [S.flow, 'System Prompt ' + (CL ? 'Welcome' : 'Originación'), 'Campaña WABA'], crm_channel: [CL ? 'Sync HubSpot Clientes' : 'CRM Channel API', 'Mapeo de variables'], services: ['Webhook WABA', 'Flowise', 'Troncal SIP'] };
+  var SUMMARY = {
+    DATA_NOT_PERSISTED: 'El prospecto dijo su ingreso mensual pero la variable income quedó vacía en BD.',
+    POLICY_OR_SCRIPT_VIOLATION: 'Moni ofreció una tasa distinta a la autorizada en el guion.',
+    DUPLICATE_OUTBOUND_DISPATCH: 'Se enviaron dos plantillas iguales con 40 segundos de diferencia.',
+    FLOW_LOOP: 'El bot repitió tres veces la misma pregunta de ocupación.',
+    CRM_SYNC_MISSING: 'Prospecto calificado sin alta de aplicante (BID) en CRM Channel.',
+    CRM_DATA_MISMATCH: 'El monto solicitado en BD no coincide con el registrado en CRM.',
+    TEMPLATE_PLACEHOLDER_EXPOSED: 'La plantilla de bienvenida llegó con el placeholder ---- en lugar de la cuota.',
+    EXPIRED_FIRST_PAYMENT_DISPATCH: 'Se envió recordatorio con fecha de primer pago ya vencida.',
+    FINANCIAL_DATA_MISMATCH: 'La cuota mensual dicha en la llamada no coincide con HubSpot.',
+    WEBHOOK_DELIVERY_ERROR: 'El webhook de WABA respondió 500 en tres reintentos.',
+    CALL_NO_RING_TECH_ERROR: 'La llamada no timbró por error SIP 503.'
+  };
+  var DOMAINS = ['automation', 'crm_channel', 'services'], STATUSES = ['open', 'open', 'in_progress', 'open', 'resolved', 'false_positive', 'open', 'cancelled', 'in_progress', 'resolved'];
+  var SEVS = ['critical', 'high', 'medium', 'high', 'medium'], TYPES = ['bug', 'error', 'improvement', 'error', 'internal_process', 'bug'];
+  var findingsAll = [], now = new Date('2026-12-03T09:00:00').getTime();
+  DOMAINS.forEach(function (dom, di) {
+    var n = dom === 'automation' ? 34 : dom === 'crm_channel' ? 12 : 7;
+    for (var i = 0; i < n; i++) {
+      var k = di * 40 + i, codes = CODES[dom][i % CODES[dom].length], ch = (dom === 'services' || i % 3 === 1) ? 'voice' : 'whatsapp';
+      findingsAll.push({ id: 'f' + k, domain: dom, contact_name: i % 9 === 8 ? '' : NAMES[k % NAMES.length], phone: ph(k), target_id: (CL ? 'cli_' : 'lead_') + (8800 + k),
+        severity: SEVS[k % SEVS.length], finding_type: TYPES[(i + di) % TYPES.length], source_layer: LAYER_BY_DOMAIN[dom][i % LAYER_BY_DOMAIN[dom].length],
+        summary: SUMMARY[codes[0]] || (codeLabel(codes[0]) + ' detectado en la sesión.'), issue_codes: codes, channel: ch,
+        root_cause_component: i % 5 === 4 ? '' : COMPONENT[dom][i % COMPONENT[dom].length], responsible: i % 4 === 0 ? '' : ['Equipo IA', 'Ops Campañas', 'Datos CRM'][i % 3],
+        resolution_status: STATUSES[(i + di) % STATUSES.length], audited_at: new Date(now - (k * 97 + 15) * 60000).toISOString(),
+        culprit_turn_index: 3, client_id: CL ? 1042 : null, integrity_score: 70 + (k % 25) });
+    }
+  });
+
+  /* ================= Estado ================= */
+  var st = { tab: 'automation', q: '', status: 'all', channel: 'all', sev: 'all', type: 'all', sort: 'newest', page: 1, limit: 25,
+    expanded: { open: true, in_progress: true, resolved: false, false_positive: false, cancelled: false }, win: '24h', running: false, empty: hp.estado === 'vacio', loading: hp.estado === 'cargando' };
+  if (hp.tab && /^(automation|crm_channel|services|sac_queue|history)$/.test(hp.tab)) st.tab = hp.tab;
+  if (hp.modal === 'm-sac') st.tab = 'sac_queue';
+  var WIN = { '24h': 'Últimas 24 horas', '48h': 'Últimos 2 días', '7d': 'Últimos 7 días', '30d': 'Últimos 30 días' };
+
+  /* ================= Barra de programación ================= */
+  $('#s-hour').value = String(S.hour);
+  var sw = $('#sw-auto');
+  function syncSwitch() { var on = sw.getAttribute('aria-checked') === 'true'; $('#sw-auto-l').textContent = '(' + (on ? 'Activo' : 'Pausado') + ')'; $('#s-freq').disabled = !on; $('#s-hour').disabled = !on; }
+  sw.addEventListener('click', function () { sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); syncSwitch(); });
+  syncSwitch();
+  $('#s-window').addEventListener('change', function () { st.win = this.value; $$('[data-win-lower]').forEach(function (e) { e.textContent = WIN[st.win].toLowerCase(); }); renderMetrics(true); });
+  $('#btn-save').addEventListener('click', function () {
+    M.loading(this, 500, function () { M.toast('Programación guardada', 'Ventana ' + WIN[st.win] + ' · ' + String($('#s-hour').value).padStart(2, '0') + ':00 hrs CDMX.', 'success'); });
+  });
+  var slack = hp.slack || 'activo';
+  var SL = { activo: ['Slack activo', 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300', 'bg-emerald-500'],
+    pausado: ['Slack pausado', 'border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300', 'bg-amber-400'],
+    sin: ['Slack sin configurar', 'border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-900/50 text-slate-500 dark:text-zinc-400', 'bg-slate-400'] }[slack] || null;
+  if (SL) { $('#slack-l').textContent = SL[0]; $('#slack-chip').className += ' ' + SL[1]; $('#slack-dot').className += ' ' + SL[2]; }
+  if (hp.cb === 'abierto') $('#cb').hidden = false;
+
+  $('#btn-run').addEventListener('click', function () {
+    var b = this; if (st.running) return; st.running = true;
+    b.disabled = true; b.querySelector('use').setAttribute('href', '#i-loader-2'); b.querySelector('.mm-icon').classList.add('animate-spin'); b.querySelector('span').textContent = 'Auditando...';
+    $('#last-run').textContent = 'Última: Hace un momento';
+    M.toast(S.runToast, 'Evaluando ventana: ' + WIN[st.win], 'success');
+    setTimeout(function () { st.running = false; b.disabled = false; b.querySelector('use').setAttribute('href', '#i-play'); b.querySelector('.mm-icon').classList.remove('animate-spin'); b.querySelector('span').textContent = 'Ejecutar auditoría'; renderMetrics(true); }, 4000);
+  });
+  $('#btn-refresh').addEventListener('click', function () { M.loading(this, 600); renderMetrics(true); loadTab(); });
+
+  /* ================= KPIs y gráficas ================= */
+  function kpi(t, v, s, extra) { return '<div class="p-4' + (extra || '') + '"><div class="text-xs text-slate-500 dark:text-zinc-400">' + t + '</div><div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 font-mono">' + v + '</div><div class="text-[11px] text-slate-400 mt-0.5">' + s + '</div></div>'; }
+  function counts() {
+    var c = { open: 0, in_progress: 0, resolved: 0 };
+    if (!st.empty) findingsAll.forEach(function (f) { if (c[f.resolution_status] !== undefined) c[f.resolution_status]++; });
+    return c;
+  }
+  function renderMetrics(withSkeleton) {
+    var k = $('#kpis');
+    if (withSkeleton || st.loading) {
+      k.className = 'grid grid-cols-2 lg:grid-cols-5 rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 p-4 gap-4 animate-pulse';
+      k.innerHTML = Array(6).join('<div class="space-y-2"><div class="h-3 w-24 bg-slate-200 dark:bg-zinc-800 rounded"></div><div class="h-7 w-16 bg-slate-200 dark:bg-zinc-800 rounded"></div></div>');
+      $('#plasma').innerHTML = '<div class="h-56 bg-slate-100 dark:bg-zinc-900 rounded-xl animate-pulse"></div>';
+      $('#bars').innerHTML = '<div class="h-48 bg-slate-100 dark:bg-zinc-900 rounded-xl animate-pulse"></div>';
+      if (st.loading) return;
+      setTimeout(function () { renderMetrics(false); }, 500); return;
+    }
+    var f = { '24h': 1, '48h': 2, '7d': 6, '30d': 22 }[st.win], E = st.empty ? 0 : 1, c = counts();
+    var evald = Math.round(148 * f) * E, vars = 7 * E, ctx = 4 * E, total = Math.round((CL ? 64 : 212) * f) * E, num = Math.round((CL ? 51 : 87) * f) * E;
+    var pct = total ? Math.round(num / total * 100) : 0;
+    k.className = 'grid grid-cols-2 lg:grid-cols-5 rounded-2xl overflow-hidden bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 shadow-2xs divide-y lg:divide-y-0 lg:divide-x divide-slate-100 dark:divide-zinc-800/80';
+    k.innerHTML = kpi('Sesiones evaluadas', evald, WIN[st.win]) +
+      kpi('Incidencias pendientes', c.open, c.in_progress + ' en progreso · ' + c.resolved + ' resueltas') +
+      kpi(S.kpi3, vars + ctx, vars + S.kpi3a + ctx + S.kpi3b) +
+      kpi(S.kpi4, num + ' / ' + total, pct + S.kpi4s) +
+      kpi('Score de integridad', (E ? 91 : 0) + '%', (E ? 3 : 0) + ' disparos duplicados', ' col-span-2 lg:col-span-1');
+    $('#auto-exec').textContent = Math.round(1260 * f) * E;
+    $('#mirror').textContent = Math.round((CL ? 58 : 203) * f) * E;
+    $('#sac-count').textContent = E ? 4 : 0;
+    $('#sac-count').className = 'text-[11px] font-mono px-1.5 py-0.2 rounded-full ' + (E ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' : 'text-slate-400');
+    $('#bars-foot').innerHTML = S.foot.map(function (t, i) { return '<span>' + t + ': <strong class="text-slate-800 dark:text-zinc-200 font-mono">' + [Math.round((CL ? 60 : 131) * f), Math.round((CL ? 51 : 74) * f), 2][i] * E + '</strong></span>'; }).join('');
+    renderPlasma(E); renderBars(E, f);
+  }
+  function mix(a, b, t) { var p = function (h, i) { return parseInt(h.substr(1 + i * 2, 2), 16); }; return '#' + [0, 1, 2].map(function (i) { return Math.round(p(a, i) + (p(b, i) - p(a, i)) * t).toString(16).padStart(2, '0'); }).join(''); }
+  function scale(t, dark) {
+    var cs = dark ? ['#09090b', '#064e3b', '#059669', '#34d399', '#b9f2a7'] : ['#f8fafc', '#d1fae5', '#6ee7b7', '#10b981', '#047857'];
+    var x = Math.min(0.9999, Math.max(0, t)) * (cs.length - 1), i = Math.floor(x); return mix(cs[i], cs[i + 1], x - i);
+  }
+  function renderPlasma(E) {
+    var dark = document.documentElement.classList.contains('dark'), n = 12, buckets = [];
+    for (var b = 0; b < n; b++) buckets.push(String(b * 2).padStart(2, '0') + ':00');
+    var h = '<div class="h-full flex flex-col"><div class="flex-1 grid gap-px" style="grid-template-columns:110px repeat(' + n + ',1fr)">';
+    S.layers.slice().reverse().forEach(function (layer, li) {
+      h += '<div class="text-[10px] text-right pr-2 flex items-center justify-end" style="color:' + (dark ? '#a1a1aa' : '#52525b') + '">' + esc(layer) + '</div>';
+      for (var j = 0; j < n; j++) { var v = E ? ((j * 7 + li * 3) % 11) / 10 * ((j > 3 && j < 11) ? 1 : 0.35) : 0; h += '<div class="rounded-[2px]" title="' + buckets[j] + ' · ' + esc(layer) + ': ' + Math.round(v * 24) + ' eventos" style="background:' + scale(v, dark) + '"></div>'; }
+    });
+    h += '</div><div class="grid gap-px mt-1" style="grid-template-columns:110px repeat(' + n + ',1fr)"><span></span>' + buckets.map(function (x) { return '<span class="text-[10px] text-center" style="color:' + (dark ? '#a1a1aa' : '#52525b') + '">' + x + '</span>'; }).join('') + '</div>' +
+      '<div class="flex items-center justify-center gap-2 mt-1 text-[10px]" style="color:' + (dark ? '#a1a1aa' : '#52525b') + '"><span>Baja</span><span class="inline-block h-2.5 w-[110px] rounded-sm" style="background:linear-gradient(90deg,' + [0, .25, .5, .75, .999].map(function (t) { return scale(t, dark); }).join(',') + ')"></span><span>Alta</span></div></div>';
+    $('#plasma').innerHTML = h;
+  }
+  function renderBars(E, f) {
+    var dark = document.documentElement.classList.contains('dark'), labels = ['27 nov', '28 nov', '29 nov', '30 nov', '01 dic', '02 dic', '03 dic'];
+    var cols = [dark ? '#3f3f46' : '#cbd5e1', dark ? '#0284c7' : '#38bdf8', '#00b100'], W = 360, H = 150, max = 40;
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + (H + 20) + '" class="w-full h-[150px]" preserveAspectRatio="none">';
+    [0, 10, 20, 30, 40].forEach(function (g) { var y = H - g / max * H; svg += '<line x1="24" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="' + (dark ? '#27272a' : '#e4e4e7') + '"/><text x="20" y="' + (y + 3) + '" font-size="9" text-anchor="end" fill="' + (dark ? '#a1a1aa' : '#52525b') + '">' + g + '</text>'; });
+    labels.forEach(function (l, i) {
+      var x0 = 30 + i * ((W - 30) / labels.length), vals = [30 - i % 3 * 4, 21 - i % 2 * 5, 12 + i % 3 * 2].map(function (v) { return v * E; });
+      vals.forEach(function (v, s) { var bh = v / max * H; svg += '<rect x="' + (x0 + 6 + s * 13) + '" y="' + (H - bh) + '" width="11" height="' + bh + '" rx="2" fill="' + cols[s] + '"><title>' + S.series[s] + ': ' + v + '</title></rect>'; });
+      svg += '<text x="' + (x0 + 25) + '" y="' + (H + 13) + '" font-size="9" text-anchor="middle" fill="' + (dark ? '#a1a1aa' : '#52525b') + '">' + l + '</text>';
+    });
+    svg += '</svg>';
+    $('#bars').innerHTML = '<div class="flex items-center justify-center gap-3 text-[10px] mb-1" style="color:' + (dark ? '#a1a1aa' : '#52525b') + '">' + S.series.map(function (s, i) { return '<span class="inline-flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:' + cols[i] + '"></span>' + s + '</span>'; }).join('') + '</div>' + svg;
+  }
+
+  /* ================= Pestañas ================= */
+  var SUB = S.subs;
+  function domainCounts() { DOMAINS.forEach(function (d) { $('[data-dc="' + d + '"]').textContent = st.empty ? 0 : findingsAll.filter(function (f) { return f.domain === d; }).length; }); }
+  function loadTab() {
+    $('#tab-sub').textContent = SUB[st.tab];
+    $('#services').hidden = st.tab !== 'services';
+    $('#findings-wrap').hidden = st.tab === 'history' || st.tab === 'sac_queue';
+    $('#sac').hidden = st.tab !== 'sac_queue';
+    $('#history').hidden = st.tab !== 'history';
+    if (st.tab === 'services') renderServices();
+    if (st.tab === 'history') loadHistory(); else if (st.tab === 'sac_queue') loadSac(); else loadFindings();
+  }
+  M.seg('tab', function (v) { st.tab = v; st.page = 1; loadTab(); }).set(st.tab, true);
+
+  function renderServices() {
+    var svcs = st.empty ? [] : S.services;
+    $('#services').innerHTML = svcs.map(function (s) {
+      return '<div class="bg-white dark:bg-zinc-950 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 flex items-start justify-between gap-3"><div class="space-y-1 min-w-0"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full shrink-0 ' + (s[3] ? 'bg-amber-500' : 'bg-emerald-500') + '"></span><span class="text-xs font-semibold text-slate-900 dark:text-zinc-100 truncate">' + esc(s[0]) + '</span></div><p class="text-[11px] text-slate-400 truncate">' + esc(s[1]) + '</p></div>' +
+        '<div class="text-right shrink-0 font-mono text-xs"><div class="font-semibold text-slate-800 dark:text-zinc-200">' + s[2] + ' ev</div><div class="text-[11px] text-slate-400">' + (s[3] || 0) + ' err</div></div></div>';
+    }).join('');
+  }
+
+  /* ================= Incidencias ================= */
+  var TYPE_B = { bug: ['Bug', 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'], improvement: ['Mejora', 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300'], internal_process: ['Proceso interno', 'bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300'], error: ['Error', 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'] };
+  function typeB(t) { return TYPE_B[t] || TYPE_B.error; }
+  var LAYER_L = { system_prompt: 'System Prompt', waba_template: 'Plantilla WABA', automation_campaign: 'Campaña / Auto', backend_code: 'Código / API', data_crm: 'Datos / CRM', infra_sip: 'Infra SIP', ops_sac: 'Ops SAC', internal_probe: 'Ping Interno' };
+  function layerL(l) { return LAYER_L[l || 'system_prompt'] || l || 'System Prompt'; }
+  var RES_B = { in_progress: ['En progreso', 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300'], resolved: ['Resuelto', 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'], false_positive: ['Falso positivo', 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'], cancelled: ['Cancelado', 'bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400'], open: ['Pendiente', 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'] };
+  function resB(s) { return RES_B[s] || RES_B.open; }
+  function dot(s) { return s === 'critical' ? 'bg-rose-500' : s === 'high' ? 'bg-amber-500' : s === 'medium' ? 'bg-slate-400' : 'bg-emerald-500'; }
+  var GROUPS = [['open', 'Pendiente', 'i-circle-dashed', 'text-slate-500 dark:text-zinc-400'], ['in_progress', 'En progreso', 'i-play-circle', 'text-sky-600 dark:text-sky-400'], ['resolved', 'Resuelto', 'i-check-circle-2', 'text-emerald-600 dark:text-emerald-400'], ['false_positive', 'Falso positivo', 'i-flag-off', 'text-amber-600 dark:text-amber-400'], ['cancelled', 'Cancelado', 'i-ban', 'text-slate-400 dark:text-zinc-500']];
+  var pageItems = [], totalF = 0;
+  function query() {
+    if (st.empty) return [];
+    var q = st.q.trim().toLowerCase(), SR = { critical: 0, high: 1, medium: 2 };
+    var r = findingsAll.filter(function (f) {
+      return f.domain === st.tab && (st.status === 'all' || f.resolution_status === st.status) && (st.channel === 'all' || f.channel === st.channel) &&
+        (st.sev === 'all' || f.severity === st.sev) && (st.type === 'all' || f.finding_type === st.type) &&
+        (!q || (f.contact_name + ' ' + f.phone + ' ' + f.issue_codes.join(' ') + ' ' + f.root_cause_component).toLowerCase().indexOf(q) >= 0);
+    });
+    r.sort(function (a, b) { return st.sort === 'oldest' ? a.audited_at.localeCompare(b.audited_at) : st.sort === 'severity' ? SR[a.severity] - SR[b.severity] : b.audited_at.localeCompare(a.audited_at); });
+    return r;
+  }
+  function loadFindings() {
+    var g = $('#groups');
+    g.innerHTML = Array(5).join('<div class="bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-4 space-y-3 animate-pulse"><div class="h-4 w-40 bg-slate-200 dark:bg-zinc-800 rounded"></div><div class="h-3 w-full bg-slate-100 dark:bg-zinc-900 rounded"></div></div>');
+    $('#f-prev').disabled = $('#f-next').disabled = true;
+    if (st.loading) return;
+    setTimeout(function () { var all = query(); totalF = all.length; pageItems = all.slice((st.page - 1) * st.limit, st.page * st.limit); renderGroups(); }, 350);
+  }
+  function renderGroups() {
+    var tp = Math.max(1, Math.ceil(totalF / st.limit));
+    var groups = GROUPS.filter(function (g) { return st.status === 'all' || g[0] === st.status; });
+    $('#groups').innerHTML = groups.map(function (g) {
+      var items = pageItems.filter(function (f) { return f.resolution_status === g[0]; }), ex = st.expanded[g[0]];
+      var h = '<div class="bg-white dark:bg-zinc-950 rounded-xl border border-slate-200/80 dark:border-zinc-800 overflow-hidden"><button type="button" data-grp="' + g[0] + '" class="w-full flex items-center justify-between px-4 py-3 text-left bg-slate-50/70 dark:bg-zinc-900/50 hover:bg-slate-100/70 dark:hover:bg-zinc-900 transition-colors cursor-pointer">' +
+        '<div class="flex items-center gap-2.5 text-xs font-semibold text-slate-900 dark:text-zinc-100"><svg class="mm-icon w-4 h-4 shrink-0 ' + g[3] + '"><use href="#' + g[2] + '"/></svg><span>' + g[1] + '</span><span class="font-mono text-slate-400 font-normal">' + items.length + '</span><svg class="mm-icon w-3.5 h-3.5 text-slate-400"><use href="#i-chevron-' + (ex ? 'up' : 'down') + '"/></svg></div>' +
+        '<div class="hidden md:grid grid-cols-4 gap-4 w-[52%] text-[11px] font-medium text-slate-400 text-left"><span>Agente</span><span>Componente</span><span>Responsable</span><span class="text-right">Creado</span></div></button>';
+      if (ex) {
+        h += '<div class="divide-y divide-slate-100 dark:divide-zinc-800/70">';
+        if (!items.length) h += '<div class="px-4 py-5 text-xs text-slate-400 dark:text-zinc-500">No hay incidencias</div>';
+        items.forEach(function (f) {
+          var tb = typeB(f.finding_type);
+          h += '<div data-fid="' + f.id + '" class="px-4 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-slate-50/60 dark:hover:bg-zinc-900/40 transition-colors cursor-pointer"><div class="min-w-0 md:w-[46%] space-y-1"><div class="flex items-center gap-2">' +
+            '<span class="w-1.5 h-1.5 rounded-full shrink-0 ' + dot(f.severity) + '"></span><span class="text-xs font-semibold text-slate-900 dark:text-zinc-100 truncate">' + esc(f.contact_name || f.phone || f.target_id) + '</span>' +
+            (f.contact_name && f.phone ? '<span class="text-[11px] font-mono text-slate-400 shrink-0">' + esc(f.phone) + '</span>' : '') +
+            '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 ' + tb[1] + '">' + tb[0] + '</span><span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300 shrink-0">' + layerL(f.source_layer) + '</span></div>' +
+            '<p class="text-xs text-slate-600 dark:text-zinc-300 line-clamp-1 pl-3.5">' + esc(f.summary || 'Incidencia detectada') + '</p>' +
+            '<p class="text-[11px] text-slate-400 pl-3.5 truncate font-mono">' + esc(f.issue_codes.map(codeLabel).join(' · ')) + '</p></div>' +
+            '<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 md:w-[52%] text-xs items-center pl-3.5 md:pl-0"><div class="text-slate-700 dark:text-zinc-300 truncate">' + (f.channel === 'voice' ? S.agentVoice : S.agentWa) + '</div>' +
+            '<div class="text-slate-600 dark:text-zinc-400 truncate">' + esc(f.root_cause_component || S.flow) + '</div><div class="text-slate-500 dark:text-zinc-400 truncate">' + esc(f.responsible || 'Moni QA Bot') + '</div>' +
+            '<div class="text-right font-mono text-[11px] text-slate-400 whitespace-nowrap">' + M.dateTime(f.audited_at) + '</div></div></div>';
+        });
+        h += '</div>';
+      }
+      return h + '</div>';
+    }).join('');
+    $('#f-info').textContent = 'Mostrando ' + pageItems.length + ' de ' + totalF + ' incidencias';
+    $('#f-page').textContent = 'Página ' + st.page + ' de ' + tp;
+    $('#f-prev').disabled = st.page <= 1; $('#f-next').disabled = st.page >= tp;
+  }
+  $('#groups').addEventListener('click', function (e) {
+    var g = e.target.closest('[data-grp]'); if (g) { var k = g.getAttribute('data-grp'); st.expanded[k] = !st.expanded[k]; renderGroups(); return; }
+    var r = e.target.closest('[data-fid]'); if (r) openFinding(r.getAttribute('data-fid'));
+  });
+  $('#f-q').addEventListener('input', M.debounce(function () { st.q = this.value; st.page = 1; loadFindings(); }, 300));
+  [['#f-status', 'status'], ['#f-channel', 'channel'], ['#f-sev', 'sev'], ['#f-type', 'type'], ['#f-sort', 'sort']].forEach(function (p) {
+    $(p[0]).addEventListener('change', function () { st[p[1]] = this.value; st.page = 1; if (p[1] === 'status' && this.value !== 'all') st.expanded[this.value] = true; loadFindings(); });
+  });
+  $('#f-prev').addEventListener('click', function () { st.page--; loadFindings(); });
+  $('#f-next').addEventListener('click', function () { st.page++; loadFindings(); });
+
+  /* ================= Modal de incidencia ================= */
+  var cur = null;
+  function turnsFor(f) {
+    if (f.domain === 'crm_channel' || f.issue_codes[0] === 'WEBHOOK_DELIVERY_ERROR') return [];
+    var who = CL ? 'cliente' : 'prospecto';
+    return CL ? [
+      { role: 'assistant', content: 'Hola, le llamo de MultiMoney para darle la bienvenida. ¿Hablo con ' + (f.contact_name || 'el titular') + '?' },
+      { role: 'user', content: 'Sí, soy yo.' },
+      { role: 'assistant', content: 'Su línea aprobada es de 85 mil pesos y su cuota mensual es de ---- pesos.', used_tools: 'get_client_financials' },
+      { role: 'user', content: '¿Cuánto dijo que es la cuota?' },
+      { role: 'assistant', content: 'Le confirmo el dato por WhatsApp. Su primer pago es el 15 de diciembre.' }
+    ] : [
+      { role: 'assistant', content: '¡Hola! Soy Moni de MultiMoney. ¿Me compartes a qué te dedicas?' },
+      { role: 'user', content: 'Tengo una tienda de abarrotes desde hace 6 años.' },
+      { role: 'assistant', content: 'Perfecto. ¿Cuánto ingresas al mes aproximadamente?', used_tools: 'save_lead_variable' },
+      { role: 'user', content: 'Como 22 mil pesos al mes.' },
+      { role: 'assistant', content: 'Gracias. Con eso podemos revisar tu oferta. Te comparto los siguientes pasos.' }
+    ].map(function (t) { t.who = who; return t; });
+  }
+  function playbookFor(f) {
+    var O = { system_prompt: ['prompt', 'Prompt'], automation_campaign: ['automation', 'Automatización'], waba_template: ['waba_template', 'Plantilla WABA'], data_crm: ['data_crm', 'Datos / CRM'], backend_code: ['code', 'Código'], infra_sip: ['infra_sip', 'Infra SIP'], internal_probe: ['ops', 'Ops SAC'] }[f.source_layer] || ['prompt', 'Prompt'];
+    return f.issue_codes.map(function (c, i) {
+      return { code: c, owner_type: O[0], owner_label: O[1], automation_mode: ['auto_resolvable', 'semi_auto_batch', 'manual'][i % 3],
+        where_to_fix: O[0] === 'prompt' ? 'Sección de captura de variables del System Prompt ' + (CL ? 'Welcome' : 'Originación') + '.' : O[0] === 'data_crm' ? 'Mapeo de campos en el sync ' + (CL ? 'HubSpot Clientes' : 'CRM Channel') + '.' : 'Configuración del componente ' + (f.root_cause_component || S.flow) + '.',
+        how_to_verify: 'Re-auditar la ventana de 24 h y confirmar que no aparecen nuevas incidencias con el código ' + c + '.' };
+    });
+  }
+  function owner(t) { return { prompt: 'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300', waba_template: 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300', automation: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300', code: 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300', data_crm: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300', infra_sip: 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300' }[t] || 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'; }
+  function autoL(m) { return m === 'auto_resolvable' ? 'Auto-mitigable en re-auditoría' : m === 'semi_auto_batch' ? 'Cierre en lote + vigilar regresión' : 'Gestión operativa SAC'; }
+  function checklist(f, turns) {
+    if (!turns.length) return '';
+    if (CL && f.channel !== 'voice') return ''; // shouldRender: en clientes solo voz (o algún dato cumplido)
+    var P = CL ? [['Monto de crédito', 1], ['Cuota mensual', 0], ['Día de pago', 1], ['Fecha 1er pago', 1]] : [['Ingreso mín. ($12,500)', 1], ['Ocupación / actividad', 1], ['Oferta / estatus crédito', 0], ['Próximos pasos', 1]];
+    var Sx = CL ? [['Saludo', 1], ['Identidad', 1], ['App / Domiciliación', 0], ['Cierre', 1]] : [['Saludo', 1], ['Resolvió dudas', 1], ['Cierre', 0]];
+    var pc = P.filter(function (p) { return p[1]; }).length;
+    return '<div class="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 space-y-3"><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold text-slate-700 dark:text-zinc-300">' + (CL ? 'Checklist 4 Datos de Bienvenida' : 'Checklist de Originación (Leads)') + '</span>' +
+      '<span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold ' + (pc === 4 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300') + '">' + pc + '/4 completados</span></div>' +
+      '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' + P.map(function (p) { return '<div class="flex items-center gap-2 p-2 rounded-lg border text-[11px] ' + (p[1] ? 'border-emerald-200 bg-emerald-50/50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/20 dark:text-emerald-300' : 'border-rose-200 bg-rose-50/50 text-rose-800 dark:border-rose-900/50 dark:bg-rose-950/20 dark:text-rose-300') + '"><svg class="mm-icon w-3.5 h-3.5 shrink-0"><use href="#i-' + (p[1] ? 'check-circle-2' : 'x-circle') + '"/></svg><span class="font-medium truncate">' + esc(p[0]) + '</span></div>'; }).join('') + '</div>' +
+      '<div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-zinc-800/80"><span class="text-[11px] text-slate-400">Guion base:</span>' + Sx.map(function (s) { return '<span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-zinc-300"><span class="w-1.5 h-1.5 rounded-full ' + (s[1] ? 'bg-emerald-500' : 'bg-slate-400') + '"></span>' + esc(s[0]) + '</span>'; }).join('') + '</div></div>';
+  }
+  function discs(f) {
+    if (f.domain !== 'crm_channel' && f.issue_codes[0] !== 'DATA_NOT_PERSISTED' && f.issue_codes[0] !== 'TEMPLATE_PLACEHOLDER_EXPOSED') return [];
+    return CL ? [{ label: 'Cuota mensual', spoken_value: '----', db_value: '$4,722.00', hubspot_value: '$4,950.00' }, { label: 'Fecha 1er pago', spoken_value: '15 dic', db_value: '2026-12-15', hubspot_value: '2026-12-15' }]
+      : [{ label: 'Ingreso mensual', spoken_value: '22000', db_value: '', hubspot_value: '' }, { label: 'Ocupación', spoken_value: 'Comerciante', db_value: 'Comerciante', hubspot_value: 'Empleado' }];
+  }
+  function openFinding(id) {
+    cur = findingsAll.find(function (f) { return f.id === id; }); if (!cur) return;
+    $('#mf-t').textContent = S.findTitle + (cur.contact_name || cur.phone || S.findFallback);
+    $('#mf-d').textContent = 'Canal: ' + (cur.channel === 'voice' ? 'Llamada de Voz' : 'WhatsApp') + ' | Target: ' + cur.target_id;
+    $('#mf-body').innerHTML = '<div class="flex flex-col items-center justify-center py-20 gap-3"><svg class="mm-icon w-7 h-7 animate-spin text-slate-500"><use href="#i-loader"/></svg><p class="text-xs font-mono text-slate-500">' + S.loadingDetail + '</p></div>';
+    M.openModal('m-finding');
+    setTimeout(renderFinding, 450);
+  }
+  function renderFinding() {
+    var f = cur, turns = turnsFor(f), tb = typeB(f.finding_type), rb = resB(f.resolution_status), ds = discs(f), pb = playbookFor(f);
+    var evType = f.channel === 'voice' && turns.length ? 'Llamada de Voz' : turns.length ? 'Chat WhatsApp' : 'Auditoría de Datos / BD (sin chat)';
+    var openChat = (f.channel === 'whatsapp' && f.phone) ? '<a href="' + S.chatHref + '" target="_blank" class="mm-btn mm-btn--xs mm-btn--secondary"><svg class="mm-icon"><use href="#i-external-link"/></svg><span>Abrir chat</span></a>' : '';
+    var leftBtns = CL ? '<div class="flex flex-wrap items-center gap-1.5"><button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer" id="mf-reanalyze"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Re-analizar sesión</span></button>' +
+      (f.client_id ? '<a href="p-ficha-c.html" target="_blank" class="mm-btn mm-btn--xs mm-btn--secondary"><svg class="mm-icon"><use href="#i-user-check"/></svg><span>Ver cliente</span></a>' : '') + openChat + '</div>' : openChat;
+    var h = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="space-y-3 lg:max-h-[70vh] lg:overflow-y-auto lg:pr-2">' +
+      '<div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-zinc-800"><div class="space-y-1"><h3 class="text-xs font-semibold text-slate-700 dark:text-zinc-300">Evidencia de la interacción</h3>' +
+      '<div class="flex flex-wrap items-center gap-1.5 text-[10px]"><span class="px-2 py-0.5 rounded-full font-medium bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300">' + evType + '</span><span class="font-mono text-slate-400">Turnos: ' + turns.length + '</span>' +
+      (f.channel === 'voice' && turns.length ? '<span class="font-mono text-slate-400">· 94s</span><span class="font-mono text-slate-400 truncate max-w-[160px]">· client_hangup</span>' : '') + '</div></div>' + leftBtns + '</div>' +
+      (f.channel === 'voice' && turns.length ? '<div class="p-3 bg-slate-50 dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800"><span class="text-xs font-medium text-slate-500 block mb-1.5">Audio de la llamada</span><audio controls class="w-full h-8" preload="none"></audio></div>' : '') +
+      '<div class="space-y-2.5">' + turns.map(function (t, i) {
+        return '<div class="p-3 rounded-xl border text-xs space-y-1 bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800' + (f.culprit_turn_index === i + 1 ? ' border-l-4 border-l-rose-500' : '') + '"><div class="flex items-center justify-between text-[11px] text-slate-400"><span class="font-medium text-slate-600 dark:text-zinc-300">' + (t.role === 'user' ? S.userRole : 'Moni') + '</span><span class="font-mono">#' + (i + 1) + '</span></div>' +
+          '<p class="text-slate-800 dark:text-zinc-200 leading-relaxed">' + esc(t.content) + '</p>' + (t.used_tools ? '<div class="pt-1 text-[10px] text-slate-400 font-mono truncate">Tools: ' + esc(t.used_tools) + '</div>' : '') + '</div>';
+      }).join('') +
+      (turns.length ? '' : '<div class="p-4 rounded-xl border border-dashed border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-900/40 ' + (CL ? 'space-y-2.5' : 'space-y-2') + ' text-xs"><div class="font-semibold text-slate-700 dark:text-zinc-200">' + S.noTurnT + '</div><p class="text-slate-600 dark:text-zinc-300 leading-relaxed">' + esc(f.summary || S.noTurnD) + '</p>' +
+        (CL ? '<div class="pt-2 border-t border-slate-200/70 dark:border-zinc-800 space-y-1.5"><div class="text-[11px] font-semibold text-slate-500">Últimos pasos en campaña de Clientes:</div>' +
+          [['welcome_whatsapp · sent', 'Plantilla entregada'], ['welcome_call · failed', 'voicemail'], ['welcome_call · scheduled', M.dateTime('2026-12-03T11:00:00')]].map(function (x) { return '<div class="flex flex-wrap items-center justify-between gap-2 text-[11px] px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800"><span class="font-mono font-medium text-slate-700 dark:text-zinc-200">' + x[0] + '</span><span class="text-slate-400 truncate max-w-[220px]">' + x[1] + '</span></div>'; }).join('') + '</div>' : '') + '</div>') +
+      '</div></div>';
+    // Columna derecha
+    h += '<div class="space-y-4 lg:max-h-[70vh] lg:overflow-y-auto lg:pr-2">' +
+      '<div class="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/40 space-y-1.5"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[11px] text-slate-400">Diagnóstico de causa raíz</span><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ' + tb[1] + '">' + tb[0] + '</span><span class="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-200/70 text-slate-700 dark:bg-zinc-800 dark:text-zinc-200">' + layerL(f.source_layer) + '</span></div></div>' +
+      '<div class="font-semibold text-slate-900 dark:text-white text-sm">' + esc(f.root_cause_component || 'No catalogada') + '</div><p class="text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">' + esc(f.summary) + ' La causa probable es una instrucción ambigua en el paso de captura.</p>' +
+      '<div class="pt-1 text-[11px] font-mono text-slate-500">Códigos: ' + esc(f.issue_codes.join(', ')) + '</div></div>' +
+      '<div class="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 ' + (CL ? 'space-y-2.5' : 'space-y-1.5') + '"><div class="flex items-center justify-between text-xs"><span class="font-semibold text-slate-700 dark:text-zinc-300">Acción técnica recomendada</span><span class="font-mono text-slate-500">P2</span></div>' +
+      '<p class="text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">Agregar validación explícita antes de continuar al siguiente paso y re-auditar la ventana.</p>' +
+      (CL ? '<div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-zinc-800/80"><div class="text-[11px] text-slate-400">Impacto: Operativo</div><div class="flex items-center gap-1" id="mf-prop">' +
+        [['pending', 'Pendiente'], ['in_review', 'En revisión'], ['implemented', 'Implementada']].map(function (p) { return '<button type="button" class="mm-btn mm-btn--xs ' + ((f.proposal || 'pending') === p[0] ? 'mm-btn--primary' : 'mm-btn--secondary') + '" data-prop="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div></div>'
+        : '<div class="text-[11px] text-slate-400 pt-1">Impacto: Operativo</div>') + '</div>';
+    // Playbook
+    h += '<div class="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 space-y-3"><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold text-slate-700 dark:text-zinc-300">Clasificación de Causa Raíz (Prompt vs Código vs Datos vs Infra) y Automatización</span><span class="text-[11px] font-mono text-slate-400">' + pb.length + ' código(s)</span></div><div class="space-y-2.5">' +
+      pb.map(function (e) {
+        return '<div class="p-3 rounded-xl border border-slate-100 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-900/40 space-y-2 text-xs"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-1.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ' + owner(e.owner_type) + '">' + e.owner_label + '</span><span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-200/80 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">' + autoL(e.automation_mode) + '</span><code class="text-[11px] text-slate-500 font-mono">' + e.code + '</code></div>' +
+          '<button type="button" class="mm-btn mm-btn--xs mm-btn--soft-primary cursor-pointer" data-mit="' + e.code + '"><svg class="mm-icon"><use href="#i-check-check"/></svg><span>Mitigar lote</span></button></div>' +
+          '<div class="space-y-1 text-[11px] leading-relaxed"><div class="text-slate-700 dark:text-zinc-300"><span class="font-semibold">Dónde corregir:</span> ' + esc(e.where_to_fix) + '</div><div class="text-slate-500 dark:text-zinc-400"><span class="font-semibold">Cómo verificar:</span> ' + esc(e.how_to_verify) + '</div></div></div>';
+      }).join('') + '</div></div>';
+    h += checklist(f, turns);
+    // Contraste
+    h += '<div class="space-y-1.5"><span class="text-xs font-semibold text-slate-700 dark:text-zinc-300 block">' + S.contrastT + '</span><div class="border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden text-xs"><table class="w-full divide-y divide-slate-200 dark:divide-zinc-800 text-left"><thead class="bg-slate-50 dark:bg-zinc-900 text-[11px] font-medium text-slate-500"><tr><th class="px-3 py-2">Campo</th><th class="px-3 py-2">Dicho</th><th class="px-3 py-2">' + S.colBD + '</th><th class="px-3 py-2">' + S.colHS + '</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-zinc-800/60 font-mono text-[11px]">' +
+      (ds.length ? ds.map(function (d) { return '<tr><td class="px-3 py-1.5 font-sans font-medium text-slate-800 dark:text-zinc-200">' + esc(d.label) + '</td><td class="px-3 py-1.5 text-slate-600 dark:text-zinc-400">' + esc(d.spoken_value || '-') + '</td><td class="px-3 py-1.5 text-slate-600 dark:text-zinc-400">' + esc(d.db_value || (CL ? '' : '-')) + '</td><td class="px-3 py-1.5 text-slate-600 dark:text-zinc-400">' + esc(d.hubspot_value || (CL ? '' : '-')) + '</td></tr>'; }).join('')
+        : '<tr><td colspan="4" class="px-3 py-3 text-center text-slate-400 font-sans">Sin discrepancias de variables registradas.</td></tr>') + '</tbody></table></div></div>';
+    // Gestión
+    var BTN = [['open', 'Pendiente', 'mm-btn--secondary', 'ring-2 ring-slate-900 dark:ring-white font-semibold'], ['in_progress', 'En progreso', 'mm-btn--secondary', 'ring-2 ring-sky-600 dark:ring-sky-400 font-semibold'],
+      ['resolved', 'Marcar resuelto', 'mm-btn--primary font-extrabold bg-[#b9f2a7] text-slate-950 border-none', 'ring-2 ring-emerald-700'], ['false_positive', 'Falso positivo', 'mm-btn--secondary', 'ring-2 ring-amber-500 font-semibold'], ['cancelled', 'Cancelado', 'mm-btn--ghost', 'ring-2 ring-slate-500 font-semibold']];
+    h += '<div class="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 space-y-3 bg-white dark:bg-zinc-950"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><span class="text-xs font-semibold text-slate-700 dark:text-zinc-300">Gestión de incidencia</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ' + rb[1] + '">' + rb[0] + '</span></div><input id="mf-resp" class="mm-input mm-input--xs w-40" placeholder="Responsable" value="' + esc(f.responsible) + '"></div>' +
+      '<div class="p-2.5 rounded-lg bg-slate-50/80 dark:bg-zinc-900/50 border border-slate-200/70 dark:border-zinc-800 space-y-2"><div class="text-[10px] font-semibold text-slate-500 dark:text-zinc-400">Calibración IA (solo si marcas Falso positivo)</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+      '<div class="space-y-1"><span class="text-[10px] text-slate-500 block">Reclasificar como:</span><select class="mm-select mm-input--xs w-full"><option>Falso Positivo (no era falla)</option><option>Proceso Interno / Healthcheck</option><option>Oportunidad de Mejora (no error)</option></select></div>' +
+      '<div class="space-y-1"><span class="text-[10px] text-slate-500 block">Capa real del evento:</span><select class="mm-select mm-input--xs w-full" id="mf-layer">' + [['system_prompt', 'System Prompt'], ['waba_template', 'Plantilla WABA (Meta)'], ['automation_campaign', 'Campaña / Automatización'], ['backend_code', 'Código / Flowise / API'], ['data_crm', 'Datos / CRM / HubSpot'], ['infra_sip', 'Infraestructura SIP / Voz'], ['ops_sac', 'Operaciones SAC'], ['internal_probe', 'Ping / Monitoreo Interno']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === f.source_layer ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div></div>' +
+      '<div class="space-y-1"><textarea id="mf-notes" class="mm-textarea w-full text-xs" rows="2" placeholder="Notas de resolución o retroalimentación obligatoria si marcas Falso positivo..."></textarea><p class="text-[11px] text-slate-400" id="mf-help">Para marcar como Falso positivo es obligatorio explicar el motivo (mín. 10 caracteres). Al guardar un estado se cerrará el modal.</p></div>' +
+      '<div class="flex flex-wrap items-center gap-2 pt-1">' + BTN.map(function (b) { var on = f.resolution_status === b[0]; return '<button type="button" class="mm-btn mm-btn--xs ' + b[2] + ' cursor-pointer ' + (on ? b[3] : (b[0] === 'resolved' ? 'hover:bg-[#a3e890]' : '')) + '" data-res="' + b[0] + '">' + (on ? '<svg class="mm-icon"><use href="#i-check"/></svg>' : '') + '<span>' + b[1] + '</span></button>'; }).join('') + '</div></div></div></div>';
+    $('#mf-body').innerHTML = h;
+  }
+  $('#mf-body').addEventListener('click', function (e) {
+    var r = e.target.closest('[data-res]');
+    if (r) {
+      var ns = r.getAttribute('data-res'), notes = $('#mf-notes');
+      if (ns === 'false_positive' && notes.value.trim().length < 10) {
+        notes.classList.add('ring-1', 'ring-rose-500', 'rounded-lg');
+        $('#mf-help').className = 'text-[11px] text-rose-600 dark:text-rose-400';
+        $('#mf-help').textContent = 'Obligatorio: explica el motivo del falso positivo (mínimo 10 caracteres) para calibrar al motor IA.';
+        M.toast('Retroalimentación requerida', 'Describe por qué es un falso positivo antes de guardar.', 'warning'); return;
+      }
+      $$('[data-res]', $('#mf-body')).forEach(function (b) { b.disabled = true; });
+      M.loading(r, 500, function () {
+        cur.resolution_status = ns; cur.responsible = $('#mf-resp').value;
+        var L = { open: 'Pendiente', in_progress: 'En progreso', resolved: 'Resuelto', false_positive: 'Falso positivo (regla calibrada)', cancelled: 'Cancelado' };
+        M.toast('Incidencia marcada: ' + L[ns], ns === 'false_positive' ? 'Nueva regla guardada · Prompt v15' : '', 'success');
+        M.closeModal('m-finding'); renderMetrics(false); loadFindings();
+      });
+      return;
+    }
+    var m = e.target.closest('[data-mit]');
+    if (m) { var code = m.getAttribute('data-mit'); $$('[data-mit]', $('#mf-body')).forEach(function (b) { if (b !== m) b.disabled = true; }); M.loading(m, 600, function () { $$('[data-mit]', $('#mf-body')).forEach(function (b) { b.disabled = false; }); M.toast('Lote ' + code + ' mitigado', 'Se cerraron 3 reporte(s) abiertos. Si vuelve a ocurrir, Slack lo alertará como 🔄 REGRESIÓN.', 'success'); }); return; }
+    var p = e.target.closest('[data-prop]');
+    if (p) { var ps = p.getAttribute('data-prop'); M.loading(p, 400, function () { cur.proposal = ps; $$('[data-prop]', $('#mf-body')).forEach(function (b) { var on = b.getAttribute('data-prop') === ps; b.classList.toggle('mm-btn--primary', on); b.classList.toggle('mm-btn--secondary', !on); }); M.toast('Solución marcada: ' + { pending: 'Pendiente', in_review: 'En revisión', implemented: 'Implementada' }[ps], '', 'success'); }); return; }
+    var ra = e.target.closest('#mf-reanalyze');
+    if (ra) M.loading(ra, 800, function () { M.toast('Sesión re-analizada', 'Nuevo score: ' + cur.integrity_score + '%', 'success'); });
+  });
+  $('#mf-body').addEventListener('input', function (e) { if (e.target.id === 'mf-notes') { e.target.classList.remove('ring-1', 'ring-rose-500'); $('#mf-help').className = 'text-[11px] text-slate-400'; $('#mf-help').textContent = 'Para marcar como Falso positivo es obligatorio explicar el motivo (mín. 10 caracteres). Al guardar un estado se cerrará el modal.'; } });
+
+  /* ================= Cola SAC ================= */
+  var sacAll = [];
+  for (var s = 0; s < 9; s++) sacAll.push({ id: (CL ? 'c' : 'l') + '7f3a9' + s + 'e2-41', firstname: NAMES[(s + 3) % NAMES.length].split(' ')[0], lastname: NAMES[(s + 3) % NAMES.length].split(' ').slice(1).join(' '), phone: ph(s + 90), email: s % 4 === 3 ? '' : 'contacto' + (s + 1) + '@ejemplo.mx',
+    lead_status: ['calificado', 'en_proceso', 'contactado'][s % 3], account_number: 'MXC-2104' + (10 + s), sac_escalation_reason: s % 2 ? 'Reintentos agotados sin contacto (4/4) en ventana de llamada.' : '2 fallas técnicas SIP consecutivas al marcar.',
+    tech_failure_count: 2 + s % 3, last_sip_error: s % 3 === 2 ? '' : ['SIP 503', 'SIP 408'][s % 2], sac_escalated_at: new Date(now - s * 5400000).toISOString(), is_pending_sac: s < 4, sac_resolved_by: s >= 4 ? 'Supervisor SAC' : '', sac_notes: '' });
+  var sac = { q: '', status: 'pending', page: 1 }, sacSel = null, sacAction = 'resolve';
+  function loadSac() {
+    $('#sac-body').innerHTML = '<div class="bg-white dark:bg-zinc-950 rounded-xl border border-slate-200/80 dark:border-zinc-800 p-4 space-y-3 animate-pulse">' + Array(6).join('<div class="h-10 bg-slate-100 dark:bg-zinc-900 rounded-lg"></div>') + '</div>';
+    if (st.loading) return;
+    setTimeout(renderSac, 350);
+  }
+  function renderSac() {
+    var src = st.empty ? [] : sacAll, q = sac.q.trim().toLowerCase();
+    $('#sac-pc').textContent = src.filter(function (r) { return r.is_pending_sac; }).length;
+    $('#sac-rc').textContent = src.filter(function (r) { return !r.is_pending_sac; }).length;
+    var items = src.filter(function (r) { return (sac.status === 'all' || (sac.status === 'pending') === r.is_pending_sac) && (!q || JSON.stringify(r).toLowerCase().indexOf(q) >= 0); });
+    if (!items.length) {
+      $('#sac-body').innerHTML = '<div class="bg-white dark:bg-zinc-950 rounded-xl border border-slate-200/80 dark:border-zinc-800 p-10 text-center space-y-2"><svg class="mm-icon w-8 h-8 text-emerald-500 mx-auto"><use href="#i-check-circle-2"/></svg><p class="text-sm font-semibold text-slate-800 dark:text-zinc-200">Sin registros en Cola SAC con el filtro actual</p><p class="text-xs text-slate-400">Los casos con 2+ fallas técnicas SIP o reintentos agotados aparecerán aquí automáticamente para gestión manual.</p></div>';
+      return;
+    }
+    var h = '<div class="bg-white dark:bg-zinc-950 rounded-xl border border-slate-200/80 dark:border-zinc-800 overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left divide-y divide-slate-200 dark:divide-zinc-800 text-xs"><thead class="bg-slate-50 dark:bg-zinc-900 text-[11px] font-semibold text-slate-500 uppercase tracking-wider"><tr><th class="px-4 py-3">' + (CL ? 'Cliente' : 'Prospecto') + '</th><th class="px-4 py-3">Contacto</th><th class="px-4 py-3">' + (CL ? 'Cuenta / Contrato' : 'Estatus Lead') + '</th><th class="px-4 py-3">Motivo / Código SIP</th><th class="px-4 py-3">Escalado</th><th class="px-4 py-3">Estado SAC</th><th class="px-4 py-3 text-right">Acción</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-zinc-800/70">';
+    items.forEach(function (r) {
+      h += '<tr class="hover:bg-slate-50/70 dark:hover:bg-zinc-900/50 transition-colors"><td class="px-4 py-3 font-medium text-slate-900 dark:text-zinc-100"><div>' + esc([r.firstname, r.lastname].filter(Boolean).join(' ') || 'Sin nombre') + '</div><div class="text-[11px] font-mono text-slate-400">' + esc(String(r.id).slice(0, 8)) + '</div></td>' +
+        '<td class="px-4 py-3 font-mono text-[11px]"><div class="text-slate-800 dark:text-zinc-200">' + esc(r.phone || '-') + '</div><div class="text-slate-400 truncate max-w-[180px]">' + esc(r.email || '-') + '</div></td>' +
+        '<td class="px-4 py-3 font-mono text-[11px] text-slate-600 dark:text-zinc-400">' + esc(CL ? r.account_number : r.lead_status) + '</td>' +
+        '<td class="px-4 py-3 max-w-xs"><div class="text-slate-700 dark:text-zinc-300 line-clamp-2">' + esc(r.sac_escalation_reason) + '</div><div class="flex items-center gap-1.5 mt-1 text-[10px] font-mono"><span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Fallas SIP: ' + r.tech_failure_count + '</span>' + (r.last_sip_error ? '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">' + r.last_sip_error + '</span>' : '') + '</div></td>' +
+        '<td class="px-4 py-3 text-[11px] text-slate-500">' + new Date(r.sac_escalated_at).toLocaleString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</td><td class="px-4 py-3">' +
+        (r.is_pending_sac ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">Pendiente SAC</span>'
+          : '<div class="space-y-0.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Resuelto</span>' + (r.sac_resolved_by ? '<div class="text-[10px] text-slate-400">Por: ' + esc(r.sac_resolved_by) + '</div>' : '') + '</div>') + '</td>' +
+        '<td class="px-4 py-3 text-right">' + (r.is_pending_sac ? '<button type="button" class="mm-btn mm-btn--xs mm-btn--soft-primary cursor-pointer" data-sac="' + r.id + '" data-act="resolve">Gestionar / Resolver</button>' : '<button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer" data-sac="' + r.id + '" data-act="reopen">Reabrir</button>') + '</td></tr>';
+    });
+    h += '</tbody></table></div><div class="px-4 py-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs text-slate-500"><span>Mostrando ' + items.length + ' de ' + items.length + ' registros</span><div class="flex items-center gap-2"><button type="button" class="mm-btn mm-btn--xs mm-btn--secondary" disabled>Anterior</button><span class="font-mono">Página 1 de 1</span><button type="button" class="mm-btn mm-btn--xs mm-btn--secondary" disabled>Siguiente</button></div></div></div>';
+    $('#sac-body').innerHTML = h;
+  }
+  $('#sac-body').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sac]'); if (!b) return;
+    sacSel = sacAll.find(function (r) { return r.id === b.getAttribute('data-sac'); }); sacAction = b.getAttribute('data-act');
+    $('#ms-t').textContent = sacAction === 'resolve' ? 'Resolver caso en Cola SAC' : 'Reabrir caso en Cola SAC';
+    $('#ms-name').textContent = [sacSel.firstname, sacSel.lastname].filter(Boolean).join(' ') || 'Sin nombre';
+    $('#ms-contact').textContent = sacSel.phone + ' · ' + (sacSel.email || 'Sin email');
+    $('#ms-reason').textContent = 'Motivo: ' + sacSel.sac_escalation_reason;
+    $('#ms-by').value = sacSel.sac_resolved_by || 'Supervisor SAC'; $('#ms-notes').value = sacSel.sac_notes || '';
+    var ok = $('#ms-ok'); ok.className = 'mm-btn ' + (sacAction === 'resolve' ? 'mm-btn--primary' : 'mm-btn--warning'); ok.querySelector('span').textContent = sacAction === 'resolve' ? 'Confirmar Resolución SAC' : 'Confirmar Reapertura';
+    M.openModal('m-sac');
+  });
+  $('#ms-ok').addEventListener('click', function () {
+    M.loading(this, 500, function () {
+      sacSel.is_pending_sac = sacAction !== 'resolve'; sacSel.sac_resolved_by = sacAction === 'resolve' ? ($('#ms-by').value.trim() || 'Supervisor SAC') : ''; sacSel.sac_notes = $('#ms-notes').value.trim();
+      M.toast(sacAction === 'resolve' ? 'Caso resuelto por SAC' : 'Caso reabierto en Cola SAC', '', 'success');
+      M.closeModal('m-sac'); loadSac();
+    });
+  });
+  $('#sac-q').addEventListener('input', M.debounce(function () { sac.q = this.value; loadSac(); }, 300));
+  $('#sac-status').addEventListener('change', function () { sac.status = this.value; loadSac(); });
+  $('#sac-refresh').addEventListener('click', function () { M.loading(this, 400); loadSac(); });
+  $('#sac-csv').addEventListener('click', function () {
+    // Prototipo: no descarga archivo; solo replica el toast de éxito
+    var d = new Date().toISOString().slice(0, 10);
+    M.loading(this, 600, function () { M.toast('CSV exportado', 'Se descargó cola_sac_' + S.scope + '_' + d + '.csv', 'success'); });
+  });
+
+  /* ================= Historial ================= */
+  var runs = [];
+  for (var r = 0; r < 23; r++) runs.push({ id: 'r' + r, started_at: new Date(now - r * 12 * 3600000 - 1800000).toISOString(), trigger_type: r % 3 === 1 ? 'manual' : 'scheduled', eval_window: ['24h', '24h', '48h', '7d'][r % 4],
+    total_evaluated: 120 + (r * 37) % 90, issues_found: 9 + r % 7, automation_issues: 5 + r % 4, crm_issues: 2 + r % 2, service_issues: r % 3, avg_integrity_score: 84 + r % 12, duration_ms: r === 0 ? 0 : 41000 + r * 5300,
+    status: r === 0 ? 'running' : r === 6 ? 'failed' : 'completed', summary: r === 6 ? '' : r === 0 ? '' : (9 + r % 7) + ' hallazgos; ' + (5 + r % 4) + ' de automatización.', error_message: r === 6 ? 'Timeout consultando ' + (CL ? 'HubSpot' : 'CRM Channel') + ' (15s)' : '' });
+  var hs = { q: '', trig: 'all', page: 1, limit: 15 };
+  function dur(ms) { if (!ms || ms <= 0) return '< 1s'; if (ms < 1000) return ms + ' ms'; var sec = Math.round(ms / 1000); if (sec < 60) return sec + ' s'; return Math.floor(sec / 60) + 'm ' + (sec % 60) + 's'; }
+  function loadHistory() {
+    $('#h-body').innerHTML = '<div class="p-6 space-y-4">' + Array(6).join('<div class="flex items-center gap-4 animate-pulse"><div class="h-4 w-28 bg-slate-200 dark:bg-zinc-800 rounded"></div><div class="h-4 w-24 bg-slate-200 dark:bg-zinc-800 rounded"></div><div class="flex-1 h-4 bg-slate-200 dark:bg-zinc-800 rounded"></div><div class="h-4 w-20 bg-slate-200 dark:bg-zinc-800 rounded"></div></div>') + '</div>';
+    $('#h-prev').disabled = $('#h-next').disabled = true;
+    if (st.loading) return;
+    setTimeout(renderHistory, 350);
+  }
+  function renderHistory() {
+    var q = hs.q.trim().toLowerCase();
+    var all = (st.empty ? [] : runs).filter(function (x) { return (hs.trig === 'all' || x.trigger_type === hs.trig) && (!q || (x.summary + ' ' + x.error_message + ' ' + x.eval_window).toLowerCase().indexOf(q) >= 0); });
+    var tp = Math.max(1, Math.ceil(all.length / hs.limit)), items = all.slice((hs.page - 1) * hs.limit, hs.page * hs.limit);
+    if (!items.length) $('#h-body').innerHTML = '<div class="text-center py-16 px-4"><svg class="mm-icon w-8 h-8 text-slate-400 mx-auto mb-2"><use href="#i-history"/></svg><h3 class="text-sm font-semibold text-slate-900 dark:text-white">' + S.histEmpty + '</h3><p class="text-xs text-slate-400 mt-1">Ejecuta una auditoría manual o espera al siguiente ciclo programado para persistir el registro.</p></div>';
+    else $('#h-body').innerHTML = '<div class="overflow-x-auto"><table class="w-full text-left text-xs border-collapse"><thead><tr class="border-b border-slate-200/80 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-900/40 text-slate-500 font-medium">' +
+      ['Inicio', 'Disparador', 'Ventana', 'Evaluadas', 'Hallazgos (Auto / CRM / Svc)', 'Score', 'Duración', 'Estado'].map(function (t) { return '<th class="py-3 px-4 whitespace-nowrap">' + t + '</th>'; }).join('') + '<th class="py-3 px-4">Resumen</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-zinc-800/70 text-slate-700 dark:text-zinc-300">' +
+      items.map(function (x) {
+        return '<tr class="hover:bg-slate-50/70 dark:hover:bg-zinc-900/40 transition-colors"><td class="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-slate-500">' + M.dateTime(x.started_at) + '</td><td class="py-3 px-4 whitespace-nowrap">' + (x.trigger_type === 'scheduled' ? 'Automático' : 'Manual') + '</td><td class="py-3 px-4 whitespace-nowrap font-mono">' + x.eval_window + '</td><td class="py-3 px-4 whitespace-nowrap font-mono">' + x.total_evaluated + '</td>' +
+          '<td class="py-3 px-4 whitespace-nowrap font-mono">' + x.issues_found + ' (' + x.automation_issues + ' / ' + x.crm_issues + ' / ' + x.service_issues + ')</td><td class="py-3 px-4 whitespace-nowrap font-mono">' + x.avg_integrity_score + '%</td><td class="py-3 px-4 whitespace-nowrap font-mono text-slate-500">' + dur(x.duration_ms) + '</td>' +
+          '<td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full ' + (x.status === 'completed' ? 'bg-emerald-500' : x.status === 'running' ? 'bg-sky-500' : 'bg-rose-500') + '"></span><span>' + (x.status === 'completed' ? 'Completada' : x.status === 'running' ? 'En curso' : 'Con error') + '</span></span></td>' +
+          '<td class="py-3 px-4 max-w-xs truncate text-slate-500">' + esc(x.summary || x.error_message || '-') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    $('#h-info').textContent = 'Mostrando ' + items.length + ' de ' + all.length + ' ejecuciones';
+    $('#h-page').textContent = 'Página ' + hs.page + ' de ' + tp;
+    $('#h-prev').disabled = hs.page <= 1; $('#h-next').disabled = hs.page >= tp;
+  }
+  $('#h-q').addEventListener('input', M.debounce(function () { hs.q = this.value; hs.page = 1; loadHistory(); }, 300));
+  $('#h-trigger').addEventListener('change', function () { hs.trig = this.value; hs.page = 1; loadHistory(); });
+  $('#h-prev').addEventListener('click', function () { hs.page--; loadHistory(); });
+  $('#h-next').addEventListener('click', function () { hs.page++; loadHistory(); });
+
+  /* ================= Motor QA (EngineBrainModal) ================= */
+  var brain = { tab: 'status', scope: S.scope, filter: 'all', q: '', page: 1 };
+  var ENG = {
+    leads: { label: 'Motor QA Leads', running: false, precision: 87, v: 14, rules: 11, occ: 46, bugs: 6, errors: 9, impr: 4, pings: 12, sched: true, interval: 1440, dedup: 76, last: '2026-12-03T02:04:00' },
+    clients: { label: 'Motor QA Clientes', running: false, precision: 91, v: 9, rules: 7, occ: 23, bugs: 2, errors: 5, impr: 3, pings: 8, sched: true, interval: 1440, dedup: 70, last: '2026-12-03T03:05:00' }
+  };
+  var RULES = { leads: [], clients: [] };
+  ['leads', 'clients'].forEach(function (sc) {
+    var txt = sc === 'leads' ? ['No marcar como variable no guardada cuando el prospecto da un rango de ingreso; se guarda el valor medio.', 'Los pings de healthcheck de WABA no son incidencias de conversación.', 'Una reoferta de monto tras rechazo no es violación de guion.', 'El saludo con nombre de pila es válido aunque no incluya apellido.', 'Los reintentos de envío por 429 de Meta no son duplicados.', 'La pregunta por empleador puede omitirse si es negocio propio.']
+      : ['El placeholder ---- en plantilla de prueba interna no es incidencia.', 'La llamada de bienvenida reprogramada a petición del cliente no es falla.', 'Diferencias de centavos en cuota por redondeo no son discrepancia.', 'El cliente puede confirmar identidad con fecha de nacimiento.'];
+    txt.forEach(function (t, i) { RULES[sc].push({ id: sc + i, occurrence_count: [7, 3, 12, 1, 5, 2][i], source_layer: ['system_prompt', 'internal_probe', 'system_prompt', 'system_prompt', 'waba_template', 'data_crm'][i], classification_override: ['false_positive', 'internal_process', 'improvement', 'false_positive', 'internal_process', 'false_positive'][i], issue_codes: [['DATA_NOT_PERSISTED'], ['WEBHOOK_DELIVERY_ERROR'], ['POLICY_OR_SCRIPT_VIOLATION', 'FLOW_LOOP'], ['AMBIGUOUS_OPENING_THIRD_PARTY'], ['DUPLICATE_OUTBOUND_DISPATCH'], ['CRM_DATA_MISMATCH']][i], is_active: i !== 3, rule: t, feedback: 'Revisado con el equipo de Operaciones; el comportamiento es esperado.', at: new Date(now - i * 86400000 * 2).toISOString() }); });
+  });
+  function promptText(sc) {
+    return '# Motor QA ' + (sc === 'leads' ? 'Leads' : 'Clientes') + ' · prompt compilado v' + ENG[sc].v + '\n\nEres el auditor de calidad de Moni. Evalúa la sesión contra el guion ' + (sc === 'leads' ? 'de originación' : 'de bienvenida') + ' y clasifica cada hallazgo como bug, error, mejora o proceso interno.\n\n## Reglas aprendidas (falsos positivos agrupados)\n' +
+      RULES[sc].filter(function (r) { return r.is_active; }).map(function (r, i) { return (i + 1) + '. ' + r.rule + ' (x' + r.occurrence_count + ')'; }).join('\n') + '\n\n## Formato de salida\nDevuelve JSON con issue_codes, severity, finding_type, source_layer y root_cause_detail.';
+  }
+  var dt = function (x) { return x ? M.dateTime(x) : 'Sin registro'; };
+  function renderBrain() {
+    $('#me-scope-wrap').hidden = brain.tab === 'status';
+    var b = $('#me-body'), h = '';
+    if (brain.tab === 'status') {
+      if (hp.motor === 'error') { b.innerHTML = '<div class="p-6 text-center rounded-xl border border-dashed border-slate-200 dark:border-zinc-800 space-y-2"><p class="text-xs text-slate-500 dark:text-zinc-400">No se pudo cargar el estado de los motores QA.</p><button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer" id="me-retry"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Reintentar</span></button></div>'; return; }
+      h = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + ['leads', 'clients'].map(function (k) {
+        var e = ENG[k];
+        return '<div class="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-900/40 space-y-3"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full ' + (e.running ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500') + '"></span><span class="text-sm font-bold text-slate-900 dark:text-white">' + e.label + '</span></div><span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200">' + (e.running ? 'Auditando ahora' : 'Listo / Idle') + '</span></div>' +
+          '<div class="grid grid-cols-3 gap-2 text-xs">' + [['Precisión IA', e.precision + '%', 'text-emerald-600 dark:text-emerald-400'], ['Prompt Vivo', 'v' + e.v, 'text-slate-900 dark:text-white'], ['Reglas / FP', e.rules + ' <span class="text-[11px] text-slate-400 font-normal">(' + e.occ + 'x)</span>', 'text-slate-900 dark:text-white']].map(function (c) { return '<div class="p-2.5 rounded-lg bg-white dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800"><div class="text-[11px] text-slate-400">' + c[0] + '</div><div class="text-base font-bold font-mono ' + c[2] + '">' + c[1] + '</div></div>'; }).join('') + '</div>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">' + [['Bugs abiertos', e.bugs, 'bg-rose-50 dark:bg-rose-950/30 border-rose-200/70 dark:border-rose-900/50', 'text-rose-600 dark:text-rose-400', 'text-rose-700 dark:text-rose-300'], ['Errores abiertos', e.errors, 'bg-amber-50 dark:bg-amber-950/30 border-amber-200/70 dark:border-amber-900/50', 'text-amber-600 dark:text-amber-400', 'text-amber-700 dark:text-amber-300'], ['Mejoras', e.impr, 'bg-sky-50 dark:bg-sky-950/30 border-sky-200/70 dark:border-sky-900/50', 'text-sky-600 dark:text-sky-400', 'text-sky-700 dark:text-sky-300'], ['Pings filtrados', e.pings, 'bg-slate-100 dark:bg-zinc-900 border-slate-200/70 dark:border-zinc-800', 'text-slate-500 dark:text-zinc-400', 'text-slate-700 dark:text-zinc-200']].map(function (c) { return '<div class="px-2.5 py-2 rounded-lg border ' + c[2] + '"><div class="' + c[3] + ' font-medium">' + c[0] + '</div><div class="font-bold font-mono text-sm ' + c[4] + '">' + c[1] + '</div></div>'; }).join('') + '</div>' +
+          '<div class="pt-2 border-t border-slate-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-zinc-400"><span>Scheduler: <strong class="text-slate-800 dark:text-zinc-200">' + (e.sched ? 'Activo (' + e.interval + ' min)' : 'Pausado') + '</strong></span><span>Compresión FP: <strong class="text-slate-800 dark:text-zinc-200 font-mono">' + e.dedup + '%</strong></span><span>Última corrida: <strong class="text-slate-800 dark:text-zinc-200">' + dt(e.last) + '</strong></span></div>' +
+          '<div class="flex items-center justify-end gap-2 pt-1"><button type="button" class="mm-btn mm-btn--xs mm-btn--ghost cursor-pointer" data-go-tab="prompt" data-go-scope="' + k + '">Ver prompt generado</button><button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer" data-go-tab="memory" data-go-scope="' + k + '">Ver memoria FP</button></div></div>';
+      }).join('') + '</div>';
+    } else if (brain.tab === 'prompt') {
+      var e = ENG[brain.scope], act = RULES[brain.scope].filter(function (r) { return r.is_active; });
+      h = '<div class="space-y-3"><div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800"><div class="flex flex-wrap items-center gap-3 text-xs"><span class="font-bold text-slate-900 dark:text-white font-mono">Versión v' + e.v + '</span><span class="text-slate-500 dark:text-zinc-400">' + act.length + ' reglas activas (' + e.occ + ' casos agrupados)</span><span class="text-[11px] text-slate-400">Compilado: ' + dt(e.last) + '</span></div>' +
+        '<div class="flex items-center gap-2"><button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer" id="me-recompile"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg><span>Recompilar Prompt</span></button><button type="button" class="mm-btn mm-btn--xs mm-btn--primary font-bold cursor-pointer bg-[#b9f2a7] hover:bg-[#a3e890] text-slate-950 border-none" id="me-copy"><svg class="mm-icon"><use href="#i-copy"/></svg><span>Copiar Prompt</span></button></div></div>' +
+        '<textarea readonly rows="16" class="w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-950 text-emerald-300 font-mono text-[11px] leading-relaxed p-4 focus:outline-none select-all" id="me-prompt">' + esc(promptText(brain.scope)) + '</textarea></div>';
+    } else {
+      var all = RULES[brain.scope], q = brain.q.trim().toLowerCase();
+      var list = all.filter(function (r) { return (brain.filter === 'all' || String(r.is_active) === brain.filter) && (!q || (r.rule + ' ' + r.issue_codes.join(' ') + ' ' + r.source_layer).toLowerCase().indexOf(q) >= 0); });
+      var per = 4, tp = Math.max(1, Math.ceil(list.length / per)); if (brain.page > tp) brain.page = tp;
+      var pageL = list.slice((brain.page - 1) * per, brain.page * per);
+      h = '<div class="space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="mm-field mm-field--lead flex-1 min-w-[220px]"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input id="me-q" class="mm-input mm-input--sm" placeholder="Buscar patrón, código, capa o regla aprendida..." value="' + esc(brain.q) + '"></div>' +
+        '<select id="me-filter" class="mm-select mm-input--sm w-40"><option value="all">Todas las reglas</option><option value="true">Solo activas</option><option value="false">Inactivas</option></select></div>' +
+        '<div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-zinc-400 px-1"><span>Activas: <strong class="font-mono text-slate-900 dark:text-white">' + all.filter(function (r) { return r.is_active; }).length + '</strong></span><span>Inactivas: <strong class="font-mono text-slate-900 dark:text-white">' + all.filter(function (r) { return !r.is_active; }).length + '</strong></span><span>Incidencias absorbidas: <strong class="font-mono text-slate-900 dark:text-white">' + all.reduce(function (a, r) { return a + r.occurrence_count; }, 0) + '</strong></span></div>' +
+        (pageL.length ? '<div class="space-y-2 max-h-[420px] overflow-y-auto pr-1">' + pageL.map(function (r) {
+          return '<div class="p-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 space-y-2"><div class="flex flex-wrap items-start justify-between gap-2"><div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">x' + r.occurrence_count + ' agrupados</span><span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-zinc-200">' + layerL(r.source_layer) + '</span><span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">→ ' + (r.classification_override === 'internal_process' ? 'Proceso Interno' : r.classification_override === 'improvement' ? 'Oportunidad Mejora' : 'Falso Positivo') + '</span>' +
+            r.issue_codes.slice(0, 3).map(function (c) { return '<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-500">' + c + '</span>'; }).join('') + '</div>' +
+            '<div class="flex items-center gap-2 shrink-0"><span class="text-[11px] text-slate-400">' + (r.is_active ? 'Activa' : 'Pausada') + '</span><button type="button" role="switch" class="mm-switch mm-switch--sm" aria-checked="' + r.is_active + '" data-rule="' + r.id + '"><span></span></button></div></div>' +
+            '<p class="text-xs font-medium text-slate-800 dark:text-zinc-100 leading-relaxed">' + esc(r.rule) + '</p><div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400"><span class="truncate max-w-xl">Feedback: ' + esc(r.feedback) + '</span><span class="font-mono shrink-0">Reforzada: ' + dt(r.at) + '</span></div></div>';
+        }).join('') + '</div>' : '<div class="p-8 text-center rounded-xl border border-dashed border-slate-200 dark:border-zinc-800 text-xs text-slate-400">No hay reglas de aprendizaje registradas para este filtro en ' + (brain.scope === 'clients' ? 'Clientes' : 'Leads') + '.</div>') +
+        (tp > 1 ? '<div class="flex items-center justify-between pt-1 text-xs text-slate-500"><span>Total: ' + list.length + ' patrones · Página ' + brain.page + ' de ' + tp + '</span><div class="flex items-center gap-2"><button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer" data-rp="-1"' + (brain.page <= 1 ? ' disabled' : '') + '>Anterior</button><button type="button" class="mm-btn mm-btn--xs mm-btn--secondary cursor-pointer" data-rp="1"' + (brain.page >= tp ? ' disabled' : '') + '>Siguiente</button></div></div>' : '') + '</div>';
+    }
+    b.innerHTML = h;
+    var f = $('#me-filter'); if (f) f.value = brain.filter;
+  }
+  var brainSeg = M.seg('brain', function (v) { brain.tab = v; renderBrain(); });
+  var scopeSeg = M.seg('escope', function (v) { brain.scope = v; brain.page = 1; renderBrain(); });
+  $('#m-engine').addEventListener('mm:open', function () { brain.scope = S.scope; scopeSeg.set(S.scope, true); brainSeg.set(brain.tab, true); $('#me-body').innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 animate-pulse"><div class="h-64 rounded-xl bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800"></div><div class="h-64 rounded-xl bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800"></div></div>'; setTimeout(renderBrain, 400); });
+  $('#me-refresh').addEventListener('click', function () { M.loading(this, 500, renderBrain); });
+  $('#me-body').addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go-tab]');
+    if (g) { brain.scope = g.getAttribute('data-go-scope'); scopeSeg.set(brain.scope, true); brainSeg.set(g.getAttribute('data-go-tab')); return; }
+    if (e.target.closest('#me-retry')) { M.loading(e.target.closest('#me-retry'), 500); return; }
+    var rc = e.target.closest('#me-recompile');
+    if (rc) { M.loading(rc, 700, function () { ENG[brain.scope].v++; ENG[brain.scope].last = new Date().toISOString(); renderBrain(); M.toast('Prompt ' + (brain.scope === 'clients' ? 'Clientes' : 'Leads') + ' recompilado (v' + ENG[brain.scope].v + ')', RULES[brain.scope].filter(function (r) { return r.is_active; }).length + ' patrón(es) activos consolidados.', 'success'); }); return; }
+    if (e.target.closest('#me-copy')) {
+      var ta = $('#me-prompt'), ok = false;
+      try { ta.select(); ok = document.execCommand('copy'); } catch (x) { ok = false; }
+      if (ok) M.toast('Prompt copiado al portapapeles', 'Versión v' + ENG[brain.scope].v + ' lista para inspección.', 'success');
+      else M.toast('No se pudo copiar automáticamente', 'Selecciona el texto y presiona Ctrl+C.', 'warning');
+      return;
+    }
+    var sw2 = e.target.closest('[data-rule]');
+    if (sw2) {
+      var rule = RULES[brain.scope].find(function (r) { return r.id === sw2.getAttribute('data-rule'); }); rule.is_active = !rule.is_active; ENG[brain.scope].v++;
+      M.toast(rule.is_active ? 'Regla activada en el Motor QA' : 'Regla pausada', 'Prompt maestro actualizado a v' + ENG[brain.scope].v + '.', 'success'); renderBrain(); return;
+    }
+    var rp = e.target.closest('[data-rp]'); if (rp) { brain.page += Number(rp.getAttribute('data-rp')); renderBrain(); }
+  });
+  $('#me-body').addEventListener('input', M.debounce(function (e) { if (e.target.id === 'me-q') { brain.q = e.target.value; brain.page = 1; renderBrain(); var i = $('#me-q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 300));
+  $('#me-body').addEventListener('change', function (e) { if (e.target.id === 'me-filter') { brain.filter = e.target.value; brain.page = 1; renderBrain(); } });
+
+  /* ================= Arranque ================= */
+  domainCounts();
+  renderMetrics(true);
+  loadTab();
+  if (hp.modal === 'm-engine') M.openModal('m-engine');
+  if (hp.modal === 'm-finding') setTimeout(function () { openFinding(findingsAll[0].id); }, 900);
+  if (hp.modal === 'm-sac') setTimeout(function () { var b = document.querySelector('[data-sac]'); if (b) b.click(); }, 900);
+  // Re-pintar gráficas al cambiar tema (ECharts reacciona a isDark)
+  new MutationObserver(function () { if (!st.loading) renderMetrics(false); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>

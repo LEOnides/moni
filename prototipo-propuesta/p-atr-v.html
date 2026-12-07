@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en"><!-- prod: app.vue lang="en" (bug a11y, se replica) -->
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script>/* Tema antes de pintar (evita el destello claro): elección guardada, o el data-theme del visor, o el sistema */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('mmproto.theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=d.getAttribute('data-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.classList.toggle('dark',t==='dark');d.setAttribute('data-theme',t);d.style.colorScheme=t})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-ATR-V · Atributos de Ventas (/attributes) · prod 10530e8</title>
+<link rel="stylesheet" href="assets/moni-prod.css">
+<link rel="stylesheet" href="assets/atr-qa.css">
+<!-- Masaya DS (2026-12-06): en <head> evita el parpadeo; proto.js las vuelve a anexar al final del body para ganar la cascada -->
+<link rel="stylesheet" href="assets/mm-tokens/enterprise-vars.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-espacio.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-conversaciones.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-campanas.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-admin.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-reportes.css" data-masaya-head>
+<link rel="stylesheet" href="assets/masaya-tipo.css" data-masaya-head>
+</head>
+<!-- Título del topbar: activePageTitle en app/layouts/default.vue:245-271 para /attributes -->
+<body data-screen="p-atr-v" data-title="Atributos de Leads" data-espacio="leads">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></symbol>
+<symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g></symbol>
+<symbol id="i-phone-forwarded" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6h8m-4-4l4 4l-4 4m-4.168 6.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-shield-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zm-8-5v4m0 4h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol>
+<symbol id="i-chevrons-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 17l-5-5l5-5m7 10l-5-5l5-5"/></symbol>
+<symbol id="i-chevrons-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 17l5-5l-5-5m7 10l5-5l-5-5"/></symbol>
+<symbol id="i-chevrons-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m17 11l-5-5l-5 5m10 7l-5-5l-5 5"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-panel-left-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m7-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m5-12l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18M8 9l3 3l-3 3"/></g></symbol>
+<symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18m-5-6l-3-3l3-3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></g></symbol>
+<symbol id="i-bot-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.67 8H18a2 2 0 0 1 2 2v4.33M2 14h2m16 0h2m0 8L2 2m6 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 1.414-.586M9 13v2m.67-11H12v2.33"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-phone-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 2a9 9 0 0 1 9 9m-9-5a5 5 0 0 1 5 5m-4.168 5.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-send-horizontal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904zM6 12h16"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></g></symbol>
+<symbol id="i-user-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 15H6a4 4 0 0 0-4 4v2m12.305-4.47l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924m1.624-3.92l.924-.383m-.924 2.679l.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-check-circle-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></g></symbol>
+<symbol id="i-check-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-list-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4"/><rect width="6" height="6" x="3" y="4" rx="1"/></g></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></g></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 18V5m3 8a4.17 4.17 0 0 1-3-4a4.17 4.17 0 0 1-3 4m8.598-6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+<symbol id="i-message-square-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM12 8v6m-3-3h6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></g></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9l-6 6m0-6l6 6"/></g></symbol>
+<symbol id="i-pie-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></g></symbol>
+<symbol id="i-loader-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="i-corner-down-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10l-5 5l5 5"/></g></symbol>
+<symbol id="si-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
+<symbol id="si-hubspot" viewBox="0 0 24 24"><path fill="currentColor" d="M18.164 7.93V5.084a2.2 2.2 0 0 0 1.267-1.978v-.067A2.2 2.2 0 0 0 17.238.845h-.067a2.2 2.2 0 0 0-2.193 2.193v.067a2.2 2.2 0 0 0 1.252 1.973l.013.006v2.852a6.2 6.2 0 0 0-2.969 1.31l.012-.01l-7.828-6.095A2.497 2.497 0 1 0 4.3 4.656l-.012.006l7.697 5.991a6.2 6.2 0 0 0-1.038 3.446a6.2 6.2 0 0 0 1.147 3.607l-.013-.02l-2.342 2.343a2 2 0 0 0-.58-.095h-.002a2.033 2.033 0 1 0 2.033 2.033a2 2 0 0 0-.1-.595l.005.014l2.317-2.317a6.247 6.247 0 1 0 4.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 1 1 3.215-3.207v.002a3.206 3.206 0 0 1-3.207 3.207z"/></symbol>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" id="mm-sprite-atr-qa">
+<symbol id="i-share-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51l6.83 3.98m-.01-10.98l-6.82 3.98"/></g></symbol>
+<symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M8 13h2m4 0h2m-8 4h2m4 0h2"/></g></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5m-10 4.5L8 15l2 2.5m4-5l2 2.5l-2 2.5"/></g></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></symbol>
+<symbol id="i-plus-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8m-4-4v8"/></g></symbol>
+<symbol id="i-pencil-line" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 21h8M15 5l4 4m2.174-2.188a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></g></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 19v3m7-12v2a7 7 0 0 1-14 0v-2"/><rect width="6" height="13" x="9" y="2" rx="3"/></g></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01M6 18h.01"/></g></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m12 19l-7-7l7-7m7 7H5"/></symbol>
+<symbol id="i-user-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 11l2 2l4-4m-6 12v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></g></symbol>
+<symbol id="i-badge-percent" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76M15 9l-6 6m0-6h.01M15 15h.01"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11l3 3L22 4"/></g></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5m4-1v5l4 2"/></g></symbol>
+<symbol id="i-phone-incoming" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 2v6h6m0-6l-6 6m-2.168 8.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="i-phone-missed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 2l6 6m0-6l-6 6m-2.168 8.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-circle-dashed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.1 2.182a10 10 0 0 1 3.8 0m0 19.636a10 10 0 0 1-3.8 0m7.509-18.097a10 10 0 0 1 2.69 2.7M2.182 13.9a10 10 0 0 1 0-3.8m18.097 7.509a10 10 0 0 1-2.7 2.69M21.818 10.1a10 10 0 0 1 0 3.8M3.721 6.391a10 10 0 0 1 2.7-2.69m-.03 16.578a10 10 0 0 1-2.69-2.7"/></symbol>
+<symbol id="i-play-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-flag-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528M2 2l20 20M4 22V4m3.656-2H8c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10.347"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4.929 4.929L19.07 19.071"/><circle cx="12" cy="12" r="10"/></g></symbol>
+<symbol id="i-loader" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4m4.2 1.8l2.9-2.9M18 12h4m-5.8 4.2l2.9 2.9M12 18v4m-7.1-2.9l2.9-2.9M2 12h4M4.9 4.9l2.9 2.9"/></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-check-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L7 17l-5-5m20-2l-7.5 7.5L13 16"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol id="si-slack" viewBox="0 0 24 24"><path fill="currentColor" d="M5.042 15.165a2.53 2.53 0 0 1-2.52 2.523A2.53 2.53 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52a2.527 2.527 0 0 1 2.521 2.52v6.313A2.53 2.53 0 0 1 8.834 24a2.53 2.53 0 0 1-2.521-2.522zM8.834 5.042a2.53 2.53 0 0 1-2.521-2.52A2.53 2.53 0 0 1 8.834 0a2.53 2.53 0 0 1 2.521 2.522v2.52zm0 1.271a2.53 2.53 0 0 1 2.521 2.521a2.53 2.53 0 0 1-2.521 2.521H2.522A2.53 2.53 0 0 1 0 8.834a2.53 2.53 0 0 1 2.522-2.521zm10.122 2.521a2.53 2.53 0 0 1 2.522-2.521A2.53 2.53 0 0 1 24 8.834a2.53 2.53 0 0 1-2.522 2.521h-2.522zm-1.268 0a2.53 2.53 0 0 1-2.523 2.521a2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.53 2.53 0 0 1 2.523 2.522zm-2.523 10.122a2.53 2.53 0 0 1 2.523 2.522A2.53 2.53 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522zm0-1.268a2.527 2.527 0 0 1-2.52-2.523a2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.53 2.53 0 0 1-2.522 2.523z"/></symbol>
+</svg>
+<div class="mm-proto-app"><aside id="mm-shell-sidebar"></aside><div id="mm-shell-main"><header id="mm-shell-topbar"></header><main id="mm-shell-content">
+<!-- Fuente: app/pages/attributes/index.vue (template :643-1480). Clases copiadas tal cual. -->
+<div class="p-6 max-w-7xl mx-auto space-y-6">
+  <!-- Selector de Pestañas y Acciones (mismo patrón que Clientes) :646 -->
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200/80 dark:border-zinc-800/80 pb-3">
+    <div class="bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl flex flex-wrap items-center gap-1 border border-slate-200/60 dark:border-zinc-800" data-seg="tab"
+      data-on="bg-white dark:bg-zinc-800 text-emerald-600 dark:text-emerald-400 shadow-xs"
+      data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+      <button type="button" data-val="data_moni" class="px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer bg-white dark:bg-zinc-800 text-emerald-600 dark:text-emerald-400 shadow-xs"><svg class="mm-icon w-4 h-4"><use href="#i-database"/></svg><span>Data Moni</span></button>
+      <button type="button" data-val="crm" class="px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer text-slate-500 hover:text-slate-900 dark:hover:text-white"><svg class="mm-icon w-4 h-4"><use href="#i-briefcase"/></svg><span>CRM MultiMoney</span></button>
+      <button type="button" data-val="hubspot" class="px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer text-slate-500 hover:text-slate-900 dark:hover:text-white"><svg class="mm-icon w-4 h-4"><use href="#i-share-2"/></svg><span>HubSpot CRM</span></button>
+    </div>
+
+    <!-- Acciones de HubSpot: origen de datos + Regla de Atributos :664 (solo pestaña HubSpot) -->
+    <div id="hs-actions" class="flex flex-wrap items-center gap-2" hidden>
+      <div class="bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl flex items-center gap-1 border border-slate-200/60 dark:border-zinc-800 text-xs" data-seg="sync"
+        data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs"
+        data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+        <button type="button" data-val="crm" class="px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer disabled:opacity-60 bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs">Desde CRM</button>
+        <button type="button" data-val="data_moni" class="px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer disabled:opacity-60 text-slate-500 hover:text-slate-900 dark:hover:text-white">Desde Data Moni</button>
+      </div>
+      <button type="button" id="btn-rules" class="mm-btn mm-btn--sm mm-btn--secondary font-bold text-xs bg-white dark:bg-zinc-900 cursor-pointer rounded-xl"><svg class="mm-icon"><use href="#i-sliders-horizontal"/></svg><span>Regla de Atributos</span></button>
+    </div>
+  </div>
+
+  <!-- Aviso de fallback automático (solo HubSpot) :693 -->
+  <div id="hs-fallback" hidden class="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/60 dark:bg-amber-950/20 text-xs text-amber-800 dark:text-amber-300">
+    <svg class="mm-icon w-4 h-4 shrink-0"><use href="#i-info"/></svg>
+    <span>Sync CRM desactivado: Usando fallback automático Data Moni -&gt; HubSpot</span>
+  </div>
+
+  <!-- PESTAÑA 1: TABLA MAESTRA :705 -->
+  <div class="space-y-4">
+    <!-- Barra de Filtros y Búsqueda :707 -->
+    <div class="flex items-center justify-between gap-4 bg-white dark:bg-zinc-950 p-4 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-xs">
+      <div class="w-full sm:w-80 relative">
+        <div class="mm-field mm-field--block mm-field--lead w-full"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input id="q" class="mm-input mm-input--sm" type="text" autocomplete="off" placeholder="Buscar por nombre, teléfono o correo..."></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs font-mono text-slate-500">Total: <strong id="total">0</strong> registros</span>
+        <button type="button" id="btn-refresh" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square rounded-full"><svg class="mm-icon"><use href="#i-refresh-cw"/></svg></button>
+        <!-- MultiMoneyExportButton size=xs variant=outline color=primary -->
+        <button type="button" class="mm-btn mm-btn--xs mm-btn--outline-primary font-bold cursor-pointer rounded-xl" data-menu="menu-export" aria-haspopup="menu" aria-expanded="false"><svg class="mm-icon"><use href="#i-download"/></svg><span>Exportar Reporte</span><svg class="mm-icon"><use href="#i-chevron-down"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Tabla Maestra Scrollable con Columnas Dinámicas :743 -->
+    <div class="bg-white dark:bg-zinc-950 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-xs overflow-hidden">
+      <div id="empty" hidden class="text-center py-16 p-8">
+        <svg class="mm-icon w-12 h-12 mx-auto text-slate-400 opacity-40 mb-3" id="empty-icon"><use href="#i-database"/></svg>
+        <h4 class="font-bold text-sm text-slate-800 dark:text-zinc-200" id="empty-title">No se encontraron prospectos en Data Moni</h4>
+        <p class="text-xs text-slate-500 max-w-sm mx-auto mt-1">Prueba ajustando el filtro de búsqueda o cargando nuevos registros.</p>
+      </div>
+      <div id="table-wrap" class="overflow-x-auto"></div>
+
+      <!-- Paginador de la Tabla Maestra :957 -->
+      <div id="pager-wrap" class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-slate-200/80 dark:border-zinc-800">
+        <p class="text-xs text-slate-500 font-mono">
+          Mostrando página <strong class="text-slate-900 dark:text-white" id="pg-cur">1</strong> de <strong class="text-slate-900 dark:text-white" id="pg-tot">1</strong> (<span id="pg-total">0</span> registros)
+        </p>
+        <nav class="mm-pagination" id="pager" aria-label="Paginación"></nav>
+      </div>
+    </div>
+  </div>
+</div>
+</main></div></div>
+<script src="assets/atr-qa.js"></script>
+<!-- Menú del botón Exportar (MultiMoneyExportButton.vue:23-41) -->
+<div class="mm-menu mm-atr-menu" id="menu-export" role="menu" hidden>
+  <div class="mm-menu__group">
+    <button type="button" class="mm-menu__item" data-export="xls"><svg class="mm-icon"><use href="#i-file-spreadsheet"/></svg><span>Excel (.xlsx)</span></button>
+    <button type="button" class="mm-menu__item" data-export="html"><svg class="mm-icon"><use href="#i-file-code"/></svg><span>HTML Interactivo (.html)</span></button>
+    <button type="button" class="mm-menu__item" data-export="pdf"><svg class="mm-icon"><use href="#i-file-text"/></svg><span>Documento PDF (.pdf)</span></button>
+  </div>
+</div>
+
+<!-- MODAL: REGLA DE ATRIBUTOS :978 (UModal content max-w-6xl, slot #content) -->
+<div class="mm-overlay" id="m-rules" hidden data-dismissible role="dialog" aria-modal="true" aria-labelledby="m-rules-t">
+  <div class="mm-modal mm-atr-modal max-w-6xl">
+    <div class="p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-zinc-800 pb-4">
+        <div>
+          <h3 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2" id="m-rules-t">
+            <svg class="mm-icon w-5 h-5 text-orange-500"><use href="#i-sliders-horizontal"/></svg>
+            <span>Regla de Atributos hacia HubSpot</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">Los campos ya vienen mapeados por defecto. Ajusta manualmente solo si es necesario.</p>
+        </div>
+        <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl flex items-center gap-1 border border-slate-200/60 dark:border-zinc-800 text-xs" data-seg="rsrc"
+          data-on="bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs"
+          data-off="text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <button type="button" data-val="crm" class="px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer">Variables CRM MultiMoney</button>
+          <button type="button" data-val="data_moni" class="px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer">Variables Data Moni</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-[11px] font-mono text-slate-500" id="r-counts">0 mapeados · 0 con riesgo</span>
+          <div class="mm-field mm-field--lead w-64"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input id="r-q" class="mm-input mm-input--sm" placeholder="Buscar atributo..."></div>
+        </div>
+      </div>
+
+      <div class="hidden md:grid grid-cols-[1fr_auto_1.6fr] gap-4 px-3 text-[11px] font-semibold uppercase text-slate-500">
+        <span id="r-origin">Origen (CRM MultiMoney)</span>
+        <span class="w-4"></span>
+        <span>Destino HubSpot</span>
+      </div>
+
+      <div class="space-y-2 max-h-[52vh] overflow-y-auto pr-1" id="r-rows"></div>
+
+      <div id="r-pager" class="flex items-center justify-between text-xs text-slate-500">
+        <span class="font-mono" id="r-pg">Pág. 1 de 1 (0 atributos)</span>
+        <div class="flex items-center gap-2">
+          <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary mm-btn--square" id="r-prev"><svg class="mm-icon"><use href="#i-chevron-left"/></svg></button>
+          <button type="button" class="mm-btn mm-btn--xs mm-btn--secondary mm-btn--square" id="r-next"><svg class="mm-icon"><use href="#i-chevron-right"/></svg></button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200/80 dark:border-zinc-800">
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost" data-close>Cancelar</button>
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--primary font-extrabold bg-brand-cta text-slate-950 hover:bg-brand-cta/90 cursor-pointer" id="r-save"><span>Guardar Reglas</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 1: AGREGAR / EDITAR ATRIBUTO :1144. En prod NO hay ningún control que lo abra (openCreateModal y getAttrRowMenuItems no se usan en el template). Accesible en el prototipo solo con #modal=m-attr-create o #modal=m-attr-edit. -->
+<div class="mm-overlay" id="m-attr" hidden data-dismissible role="dialog" aria-modal="true" aria-labelledby="m-attr-t">
+  <div class="mm-modal mm-atr-modal">
+    <div class="p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-zinc-800 pb-4">
+        <h3 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2" id="m-attr-t">
+          <svg class="mm-icon w-5 h-5 text-brand-cta" id="m-attr-ico"><use href="#i-plus-circle"/></svg>
+          <span id="m-attr-title">Agregar Nuevo Atributo</span>
+        </h3>
+        <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nombre de la Variable / Campo (ID en BD) <span class="text-rose-500">*</span></label>
+          <input class="mm-input mm-input--sm w-full font-mono" id="f-key" placeholder="ej. occupation_details">
+          <p class="text-[11px] text-slate-500 mt-1">Clave única en minúsculas sin espacios. Ejemplo: <code>occupation_details</code>.</p>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Etiqueta Principal <span class="text-rose-500">*</span></label>
+          <input class="mm-input mm-input--sm w-full" id="f-label" placeholder="ej. Detalle Ocupacional">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Origen de la Fuente <span class="text-rose-500">*</span></label>
+          <select id="f-origin" class="w-full text-xs font-semibold p-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+            <option value="data_moni">Data Moni (Base de Datos Local)</option>
+            <option value="hubspot">HubSpot CRM</option>
+            <option value="crm">CRM MultiMoney Channel (Core Formalizados)</option>
+          </select>
+          <p class="text-[10px] text-slate-400 mt-1">Define si este atributo pertenece a Data Moni, HubSpot CRM o al Core CRM de Clientes.</p>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1 flex items-center justify-between">
+            <span>Propiedad Mapeada en HubSpot CRM</span>
+          </label>
+          <select id="f-hs" class="w-full text-xs font-mono p-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white"></select>
+          <p class="text-[10px] text-slate-400 mt-1">Conecta este atributo local con la propiedad oficial en tu cuenta de HubSpot CRM.</p>
+          <div id="f-hs-card" hidden class="mt-2.5 p-3.5 rounded-xl border text-xs space-y-2 font-sans transition-all bg-amber-50/60 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900/50"></div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-bold text-slate-900 dark:text-white block">Ver en Detalles del Prospecto</span>
+              <span class="text-[11px] text-slate-500">Muestra este campo en la barra lateral de la Bandeja de Conversaciones</span>
+            </div>
+            <button type="button" role="checkbox" aria-checked="true" class="mm-atr-check" id="f-show"><svg class="mm-icon"><use href="#i-check"/></svg></button>
+          </div>
+          <div id="f-display-wrap" class="pt-2 border-t border-slate-200/60 dark:border-zinc-800">
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Nombre de Visibilidad en Conversaciones</label>
+            <input class="mm-input mm-input--sm w-full" id="f-display" placeholder="ej. Detalle de Ocupación">
+            <p class="text-[10px] text-slate-400 mt-1">Nombre legible con el que los ejecutivos verán este dato en el chat.</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800 flex items-center justify-between">
+          <div>
+            <span class="font-bold text-slate-900 dark:text-white block">Ver en Reportes Exportables</span>
+            <span class="text-[11px] text-slate-500">Incluye la columna correspondiente en las descargas CSV/Excel</span>
+          </div>
+          <button type="button" role="checkbox" aria-checked="true" class="mm-atr-check" id="f-reports"><svg class="mm-icon"><use href="#i-check"/></svg></button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-4 border-t border-slate-200/80 dark:border-zinc-800">
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost" data-close>Cancelar</button>
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--primary font-extrabold bg-brand-cta text-slate-950 hover:bg-brand-cta/90" id="f-save"><span id="f-save-l">Crear Atributo</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: ADVERTENCIA DE ELIMINACIÓN :1316. Inalcanzable en prod (ver nota del modal 1). #modal=m-attr-delete -->
+<div class="mm-overlay" id="m-del" hidden data-dismissible role="dialog" aria-modal="true" aria-labelledby="m-del-t">
+  <div class="mm-modal mm-atr-modal">
+    <div class="p-6 space-y-4">
+      <div class="flex items-center gap-3 text-rose-600 dark:text-rose-400">
+        <svg class="mm-icon w-8 h-8 shrink-0"><use href="#i-alert-triangle"/></svg>
+        <h3 class="font-extrabold text-base text-slate-900 dark:text-white" id="m-del-t">¿Eliminar Atributo "<span class="del-label">Ocupación</span>"?</h3>
+      </div>
+      <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-950 dark:text-rose-200 text-xs space-y-2">
+        <p class="font-bold">⚠️ Advertencia de Impacto en el Sistema:</p>
+        <p>Al eliminar el atributo <strong>"<span class="del-label">Ocupación</span>"</strong> (<code class="del-key">occupation</code>):</p>
+        <ul class="list-disc list-inside space-y-1 opacity-90">
+          <li>Dejará de mostrarse en la vista de Detalles del Prospecto en la Bandeja de Conversaciones.</li>
+          <li>No se incluirá en las nuevas descargas de Reportes exportables.</li>
+          <li>La columna en PostgreSQL se conservará por seguridad, pero el campo quedará deshabilitado en la plataforma.</li>
+        </ul>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200/80 dark:border-zinc-800">
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost" data-close>Cancelar</button>
+        <button type="button" class="mm-btn mm-btn--sm mm-atr-btn-error font-bold cursor-pointer" id="del-ok"><span>Sí, Eliminar Atributo</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: EDICIÓN RÁPIDA DE VALOR DE CELDA :1354 -->
+<div class="mm-overlay" id="m-cell" hidden data-dismissible role="dialog" aria-modal="true" aria-labelledby="m-cell-t">
+  <div class="mm-modal mm-atr-modal">
+    <div class="p-6 space-y-4">
+      <h3 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2" id="m-cell-t">
+        <svg class="mm-icon w-5 h-5 text-brand-cta"><use href="#i-pencil-line"/></svg>
+        <span>Editar Atributo de Prospecto</span>
+      </h3>
+      <div class="space-y-3 text-xs">
+        <p>Prospecto: <strong id="c-name"></strong> (<span id="c-phone"></span>)</p>
+        <div>
+          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Valor para <span id="c-key"></span>:</label>
+          <input class="mm-input mm-input--sm w-full" id="c-val" autofocus>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200/80 dark:border-zinc-800">
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost" data-close>Cancelar</button>
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--primary font-bold bg-brand-cta text-slate-950" id="c-save"><span>Guardar Valor</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 4: FICHA COMPLETA DE DETALLES Y PARÁMETROS :1393 (max-w-4xl) -->
+<div class="mm-overlay" id="m-details" hidden data-dismissible role="dialog" aria-modal="true" aria-labelledby="m-det-t">
+  <div class="mm-modal mm-atr-modal max-w-4xl">
+    <div class="p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-zinc-800 pb-4">
+        <div>
+          <h3 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2" id="m-det-t">
+            <svg class="mm-icon w-5 h-5 text-emerald-500"><use href="#i-file-text"/></svg>
+            <span>Ficha Completa de Parámetros</span>
+            <span class="mm-badge mm-badge--xs mm-badge--subtle-neutral font-mono uppercase text-[10px]" id="d-src">Data Moni</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5" id="d-title"></p>
+        </div>
+        <button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square" data-close><svg class="mm-icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="flex items-center justify-between gap-3">
+        <div class="mm-field mm-field--block mm-field--lead w-full max-w-sm"><span class="mm-field__lead"><svg class="mm-icon"><use href="#i-search"/></svg></span><input id="d-q" class="mm-input mm-input--sm" placeholder="Buscar por parámetro o valor..."></div>
+        <span class="text-xs font-mono text-slate-500 shrink-0"><span id="d-count">0</span> parámetros</span>
+      </div>
+      <div class="border border-slate-200/80 dark:border-zinc-800 rounded-xl overflow-hidden max-h-[60vh] overflow-y-auto" id="d-list"></div>
+      <div class="flex items-center justify-end pt-3 border-t border-slate-200/80 dark:border-zinc-800">
+        <button type="button" class="mm-btn mm-btn--sm mm-btn--ghost" data-close>Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var M = window.MMATR, $ = M.$, esc = M.esc;
+  var PAGE_SIZE = 15;            // attributes/index.vue:17
+  var UPAG_PER_PAGE = 10;        // UPagination recibe :page-count (no existe) → itemsPerPage por defecto = 10 (bug)
+
+  /* ---------- Datos ficticios ---------- */
+  var NOMBRES = ['María Fernanda','José Luis','Ana Karen','Luis Ángel','Diana Laura','Jorge Alberto','Karla Patricia','Miguel Ángel','Brenda Itzel','Ricardo','Alejandra','Fernando','Guadalupe','Óscar Iván','Sofía','Héctor','Paola','Eduardo','Verónica','Juan Carlos','Daniela','Raúl','Mariana','Arturo','Lizbeth','Sergio','Claudia','Iván','Adriana','Rodrigo','Gabriela','Emilio','Rocío','Francisco','Norma','Alfredo','Ximena','Gerardo','Teresa','Hugo','Andrea','Mauricio'];
+  var APELLIDOS = ['Hernández López','García Martínez','Ramírez Cruz','Sánchez Torres','Flores Morales','Reyes Jiménez','Gómez Vázquez','Díaz Castillo','Mendoza Ruiz','Aguilar Ortiz','Castro Romero','Morales Chávez','Rivera Ramos','Ortega Medina','Vargas Herrera','Domínguez Silva','Guzmán Rojas','Salazar Núñez','Juárez Campos','Cortés Navarro','Ríos Delgado'];
+  var OCUP = ['Empleado formal','Comerciante','Independiente','Docente','Enfermera','Chofer de app','Contador','',''];
+  var DEST = ['Capital de trabajo','Consolidar deudas','Remodelación','Gastos médicos','Compra de inventario','',''];
+  var EDOS = ['CDMX','Estado de México','Jalisco','Nuevo León','Puebla','Querétaro','Guanajuato',''];
+  function pick(a, i) { return a[i % a.length]; }
+  function phone(i) { var a = ['55','33','81','222','442','477']; var p = pick(a, i); var n = String(10000000 + (i * 7919) % 89999999).slice(0, 10 - p.length); return '+52' + p + n; }
+
+  var defs = [ // definiciones visibles (attribute_definitions); is_system protege de borrado
+    { attribute_key: 'firstname', label: 'Nombre', data_type: 'text', is_system: true, show_in_customer_details: true },
+    { attribute_key: 'lastname', label: 'Apellidos', data_type: 'text', is_system: true, show_in_customer_details: true },
+    { attribute_key: 'phone', label: 'Teléfono', data_type: 'text', is_system: true, show_in_customer_details: true },
+    { attribute_key: 'email', label: 'Correo', data_type: 'text', is_system: true, show_in_customer_details: false },
+    { attribute_key: 'occupation', label: 'Ocupación', data_type: 'text', show_in_customer_details: true, origin_source: 'data_moni', hubspot_property_name: 'ocupacion' },
+    { attribute_key: 'monthly_income', label: 'Ingreso Mensual', data_type: 'number', show_in_customer_details: true, origin_source: 'data_moni', hubspot_property_name: 'ingresos_mensuales_monto' },
+    { attribute_key: 'loan_purpose', label: 'Destino del Crédito', data_type: 'text', show_in_customer_details: true, origin_source: 'data_moni', hubspot_property_name: 'destino_credito' },
+    { attribute_key: 'requested_amount', label: 'Monto Solicitado', data_type: 'text', show_in_customer_details: false, origin_source: 'data_moni', hubspot_property_name: 'monto_solicitado' },
+    { attribute_key: 'state_residence', label: 'Estado de Residencia', data_type: 'text', show_in_customer_details: false, origin_source: 'data_moni', hubspot_property_name: 'estado' },
+    { attribute_key: 'crm_status', label: 'Estatus CRM', data_type: 'text', show_in_customer_details: true, origin_source: 'crm', hubspot_property_name: 'estatus_solicitud' },
+    { attribute_key: 'crm_substatus_name', label: 'Subestado CRM', data_type: 'text', show_in_customer_details: false, origin_source: 'crm', hubspot_property_name: 'subestado_solicitud' },
+    { attribute_key: 'crm_monthly_income', label: 'Ingreso Mensual CRM', data_type: 'text', show_in_customer_details: false, origin_source: 'crm', hubspot_property_name: 'ingresos_mensuales_monto' },
+    { attribute_key: 'crm_birthdate', label: 'Fecha de Nacimiento', data_type: 'text', show_in_customer_details: false, origin_source: 'crm', hubspot_property_name: 'fecha_nacimiento' },
+    { attribute_key: 'crm_zip_code', label: 'Código Postal', data_type: 'text', show_in_customer_details: false, origin_source: 'crm', hubspot_property_name: '' }
+  ];
+  var hsProps = [
+    { name: 'ocupacion', label: 'Ocupación', type: 'enumeration', fieldType: 'select', options: ['Empleado formal','Comerciante','Independiente','Jubilado','Otro'] },
+    { name: 'ingresos_mensuales_monto', label: 'Ingresos mensuales (monto)', type: 'number', fieldType: 'number', options: [] },
+    { name: 'destino_credito', label: 'Destino del crédito', type: 'string', fieldType: 'text', options: [] },
+    { name: 'monto_solicitado', label: 'Monto solicitado', type: 'number', fieldType: 'number', options: [] },
+    { name: 'estado', label: 'Estado', type: 'enumeration', fieldType: 'select', options: ['CDMX','Estado de México','Jalisco','Nuevo León','Puebla','Querétaro','Guanajuato','Otro'] },
+    { name: 'estatus_solicitud', label: 'Estatus de la solicitud', type: 'enumeration', fieldType: 'radio', options: ['En proceso','Aprobada','Rechazada','Cancelada'] },
+    { name: 'subestado_solicitud', label: 'Subestado de la solicitud', type: 'string', fieldType: 'text', options: [] },
+    { name: 'fecha_nacimiento', label: 'Fecha de nacimiento', type: 'date', fieldType: 'date', options: [] },
+    { name: 'email', label: 'Email', type: 'string', fieldType: 'text', options: [] }
+  ];
+  var dataMoni = [], crm = [], hubspot = [];
+  for (var i = 0; i < 42; i++) {
+    var fn = pick(NOMBRES, i), ln = pick(APELLIDOS, i * 3 + 1);
+    dataMoni.push({ id: 'dm-' + (1000 + i), firstname: fn, lastname: ln, phone: phone(i), email: i % 5 === 3 ? '' : (fn.split(' ')[0] + '.' + ln.split(' ')[0]).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') + '@correo-ficticio.mx',
+      contact_id: i % 4 === 1 ? null : String(184200 + i * 37), occupation: pick(OCUP, i), monthly_income: i % 6 === 5 ? '' : String(9000 + (i * 1373) % 31000), loan_purpose: pick(DEST, i + 2),
+      requested_amount: i % 3 === 0 ? '' : String(20000 + (i * 5000) % 180000), state_residence: pick(EDOS, i), status: 'Registrado',
+      created_at: '2026-11-' + String(1 + i % 28).padStart(2, '0') + 'T1' + (i % 9) + ':2' + (i % 6) + ':00.000Z', updated_at: '2026-12-0' + (1 + i % 3) + 'T09:15:00.000Z',
+      metadata: { utm_source: pick(['facebook','google','tiktok','referido'], i), campaign_id: 'cmp-' + (12 + i % 4) } });
+  }
+  for (var j = 0; j < 23; j++) {
+    var f2 = pick(NOMBRES, j + 7), l2 = pick(APELLIDOS, j * 2 + 5);
+    crm.push({ id: 'crm-' + j, crm_bid: String(136300 + j * 11), crm_first_name: f2, crm_last_name: l2, crm_phone: phone(j + 50), crm_email: j % 6 === 2 ? '' : (f2.split(' ')[0]).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') + j + '@correo-ficticio.mx',
+      crm_curp: j % 5 === 4 ? '' : 'XEXX' + String(800101 + j * 103).slice(0, 6) + (j % 2 ? 'H' : 'M') + 'DFXXX0' + (j % 10), crm_rfc: j % 5 === 4 ? '' : 'XAXX' + String(800101 + j * 103).slice(0, 6) + 'XX' + (j % 10),
+      crm_status: pick(['En proceso','Aprobada','Rechazada','En proceso','Formalizada'], j), crm_substatus_name: pick(['Validación de identidad','Oferta enviada','Buró rechazado','Documentación pendiente','Venta creada'], j),
+      crm_street: pick(['Av. Insurgentes Sur 1234','Calle Morelos 55','Blvd. Díaz Ordaz 980','Calle Hidalgo 12',''], j), crm_neighborhood: pick(['Del Valle','Centro','Del Paseo','San Juan',''], j), crm_zip_code: pick(['03100','44100','64920','76000',''], j),
+      crm_monthly_income: j % 7 === 6 ? '' : String(12500 + (j * 2311) % 40000) });
+  }
+  for (var k = 0; k < 18; k++) {
+    var f3 = pick(NOMBRES, k + 13), l3 = pick(APELLIDOS, k * 5 + 2);
+    hubspot.push({ id: 'hs-' + k, hs_object_id: String(91234500 + k * 17), firstname: f3, lastname: l3, phone: k % 7 === 3 ? '' : phone(k + 90), email: (f3.split(' ')[0]).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') + '.hs' + k + '@correo-ficticio.mx',
+      curp: k % 4 === 2 ? '' : 'XEXX' + String(850101 + k * 211).slice(0, 6) + 'HDFXXX0' + (k % 10), rfc: k % 4 === 2 ? '' : 'XAXX' + String(850101 + k * 211).slice(0, 6) + 'XX' + (k % 10),
+      calle: pick(['Av. Revolución 450','Calle 5 de Mayo 20','Av. Juárez 1001',''], k), estatus_solicitud: pick(['En proceso','Aprobada','Rechazada'], k), subestado_solicitud: pick(['Oferta enviada','Validación','Buró rechazado',''], k),
+      ingresos_mensuales_monto: k % 5 === 4 ? '' : String(15000 + (k * 3001) % 35000), properties: { lifecyclestage: 'lead', hs_lead_status: pick(['NEW','OPEN','IN_PROGRESS'], k) } });
+  }
+
+  var META = {
+    data_moni: { label: 'Data Moni', icon: 'i-database', empty: 'No se encontraron prospectos en Data Moni', ph: 'Buscar por nombre, teléfono o correo...', rows: dataMoni },
+    crm: { label: 'CRM MultiMoney', icon: 'i-briefcase', empty: 'No se encontraron solicitudes en el CRM', ph: 'Buscar por BID, nombre, teléfono, CURP o RFC...', rows: crm },
+    hubspot: { label: 'HubSpot CRM', icon: 'i-share-2', empty: 'No se encontraron contactos en HubSpot', ph: 'Buscar contacto en HubSpot...', rows: hubspot }
+  };
+  var state = { tab: 'data_moni', q: '', page: 1, loading: false, sync: 'crm' };
+  var hp = M.hashParams();
+  if (hp.estado === 'cargando') state.loading = true;
+  if (hp.tab && META[hp.tab]) state.tab = hp.tab;
+
+  function filtered() {
+    var q = state.q.trim().toLowerCase(), rows = META[state.tab].rows;
+    if (hp.estado === 'vacio') return [];
+    if (!q) return rows;
+    return rows.filter(function (r) { return JSON.stringify(r).toLowerCase().indexOf(q) >= 0; });
+  }
+  var attrCols = function () { return defs.filter(function (a) { return a.attribute_key && ['firstname','lastname','phone','email'].indexOf(a.attribute_key) < 0; }); };
+
+  var TH = 'p-3.5';
+  var EYE = '<button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer" title="Ver ficha completa de atributos" data-eye="__ID__"><svg class="mm-icon"><use href="#i-eye"/></svg></button>';
+  function skel(cols) {
+    var h = '';
+    for (var n = 0; n < 8; n++) {
+      h += '<tr class="animate-pulse">';
+      cols.forEach(function (w, ci) { h += '<td class="p-3.5' + (ci === 0 ? ' pl-5' : '') + (ci === cols.length - 1 ? ' pr-5 text-right' : '') + '"><div class="mm-atr-skel h-4 ' + w + ' rounded-lg' + (ci === cols.length - 1 ? ' ml-auto' : '') + '"></div></td>'; });
+      h += '</tr>';
+    }
+    return h;
+  }
+
+  function render() {
+    var all = filtered();
+    var apiTotalPages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+    var rows = all.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+    $('#total').textContent = all.length;
+    var meta = META[state.tab];
+    var wrap = $('#table-wrap'), empty = $('#empty');
+    var showEmpty = !state.loading && !rows.length;
+    empty.hidden = !showEmpty; wrap.hidden = showEmpty;
+    $('#empty-icon').innerHTML = '<use href="#' + meta.icon + '"/>';
+    $('#empty-title').textContent = meta.empty;
+    var h = '';
+    if (!showEmpty) {
+      if (state.tab === 'data_moni') {
+        var cols = attrCols();
+        h = '<table class="w-full text-left text-xs border-collapse"><thead><tr class="bg-slate-50 dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800 font-extrabold uppercase text-slate-600 dark:text-slate-400">' +
+          '<th class="p-3.5 pl-5 font-mono">#</th><th class="p-3.5">Nombre Completo</th><th class="p-3.5">BID (Applicant CRM)</th><th class="p-3.5">Teléfono</th><th class="p-3.5">Correo</th>';
+        cols.forEach(function (a) {
+          // UBadge color="emerald" no es un color de @nuxt/ui → sin fondo ni color propio (hereda del <th>)
+          h += '<th class="p-3.5 whitespace-nowrap' + (a.data_type === 'number' ? ' mz-num' : '') + '"><div class="flex items-center gap-1.5' + (a.data_type === 'number' ? ' justify-end' : '') + '"><span>' + esc(a.label || a.attribute_key) + '</span>' + (a.show_in_customer_details ? '<span class="mm-badge mm-badge--xs font-mono text-[9px] px-1 py-0 rounded">Detalles</span>' : '') + '</div></th>';
+        });
+        h += '<th class="p-3.5 pr-5 text-right w-16">Detalles</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-zinc-900 font-medium">';
+        if (state.loading) { h += skel(['w-8','w-36','w-28','w-28','w-40'].concat(cols.map(function () { return 'w-24'; })).concat(['w-6'])); }
+        else rows.forEach(function (c, idx) {
+          var name = ((c.firstname || '') + ' ' + (c.lastname || '')).trim() || 'Sin Nombre';
+          h += '<tr class="hover:bg-slate-50/80 dark:hover:bg-zinc-900/50 transition-colors">' +
+            '<td class="p-3.5 pl-5 font-mono text-slate-400">' + ((state.page - 1) * PAGE_SIZE + idx + 1) + '</td>' +
+            '<td class="p-3.5 font-bold text-slate-900 dark:text-white whitespace-nowrap">' + esc(name) + '</td>' +
+            '<td class="p-3.5 font-mono text-[11px] whitespace-nowrap">' + (c.contact_id
+              ? '<span class="px-2 py-0.5 rounded-md bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 font-bold border border-primary-200/60 dark:border-primary-800/60 inline-flex items-center gap-1" title="ID de Aplicante en CRM Channel API"><svg class="mm-icon w-3 h-3 text-primary-500"><use href="#i-badge-check"/></svg>BID: ' + esc(c.contact_id) + '</span>'
+              : '<span class="text-slate-400 italic text-[10px]">Pendiente</span>') + '</td>' +
+            '<td class="p-3.5 font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap">' + esc(c.phone) + '</td>' +
+            '<td class="p-3.5 text-slate-600 dark:text-slate-400 whitespace-nowrap">' + esc(c.email || '-') + '</td>';
+          cols.forEach(function (a) {
+            var v = c[a.attribute_key];
+            h += '<td class="p-3.5 whitespace-nowrap cursor-pointer hover:bg-emerald-500/10 transition-colors group' + (a.data_type === 'number' ? ' mz-num' : '') + '" tabindex="0" aria-label="Editar ' + esc(a.label || a.attribute_key) + '" data-cell="' + c.id + '" data-key="' + a.attribute_key + '"><div class="flex items-center justify-between gap-2"><span class="' + (v ? 'text-slate-800 dark:text-slate-200' : 'text-slate-400 italic') + '">' + esc(v || 'Pendiente') + '</span><svg class="mm-icon w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity"><use href="#i-pencil"/></svg></div></td>';
+          });
+          h += '<td class="p-3.5 pr-5 text-right whitespace-nowrap">' + EYE.replace('__ID__', c.id) + '</td></tr>';
+        });
+        h += '</tbody></table>';
+      } else if (state.tab === 'crm') {
+        h = '<table class="w-full text-left text-xs border-collapse"><thead><tr class="bg-slate-50 dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800 font-semibold text-slate-500 dark:text-zinc-400">' +
+          '<th class="p-3.5 pl-5">Prospecto</th><th class="p-3.5">BID CRM</th><th class="p-3.5">Correo</th><th class="p-3.5">CURP</th><th class="p-3.5">RFC</th><th class="p-3.5">Estatus</th><th class="p-3.5">Subestado</th><th class="p-3.5">Domicilio</th><th class="p-3.5 text-right">Ingreso</th><th class="p-3.5 pr-5 text-right w-16">Detalles</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-zinc-900">';
+        if (state.loading) { var sk = ''; for (var n = 0; n < 8; n++) { sk += '<tr class="animate-pulse">'; for (var cc = 0; cc < 9; cc++) sk += '<td class="p-3.5"><div class="mm-atr-skel h-4 w-24 rounded-lg"></div></td>'; sk += '<td class="p-3.5 pr-5 text-right"><div class="mm-atr-skel h-4 w-6 ml-auto rounded-lg"></div></td></tr>'; } h += sk; }
+        else rows.forEach(function (r) {
+          h += '<tr class="hover:bg-slate-50/80 dark:hover:bg-zinc-900/50 transition-colors">' +
+            '<td class="p-3.5 pl-5"><div class="flex flex-col"><span class="font-bold text-slate-900 dark:text-white">' + esc(((r.crm_first_name || '') + ' ' + (r.crm_last_name || '')).trim() || 'Sin nombre') + '</span><span class="text-[11px] font-mono text-slate-400">' + esc(r.crm_phone || 'Sin teléfono') + '</span></div></td>' +
+            '<td class="p-3.5"><span class="mm-badge mm-badge--xs mm-badge--subtle-primary font-mono">' + esc(r.crm_bid || 'N/A') + '</span></td>' +
+            '<td class="p-3.5 text-slate-600 dark:text-slate-400">' + esc(r.crm_email || '-') + '</td>' +
+            '<td class="p-3.5 font-mono">' + esc(r.crm_curp || '-') + '</td><td class="p-3.5 font-mono">' + esc(r.crm_rfc || '-') + '</td>' +
+            '<td class="p-3.5">' + esc(r.crm_status || '-') + '</td><td class="p-3.5">' + esc(r.crm_substatus_name || '-') + '</td>' +
+            '<td class="p-3.5 text-slate-600 dark:text-slate-400">' + esc([r.crm_street, r.crm_neighborhood, r.crm_zip_code].filter(Boolean).join(', ') || '-') + '</td>' +
+            '<td class="p-3.5 text-right font-mono">' + (r.crm_monthly_income ? Number(r.crm_monthly_income).toLocaleString('es-MX') : '-') + '</td>' +
+            '<td class="p-3.5 pr-5 text-right whitespace-nowrap">' + EYE.replace('__ID__', r.id) + '</td></tr>';
+        });
+        h += '</tbody></table>';
+      } else {
+        h = '<table class="w-full text-left text-xs border-collapse"><thead><tr class="bg-slate-50 dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800 font-semibold text-slate-500 dark:text-zinc-400">' +
+          '<th class="p-3.5 pl-5">Contacto</th><th class="p-3.5">ID HubSpot</th><th class="p-3.5">Correo</th><th class="p-3.5">CURP</th><th class="p-3.5">RFC</th><th class="p-3.5">Calle</th><th class="p-3.5">Estatus</th><th class="p-3.5">Subestado</th><th class="p-3.5 text-right">Ingreso</th><th class="p-3.5 pr-5 text-right w-16">Detalles</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-zinc-900">';
+        if (state.loading) { var sk2 = ''; for (var n2 = 0; n2 < 8; n2++) { sk2 += '<tr class="animate-pulse">'; for (var c2 = 0; c2 < 9; c2++) sk2 += '<td class="p-3.5"><div class="mm-atr-skel h-4 w-24 rounded-lg"></div></td>'; sk2 += '<td class="p-3.5 pr-5 text-right"><div class="mm-atr-skel h-4 w-6 ml-auto rounded-lg"></div></td></tr>'; } h += sk2; }
+        else rows.forEach(function (r) {
+          h += '<tr class="hover:bg-slate-50/80 dark:hover:bg-zinc-900/50 transition-colors">' +
+            '<td class="p-3.5 pl-5"><div class="flex flex-col"><span class="font-bold text-slate-900 dark:text-white">' + esc(((r.firstname || '') + ' ' + (r.lastname || '')).trim() || 'Sin nombre') + '</span><span class="text-[11px] font-mono text-slate-400">' + esc(r.phone || 'Sin teléfono') + '</span></div></td>' +
+            '<td class="p-3.5"><span class="mm-badge mm-badge--xs mm-badge--subtle-warning font-mono">' + esc(r.hs_object_id) + '</span></td>' +
+            '<td class="p-3.5 text-slate-600 dark:text-slate-400">' + esc(r.email || '-') + '</td>' +
+            '<td class="p-3.5 font-mono">' + esc(r.curp || '-') + '</td><td class="p-3.5 font-mono">' + esc(r.rfc || '-') + '</td>' +
+            '<td class="p-3.5 text-slate-600 dark:text-slate-400">' + esc(r.calle || '-') + '</td>' +
+            '<td class="p-3.5">' + esc(r.estatus_solicitud || '-') + '</td><td class="p-3.5">' + esc(r.subestado_solicitud || '-') + '</td>' +
+            '<td class="p-3.5 text-right font-mono">' + (r.ingresos_mensuales_monto ? Number(r.ingresos_mensuales_monto).toLocaleString('es-MX') : '-') + '</td>' +
+            '<td class="p-3.5 pr-5 text-right whitespace-nowrap">' + EYE.replace('__ID__', r.id) + '</td></tr>';
+        });
+        h += '</tbody></table>';
+      }
+    }
+    wrap.innerHTML = h;
+    // Paginador: v-if pagination.totalPages > 1 (totalPages de la API, 15 por página)
+    var baseTotal = META[state.tab].rows.length && hp.estado !== 'vacio' ? filtered().length : 0;
+    var apiPages = Math.max(1, Math.ceil(baseTotal / PAGE_SIZE));
+    $('#pager-wrap').hidden = !(apiPages > 1);
+    $('#pg-cur').textContent = state.page; $('#pg-tot').textContent = apiPages; $('#pg-total').textContent = baseTotal;
+    // UPagination: total/10 páginas (itemsPerPage por defecto) aunque la API pagina de 15 en 15
+    M.pager($('#pager'), state.page, Math.max(1, Math.ceil(baseTotal / UPAG_PER_PAGE)), function (p) { state.page = p; render(); });
+  }
+
+  /* ---------- Pestañas ---------- */
+  var tabs = M.seg('tab', function (v) {
+    state.tab = v; state.page = 1;
+    $('#hs-actions').hidden = v !== 'hubspot';
+    $('#hs-fallback').hidden = !(v === 'hubspot' && fallbackActive());
+    $('#q').placeholder = META[v].ph;
+    render();
+  });
+  tabs.set(state.tab, true);
+  $('#hs-actions').hidden = state.tab !== 'hubspot';
+  $('#q').placeholder = META[state.tab].ph;
+
+  /* Origen de sincronización: configurado CRM pero sync CRM deshabilitado → fallback a Data Moni */
+  function fallbackActive() { return state.sync === 'crm'; }
+  var sync = M.seg('sync', function (v) {
+    var g = $('[data-seg="sync"]');
+    M.$$('button', g).forEach(function (b) { b.disabled = true; });
+    setTimeout(function () {
+      M.$$('button', g).forEach(function (b) { b.disabled = false; });
+      state.sync = v;
+      M.toast('Origen actualizado', 'HubSpot recibirá datos desde ' + (v === 'crm' ? 'CRM MultiMoney' : 'Data Moni') + '.', 'success');
+      $('#hs-fallback').hidden = !(state.tab === 'hubspot' && fallbackActive());
+    }, 500);
+  });
+  sync.set('crm', true);
+  $('#hs-fallback').hidden = !(state.tab === 'hubspot' && fallbackActive());
+
+  /* ---------- Búsqueda (debounce 350 ms) ---------- */
+  $('#q').addEventListener('input', M.debounce(function (e) { state.q = e.target.value; state.page = 1; render(); }, 350));
+  $('#btn-refresh').addEventListener('click', function () { M.loading(this, 600, render); });
+
+  /* ---------- Exportar ---------- */
+  M.$$('[data-export]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      M.closeMenus();
+      var n = filtered().slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE).length;
+      M.toast('Reporte ' + b.getAttribute('data-export').toUpperCase() + ' Generado', 'Se exportaron ' + n + ' prospectos con sus atributos configurados.', 'success', 'i-check-circle');
+    });
+  });
+
+  /* ---------- Edición rápida de celda ---------- */
+  var editing = null;
+  /* Masaya · accesibilidad (2026-12-06): las celdas editables también abren con Enter o Espacio */
+  $('#table-wrap').addEventListener('keydown', function (e) { var c = e.target.closest('[data-cell]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); } });
+  $('#table-wrap').addEventListener('click', function (e) {
+    var td = e.target.closest('[data-cell]');
+    if (td) {
+      var c = dataMoni.find(function (x) { return x.id === td.getAttribute('data-cell'); });
+      editing = { c: c, key: td.getAttribute('data-key') };
+      $('#c-name').textContent = (c.firstname || '') + ' ' + (c.lastname || '');
+      $('#c-phone').textContent = c.phone; $('#c-key').textContent = editing.key; $('#c-val').value = c[editing.key] || '';
+      M.openModal('m-cell'); return;
+    }
+    var eye = e.target.closest('[data-eye]');
+    if (eye) openDetails(eye.getAttribute('data-eye'));
+  });
+  $('#c-save').addEventListener('click', function () {
+    var btn = this;
+    M.loading(btn, 500, function () {
+      editing.c[editing.key] = $('#c-val').value;
+      M.toast('Dato Actualizado', 'Atributo ' + editing.key + ' actualizado correctamente.', 'success');
+      M.closeModal('m-cell'); render();
+    });
+  });
+
+  /* ---------- Modal de detalles ---------- */
+  var det = { rec: null, src: 'data_moni', copied: null };
+  function openDetails(id) {
+    var rec = META[state.tab].rows.find(function (x) { return x.id === id; });
+    det.rec = rec; det.src = state.tab; det.copied = null; $('#d-q').value = '';
+    $('#d-src').textContent = det.src === 'crm' ? 'CRM MultiMoney' : det.src === 'hubspot' ? 'HubSpot CRM' : 'Data Moni';
+    var t;
+    if (det.src === 'crm') t = ((rec.crm_first_name || '') + ' ' + (rec.crm_last_name || '')).trim() || rec.crm_bid || rec.crm_phone || 'Registro CRM';
+    else if (det.src === 'hubspot') t = ((rec.firstname || '') + ' ' + (rec.lastname || '')).trim() || rec.hs_object_id || rec.email || 'Contacto HubSpot';
+    else t = ((rec.firstname || '') + ' ' + (rec.lastname || '')).trim() || rec.phone || rec.id || 'Registro Data Moni';
+    $('#d-title').textContent = t;
+    renderDetails(); M.openModal('m-details');
+  }
+  function entries() {
+    var out = [];
+    Object.keys(det.rec).forEach(function (k) {
+      var v = det.rec[k];
+      if (k === 'properties' && v && typeof v === 'object') Object.keys(v).forEach(function (pk) { out.push({ key: 'propiedad: ' + pk, value: v[pk] }); });
+      else if (k === 'metadata' && v && typeof v === 'object') Object.keys(v).forEach(function (mk) { out.push({ key: 'metadata: ' + mk, value: v[mk] }); });
+      else out.push({ key: k, value: v });
+    });
+    out.sort(function (a, b) { return a.key.localeCompare(b.key); });
+    var q = $('#d-q').value.trim().toLowerCase();
+    if (!q) return out;
+    return out.filter(function (e) { return e.key.toLowerCase().indexOf(q) >= 0 || String(e.value == null ? '' : e.value).toLowerCase().indexOf(q) >= 0; });
+  }
+  function renderDetails() {
+    var es = entries(); $('#d-count').textContent = es.length;
+    if (!es.length) { $('#d-list').innerHTML = '<div class="p-8 text-center text-xs text-slate-500">No se encontraron parámetros coincidentes.</div>'; return; }
+    var h = '<table class="w-full text-left text-xs border-collapse"><thead class="sticky top-0 bg-slate-50 dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800 font-semibold text-slate-500 dark:text-zinc-400 z-10"><tr><th class="p-3 pl-4 w-1/3">Parámetro / Clave</th><th class="p-3">Valor</th><th class="p-3 pr-4 text-right w-24">Acción</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-zinc-900 font-medium">';
+    es.forEach(function (e) {
+      var v = e.value, cell;
+      if (v === null || v === undefined || v === '') cell = '<span class="text-slate-400 italic text-[11px]">Vacío / No definido</span>';
+      else if (typeof v === 'object') cell = '<pre class="text-[11px] bg-slate-100 dark:bg-zinc-900 p-2 rounded-lg whitespace-pre-wrap max-h-32 overflow-y-auto">' + esc(JSON.stringify(v, null, 2)) + '</pre>';
+      else cell = '<span>' + esc(String(v)) + '</span>';
+      var cp = det.copied === e.key;
+      h += '<tr class="hover:bg-slate-50/70 dark:hover:bg-zinc-900/40 transition-colors"><td class="p-3 pl-4 font-mono text-slate-700 dark:text-zinc-300 align-top"><span class="break-all">' + esc(e.key) + '</span></td><td class="p-3 font-mono text-slate-900 dark:text-white break-words align-top">' + cell + '</td><td class="p-3 pr-4 text-right align-top"><button type="button" class="mm-btn mm-btn--xs mm-btn--ghost mm-btn--square" title="' + (cp ? 'Copiado' : 'Copiar valor') + '" data-copy="' + esc(e.key) + '"><svg class="mm-icon"><use href="#' + (cp ? 'i-check' : 'i-copy') + '"/></svg></button></td></tr>';
+    });
+    $('#d-list').innerHTML = h + '</tbody></table>';
+  }
+  $('#d-q').addEventListener('input', renderDetails);
+  $('#d-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]'); if (!b) return;
+    var key = b.getAttribute('data-copy'); var en = entries().find(function (x) { return x.key === key; });
+    var text = en && typeof en.value === 'object' ? JSON.stringify(en.value, null, 2) : String(en && en.value != null ? en.value : '');
+    try { navigator.clipboard && navigator.clipboard.writeText(text); } catch (err) {}
+    det.copied = key; renderDetails();
+    setTimeout(function () { if (det.copied === key) { det.copied = null; renderDetails(); } }, 1500);
+  });
+
+  /* ---------- Modal Regla de Atributos ---------- */
+  var rules = { src: 'crm', q: '', page: 1, drafts: {}, expanded: [] };
+  var PER = 8;
+  function typeLabel(t) { return { text: 'Texto', number: 'Número', date: 'Fecha', boolean: 'Booleano' }[t] || 'Texto'; }
+  function getProp(n) { return n ? hsProps.find(function (p) { return p.name === n; }) || null : null; }
+  function isClosed(p) { return !!p && (p.type === 'enumeration' || ['select','radio','checkbox','booleancheckbox'].indexOf(p.fieldType) >= 0 || (p.options || []).length > 0); }
+  function risk(a, p) {
+    if (!p) return null;
+    var local = a.data_type || 'text';
+    if ((p.type === 'number' && local !== 'number') || ((p.type === 'date' || p.type === 'datetime') && local !== 'date'))
+      return { level: 'type', message: 'El origen es ' + typeLabel(local) + ' y HubSpot exige ' + (p.type === 'number' ? 'Número' : 'Fecha') + '. Activa Normalizar para convertir el formato.' };
+    if (isClosed(p)) return { level: 'closed', message: 'Propiedad cerrada con ' + (p.options || []).length + ' opciones. Si el valor no coincide, HubSpot lo rechaza. Activa Normalizar para adaptarlo.' };
+    return { level: 'ok', message: 'Compatible' };
+  }
+  function base() { return defs.filter(function (d) { return rules.src === 'crm' ? d.origin_source === 'crm' : d.origin_source !== 'crm'; }); }
+  function list() {
+    var q = rules.q.trim().toLowerCase(), b = base();
+    if (!q) return b;
+    return b.filter(function (a) { return (a.label || '').toLowerCase().indexOf(q) >= 0 || a.attribute_key.toLowerCase().indexOf(q) >= 0 || (rules.drafts[a.attribute_key].hubspot_property_name || '').toLowerCase().indexOf(q) >= 0; });
+  }
+  function renderRules() {
+    var b = base();
+    var mapped = b.filter(function (a) { return rules.drafts[a.attribute_key].hubspot_property_name; }).length;
+    var rk = b.filter(function (a) { var r = risk(a, getProp(rules.drafts[a.attribute_key].hubspot_property_name)); return r && r.level !== 'ok'; }).length;
+    $('#r-counts').textContent = mapped + ' mapeados · ' + rk + ' con riesgo';
+    $('#r-origin').textContent = 'Origen (' + (rules.src === 'crm' ? 'CRM MultiMoney' : 'Data Moni') + ')';
+    var l = list(), tp = Math.max(1, Math.ceil(l.length / PER));
+    if (rules.page > tp) rules.page = tp;
+    var paged = l.slice((rules.page - 1) * PER, rules.page * PER);
+    var h = '';
+    if (!paged.length) h = '<div class="text-center py-10 text-xs text-slate-500">No hay atributos que coincidan.</div>';
+    paged.forEach(function (a) {
+      var d = rules.drafts[a.attribute_key], p = getProp(d.hubspot_property_name);
+      var opts = '<option value="">Sin mapeo</option>' + hsProps.map(function (x) { return '<option value="' + x.name + '"' + (x.name === d.hubspot_property_name ? ' selected' : '') + '>' + esc(x.label + ' (' + x.name + ')') + '</option>'; }).join('');
+      h += '<div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1.6fr] gap-3 md:gap-4 items-start p-3 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950">' +
+        '<div class="min-w-0"><p class="font-bold text-sm text-slate-900 dark:text-white truncate">' + esc(a.label) + '</p><div class="flex items-center gap-1.5 mt-1"><span class="mm-badge mm-badge--xs mm-badge--subtle-neutral font-mono text-[10px]">' + esc(a.attribute_key) + '</span><span class="mm-badge mm-badge--xs mm-badge--outline-neutral text-[10px]">' + typeLabel(a.data_type) + '</span></div></div>' +
+        '<svg class="mm-icon hidden md:block w-4 h-4 mt-2 text-slate-400"><use href="#i-arrow-right"/></svg>' +
+        '<div class="space-y-2 min-w-0"><select class="mm-select mm-input--sm w-full min-w-0 truncate text-xs font-mono" data-rule="' + a.attribute_key + '" title="Buscar o seleccionar propiedad de HubSpot...">' + opts + '</select>';
+      if (p) {
+        var cl = isClosed(p), r = risk(a, p), ex = rules.expanded.indexOf(a.attribute_key) >= 0;
+        h += '<div class="flex flex-wrap items-center gap-2"><span class="mm-badge mm-badge--xs ' + (cl ? 'mm-badge--subtle-info' : 'mm-badge--subtle-neutral') + ' text-[10px]">' + (cl ? 'Cerrada · ' + p.options.length + ' opciones' : 'Abierta · valor libre') + '</span>' +
+          (cl ? '<button type="button" class="text-[11px] text-slate-500 hover:text-slate-900 dark:hover:text-white underline cursor-pointer" data-opts="' + a.attribute_key + '">' + (ex ? 'Ocultar opciones' : 'Ver opciones') + '</button>' : '') + '</div>';
+        if (ex) h += '<div class="flex flex-wrap gap-1 max-h-24 overflow-y-auto p-1.5 rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800">' + p.options.map(function (o) { return '<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white dark:bg-zinc-800 text-slate-700 dark:text-slate-200 border border-slate-200/60 dark:border-zinc-700">' + esc(o) + '</span>'; }).join('') + '</div>';
+        if (r.level !== 'ok') h += '<p class="text-[11px] flex items-start gap-1.5 ' + (r.level === 'type' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400') + '"><svg class="mm-icon w-3.5 h-3.5 shrink-0 mt-0.5"><use href="#i-alert-triangle"/></svg><span>' + esc(r.message) + '</span></p>';
+        else h += '<p class="text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5"><svg class="mm-icon w-3.5 h-3.5"><use href="#i-check"/></svg> Compatible</p>';
+        h += '<label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer"><button type="button" role="switch" class="mm-switch mm-switch--xs" aria-checked="' + d.auto_normalize + '" data-norm="' + a.attribute_key + '"><span></span></button><span>Normalizar al guardar</span></label>';
+      }
+      h += '</div></div>';
+    });
+    $('#r-rows').innerHTML = h;
+    $('#r-pager').hidden = !(tp > 1);
+    $('#r-pg').textContent = 'Pág. ' + rules.page + ' de ' + tp + ' (' + l.length + ' atributos)';
+    $('#r-prev').disabled = rules.page <= 1; $('#r-next').disabled = rules.page >= tp;
+  }
+  var rsrc = M.seg('rsrc', function (v) { rules.src = v; rules.page = 1; renderRules(); });
+  function openRules() {
+    rules.src = state.sync; rules.q = ''; rules.page = 1; rules.expanded = []; $('#r-q').value = '';
+    defs.forEach(function (a) { rules.drafts[a.attribute_key] = { hubspot_property_name: a.hubspot_property_name || '', auto_normalize: a.auto_normalize !== false }; });
+    rsrc.set(rules.src, true); renderRules(); M.openModal('m-rules');
+  }
+  $('#btn-rules').addEventListener('click', function () { M.loading(this, 400, openRules); });
+  $('#r-q').addEventListener('input', function () { rules.q = this.value; rules.page = 1; renderRules(); });
+  $('#r-prev').addEventListener('click', function () { rules.page--; renderRules(); });
+  $('#r-next').addEventListener('click', function () { rules.page++; renderRules(); });
+  $('#r-rows').addEventListener('change', function (e) { var s = e.target.closest('[data-rule]'); if (s) { rules.drafts[s.getAttribute('data-rule')].hubspot_property_name = s.value; renderRules(); } });
+  $('#r-rows').addEventListener('click', function (e) {
+    var o = e.target.closest('[data-opts]');
+    if (o) { var k = o.getAttribute('data-opts'), i = rules.expanded.indexOf(k); if (i >= 0) rules.expanded.splice(i, 1); else rules.expanded.push(k); renderRules(); return; }
+    var n = e.target.closest('[data-norm]');
+    if (n) { e.preventDefault(); var d = rules.drafts[n.getAttribute('data-norm')]; d.auto_normalize = !d.auto_normalize; renderRules(); }
+  });
+  $('#r-save').addEventListener('click', function () {
+    M.loading(this, 600, function () {
+      defs.forEach(function (a) { var d = rules.drafts[a.attribute_key]; if (d) { a.hubspot_property_name = d.hubspot_property_name; a.auto_normalize = d.auto_normalize; } });
+      M.toast('Reglas guardadas', 'Se guardaron ' + Object.keys(rules.drafts).length + ' reglas de mapeo hacia HubSpot.', 'success');
+      M.closeModal('m-rules');
+    });
+  });
+
+  /* ---------- Modales Crear / Editar / Eliminar (inalcanzables en prod) ---------- */
+  $('#f-hs').innerHTML = '<option value="">-- Sin Mapeo Directo --</option>' + hsProps.map(function (p) { return '<option value="' + p.name + '">' + esc(p.label + ' (' + p.name + ') - [' + p.type + ']') + '</option>'; }).join('');
+  var form = { editing: false, data_type: 'text', show: true, reports: true };
+  function hsCard() {
+    var p = getProp($('#f-hs').value), card = $('#f-hs-card');
+    if (!p) { card.hidden = true; return; }
+    var lt = form.data_type, ok = !((p.type === 'number' && lt !== 'number') || (p.type === 'enumeration' && (lt === 'number' || lt === 'date')));
+    card.className = 'mt-2.5 p-3.5 rounded-xl border text-xs space-y-2 font-sans transition-all ' + (ok ? 'bg-amber-50/60 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900/50' : 'bg-rose-50/60 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900/50');
+    card.hidden = false;
+    card.innerHTML = '<div class="flex items-center justify-between"><span class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5"><svg class="mm-icon w-3.5 h-3.5 text-[#ff7a59]"><use href="#si-hubspot"/></svg><span>' + esc(p.label) + '</span></span><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">Tipo: ' + p.type + ' (' + p.fieldType + ')</span></div>' +
+      (ok ? '' : '<div class="text-[11px] text-rose-700 dark:text-rose-300 font-medium flex items-center gap-1.5"><svg class="mm-icon w-3.5 h-3.5 shrink-0 text-rose-500"><use href="#i-alert-triangle"/></svg><span>El tipo local (\'' + lt + '\') no coincide exactamente con el tipo de HubSpot (\'' + p.type + '\'). El backend formateará el valor.</span></div>') +
+      (p.options.length ? '<div class="pt-2 border-t border-amber-200/60 dark:border-amber-900/40 space-y-1.5"><span class="text-[10px] font-bold uppercase text-slate-600 dark:text-slate-400 block">Opciones Permitidas en HubSpot (' + p.options.length + ' opciones)</span><div class="flex flex-wrap gap-1 max-h-24 overflow-y-auto p-1.5 rounded-lg bg-white/80 dark:bg-zinc-900/80 border border-amber-200/40 dark:border-amber-900/30">' + p.options.map(function (o) { return '<span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-amber-100/70 dark:bg-zinc-800 text-slate-800 dark:text-slate-200" title="Label: ' + esc(o) + '">' + esc(o) + '</span>'; }).join('') + '</div></div>' : '');
+  }
+  $('#f-hs').addEventListener('change', hsCard);
+  function setCheck(el, v) { el.setAttribute('aria-checked', v ? 'true' : 'false'); }
+  $('#f-show').addEventListener('click', function () { form.show = !form.show; setCheck(this, form.show); $('#f-display-wrap').hidden = !form.show; });
+  $('#f-reports').addEventListener('click', function () { form.reports = !form.reports; setCheck(this, form.reports); });
+  $('#f-label').addEventListener('input', function () { if (!$('#f-display').value || !form.editing) $('#f-display').value = this.value; });
+  function openAttr(edit) {
+    form.editing = !!edit; var a = edit || {};
+    $('#m-attr-title').textContent = edit ? 'Editar Atributo' : 'Agregar Nuevo Atributo';
+    $('#m-attr-ico').innerHTML = '<use href="#' + (edit ? 'i-pencil' : 'i-plus-circle') + '"/>';
+    $('#f-save-l').textContent = edit ? 'Guardar Cambios' : 'Crear Atributo';
+    $('#f-key').value = a.attribute_key || ''; $('#f-key').disabled = !!edit;
+    $('#f-label').value = a.label || ''; $('#f-display').value = a.display_name_details || a.label || '';
+    $('#f-origin').value = a.origin_source || 'data_moni'; $('#f-hs').value = a.hubspot_property_name || '';
+    form.data_type = a.data_type || 'text'; form.show = a.show_in_customer_details !== false; form.reports = true;
+    setCheck($('#f-show'), form.show); setCheck($('#f-reports'), true); $('#f-display-wrap').hidden = !form.show;
+    hsCard(); M.openModal('m-attr');
+  }
+  $('#f-save').addEventListener('click', function () {
+    if (!$('#f-key').value || !$('#f-label').value) { M.toast('Campos Incompletos', 'Por favor ingresa el nombre de la variable y la etiqueta.', 'warning'); return; }
+    M.loading(this, 500, function () {
+      M.toast(form.editing ? 'Atributo Actualizado' : 'Atributo Creado', 'Definición guardada correctamente.', 'success');
+      M.closeModal('m-attr');
+    });
+  });
+  $('#del-ok').addEventListener('click', function () { M.loading(this, 500, function () { M.toast('Atributo Desactivado', 'El atributo quedó deshabilitado en la plataforma.', 'success'); M.closeModal('m-del'); }); });
+
+  /* ---------- Estados por hash ---------- */
+  if (hp.modal === 'm-attr-create') openAttr(null);
+  else if (hp.modal === 'm-attr-edit') openAttr(defs[4]);
+  else if (hp.modal === 'm-attr-delete') M.openModal('m-del');
+  else if (hp.modal === 'm-rules') { tabs.set('hubspot'); openRules(); }
+  else if (hp.modal === 'm-details') openDetails(META[state.tab].rows[0].id);
+
+  // Carga inicial: esqueleto de 8 filas mientras useAsyncData resuelve
+  if (!state.loading) { state.loading = true; render(); setTimeout(function () { state.loading = false; render(); }, 450); }
+  else render();
+})();
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>
