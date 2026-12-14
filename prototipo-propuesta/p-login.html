@@ -113,7 +113,10 @@ body { margin: 0; }
 .au-proto a[aria-current] { text-decoration: none; background: #fde68a; border-radius: 4px; padding: 0 4px; }
 .au-proto-note { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 80; max-width: 560px; padding: 8px 12px; border-radius: 10px; background: #fffbeb; color: #78350f; border: 2px dashed #f59e0b; font: 500 12px/1.4 ui-sans-serif, system-ui, sans-serif; }
 </style>
-<!-- Masaya DS (2026-12-06): en <head> evita el parpadeo; proto.js las vuelve a anexar al final del body para ganar la cascada -->
+<!-- DS Internal Products (mm-design-tokens @ a116417, migrado 2026-12-14): en <head> evita el parpadeo; proto.js las vuelve a anexar al final del body para ganar la cascada -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" data-masaya-head>
+<link rel="stylesheet" href="assets/mm-tokens/core-vars.css" data-masaya-head>
+<link rel="stylesheet" href="assets/mm-tokens/data-vars.css" data-masaya-head>
 <link rel="stylesheet" href="assets/mm-tokens/enterprise-vars.css" data-masaya-head>
 <link rel="stylesheet" href="assets/masaya.css" data-masaya-head>
 <link rel="stylesheet" href="assets/masaya-espacio.css" data-masaya-head>

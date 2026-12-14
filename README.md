@@ -2,7 +2,7 @@
 
 Prototipo HTML estático del back office de Moni (MultiMoney MX). Datos ficticios.
 
-- `prototipo-propuesta/`: la propuesta, con el sistema visual Masaya (Internal & Enterprise) y modo oscuro.
+- `prototipo-propuesta/`: la propuesta, con el design system oficial de MultiMoney (`mm-design-tokens`, edición Internal Products; gráficas con la edición data), tipografía Figtree y modo oscuro.
 - `prototipo-base-prod/`: réplica de cómo se ve hoy. El conmutador **Hoy | Propuesta** de cada pantalla salta entre ambas.
 
 ## Publicar con GitHub Pages

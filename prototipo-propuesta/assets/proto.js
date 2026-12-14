@@ -958,40 +958,40 @@ if (!window.__mmErrHook) {
     '.mm-proto-usermenu{max-height:calc(100vh - 5rem);overflow-y:auto}' +
     '.mm-proto-usermenu .mm-menu__item[aria-current="page"]{background:var(--ui-bg-elevated);font-weight:600}' +
     'a.mm-menu__item,button.mm-menu__item{text-decoration:none;cursor:pointer;background:none;border:0;font:inherit}' +
-    '.mm-menu__item[aria-current="page"]{color:var(--ui-primary,#00a868)}' +
-    '.mm-menu__item:focus-visible{outline:2px solid var(--ui-primary,#00a868);outline-offset:-2px}' +
+    '.mm-menu__item[aria-current="page"]{color:var(--ui-primary)}' +
+    '.mm-menu__item:focus-visible{outline:2px solid var(--ui-primary);outline-offset:-2px}' +
     '.mm-menu__item .mm-pp-mark{margin-left:auto}' +
     /* PROPUESTA · accesibilidad estructural: foco visible solo con teclado (no cambia el estilo en reposo ni en hover) */
     '.mm-nav__link:focus-visible,.mm-nav__subitem:focus-visible,.mm-nav__group-trigger:focus-visible,.mm-logout:focus-visible,' +
-      '.mm-topbar__toggle:focus-visible,.mm-user:focus-visible,[data-proto-theme]:focus-visible{outline:2px solid var(--ui-primary,#00a868);outline-offset:2px}' +
+      '.mm-topbar__toggle:focus-visible,.mm-user:focus-visible,[data-proto-theme]:focus-visible{outline:2px solid var(--ui-primary);outline-offset:2px}' +
     '.mm-pp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}' +
     /* PROPUESTA · marcas "Nuevo"/"Cambia" (anotación del prototipo, ámbar punteado como el selector; no existen en prod) */
     '.mm-nav__link,.mm-nav__subitem,.mm-nav__group-trigger{position:relative}' +
-    '.mm-pp-mark{margin-left:auto;flex-shrink:0;padding:0 6px;border-radius:999px;border:1px dashed #f59e0b;background:#fffbeb;color:#92400e;' +
-      'font:700 9px/14px ui-sans-serif,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}' +
+    '.mm-pp-mark{margin-left:auto;flex-shrink:0;padding:0 6px;border-radius:999px;border:1px dashed var(--ent-primavera);background:var(--ent-primavera-dim);color:var(--ent-primavera-text);' +
+      'font:700 9px/14px var(--font-sans);letter-spacing:.04em;text-transform:uppercase}' +
     '.mm-pp-mark--new{border-style:solid}' +
-    '.dark .mm-pp-mark{background:rgba(245,158,11,.12);color:#fcd34d}' +
-    '.mm-pp-mark--dot{position:absolute;top:6px;right:6px;width:8px;height:8px;padding:0;margin:0;border-radius:50%;background:#f59e0b;border:0}' +
+    '.dark .mm-pp-mark{background:var(--ent-primavera-dim);color:var(--ent-primavera-text)}' +
+    '.mm-pp-mark--dot{position:absolute;top:6px;right:6px;width:8px;height:8px;padding:0;margin:0;border-radius:50%;background:var(--ent-primavera);border:0}' +
     '.mm-space-chip .mm-pp-mark,.mm-profile__role .mm-pp-mark{margin-left:6px}' +
-    '.mm-pp-removed{margin-top:.5rem;padding:.5rem .625rem;border-radius:.625rem;border:1px dashed #f59e0b;background:#fffbeb;color:#78350f;' +
-      'font:500 11px/1.45 ui-sans-serif,system-ui,sans-serif}' +
-    '.dark .mm-pp-removed{background:rgba(245,158,11,.08);color:#fde68a}' +
+    '.mm-pp-removed{margin-top:.5rem;padding:.5rem .625rem;border-radius:.625rem;border:1px dashed var(--ent-primavera);background:var(--ent-primavera-dim);color:var(--ent-primavera-text);' +
+      'font:500 11px/1.45 var(--font-sans)}' +
+    '.dark .mm-pp-removed{background:var(--ent-primavera-dim);color:var(--ent-primavera-line)}' +
     '.mm-pp-removed b{display:block;font-weight:700;margin-bottom:2px}' +
     '.mm-pp-removed ul{margin:0;padding-left:1rem;list-style:disc}' +
     /* Selector flotante (no es parte de prod) */
     '.mm-proto-switch{position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:10px;' +
-      'background:#18181b;color:#fafafa;font:600 11px/1.2 ui-sans-serif,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);border:2px dashed #f59e0b}' +
-    '.mm-proto-switch b{color:#f59e0b;text-transform:uppercase;letter-spacing:.06em;font-size:10px}' +
-    '.mm-proto-switch select,.mm-proto-switch button{font:inherit;color:#18181b;background:#fafafa;border-radius:6px;padding:3px 6px;border:0;cursor:pointer}' +
-    '.mm-proto-switch a{color:#fafafa;text-decoration:underline;font-weight:500}' +
-    '.mm-proto-switch :focus-visible{outline:2px solid #f59e0b;outline-offset:2px}' +
-    '.mm-pp-seg{display:inline-flex;border-radius:6px;overflow:hidden;background:#3f3f46}' +
-    '.mm-proto-switch .mm-pp-seg button{border-radius:0;background:transparent;color:#d4d4d8;padding:3px 8px}' +
-    '.mm-proto-switch .mm-pp-seg button[aria-pressed="true"]{background:#f59e0b;color:#18181b}' +
+      'background:var(--mm-carbon-1);color:var(--mm-fog);font:600 11px/1.2 var(--font-sans);box-shadow:var(--shadow-md-dark);border:2px dashed var(--mm-amber-lift)}' +
+    '.mm-proto-switch b{color:var(--mm-amber-lift);text-transform:uppercase;letter-spacing:.06em;font-size:10px}' +
+    '.mm-proto-switch select,.mm-proto-switch button{font:inherit;color:var(--mm-ink);background:var(--mm-fog);border-radius:var(--r-xs);padding:3px 6px;border:0;cursor:pointer}' +
+    '.mm-proto-switch a{color:var(--mm-fog);text-decoration:underline;font-weight:500}' +
+    '.mm-proto-switch :focus-visible{outline:2px solid var(--mm-amber-lift);outline-offset:2px}' +
+    '.mm-pp-seg{display:inline-flex;border-radius:var(--r-xs);overflow:hidden;background:var(--mm-carbon-line-strong)}' +
+    '.mm-proto-switch .mm-pp-seg button{border-radius:0;background:transparent;color:var(--mm-fog);padding:3px 8px}' +
+    '.mm-proto-switch .mm-pp-seg button[aria-pressed="true"]{background:var(--mm-amber-lift);color:var(--mm-ink)}' +
     '.mm-proto-redirect{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9998;max-width:560px;padding:8px 12px;border-radius:10px;' +
-      'background:#fffbeb;color:#78350f;border:2px dashed #f59e0b;font:500 12px/1.4 ui-sans-serif,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.15)}' +
-    '.mm-proto-redirect a{color:#78350f;font-weight:700}' +
-    '.mm-proto-loader{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:color-mix(in oklab,#f8f8f8 60%,transparent);backdrop-filter:blur(12px)}' +
+      'background:var(--ent-primavera-dim);color:var(--ent-primavera-text);border:2px dashed var(--ent-primavera);font:500 12px/1.4 var(--font-sans);box-shadow:var(--ent-shadow-md)}' +
+    '.mm-proto-redirect a{color:var(--ent-primavera-text);font-weight:700}' +
+    '.mm-proto-loader{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:color-mix(in oklab,var(--ent-canvas) 60%,transparent);backdrop-filter:blur(12px)}' +
     '.dark .mm-proto-loader{background:color-mix(in oklab,#030712 60%,transparent)}' +
     /* Decisión Leo 2026-12-04: segmento de línea y pestañas Campañas | Flujos (mm-tabs de prod) */
     '.mm-pp-linebar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;width:100%;max-width:var(--ui-container,80rem);margin:0 auto 1rem;padding:0 1rem}' +
@@ -999,7 +999,7 @@ if (!window.__mmErrHook) {
     '@media (min-width:1024px){.mm-pp-linebar{padding:0 2rem}}' +
     '.mm-pp-linebar a.mm-tab{text-decoration:none}' +
     '.mm-pp-linebar .mm-tab .mm-icon{width:.875rem;height:.875rem}' +
-    '.mm-pp-linebar .mm-tab:focus-visible{outline:2px solid var(--ui-primary,#00a868);outline-offset:2px}' +
+    '.mm-pp-linebar .mm-tab:focus-visible{outline:2px solid var(--ui-primary);outline-offset:2px}' +
     '.mm-pp-linebar .mm-pp-mark{margin-left:0}' +
     '.mm-pp-linebar__actions{margin-left:auto}' +
     /* Leo 2026-12-06: Métricas, Campañas (y Flujos) y Automatizaciones arrancan a la altura del botón de colapsar y usan todo el ancho */
@@ -1007,7 +1007,7 @@ if (!window.__mmErrHook) {
     'body.mm-pp-full #mm-shell-content > .mx-auto,body.mm-pp-full #mm-shell-content > [data-variante] > .mx-auto,body.mm-pp-full #mm-shell-content > .aj-container,body.mm-pp-full #mm-shell-content > .rp,body.mm-pp-full #mm-shell-content > .adm-page{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}' +
     '.mm-pp-off{display:none!important}' +
     '[data-proto-flowtab] .mm-pp-mark,[data-proto-flowstrip] .mm-pp-mark{margin-left:.25rem}' +
-    '.dark .mm-nav__link.is-active .mm-pp-mark,.dark .mm-nav__subitem.is-active .mm-pp-mark{background:#fffbeb;color:#92400e}' + /* legible sobre el activo verde claro */
+    '.dark .mm-nav__link.is-active .mm-pp-mark,.dark .mm-nav__subitem.is-active .mm-pp-mark{background:var(--ent-primavera-dim);color:var(--ent-primavera-text)}' + /* legible sobre el activo verde claro */
     '[hidden]{display:none!important}';
 
   /* ---------- Tema ---------- */
@@ -1688,8 +1688,8 @@ if (!window.__mmErrHook) {
 
   /* ---------- Arranque ---------- */
   var st = document.createElement('style'); st.id = 'mm-proto-style'; st.textContent = CSS; document.head.appendChild(st);
-  /* Design system Masaya (Internal & Enterprise, 2026-12-06): capa de tokens al final del <body> para ganar la cascada */
-  if (!document.getElementById('mm-masaya')) { if (!document.querySelector('link[href$="enterprise-vars.css"]')) { var ev = document.createElement('link'); ev.id = 'mm-ent-vars'; ev.rel = 'stylesheet'; ev.href = 'assets/mm-tokens/enterprise-vars.css'; document.body.appendChild(ev); } ['', '-espacio', '-conversaciones', '-campanas', '-admin', '-reportes', '-tipo'].forEach(function (k) { var mz = document.createElement('link'); mz.id = 'mm-masaya' + k; mz.rel = 'stylesheet'; mz.href = 'assets/masaya' + k + '.css'; document.body.appendChild(mz); }); }
+  /* DS Internal Products (mm-design-tokens @ a116417, migrado 2026-12-14): tokens core/data/enterprise + capa de piel al final del <body> para ganar la cascada */
+  if (!document.getElementById('mm-masaya')) { ['core', 'data', 'enterprise'].forEach(function (e) { var ev = document.createElement('link'); ev.id = 'mm-' + e + '-vars'; ev.rel = 'stylesheet'; ev.href = 'assets/mm-tokens/' + e + '-vars.css'; document.body.appendChild(ev); }); ['', '-espacio', '-conversaciones', '-campanas', '-admin', '-reportes', '-tipo'].forEach(function (k) { var mz = document.createElement('link'); mz.id = 'mm-masaya' + k; mz.rel = 'stylesheet'; mz.href = 'assets/masaya' + k + '.css'; document.body.appendChild(mz); }); }
   var sp = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   sp.setAttribute('style', 'display:none'); sp.setAttribute('aria-hidden', 'true'); sp.innerHTML = EXTRA_ICONS;
   document.body.insertBefore(sp, document.body.firstChild);

@@ -1,7 +1,7 @@
 /* Copia sin editar de multimoney-mx/mm-design-tokens · build/enterprise/vars.css
-   main @ 187eef7 (incluye PR #6, merge 1027cc8, y PR #7). D-1, D-2 y modo oscuro de Leo (dic-2026).
-   El prototipo activa el tema oscuro con data-theme="dark" en <html> (proto.js lo sincroniza con html.dark).
-   No editar a mano: reemplazar con el archivo generado. */
+   main @ a116417416bbb0dc17183365d291da84e582aa3c (2026-12-11, PR #27). Asset generado: no editar a mano;
+   para actualizar, reemplazar con el archivo del repo y cambiar el sha. Orden de carga: core, data, enterprise.
+   El prototipo activa el oscuro con data-theme="dark" en <html> (proto.js lo sincroniza con html.dark). */
 /**
  * Do not edit directly, this file was auto-generated.
  */
@@ -84,6 +84,21 @@
   --mm-red-mist: #fdecea; /** Fondo tenue de error (enterprise danger-dim). */
   --mm-select: #e0dacd; /** Fondo de selección (light), D-1 Leo dic-2026. ΔE 8.0 vs encabezado (canvas-sunken), 14.7 vs blanco; ink 12.4:1. Siempre con contorno mm-line-control + aria-current. */
   --mm-carbon-select: #34322b; /** Fondo de selección (dark). ΔE 11.1 vs carbon-1, 7.5 vs carbon-2 (hover); fog 10.8:1. */
+  --mm-blue-line: #b3d6f0; /** Borde de estado info/lago sobre mm-blue-mist (claro). */
+  --mm-red-line: #f5b7b1; /** Borde de estado error sobre mm-red-mist (claro). */
+  --mm-blue-line-dark: #3f6298; /** Dark: borde de estado info/lago (sobre mm-blue-deep). 2.6:1 sobre mm-carbon-1; decorativo. */
+  --mm-whatsapp: #25d366; /** Verde de marca de WhatsApp (tercero). SOLO el botón de contacto por WhatsApp en Digital Products; nunca CTA propio ni acento. Texto encima: mm-ink (8.7:1); el blanco da 1.98:1 y falla AA. Pendiente de visto bueno de Leo (decisión D-1, docs/reconciliation/happy-journey.md). */
+  --mm-whatsapp-hover: #1ebe5d; /** Hover del botón de WhatsApp (valor de mm-onboarding-app). mm-ink encima 7.1:1. Misma condición que mm-whatsapp (D-1). */
+  --dur-fast: 150ms; /** Cambios de estado en controles (selección de chip/card, color de borde). */
+  --dur-base: 200ms; /** Transición por defecto: hover, focus, etiqueta flotante. */
+  --dur-slow: 300ms; /** Entrada/salida de superficies: bottom sheet, velo, cambio de tema. */
+  --dur-select: 180ms; /** Selección de chip (ChipGroup). Tiempo de producción: duration-[180ms]. */
+  --dur-slower: 400ms; /** Avance de la barra de progreso. */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /** Curva por defecto (entra y sale suave). */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1); /** Entradas: algo aparece y se asienta. */
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1); /** ease-in-out de CSS: sacudida de validación y pulso del segmento actual (tiempos de producción). */
+  --ease-pulse: cubic-bezier(0.4, 0, 0.6, 1); /** Pulso de carga (animate-pulse de Tailwind): Skeleton. */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /** Rebote corto para el ícono de una pantalla de resultado (bounce-in). Desactivar con prefers-reduced-motion. */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -98,10 +113,51 @@
   --r-sm: 8px; /** Botones, inputs. */
   --r-md: 12px; /** Cards y objetos — proporción áurea; especialmente en sistemas internos. */
   --r-lg: 16px; /** Modales, contenedores grandes, hero. */
+  --r-xl: 20px; /** Card de paso y bottom sheet de Digital Products (StepCard). Promovido desde rounded-[20px], copiado en 22 archivos de mm-onboarding-app. */
   --r-pill: 999px; /** Pills, toggles. */
+  --r-option: 14px; /** Card de opción seleccionable (OptionCardGroup, RadioCardGroup). Forma de producción: rounded-[14px] de mm-onboarding-app (masaya/molecules). */
+  --r-2xl: 24px; /** Esquinas superiores del bottom sheet en móvil. Forma de producción: rounded-t-3xl de ui/bottom-sheet.tsx. */
+  --bw-1: 1px; /** Borde hairline (card, divisores, botones sin contorno). */
+  --bw-1-5: 1.5px; /** Borde de control: input, select, botón con contorno, chip y card de opción. */
+  --bw-2: 2px; /** Borde fuerte: opción seleccionada, IconCircle, spinner. */
+  --dim-6: 6px; /** Medida de forma de producción (Tailwind 1.5): gap de card de opción, chip y footer; margen del error de input; alto de segmento de progreso. */
+  --dim-10: 10px; /** Medida de forma de producción (Tailwind 2.5 / [10px]): etiqueta flotante, gap de chips y radio cards, padding inferior de la barra de progreso. */
+  --dim-14: 14px; /** Medida de forma de producción (Tailwind 3.5): padding de card de opción, ✓ del input válido. */
+  --dim-18: 18px; /** Medida de forma de producción (px-[18px]): padding horizontal del chip; ícono Cerrar del bottom sheet. */
+  --dim-20: 20px; /** Medida de forma de producción (Tailwind 5): padding de barra de progreso y footer, padding superior del input, pulgar del switch, margen bajo los grupos. */
+  --dim-28: 28px; /** Medida de forma de producción (Tailwind 7): alto de la pista del switch, margen bajo la descripción del paso. */
+  --dim-36: 36px; /** Medida de forma de producción (Tailwind 9): posición del hint cuando el input es válido. */
+  --dim-40: 40px; /** Medida de forma de producción (Tailwind 10): asa del bottom sheet. */
+  --dim-44: 44px; /** Medida de forma de producción (Tailwind 11): padding derecho del input con ✓ o con hint. */
+  --dim-72: 72px; /** Medida de forma de producción (h-[72px]): alto de la radio card. */
+  --dim-80: 80px; /** Medida de forma de producción (Tailwind 20): padding derecho del input con ✓ y hint. */
+  --size-control-sm: 36px; /** Alto mínimo de control chico (botón sm, enlace de regreso). */
+  --size-control-md: 48px; /** Alto mínimo de control estándar (botón md). Cumple el objetivo táctil de 44px. */
+  --size-control-lg: 56px; /** Alto de control grande: botón lg/CTA, input y select con etiqueta flotante. */
+  --size-content-max: 480px; /** Ancho máximo del contenido del flujo (StepCard, footer, barra de progreso). Producción: max-w-[480px]. */
+  --size-modal-min: 400px; /** Ancho mínimo del bottom sheet como modal (≥768px). Producción: md:min-w-[400px]. */
+  --size-modal-max: 560px; /** Ancho máximo del bottom sheet como modal (≥768px). Producción: md:max-w-[560px]. */
+  --opacity-disabled: 0.4; /** Opacidad de un control deshabilitado (inputs, botones no-CTA). Sustituye 0.38 / 0.4 sueltos. */
+  --opacity-scrim: 0.8; /** Opacidad del velo detrás de un bottom sheet o modal (sobre mm-black). */
   --shadow-sm: 0 1px 2px rgba(17,29,24,0.06), 0 0 0 1px rgba(17,29,24,0.04);
   --shadow-md: 0 8px 24px -8px rgba(17,29,24,0.18);
   --shadow-lg: 0 24px 48px -12px rgba(17,29,24,0.22);
+  --shadow-glow-green: 0 4px 20px rgba(3,229,106,0.35); /** Halo verde signal en hover del CTA (Digital Products). Mismo valor en claro y oscuro (sustituye los halos teal rgba(0,212,170) de la app). Los demás halos de botón y progreso (shadow-glow-*) usan la geometría de producción con colores de marca. */
+  --shadow-card: 0 2px 16px rgba(17,29,24,0.06); /** Card de paso (StepCard, StatusScreen). Geometría de producción: shadow-[0_2px_16px_rgba(0,0,0,0.06)] de los 22 pasos; color tinta como shadow-sm. */
+  --shadow-thumb: 0 1px 3px 0 rgba(17,29,24,0.1), 0 1px 2px -1px rgba(17,29,24,0.1); /** Pulgar del switch. Geometría de producción: la clase `shadow` de Tailwind del switch de IncomeForm; color tinta. */
+  --shadow-focus-halo: 0 0 0 3px rgba(17,29,24,0.08); /** Halo de foco de input/select (además del borde tinta). Geometría de producción: shadow-[0_0_0_3px_rgba(0,0,0,0.08)]. */
+  --shadow-error-halo: 0 0 0 3px rgba(192,57,43,0.1); /** Halo de input/select con error. Geometría de producción: shadow-[0_0_0_3px_rgba(255,77,77,0.10)]; color = mm-red (danger-text). */
+  --shadow-glow-green-strong: 0 0 20px rgba(3,229,106,0.4), 0 4px 12px rgba(3,229,106,0.2); /** Hover del botón primary. Geometría de producción (doble halo); color verde signal por D-3 (la app usaba teal rgba(0,212,170)). */
+  --shadow-glow-green-soft: 0 0 12px rgba(3,229,106,0.15); /** Hover del botón secondary. Geometría de producción; color verde signal (la app usaba teal). */
+  --shadow-glow-red-soft: 0 0 12px rgba(192,57,43,0.2); /** Hover del botón danger. Geometría de producción; color = mm-red (danger-text). */
+  --shadow-glow-progress: 0 0 8px rgba(3,229,106,0.4); /** Segmento actual de la barra de progreso. Geometría de producción; color verde signal (la app usaba teal). */
+  --shadow-glow-whatsapp: 0 4px 16px rgba(37,211,102,0.3); /** Sombra fija del botón de WhatsApp. Geometría y color de producción (mm-whatsapp al 30%). Pendiente D-1. */
+  --shadow-card-dark: 0 2px 16px rgba(0,0,0,0.4); /** Dark: shadow-card en negro denso. */
+  --shadow-thumb-dark: 0 1px 3px 0 rgba(0,0,0,0.4), 0 1px 2px -1px rgba(0,0,0,0.4); /** Dark: shadow-thumb en negro denso. */
+  --shadow-focus-halo-dark: 0 0 0 3px rgba(3,229,106,0.12); /** Dark: halo de foco en verde signal (el foco dark es signal). */
+  --shadow-sm-dark: 0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04); /** Dark: shadow-sm en negro denso + anillo claro tenue. */
+  --shadow-md-dark: 0 8px 24px -8px rgba(0,0,0,0.6); /** Dark: shadow-md en negro denso. */
+  --shadow-lg-dark: 0 24px 48px -12px rgba(0,0,0,0.7); /** Dark: shadow-lg en negro denso. */
   --font-sans: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Tipografía única de marca. Confirmada por cliente jun-2026. */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --fw-regular: 400;
@@ -122,6 +178,19 @@
   --fs-sm: 14px;
   --fs-2xs: 10px; /** SOLO ejes y ticks de gráfica (edición data). Excepción aprobada por Leo (dic-2026) al mínimo de 12px. Nunca en UI. */
   --fs-xs: 12px; /** Caption / nota. MÍNIMO para cualquier texto de UI. Única excepción: fs-2xs (10px) en ejes/ticks de gráfica. */
+  --lh-100: 1; /** Interlineado 1.00 — display XL. */
+  --lh-104: 1.04; /** Interlineado 1.04 — display LG. */
+  --lh-110: 1.1; /** Interlineado 1.10 — h1, h2. */
+  --lh-120: 1.2; /** Interlineado 1.20 — eyebrow. */
+  --lh-125: 1.25; /** Interlineado 1.25 — h3–h5. */
+  --lh-140: 1.4; /** Interlineado 1.40 — caption. */
+  --lh-150: 1.5; /** Interlineado 1.50 — lead, small, note. */
+  --lh-160: 1.6; /** Interlineado 1.60 — cuerpo de texto. */
+  --ls-n040: -0.04em; /** Tracking -0.04em — display XL, h1. */
+  --ls-n035: -0.035em; /** Tracking -0.035em — display LG. */
+  --ls-n020: -0.02em; /** Tracking -0.02em — h2–h4. */
+  --ls-0: 0em; /** Tracking neutro. */
+  --ls-p080: 0.08em; /** Tracking +0.08em — eyebrow en mayúsculas. */
   --edition: enterprise; /** Edición interna/PM (OKRs, dashboards, backoffice). Deriva de los primitivos mm-*. D3: verde de marca como ACENTO + ometepe #006B57 como éxito. D4 (actualizada dic-2026): --masaya = tinta de marca; sin morado (pilar-rentabilidad neutro, igual que en dark). Texto unificado con la tinta de marca (decisión 8B). Neutral-dominante 60-30-10, flat, canvas cálido. */
   --ent-canvas: var(--mm-canvas); /** Fondo global interno (#f5f4f1). */
   --ent-surface: var(--mm-paper); /** Cards, inputs. */
@@ -135,6 +204,7 @@
   --ent-text-2: var(--mm-ink-3); /** Texto secundario, labels. AA: 6.0 blanco · 5.2 sunken. */
   --ent-text-3: var(--mm-ink-4); /** Placeholders, eyebrows, decorativo (3.2:1 sobre blanco). NUNCA como única etiqueta de un input ni para texto que deba leerse: para eso, text-2. */
   --ent-border-control: var(--mm-line-control); /** Borde de control con contraste >=3:1 (inputs, select, segmented, contorno de selección). */
+  --ent-focus-ring: var(--mm-ink); /** Anillo de foco de teclado (outline 2px, offset 2px) en todos los botones y variantes de Nuxt UI. >=3:1 sobre canvas, surface y sunken (2.4.7 · 1.4.11). */
   --ent-primavera-text: var(--mm-amber-text); /** Texto ámbar con AA sobre primavera-dim. */
   --ent-lago-text: var(--mm-blue-text); /** Texto azul con AA sobre lago-dim. */
   --ent-accent-brand: var(--mm-green); /** D3: acento de marca (logo, 1 CTA primario). NO relleno. */
@@ -153,6 +223,13 @@
   --ent-moni-bubble-client: var(--mm-paper); /** Moni: burbuja del cliente (con borde ent.border). */
   --ent-moni-bubble-advisor: var(--mm-blue-mist); /** Moni: burbuja del asesor — azul suave (D-2, Leo dic-2026). No verde: verde = éxito. */
   --ent-moni-bubble-bot: var(--mm-canvas-sunken); /** Moni: burbuja del bot (texto ent.text-2). */
+  --ent-success-line: var(--mm-teal-soft); /** Borde de estado éxito (sobre success-dim). Decorativo: el estado lo lleva texto/ícono. */
+  --ent-lago-line: var(--mm-blue-line); /** Borde de estado info (sobre lago-dim). */
+  --ent-primavera-line: var(--mm-gold-soft); /** Borde de estado advertencia (sobre primavera-dim). */
+  --ent-danger-line: var(--mm-red-line); /** Borde de estado error (sobre danger-dim). */
+  --ent-shadow-sm: var(--shadow-sm); /** Elevación baja: cards, topbar. */
+  --ent-shadow-md: var(--shadow-md); /** Elevación media: popovers, menús. */
+  --ent-shadow-lg: var(--shadow-lg); /** Elevación alta: modales. */
 }
 
 /* Modo oscuro — override de las mismas claves semánticas */
@@ -169,6 +246,7 @@
   --ent-text: var(--mm-fog); /** Texto principal / CTA. Tinta de marca (decisión 8B). */
   --ent-text-2: var(--mm-fog-2); /** Texto secundario, labels. AA: 6.0 blanco · 5.2 sunken. */
   --ent-text-3: var(--mm-fog-3); /** Placeholders, eyebrows, decorativo (3.2:1 sobre blanco). NUNCA como única etiqueta de un input ni para texto que deba leerse: para eso, text-2. */
+  --ent-focus-ring: var(--mm-fog); /** Anillo de foco en dark: niebla (= ent.text), >=3:1 sobre carbon. */
   --ent-primavera-text: var(--mm-amber-lift); /** Texto ámbar legible sobre primavera-dim dark (el #8f6100 light da 2.7:1). */
   --ent-lago-text: var(--mm-info-lift); /** Texto azul legible sobre lago-dim dark (el #006eb6 light da 2.8:1). */
   --ent-success: var(--mm-teal-lift); /** D3: éxito/completado (ometepe). Verde institucional, separado del signal. */
@@ -186,6 +264,13 @@
   --ent-moni-bubble-client: var(--mm-carbon-2); /** Moni: burbuja del cliente (con borde ent.border). */
   --ent-moni-bubble-advisor: var(--mm-blue-deep); /** Moni: burbuja del asesor — azul suave (D-2, Leo dic-2026). No verde: verde = éxito. */
   --ent-moni-bubble-bot: var(--mm-carbon-sunken); /** Moni: burbuja del bot (texto ent.text-2). */
+  --ent-success-line: var(--mm-teal-line-dark); /** Borde de estado éxito (sobre success-dim). Decorativo: el estado lo lleva texto/ícono. */
+  --ent-lago-line: var(--mm-blue-line-dark); /** Borde de estado info (sobre lago-dim). */
+  --ent-primavera-line: var(--mm-amber-line-dark); /** Borde de estado advertencia (sobre primavera-dim). */
+  --ent-danger-line: var(--mm-danger-line-dark); /** Borde de estado error (sobre danger-dim). */
+  --ent-shadow-sm: var(--shadow-sm-dark); /** Elevación baja: cards, topbar. */
+  --ent-shadow-md: var(--shadow-md-dark); /** Elevación media: popovers, menús. */
+  --ent-shadow-lg: var(--shadow-lg-dark); /** Elevación alta: modales. */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -202,6 +287,7 @@
     --ent-text: var(--mm-fog); /** Texto principal / CTA. Tinta de marca (decisión 8B). */
     --ent-text-2: var(--mm-fog-2); /** Texto secundario, labels. AA: 6.0 blanco · 5.2 sunken. */
     --ent-text-3: var(--mm-fog-3); /** Placeholders, eyebrows, decorativo (3.2:1 sobre blanco). NUNCA como única etiqueta de un input ni para texto que deba leerse: para eso, text-2. */
+    --ent-focus-ring: var(--mm-fog); /** Anillo de foco en dark: niebla (= ent.text), >=3:1 sobre carbon. */
     --ent-primavera-text: var(--mm-amber-lift); /** Texto ámbar legible sobre primavera-dim dark (el #8f6100 light da 2.7:1). */
     --ent-lago-text: var(--mm-info-lift); /** Texto azul legible sobre lago-dim dark (el #006eb6 light da 2.8:1). */
     --ent-success: var(--mm-teal-lift); /** D3: éxito/completado (ometepe). Verde institucional, separado del signal. */
@@ -219,5 +305,12 @@
     --ent-moni-bubble-client: var(--mm-carbon-2); /** Moni: burbuja del cliente (con borde ent.border). */
     --ent-moni-bubble-advisor: var(--mm-blue-deep); /** Moni: burbuja del asesor — azul suave (D-2, Leo dic-2026). No verde: verde = éxito. */
     --ent-moni-bubble-bot: var(--mm-carbon-sunken); /** Moni: burbuja del bot (texto ent.text-2). */
+    --ent-success-line: var(--mm-teal-line-dark); /** Borde de estado éxito (sobre success-dim). Decorativo: el estado lo lleva texto/ícono. */
+    --ent-lago-line: var(--mm-blue-line-dark); /** Borde de estado info (sobre lago-dim). */
+    --ent-primavera-line: var(--mm-amber-line-dark); /** Borde de estado advertencia (sobre primavera-dim). */
+    --ent-danger-line: var(--mm-danger-line-dark); /** Borde de estado error (sobre danger-dim). */
+    --ent-shadow-sm: var(--shadow-sm-dark); /** Elevación baja: cards, topbar. */
+    --ent-shadow-md: var(--shadow-md-dark); /** Elevación media: popovers, menús. */
+    --ent-shadow-lg: var(--shadow-lg-dark); /** Elevación alta: modales. */
   }
 }

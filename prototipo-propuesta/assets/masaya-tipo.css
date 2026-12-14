@@ -1,78 +1,130 @@
 /* ==========================================================================
-   Masaya · escala tipográfica estricta (Leo 2026-12-06)
-   9 niveles del DS: 10 / 12 / 14 / 15 / 17 / 20 / 24 / 30 / 36 px. Sin 11 ni 13.
+   Escala tipográfica (migrada 2026-12-14 a core --fs-*: 10 / 12 / 14 / 16 / 18 / 20 / 22 / 28 / 40).
+   Antes (Masaya 2026-12-06): 10 / 12 / 14 / 15 / 17 / 20 / 24 / 30 / 36 px. Sin 11 ni 13.
    Mapeo: <=10 → 10 · 11 → 12 (10 si es label uppercase) · 13 → 14 · 16 → 15 ·
    18 → 17 · 22 → 24 · 28/32 → 30. Excluye p-sim (réplica del teléfono de WhatsApp).
    Generado por gen_tipo.py sobre las hojas base; se carga al final de todo.
    ========================================================================== */
 html:is(.dark,:not(.dark)) {
-  --text-8: 10px; --text-8-5: 10px; --text-9: 10px; --text-9-5: 10px; --text-10: 10px; --text-10-5: 10px;
-  --text-11: 12px; --text-13: 14px; --text-15: 15px;
-  --text-xs: 12px; --text-sm: 14px; --text-base: 15px; --text-lg: 17px; --text-xl: 20px; --text-2xl: 24px; --text-3xl: 30px;
+  --text-8: var(--fs-2xs); --text-8-5: var(--fs-2xs); --text-9: var(--fs-2xs); --text-9-5: var(--fs-2xs); --text-10: var(--fs-2xs); --text-10-5: var(--fs-2xs);
+  --text-11: var(--fs-xs); --text-13: var(--fs-sm); --text-15: var(--fs-body);
+  --text-xs: var(--fs-xs); --text-sm: var(--fs-sm); --text-base: var(--fs-body); --text-lg: var(--fs-h5); --text-xl: var(--fs-lead); --text-2xl: var(--fs-h4); --text-3xl: var(--fs-h3);
 }
 
 /* Labels uppercase → 10px/700/+0.08em (--text-xs del DS: eyebrow · sección · label) */
 html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(.uppercase, [class*="uppercase"]):is(.text-xs, .text-\[11px\], .text-\[10\.5px\], .text-\[11\.5px\], .text-\[12px\], .text-sm),
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(.mm-details__title, .adm-sec__t) { font-size: 10px !important; font-weight: 700; letter-spacing: .08em; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(.mm-details__title, .adm-sec__t) { font-size: var(--fs-2xs) !important; font-weight: 700; letter-spacing: .08em; }
 html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) th :is(span, div, button):not(.mm-icon):not(svg) { font-size: inherit !important; }
 /* Notas de prototipo (aj-*): mismo ámbar que el resto de anotaciones, 12px (antes violeta, 11px) */
-html:is(.dark,:not(.dark)) .aj-proto-note, html:is(.dark,:not(.dark)) .aj-proto-bar { font-size: 12px !important; color: #92400E !important; background: #FFFBEB !important; border-color: #F59E0B !important; }
+html:is(.dark,:not(.dark)) .aj-proto-note, html:is(.dark,:not(.dark)) .aj-proto-bar { font-size: var(--fs-xs) !important; color: var(--ent-primavera-text) !important; background: var(--ent-primavera-dim) !important; border-color: var(--ent-primavera) !important; }
 
 /* Clases Tailwind de tamaño arbitrario usadas en el HTML: etiquetas en mayúsculas → 10px (label DS) */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(.uppercase, [class*="uppercase"]):is(.text-\[11px\], .text-\[10\.5px\], .text-\[11\.5px\]) { font-size: 10px !important; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is(.uppercase, [class*="uppercase"]):is(.text-\[11px\], .text-\[10\.5px\], .text-\[11\.5px\]) { font-size: var(--fs-2xs) !important; }
 /* Encabezados de columna en grid (QA) y de grupo en tablas: label uppercase 10px */
-html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) .md\:grid.grid-cols-4.text-\[11px\], html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) .md\:grid.grid-cols-4.text-\[11px\] > span { font-size: 10px !important; }
-html:is(.dark,:not(.dark)) th.adm-strong[scope="rowgroup"] { font-size: 10px !important; }
+html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) .md\:grid.grid-cols-4.text-\[11px\], html:is(.dark,:not(.dark)) body:is([data-screen="p-qa-v"],[data-screen="p-qa-c"]) .md\:grid.grid-cols-4.text-\[11px\] > span { font-size: var(--fs-2xs) !important; }
+html:is(.dark,:not(.dark)) th.adm-strong[scope="rowgroup"] { font-size: var(--fs-2xs) !important; }
 /* Estilos en línea (HTML y JS) */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:9px"],[style*="font-size: 9px"],[style*="font-size:8px"],[style*="font-size: 8px"],[style*="font-size:9.5px"],[style*="font-size:10.5px"],[style*="font-size: 10.5px"]) { font-size: 10px !important; }
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:11px"],[style*="font-size: 11px"],[style*="font-size:.6875rem"],[style*="font-size: .6875rem"],[style*="font-size:11.5px"]) { font-size: 12px !important; }
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:13px"],[style*="font-size: 13px"],[style*="font-size:.8125rem"],[style*="font-size: .8125rem"],[style*="font-size:12.5px"],[style*="font-size:13.5px"]) { font-size: 14px !important; }
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:1rem"],[style*="font-size: 1rem"],[style*="font-size:16px"],[style*="font-size: 16px"]) { font-size: 15px !important; }
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:18px"],[style*="font-size: 18px"],[style*="font-size:1.125rem"]) { font-size: 17px !important; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:9px"],[style*="font-size: 9px"],[style*="font-size:8px"],[style*="font-size: 8px"],[style*="font-size:9.5px"],[style*="font-size:10.5px"],[style*="font-size: 10.5px"]) { font-size: var(--fs-2xs) !important; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:11px"],[style*="font-size: 11px"],[style*="font-size:.6875rem"],[style*="font-size: .6875rem"],[style*="font-size:11.5px"]) { font-size: var(--fs-xs) !important; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:13px"],[style*="font-size: 13px"],[style*="font-size:.8125rem"],[style*="font-size: .8125rem"],[style*="font-size:12.5px"],[style*="font-size:13.5px"]) { font-size: var(--fs-sm) !important; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:1rem"],[style*="font-size: 1rem"],[style*="font-size:16px"],[style*="font-size: 16px"]) { font-size: var(--fs-body) !important; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) :is([style*="font-size:18px"],[style*="font-size: 18px"],[style*="font-size:1.125rem"]) { font-size: var(--fs-h5) !important; }
 /* SVG (gráficas): atributo font-size */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) svg :is(text[font-size="8"],text[font-size="9"],text[font-size="9.5"],text[font-size="10.5"]) { font-size: 10px; }
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) svg :is(text[font-size="11"],text[font-size="11.5"]) { font-size: 12px; }
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) svg :is(text[font-size="13"]) { font-size: 14px; }
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) svg :is(text[font-size="22"]) { font-size: 24px; }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) svg :is(text[font-size="8"],text[font-size="9"],text[font-size="9.5"],text[font-size="10.5"]) { font-size: var(--fs-2xs); }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) svg :is(text[font-size="11"],text[font-size="11.5"]) { font-size: var(--fs-xs); }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) svg :is(text[font-size="13"]) { font-size: var(--fs-sm); }
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) svg :is(text[font-size="22"]) { font-size: var(--fs-h4); }
 
 /* Reglas de hojas base fuera de escala */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .adm-new { font-size: 10px !important; }  /* admin-propuesta.css: 9px uppercase */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .adm-mono { font-size: 12px !important; }  /* admin-propuesta.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .adm-matrix td.adm-cellm { font-size: 12px !important; }  /* admin-propuesta.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .aj-proto-note { font-size: 12px !important; }  /* aj-extra.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[9px\] { font-size: 10px !important; }  /* aj-tw.css: 9px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[11\.5px\] { font-size: 12px !important; }  /* aj-tw.css: 11.5px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[11px\] { font-size: 12px !important; }  /* aj-tw.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[12\.5px\] { font-size: 14px !important; }  /* aj-tw.css: 12.5px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[13px\] { font-size: 14px !important; }  /* aj-tw.css: 13px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[15\.5px\] { font-size: 15px !important; }  /* aj-tw.css: 15.5px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .prop-new { font-size: 10px !important; }  /* bandeja-propuesta.css: 9px uppercase */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .prop-proto { font-size: 10px !important; }  /* bandeja-propuesta.css: 9px uppercase */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .prop-ctl__row small { font-size: 12px !important; }  /* bandeja-propuesta.css: 10.5px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .prop-seg__btn { font-size: 14px !important; }  /* bandeja-propuesta.css: 13px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .pb-crit .mm-badge { font-size: 10px !important; }  /* bandeja.css: 9px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .pb-rail__sq small { font-size: 10px !important; }  /* bandeja.css: 8px uppercase */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .pb-proto-note { font-size: 12px !important; }  /* bandeja.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[10\.5px\] { font-size: 12px !important; }  /* mc-utilidades.css: 10.5px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .mm-badge--xs { font-size: 10px !important; }  /* moni-prod.css: 8px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .mm-count { font-size: 10px !important; }  /* moni-prod.css: 8px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-fresh { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-stat__foot { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-chart__sub { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-why { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-gloss dd { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-event { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-pre { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-proto { font-size: 12px !important; }  /* reportes-propuesta.css: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-new { font-size: 10px !important; }  /* reportes-propuesta.css: 9px uppercase */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix table { font-size: 14px !important; }  /* index.html: 13px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix th { font-size: 10px !important; }  /* index.html: 11px uppercase */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix-notes { font-size: 14px !important; }  /* index.html: 13px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix h2 { font-size: 15px !important; }  /* index.html: 16px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix-tour { font-size: 14px !important; }  /* index.html: 13px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .au-canvas__hint { font-size: 12px !important; }  /* p-automatizaciones.html: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .au-canvas__pct { font-size: 12px !important; }  /* p-automatizaciones.html: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .mm-proto-note { font-size: 12px !important; }  /* p-flujos.html: 11px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .au-ver div + div { font-size: 10px !important; }  /* p-login-google.html: 9px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .au-h h2 { font-size: 15px !important; }  /* p-login-google.html: 16px */
-html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .mc-proto-note { font-size: 12px !important; }  /* p-met-c.html: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .adm-new { font-size: var(--fs-2xs) !important; }  /* admin-propuesta.css: 9px uppercase */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .adm-mono { font-size: var(--fs-xs) !important; }  /* admin-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .adm-matrix td.adm-cellm { font-size: var(--fs-xs) !important; }  /* admin-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .aj-proto-note { font-size: var(--fs-xs) !important; }  /* aj-extra.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[9px\] { font-size: var(--fs-2xs) !important; }  /* aj-tw.css: 9px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[11\.5px\] { font-size: var(--fs-xs) !important; }  /* aj-tw.css: 11.5px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[11px\] { font-size: var(--fs-xs) !important; }  /* aj-tw.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[12\.5px\] { font-size: var(--fs-sm) !important; }  /* aj-tw.css: 12.5px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[13px\] { font-size: var(--fs-sm) !important; }  /* aj-tw.css: 13px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[15\.5px\] { font-size: var(--fs-body) !important; }  /* aj-tw.css: 15.5px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .prop-new { font-size: var(--fs-2xs) !important; }  /* bandeja-propuesta.css: 9px uppercase */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .prop-proto { font-size: var(--fs-2xs) !important; }  /* bandeja-propuesta.css: 9px uppercase */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .prop-ctl__row small { font-size: var(--fs-xs) !important; }  /* bandeja-propuesta.css: 10.5px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .prop-seg__btn { font-size: var(--fs-sm) !important; }  /* bandeja-propuesta.css: 13px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .pb-crit .mm-badge { font-size: var(--fs-2xs) !important; }  /* bandeja.css: 9px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .pb-rail__sq small { font-size: var(--fs-2xs) !important; }  /* bandeja.css: 8px uppercase */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .pb-proto-note { font-size: var(--fs-xs) !important; }  /* bandeja.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .text-\[10\.5px\] { font-size: var(--fs-xs) !important; }  /* mc-utilidades.css: 10.5px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .mm-badge--xs { font-size: var(--fs-2xs) !important; }  /* moni-prod.css: 8px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .mm-count { font-size: var(--fs-2xs) !important; }  /* moni-prod.css: 8px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-fresh { font-size: var(--fs-xs) !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-stat__foot { font-size: var(--fs-xs) !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-chart__sub { font-size: var(--fs-xs) !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-why { font-size: var(--fs-xs) !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-gloss dd { font-size: var(--fs-xs) !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-event { font-size: var(--fs-xs) !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-pre { font-size: var(--fs-xs) !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-proto { font-size: var(--fs-xs) !important; }  /* reportes-propuesta.css: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .rp-new { font-size: var(--fs-2xs) !important; }  /* reportes-propuesta.css: 9px uppercase */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix table { font-size: var(--fs-sm) !important; }  /* index.html: 13px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix th { font-size: var(--fs-2xs) !important; }  /* index.html: 11px uppercase */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix-notes { font-size: var(--fs-sm) !important; }  /* index.html: 13px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix h2 { font-size: var(--fs-body) !important; }  /* index.html: 16px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .ix-tour { font-size: var(--fs-sm) !important; }  /* index.html: 13px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .au-canvas__hint { font-size: var(--fs-xs) !important; }  /* p-automatizaciones.html: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .au-canvas__pct { font-size: var(--fs-xs) !important; }  /* p-automatizaciones.html: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .mm-proto-note { font-size: var(--fs-xs) !important; }  /* p-flujos.html: 11px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .au-ver div + div { font-size: var(--fs-2xs) !important; }  /* p-login-google.html: 9px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .au-h h2 { font-size: var(--fs-body) !important; }  /* p-login-google.html: 16px */
+html:is(.dark,:not(.dark)) body:not([data-screen="p-sim"]) .mc-proto-note { font-size: var(--fs-xs) !important; }  /* p-met-c.html: 11px */
+
+/* ==========================================================================
+   Modo oscuro · escalas de color Tailwind → tokens enterprise (2026-12-14)
+   Las capas por área mapean 50-100 → -dim, 200-300 → -line, 400+ → acento, en ambos modos.
+   En oscuro las clases dark:text-*-300/400 son texto y dark:bg-*-950 es fondo: aquí 200-700 → acento
+   legible (ent-*-text / ent-success / ent-danger, que ya cambian a su versión «lift»), 800 → -line y
+   50-100 / 900-950 → -dim. Va al final para ganar a las capas por área. Excluye p-sim (réplica de WhatsApp).
+   ========================================================================== */
+html.dark:is(.dark) body:not([data-screen="p-sim"]) {
+  /* red/rose → danger */
+  --red-50: var(--ent-danger-dim); --red-100: var(--ent-danger-dim); --red-200: var(--ent-danger); --red-300: var(--ent-danger); --red-400: var(--ent-danger); --red-500: var(--ent-danger); --red-600: var(--ent-danger); --red-700: var(--ent-danger); --red-800: var(--ent-danger-line); --red-900: var(--ent-danger-dim); --red-950: var(--ent-danger-dim);
+  --color-red-50: var(--ent-danger-dim); --color-red-100: var(--ent-danger-dim); --color-red-200: var(--ent-danger); --color-red-300: var(--ent-danger); --color-red-400: var(--ent-danger); --color-red-500: var(--ent-danger); --color-red-600: var(--ent-danger); --color-red-700: var(--ent-danger); --color-red-800: var(--ent-danger-line); --color-red-900: var(--ent-danger-dim); --color-red-950: var(--ent-danger-dim);
+  --rose-50: var(--ent-danger-dim); --rose-100: var(--ent-danger-dim); --rose-200: var(--ent-danger); --rose-300: var(--ent-danger); --rose-400: var(--ent-danger); --rose-500: var(--ent-danger); --rose-600: var(--ent-danger); --rose-700: var(--ent-danger); --rose-800: var(--ent-danger-line); --rose-900: var(--ent-danger-dim); --rose-950: var(--ent-danger-dim);
+  --color-rose-50: var(--ent-danger-dim); --color-rose-100: var(--ent-danger-dim); --color-rose-200: var(--ent-danger); --color-rose-300: var(--ent-danger); --color-rose-400: var(--ent-danger); --color-rose-500: var(--ent-danger); --color-rose-600: var(--ent-danger); --color-rose-700: var(--ent-danger); --color-rose-800: var(--ent-danger-line); --color-rose-900: var(--ent-danger-dim); --color-rose-950: var(--ent-danger-dim);
+  /* green/emerald/teal → success */
+  --green-50: var(--ent-success-dim); --green-100: var(--ent-success-dim); --green-200: var(--ent-success); --green-300: var(--ent-success); --green-400: var(--ent-success); --green-500: var(--ent-success); --green-600: var(--ent-success); --green-700: var(--ent-success); --green-800: var(--ent-success-line); --green-900: var(--ent-success-dim); --green-950: var(--ent-success-dim);
+  --color-green-50: var(--ent-success-dim); --color-green-100: var(--ent-success-dim); --color-green-200: var(--ent-success); --color-green-300: var(--ent-success); --color-green-400: var(--ent-success); --color-green-500: var(--ent-success); --color-green-600: var(--ent-success); --color-green-700: var(--ent-success); --color-green-800: var(--ent-success-line); --color-green-900: var(--ent-success-dim); --color-green-950: var(--ent-success-dim);
+  --emerald-50: var(--ent-success-dim); --emerald-100: var(--ent-success-dim); --emerald-200: var(--ent-success); --emerald-300: var(--ent-success); --emerald-400: var(--ent-success); --emerald-500: var(--ent-success); --emerald-600: var(--ent-success); --emerald-700: var(--ent-success); --emerald-800: var(--ent-success-line); --emerald-900: var(--ent-success-dim); --emerald-950: var(--ent-success-dim);
+  --color-emerald-50: var(--ent-success-dim); --color-emerald-100: var(--ent-success-dim); --color-emerald-200: var(--ent-success); --color-emerald-300: var(--ent-success); --color-emerald-400: var(--ent-success); --color-emerald-500: var(--ent-success); --color-emerald-600: var(--ent-success); --color-emerald-700: var(--ent-success); --color-emerald-800: var(--ent-success-line); --color-emerald-900: var(--ent-success-dim); --color-emerald-950: var(--ent-success-dim);
+  --teal-50: var(--ent-success-dim); --teal-100: var(--ent-success-dim); --teal-200: var(--ent-success); --teal-300: var(--ent-success); --teal-400: var(--ent-success); --teal-500: var(--ent-success); --teal-600: var(--ent-success); --teal-700: var(--ent-success); --teal-800: var(--ent-success-line); --teal-900: var(--ent-success-dim); --teal-950: var(--ent-success-dim);
+  --color-teal-50: var(--ent-success-dim); --color-teal-100: var(--ent-success-dim); --color-teal-200: var(--ent-success); --color-teal-300: var(--ent-success); --color-teal-400: var(--ent-success); --color-teal-500: var(--ent-success); --color-teal-600: var(--ent-success); --color-teal-700: var(--ent-success); --color-teal-800: var(--ent-success-line); --color-teal-900: var(--ent-success-dim); --color-teal-950: var(--ent-success-dim);
+  /* amber/yellow/orange → primavera */
+  --amber-50: var(--ent-primavera-dim); --amber-100: var(--ent-primavera-dim); --amber-200: var(--ent-primavera-text); --amber-300: var(--ent-primavera-text); --amber-400: var(--ent-primavera-text); --amber-500: var(--ent-primavera-text); --amber-600: var(--ent-primavera-text); --amber-700: var(--ent-primavera-text); --amber-800: var(--ent-primavera-line); --amber-900: var(--ent-primavera-dim); --amber-950: var(--ent-primavera-dim);
+  --color-amber-50: var(--ent-primavera-dim); --color-amber-100: var(--ent-primavera-dim); --color-amber-200: var(--ent-primavera-text); --color-amber-300: var(--ent-primavera-text); --color-amber-400: var(--ent-primavera-text); --color-amber-500: var(--ent-primavera-text); --color-amber-600: var(--ent-primavera-text); --color-amber-700: var(--ent-primavera-text); --color-amber-800: var(--ent-primavera-line); --color-amber-900: var(--ent-primavera-dim); --color-amber-950: var(--ent-primavera-dim);
+  --yellow-50: var(--ent-primavera-dim); --yellow-100: var(--ent-primavera-dim); --yellow-200: var(--ent-primavera-text); --yellow-300: var(--ent-primavera-text); --yellow-400: var(--ent-primavera-text); --yellow-500: var(--ent-primavera-text); --yellow-600: var(--ent-primavera-text); --yellow-700: var(--ent-primavera-text); --yellow-800: var(--ent-primavera-line); --yellow-900: var(--ent-primavera-dim); --yellow-950: var(--ent-primavera-dim);
+  --color-yellow-50: var(--ent-primavera-dim); --color-yellow-100: var(--ent-primavera-dim); --color-yellow-200: var(--ent-primavera-text); --color-yellow-300: var(--ent-primavera-text); --color-yellow-400: var(--ent-primavera-text); --color-yellow-500: var(--ent-primavera-text); --color-yellow-600: var(--ent-primavera-text); --color-yellow-700: var(--ent-primavera-text); --color-yellow-800: var(--ent-primavera-line); --color-yellow-900: var(--ent-primavera-dim); --color-yellow-950: var(--ent-primavera-dim);
+  --orange-50: var(--ent-primavera-dim); --orange-100: var(--ent-primavera-dim); --orange-200: var(--ent-primavera-text); --orange-300: var(--ent-primavera-text); --orange-400: var(--ent-primavera-text); --orange-500: var(--ent-primavera-text); --orange-600: var(--ent-primavera-text); --orange-700: var(--ent-primavera-text); --orange-800: var(--ent-primavera-line); --orange-900: var(--ent-primavera-dim); --orange-950: var(--ent-primavera-dim);
+  --color-orange-50: var(--ent-primavera-dim); --color-orange-100: var(--ent-primavera-dim); --color-orange-200: var(--ent-primavera-text); --color-orange-300: var(--ent-primavera-text); --color-orange-400: var(--ent-primavera-text); --color-orange-500: var(--ent-primavera-text); --color-orange-600: var(--ent-primavera-text); --color-orange-700: var(--ent-primavera-text); --color-orange-800: var(--ent-primavera-line); --color-orange-900: var(--ent-primavera-dim); --color-orange-950: var(--ent-primavera-dim);
+  /* sky/blue/cyan → lago */
+  --sky-50: var(--ent-lago-dim); --sky-100: var(--ent-lago-dim); --sky-200: var(--ent-lago-text); --sky-300: var(--ent-lago-text); --sky-400: var(--ent-lago-text); --sky-500: var(--ent-lago-text); --sky-600: var(--ent-lago-text); --sky-700: var(--ent-lago-text); --sky-800: var(--ent-lago-line); --sky-900: var(--ent-lago-dim); --sky-950: var(--ent-lago-dim);
+  --color-sky-50: var(--ent-lago-dim); --color-sky-100: var(--ent-lago-dim); --color-sky-200: var(--ent-lago-text); --color-sky-300: var(--ent-lago-text); --color-sky-400: var(--ent-lago-text); --color-sky-500: var(--ent-lago-text); --color-sky-600: var(--ent-lago-text); --color-sky-700: var(--ent-lago-text); --color-sky-800: var(--ent-lago-line); --color-sky-900: var(--ent-lago-dim); --color-sky-950: var(--ent-lago-dim);
+  --blue-50: var(--ent-lago-dim); --blue-100: var(--ent-lago-dim); --blue-200: var(--ent-lago-text); --blue-300: var(--ent-lago-text); --blue-400: var(--ent-lago-text); --blue-500: var(--ent-lago-text); --blue-600: var(--ent-lago-text); --blue-700: var(--ent-lago-text); --blue-800: var(--ent-lago-line); --blue-900: var(--ent-lago-dim); --blue-950: var(--ent-lago-dim);
+  --color-blue-50: var(--ent-lago-dim); --color-blue-100: var(--ent-lago-dim); --color-blue-200: var(--ent-lago-text); --color-blue-300: var(--ent-lago-text); --color-blue-400: var(--ent-lago-text); --color-blue-500: var(--ent-lago-text); --color-blue-600: var(--ent-lago-text); --color-blue-700: var(--ent-lago-text); --color-blue-800: var(--ent-lago-line); --color-blue-900: var(--ent-lago-dim); --color-blue-950: var(--ent-lago-dim);
+  --cyan-50: var(--ent-lago-dim); --cyan-100: var(--ent-lago-dim); --cyan-200: var(--ent-lago-text); --cyan-300: var(--ent-lago-text); --cyan-400: var(--ent-lago-text); --cyan-500: var(--ent-lago-text); --cyan-600: var(--ent-lago-text); --cyan-700: var(--ent-lago-text); --cyan-800: var(--ent-lago-line); --cyan-900: var(--ent-lago-dim); --cyan-950: var(--ent-lago-dim);
+  --color-cyan-50: var(--ent-lago-dim); --color-cyan-100: var(--ent-lago-dim); --color-cyan-200: var(--ent-lago-text); --color-cyan-300: var(--ent-lago-text); --color-cyan-400: var(--ent-lago-text); --color-cyan-500: var(--ent-lago-text); --color-cyan-600: var(--ent-lago-text); --color-cyan-700: var(--ent-lago-text); --color-cyan-800: var(--ent-lago-line); --color-cyan-900: var(--ent-lago-dim); --color-cyan-950: var(--ent-lago-dim);
+  /* indigo/violet/purple → neutro */
+  --indigo-50: var(--ent-masaya-dim); --indigo-100: var(--ent-masaya-dim); --indigo-200: var(--ent-text); --indigo-300: var(--ent-text); --indigo-400: var(--ent-text); --indigo-500: var(--ent-text); --indigo-600: var(--ent-text); --indigo-700: var(--ent-text); --indigo-800: var(--ent-border); --indigo-900: var(--ent-masaya-dim); --indigo-950: var(--ent-masaya-dim);
+  --color-indigo-50: var(--ent-masaya-dim); --color-indigo-100: var(--ent-masaya-dim); --color-indigo-200: var(--ent-text); --color-indigo-300: var(--ent-text); --color-indigo-400: var(--ent-text); --color-indigo-500: var(--ent-text); --color-indigo-600: var(--ent-text); --color-indigo-700: var(--ent-text); --color-indigo-800: var(--ent-border); --color-indigo-900: var(--ent-masaya-dim); --color-indigo-950: var(--ent-masaya-dim);
+  --violet-50: var(--ent-masaya-dim); --violet-100: var(--ent-masaya-dim); --violet-200: var(--ent-text); --violet-300: var(--ent-text); --violet-400: var(--ent-text); --violet-500: var(--ent-text); --violet-600: var(--ent-text); --violet-700: var(--ent-text); --violet-800: var(--ent-border); --violet-900: var(--ent-masaya-dim); --violet-950: var(--ent-masaya-dim);
+  --color-violet-50: var(--ent-masaya-dim); --color-violet-100: var(--ent-masaya-dim); --color-violet-200: var(--ent-text); --color-violet-300: var(--ent-text); --color-violet-400: var(--ent-text); --color-violet-500: var(--ent-text); --color-violet-600: var(--ent-text); --color-violet-700: var(--ent-text); --color-violet-800: var(--ent-border); --color-violet-900: var(--ent-masaya-dim); --color-violet-950: var(--ent-masaya-dim);
+  --purple-50: var(--ent-masaya-dim); --purple-100: var(--ent-masaya-dim); --purple-200: var(--ent-text); --purple-300: var(--ent-text); --purple-400: var(--ent-text); --purple-500: var(--ent-text); --purple-600: var(--ent-text); --purple-700: var(--ent-text); --purple-800: var(--ent-border); --purple-900: var(--ent-masaya-dim); --purple-950: var(--ent-masaya-dim);
+  --color-purple-50: var(--ent-masaya-dim); --color-purple-100: var(--ent-masaya-dim); --color-purple-200: var(--ent-text); --color-purple-300: var(--ent-text); --color-purple-400: var(--ent-text); --color-purple-500: var(--ent-text); --color-purple-600: var(--ent-text); --color-purple-700: var(--ent-text); --color-purple-800: var(--ent-border); --color-purple-900: var(--ent-masaya-dim); --color-purple-950: var(--ent-masaya-dim);
+  --ui-color-error-50: var(--ent-danger-dim); --ui-color-error-100: var(--ent-danger-dim); --ui-color-error-200: var(--ent-danger); --ui-color-error-300: var(--ent-danger); --ui-color-error-400: var(--ent-danger); --ui-color-error-500: var(--ent-danger); --ui-color-error-600: var(--ent-danger); --ui-color-error-700: var(--ent-danger); --ui-color-error-800: var(--ent-danger-line); --ui-color-error-900: var(--ent-danger-dim); --ui-color-error-950: var(--ent-danger-dim);
+  --ui-color-success-50: var(--ent-success-dim); --ui-color-success-100: var(--ent-success-dim); --ui-color-success-200: var(--ent-success); --ui-color-success-300: var(--ent-success); --ui-color-success-400: var(--ent-success); --ui-color-success-500: var(--ent-success); --ui-color-success-600: var(--ent-success); --ui-color-success-700: var(--ent-success); --ui-color-success-800: var(--ent-success-line); --ui-color-success-900: var(--ent-success-dim); --ui-color-success-950: var(--ent-success-dim);
+  --ui-color-warning-50: var(--ent-primavera-dim); --ui-color-warning-100: var(--ent-primavera-dim); --ui-color-warning-200: var(--ent-primavera-text); --ui-color-warning-300: var(--ent-primavera-text); --ui-color-warning-400: var(--ent-primavera-text); --ui-color-warning-500: var(--ent-primavera-text); --ui-color-warning-600: var(--ent-primavera-text); --ui-color-warning-700: var(--ent-primavera-text); --ui-color-warning-800: var(--ent-primavera-line); --ui-color-warning-900: var(--ent-primavera-dim); --ui-color-warning-950: var(--ent-primavera-dim);
+  --ui-color-info-50: var(--ent-lago-dim); --ui-color-info-100: var(--ent-lago-dim); --ui-color-info-200: var(--ent-lago-text); --ui-color-info-300: var(--ent-lago-text); --ui-color-info-400: var(--ent-lago-text); --ui-color-info-500: var(--ent-lago-text); --ui-color-info-600: var(--ent-lago-text); --ui-color-info-700: var(--ent-lago-text); --ui-color-info-800: var(--ent-lago-line); --ui-color-info-900: var(--ent-lago-dim); --ui-color-info-950: var(--ent-lago-dim);
+  --ui-color-primary-50: var(--ent-success-dim); --ui-color-primary-100: var(--ent-success-dim); --ui-color-primary-200: var(--ent-success); --ui-color-primary-300: var(--ent-success); --ui-color-primary-400: var(--ent-success); --ui-color-primary-500: var(--ent-success); --ui-color-primary-600: var(--ent-success); --ui-color-primary-700: var(--ent-success); --ui-color-primary-800: var(--ent-success-line); --ui-color-primary-900: var(--ent-success-dim); --ui-color-primary-950: var(--ent-success-dim);
+}
+
+/* Botones de estado simulado del prototipo (aj-extra.css usaba violeta): mismo ámbar de anotación */
+html:is(.dark,:not(.dark)) .aj-proto-states button { color: var(--ent-primavera-text); border-color: var(--ent-primavera); }
+html:is(.dark,:not(.dark)) .aj-proto-states button[aria-pressed="true"] { background: var(--ent-primavera-dim); }

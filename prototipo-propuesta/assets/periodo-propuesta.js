@@ -22,34 +22,34 @@
   var css = document.createElement('style');
   css.textContent =
     '.pp-per{position:relative;display:inline-block}' +
-    '.pp-per__trigger{display:inline-flex;align-items:center;gap:.5rem;height:2.25rem;padding:0 .75rem;border-radius:.75rem;border:1px solid var(--ui-border,#e2e8f0);background:var(--ui-bg,#fff);font-size:.8125rem;font-weight:700;color:var(--ui-text-highlighted,#0f172a);cursor:pointer}' +
-    '.pp-per__trigger:hover{background:var(--ui-bg-elevated,#f8fafc)}' +
-    '.pp-per__trigger:focus-visible,.pp-per button:focus-visible{outline:2px solid var(--ui-primary,#00a868);outline-offset:2px}' +
-    '.pp-per__trigger .mm-icon{width:1rem;height:1rem;color:var(--ui-text-muted,#64748b)}' +
-    '.pp-per__panel{position:absolute;right:0;top:calc(100% + .375rem);z-index:70;display:flex;width:min(42rem,calc(100vw - 2rem));background:var(--ui-bg,#fff);border:1px solid var(--ui-border,#e2e8f0);border-radius:1rem;box-shadow:0 12px 32px rgba(15,23,42,.14);overflow:hidden;text-align:left}' +
-    '.pp-per__presets{width:11rem;border-right:1px solid var(--ui-border,#e2e8f0);padding:.75rem .5rem;display:flex;flex-direction:column;gap:.125rem}' +
-    '.pp-per__ptitle{font-size:.75rem;font-weight:700;color:var(--ui-text-muted,#64748b);padding:.25rem .5rem .5rem}' +
-    '.pp-per__preset{text-align:left;padding:.5rem;border-radius:.5rem;font-size:.8125rem;color:var(--ui-text,#334155);background:none;border:0;cursor:pointer}' +
-    '.pp-per__preset:hover{background:var(--ui-bg-elevated,#f1f5f9)}' +
-    '.pp-per__preset[aria-pressed="true"]{background:color-mix(in oklab,var(--ui-primary,#00a868) 14%,transparent);color:var(--ui-text-highlighted,#0f172a);font-weight:700}' +
+    '.pp-per__trigger{display:inline-flex;align-items:center;gap:.5rem;height:2.25rem;padding:0 .75rem;border-radius:.75rem;border:1px solid var(--ui-border);background:var(--ui-bg);font-size:.8125rem;font-weight:700;color:var(--ui-text-highlighted);cursor:pointer}' +
+    '.pp-per__trigger:hover{background:var(--ui-bg-elevated)}' +
+    '.pp-per__trigger:focus-visible,.pp-per button:focus-visible{outline:2px solid var(--ui-primary);outline-offset:2px}' +
+    '.pp-per__trigger .mm-icon{width:1rem;height:1rem;color:var(--ui-text-muted)}' +
+    '.pp-per__panel{position:absolute;right:0;top:calc(100% + .375rem);z-index:70;display:flex;width:min(42rem,calc(100vw - 2rem));background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:1rem;box-shadow:0 12px 32px rgba(15,23,42,.14);overflow:hidden;text-align:left}' +
+    '.pp-per__presets{width:11rem;border-right:1px solid var(--ui-border);padding:.75rem .5rem;display:flex;flex-direction:column;gap:.125rem}' +
+    '.pp-per__ptitle{font-size:.75rem;font-weight:700;color:var(--ui-text-muted);padding:.25rem .5rem .5rem}' +
+    '.pp-per__preset{text-align:left;padding:.5rem;border-radius:.5rem;font-size:.8125rem;color:var(--ui-text);background:none;border:0;cursor:pointer}' +
+    '.pp-per__preset:hover{background:var(--ui-bg-elevated)}' +
+    '.pp-per__preset[aria-pressed="true"]{background:color-mix(in oklab,var(--ui-primary) 14%,transparent);color:var(--ui-text-highlighted);font-weight:700}' +
     '.pp-per__main{flex:1;display:flex;flex-direction:column;min-width:0}' +
-    '.pp-per__sum{padding:.75rem 1rem;border-bottom:1px solid var(--ui-border,#e2e8f0);font-size:.8125rem;color:var(--ui-text-muted,#64748b)}' +
-    '.pp-per__sum b{color:var(--ui-text-highlighted,#0f172a)}' +
+    '.pp-per__sum{padding:.75rem 1rem;border-bottom:1px solid var(--ui-border);font-size:.8125rem;color:var(--ui-text-muted)}' +
+    '.pp-per__sum b{color:var(--ui-text-highlighted)}' +
     '.pp-per__cals{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;padding:.75rem 1rem}' +
-    '.pp-per__mhead{display:flex;align-items:center;justify-content:space-between;font-size:.875rem;font-weight:700;color:var(--ui-text-highlighted,#0f172a);margin-bottom:.5rem;text-transform:capitalize}' +
-    '.pp-per__nav{width:1.75rem;height:1.75rem;display:inline-flex;align-items:center;justify-content:center;border-radius:.5rem;background:none;border:0;cursor:pointer;color:var(--ui-text,#334155)}' +
-    '.pp-per__nav:hover{background:var(--ui-bg-elevated,#f1f5f9)}.pp-per__nav[disabled]{opacity:.3;cursor:default}' +
+    '.pp-per__mhead{display:flex;align-items:center;justify-content:space-between;font-size:.875rem;font-weight:700;color:var(--ui-text-highlighted);margin-bottom:.5rem;text-transform:capitalize}' +
+    '.pp-per__nav{width:1.75rem;height:1.75rem;display:inline-flex;align-items:center;justify-content:center;border-radius:.5rem;background:none;border:0;cursor:pointer;color:var(--ui-text)}' +
+    '.pp-per__nav:hover{background:var(--ui-bg-elevated)}.pp-per__nav[disabled]{opacity:.3;cursor:default}' +
     '.pp-per__grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.125rem;text-align:center;font-size:.75rem}' +
-    '.pp-per__dow{color:var(--ui-text-muted,#64748b);font-weight:600;padding:.25rem 0}' +
-    '.pp-per__day{height:2rem;border:0;background:none;cursor:pointer;font-size:.8125rem;color:var(--ui-text,#334155);border-radius:0}' +
-    '.pp-per__day:hover{background:var(--ui-bg-elevated,#f1f5f9)}' +
-    '.pp-per__day.is-in{background:color-mix(in oklab,var(--ui-primary,#00a868) 16%,transparent)}' +
-    '.pp-per__day.is-edge{background:var(--ui-primary,#00a868);color:#fff;font-weight:700;border-radius:.5rem}' +
+    '.pp-per__dow{color:var(--ui-text-muted);font-weight:600;padding:.25rem 0}' +
+    '.pp-per__day{height:2rem;border:0;background:none;cursor:pointer;font-size:.8125rem;color:var(--ui-text);border-radius:0}' +
+    '.pp-per__day:hover{background:var(--ui-bg-elevated)}' +
+    '.pp-per__day.is-in{background:color-mix(in oklab,var(--ui-primary) 16%,transparent)}' +
+    '.pp-per__day.is-edge{background:var(--ui-primary);color:var(--ent-surface);font-weight:700;border-radius:.5rem}' +
     '.pp-per__day.is-today{text-decoration:underline;text-underline-offset:3px}' +
-    '.pp-per__day[disabled]{color:var(--ui-text-dimmed,#cbd5e1);cursor:default;background:none}' +
-    '.pp-per__foot{display:flex;justify-content:flex-end;gap:.5rem;padding:.75rem 1rem;border-top:1px solid var(--ui-border,#e2e8f0);margin-top:auto}' +
-    '.pp-per__msg{margin-right:auto;align-self:center;font-size:.75rem;color:var(--ui-error,#dc2626)}' +
-    '@media (max-width:640px){.pp-per__panel{flex-direction:column}.pp-per__presets{width:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--ui-border,#e2e8f0)}.pp-per__cals{grid-template-columns:1fr}.pp-per__cals>div+div{display:none}}' +
+    '.pp-per__day[disabled]{color:var(--ui-text-dimmed);cursor:default;background:none}' +
+    '.pp-per__foot{display:flex;justify-content:flex-end;gap:.5rem;padding:.75rem 1rem;border-top:1px solid var(--ui-border);margin-top:auto}' +
+    '.pp-per__msg{margin-right:auto;align-self:center;font-size:.75rem;color:var(--ui-error)}' +
+    '@media (max-width:640px){.pp-per__panel{flex-direction:column}.pp-per__presets{width:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--ui-border)}.pp-per__cals{grid-template-columns:1fr}.pp-per__cals>div+div{display:none}}' +
     /* Masaya (2026-12-06, solo tema claro). HUECO DS: date picker / rango de fechas.
        Disparador = control 32px tipo select (borde --m-border-strong, radio 4px); panel = popover
        (surface, borde --m-border, radio 6px, --m-shadow-lg); atajo activo y días del rango = selección
@@ -74,7 +74,7 @@
     'html:not(.dark) .pp-per__day{height:32px;font-size:14px;color:var(--m-text);font-variant-numeric:tabular-nums}' +
     'html:not(.dark) .pp-per__day:hover{background:var(--m-surface-sunken)}' +
     'html:not(.dark) .pp-per__day.is-in{background:var(--m-masaya-dim);color:var(--m-masaya)}' +
-    'html:not(.dark) .pp-per__day.is-edge{background:var(--m-masaya);color:#fff;border-radius:var(--m-radius-sm)}' +
+    'html:not(.dark) .pp-per__day.is-edge{background:var(--m-masaya);color:var(--ent-surface);border-radius:var(--m-radius-sm)}' +
     'html:not(.dark) .pp-per__day.is-today{font-weight:700}' +
     'html:not(.dark) .pp-per__day[disabled]{color:var(--m-text3);background:none}' +
     'html:not(.dark) .pp-per__foot{border-top-color:var(--m-border2)}' +
