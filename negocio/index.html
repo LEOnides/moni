@@ -35,6 +35,15 @@ h2 { font-size: var(--fs-h5); margin: var(--sp-7) 0 var(--sp-3); font-weight: 70
 .ng-steps { margin: 0; padding-left: var(--sp-5); color: var(--ent-text-2); }
 .ng-steps li { margin-bottom: var(--sp-2); }
 .ng-steps b { color: var(--ent-text); }
+.ng-scope { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-3); }
+.ng-box { background: var(--ent-surface); border: 1px solid var(--ent-border); border-radius: var(--r-md); padding: var(--sp-4); }
+.ng-box h3 { font-size: var(--fs-body); margin: 0 0 var(--sp-2); display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.ng-box ul { margin: 0; padding-left: var(--sp-5); color: var(--ent-text-2); }
+.ng-box li { margin-bottom: var(--sp-1); }
+.ng-box--fuera { background: var(--ent-lago-dim); border-color: var(--ent-lago-line); }
+.ng-fuera { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: var(--r-pill); font-size: 11px; font-weight: 600; white-space: nowrap; color: var(--ent-lago-text); background: var(--ent-lago-dim); border: 1px solid var(--ent-lago-line); }
+.ng-fuera svg { width: 12px; height: 12px; }
+.ng-steps .ng-fuera { margin-left: var(--sp-1); vertical-align: middle; }
 .ng-foot { margin-top: var(--sp-7); font-size: var(--fs-xs); color: var(--ent-text-2); border-top: 1px solid var(--ent-border); padding-top: var(--sp-4); }
 </style>
 </head>
@@ -47,8 +56,32 @@ h2 { font-size: var(--fs-h5); margin: var(--sp-7) 0 var(--sp-3); font-weight: 70
   </div>
 
   <h1>Así va a funcionar Moni para Atención a clientes y Ampliaciones</h1>
-  <p class="ng-lead">Es una maqueta navegable de la nueva versión del back office: bandeja por equipo, asignar y tomar conversaciones, tipificar y cerrar, respuestas rápidas, plantillas de WhatsApp, reportes y administración. Elige una persona para ver Moni como la vería ella; desde la barra «Prototipo» (abajo a la derecha) puedes cambiar de persona en cualquier momento.</p>
+  <p class="ng-lead">Es una maqueta navegable de la nueva versión del back office: bandeja por equipo, asignar y tomar conversaciones, tipificar y cerrar, plantillas de WhatsApp y administración. Elige una persona para ver Moni como la vería ella; desde la barra «Prototipo» (abajo a la derecha) puedes cambiar de persona en cualquier momento.</p>
   <p class="ng-note">Todos los datos son ficticios. Nada de lo que hagas aquí envía mensajes ni cambia información real.</p>
+
+  <h2>Qué validar para el 28 de febrero de 2027</h2>
+  <div class="ng-scope">
+    <div class="ng-box">
+      <h3>Sale el 28 de febrero: valida esto</h3>
+      <ul>
+        <li>Bandeja separada para Atención a clientes y Ampliaciones, ordenada por prioridad.</li>
+        <li>Asignar y reasignar conversaciones; la supervisión ve la bandeja de su equipo.</li>
+        <li>Tomar una conversación que atiende Moni, contestar, tipificar y cerrar.</li>
+        <li>Responder con plantilla aprobada cuando pasaron más de 24 horas.</li>
+        <li>Campañas de Ampliaciones y su seguimiento (enviados, contestados, llamada de bienvenida).</li>
+        <li>Administración: usuarios, equipos y colas, disponibilidad, tipificaciones y plantillas de WhatsApp.</li>
+      </ul>
+    </div>
+    <div class="ng-box ng-box--fuera">
+      <h3>Llega después <span class="ng-fuera"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>Después del 28 feb</span></h3>
+      <ul>
+        <li>Reportes de Atención a clientes y Ampliaciones. Al arranque, el equipo de Data entrega los tableros con lo que Moni registra.</li>
+        <li>Respuestas rápidas (escribir «/» en la conversación) y su catálogo.</li>
+        <li>Bitácora de auditoría.</li>
+      </ul>
+      <p style="margin:var(--sp-3) 0 0;color:var(--ent-lago-text)">Estas partes siguen visibles para que veas hacia dónde va Moni. En cada pantalla llevan la marca <span class="ng-fuera"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>Después del 28 feb</span>; no hace falta validarlas ahora.</p>
+    </div>
+  </div>
 
   <h2>Elige con quién entrar</h2>
   <div class="ng-grid" id="ng-personas"></div>
@@ -57,10 +90,10 @@ h2 { font-size: var(--fs-h5); margin: var(--sp-7) 0 var(--sp-3); font-weight: 70
   <ol class="ng-steps">
     <li><b>Bandeja de tu equipo.</b> Como supervisora de Atención a clientes, revisa el orden por prioridad: arriba lo que lleva más tiempo esperando respuesta.</li>
     <li><b>Asignar.</b> Como supervisora, asigna una conversación sin dueño a un asesor o reasígnala a otro.</li>
-    <li><b>Atender.</b> Como ejecutivo, toma una conversación que atiende Moni, contesta con una respuesta rápida (escribe «/») y luego tipifica y cierra.</li>
+    <li><b>Atender.</b> Como ejecutivo, toma una conversación que atiende Moni, contesta y luego tipifica y cierra.</li>
     <li><b>Fuera de las 24 horas.</b> Abre una conversación donde el cliente escribió hace más de un día: WhatsApp solo permite responder con una plantilla aprobada.</li>
-    <li><b>Reportes.</b> Compara lo que ve una supervisora (todo su equipo) con lo que ve un ejecutivo (solo sus números).</li>
-    <li><b>Administración.</b> Como supervisora, propone una tipificación o una respuesta rápida; como directora, apruébala.</li>
+    <li><b>Administración.</b> Como supervisora, propone una tipificación; como directora, apruébala.</li>
+    <li><b>Opcional, después del 28 feb.</b> En Reportes, compara lo que ve una supervisora (todo su equipo) con lo que ve un ejecutivo (solo sus números). <span class="ng-fuera"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>Después del 28 feb</span></li>
   </ol>
 
   <p class="ng-foot">Cuando veas un aviso «Simulado», esa acción en la versión real se conecta con otro sistema. Si algo no se entiende o no se comporta como esperas, anótalo con la pantalla y la persona que estabas usando.</p>
@@ -69,19 +102,19 @@ h2 { font-size: var(--fs-h5); margin: var(--sp-7) 0 var(--sp-3); font-weight: 70
 (function () {
   var P = [
     ['Atención a clientes', [
-      ['u-diana', 'Diana Ríos', 'Supervisora de Atención a clientes', 'Bandeja del equipo, asignar, reportes del equipo, tipificaciones', 'p-bandeja-c.html?linea=sac'],
-      ['u-ivan', 'Iván Reyes', 'Asesor de Atención a clientes', 'Su bandeja, tomar, responder, tipificar y cerrar, sus números', 'p-bandeja-c.html?linea=sac']
+      ['u-diana', 'Diana Ríos', 'Supervisora de Atención a clientes', 'Bandeja del equipo, asignar, tipificaciones', 'p-bandeja-c.html?linea=sac'],
+      ['u-ivan', 'Iván Reyes', 'Asesor de Atención a clientes', 'Su bandeja, tomar, responder, tipificar y cerrar', 'p-bandeja-c.html?linea=sac']
     ]],
     ['Ampliaciones', [
-      ['u-sara', 'Sara Mora', 'Supervisora de Ampliaciones', 'Bandeja del equipo, asignar, reportes del equipo, plantillas', 'p-bandeja-c.html?linea=ampliaciones'],
-      ['u-elena', 'Elena Paz', 'Ejecutiva de Ampliaciones', 'Su bandeja, tomar, responder, plantillas de 24 h, sus números', 'p-bandeja-c.html?linea=ampliaciones']
+      ['u-sara', 'Sara Mora', 'Supervisora de Ampliaciones', 'Bandeja del equipo, asignar, plantillas', 'p-bandeja-c.html?linea=ampliaciones'],
+      ['u-elena', 'Elena Paz', 'Ejecutiva de Ampliaciones', 'Su bandeja, tomar, responder, plantillas de 24 h', 'p-bandeja-c.html?linea=ampliaciones']
     ]],
     ['Atiende ambos equipos', [
       ['u-fer', 'Fer Soto', 'Asesor en Atención a clientes y Ampliaciones', 'Cambia entre las bandejas de los dos equipos', 'p-bandeja-c.html?linea=sac']
     ]],
     ['Dirección y administración', [
-      ['u-patricia', 'Patricia Lozano', 'Directora de Atención a clientes', 'Consulta conversaciones, aprueba cambios y altas, reportes', 'p-bandeja-c.html?linea=sac'],
-      ['u-monica', 'Mónica Vidal', 'Directora de Ampliaciones', 'Consulta conversaciones, aprueba cambios y altas, reportes', 'p-bandeja-c.html?linea=ampliaciones'],
+      ['u-patricia', 'Patricia Lozano', 'Directora de Atención a clientes', 'Consulta conversaciones, aprueba cambios y altas', 'p-bandeja-c.html?linea=sac'],
+      ['u-monica', 'Mónica Vidal', 'Directora de Ampliaciones', 'Consulta conversaciones, aprueba cambios y altas', 'p-bandeja-c.html?linea=ampliaciones'],
       ['u-oscar', 'Óscar Gil', 'Administrador de la plataforma', 'Usuarios, perfiles, equipos y configuración', 'p-admin.html']
     ]]
   ];

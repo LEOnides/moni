@@ -34,7 +34,13 @@ if (!window.__mmErrHook) {
   var NEGOCIO = true;
   (function () { /* Oculta notas y controles técnicos del prototipo (rutas, componentes, banderas, simulación de errores) */
     var st = document.createElement('style'); st.id = 'mm-negocio';
-    st.textContent = '.mm-proto-note,.mc-proto-note,.aj-proto-note,.aj-proto-states,.au-proto-note,.rp-proto,details[data-ng-dev],.prop-ctl,.prop-new,.rp-new,.adm-new,.mm-pp-mark{display:none!important}';
+    st.textContent = '.mm-proto-note,.mc-proto-note,.aj-proto-note,.aj-proto-states,.au-proto-note,.rp-proto,details[data-ng-dev],.prop-ctl,.prop-new,.rp-new,.adm-new,.mm-pp-mark{display:none!important}'
+      + '.ng-fuera{display:inline-flex;align-items:center;gap:.25rem;vertical-align:middle;margin-left:.4rem;padding:1px .45rem;border-radius:999px;font-size:11px;font-weight:600;line-height:1.5;white-space:nowrap;color:var(--ent-lago-text);background:var(--ent-lago-dim);border:1px solid var(--ent-lago-line)}'
+      + '.ng-fuera .mm-icon{width:12px;height:12px}'
+      + '#mm-shell-sidebar .ng-fuera,.prop-qr__head .ng-fuera{padding:2px;margin-left:auto;flex:none}.prop-qr__head .ng-fuera{margin-left:.35rem}#mm-shell-sidebar .ng-fuera__t,.prop-qr__head .ng-fuera__t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'
+      + '.ng-fuera-banner{display:flex;gap:.6rem;align-items:flex-start;margin:0 0 1rem;padding:.75rem 1rem;border-radius:8px;color:var(--ent-lago-text);background:var(--ent-lago-dim);border:1px solid var(--ent-lago-line);font-size:14px;line-height:1.45}'
+      + '.ng-fuera-banner .mm-icon{flex:none;width:18px;height:18px;margin-top:1px}'
+      + '.ng-fuera-banner b{display:block}';
     (document.head || document.documentElement).appendChild(st);
   })();
 
@@ -1511,8 +1517,58 @@ if (!window.__mmErrHook) {
     e.preventDefault(); e.stopPropagation();
     toast({ title: 'No disponible para este perfil', description: persona.nombre + ' (' + persona.perfilNombre + ') no tiene acceso a esa pantalla.', color: 'neutral', icon: 'info' });
   }, true);
+  /* Alcance del 28 de febrero de 2027 (MVP del corte de Atom, análisis de brechas Moni vs Atom).
+     Lo que sale después sigue visible, con la marca «Después del 28 feb», para que negocio valide solo lo del lanzamiento.
+     Fuera del MVP: reportería y tablero de supervisión (B16, B19-B21; Data los arma desde sus herramientas),
+     respuestas rápidas (B11), bitácora de auditoría (B24, B25). */
+  var FUERA_TIP = 'No entra en el lanzamiento del 28 de febrero de 2027. Puedes verlo, pero no hace falta validarlo ahora.';
+  var FUERA_PANTALLA = {
+    'p-reportes.html': ['Los reportes de Atención a clientes y Ampliaciones llegan después del 28 de febrero.', 'Al arranque, el equipo de Data entrega los tableros con lo que Moni registra de cada conversación. Revisa esta pantalla como adelanto; no hace falta validarla para el lanzamiento.'],
+    'resp': ['Las respuestas rápidas llegan después del 28 de febrero.', 'Al arranque, el asesor escribe sus respuestas. Revisa esta pestaña como adelanto; no hace falta validarla para el lanzamiento.'],
+    'p-bitacora.html': ['La bitácora de auditoría llega después del 28 de febrero.', 'Revisa esta pantalla como adelanto; no hace falta validarla para el lanzamiento.']
+  };
+  function esFuera(file, search) {
+    if (file !== 'resp' && FUERA_PANTALLA[file]) return true;
+    return file === 'p-admin-catalogos.html' && /(^|[?&])tab=respuestas(&|$)/.test(search || '');
+  }
+  function fueraBadge() {
+    return '<span class="ng-fuera" title="' + FUERA_TIP + '"><svg class="mm-icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="ng-fuera__t">Después del 28 feb</span></span>';
+  }
+  function addFuera(el) {
+    if (!el || el.querySelector('.ng-fuera') || el.closest('#mm-proto-switch')) return;
+    var tgt = el.matches('#mm-shell-sidebar a') ? el : (el.querySelector('.adm-card__title, h3, h4, b, strong') || el);
+    if (el.matches('.mm-tab, button')) tgt = el;
+    tgt.insertAdjacentHTML('beforeend', fueraBadge());
+  }
+  function markFuera(root) {
+    root = root || document;
+    var as = root.querySelectorAll('a[href], a[data-ng-href]');
+    for (var i = 0; i < as.length; i++) {
+      var h = as[i].getAttribute('href') || as[i].getAttribute('data-ng-href') || '';
+      var m = h.match(/^([\w.-]+\.html)(\?[^#]*)?/); if (m && esFuera(m[1], m[2])) addFuera(as[i]);
+    }
+    if (screenId === 'p-admin-catalogos') { var t = root.querySelector('.mm-tab[data-tab="respuestas"]'); if (t) addFuera(t); }
+    var qr = root.querySelectorAll('[data-prop-qr], .prop-qr__head > span:first-child');
+    for (var j = 0; j < qr.length; j++) addFuera(qr[j]);
+    var f = (location.pathname.split('/').pop() || 'index.html');
+    var key = f;
+    if (screenId === 'p-admin-catalogos') {
+      var on = document.querySelector('.mm-tab.is-active[data-tab="respuestas"]');
+      key = on ? 'resp' : null;
+      var old = document.getElementById('ng-fuera-banner'); if (old && !on) old.parentNode.removeChild(old);
+    }
+    if (key && FUERA_PANTALLA[key] && !document.getElementById('ng-fuera-banner')) {
+      f = key;
+      var c = document.getElementById('mm-shell-content');
+      if (c) {
+        var b = document.createElement('div'); b.id = 'ng-fuera-banner'; b.className = 'ng-fuera-banner'; b.setAttribute('role', 'note');
+        b.innerHTML = '<svg class="mm-icon" aria-hidden="true"><use href="#i-clock"/></svg><span><b>' + FUERA_PANTALLA[f][0] + '</b>' + FUERA_PANTALLA[f][1] + '</span>';
+        c.insertBefore(b, c.firstChild);
+      }
+    }
+  }
   var guardT = null;
-  new MutationObserver(function () { if (guardT) return; guardT = setTimeout(function () { guardT = null; guardLinks(); }, 120); })
+  new MutationObserver(function () { if (guardT) return; guardT = setTimeout(function () { guardT = null; guardLinks(); markFuera(); }, 120); })
     .observe(document.documentElement, { childList: true, subtree: true });
   function renderRedirectNotice() {
     var old = document.getElementById('mm-proto-redirect'); if (old) old.parentNode.removeChild(old);
@@ -1741,7 +1797,7 @@ if (!window.__mmErrHook) {
   renderSidebar();
   renderTopbar();
   if (screenId !== 'p-login') renderSwitcher();
-  renderRedirectNotice(); guardLinks();
+  renderRedirectNotice(); guardLinks(); markFuera();
   parityCheck();
   applyMarks(false);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { applyMarks(false); });
