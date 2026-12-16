@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moni · Prototipo para Atención a clientes y Ampliaciones</title>
+<script>/* Tema guardado por el prototipo */(function(){try{var t=localStorage.getItem('mmproto.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/mm-tokens/core-vars.css">
+<link rel="stylesheet" href="assets/mm-tokens/data-vars.css">
+<link rel="stylesheet" href="assets/mm-tokens/enterprise-vars.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ent-canvas); color: var(--ent-text); font-family: var(--font-sans); font-size: var(--fs-sm); line-height: 1.5; }
+.ng { max-width: 1040px; margin: 0 auto; padding: var(--sp-7) var(--sp-5) var(--sp-8); }
+.ng-head { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-6); }
+.ng-head img { height: 28px; }
+.ng-head .on-dark { display: none; }
+:root[data-theme="dark"] .ng-head .on-light { display: none; } :root[data-theme="dark"] .ng-head .on-dark { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ng-head .on-light { display: none; } :root:not([data-theme="light"]) .ng-head .on-dark { display: block; } }
+.ng-tag { font-size: var(--fs-xs); font-weight: 600; color: var(--ent-text-2); border: 1px solid var(--ent-border); border-radius: var(--r-pill); padding: 2px var(--sp-2); }
+h1 { font-size: var(--fs-h3); line-height: 1.2; margin: 0 0 var(--sp-3); font-weight: 700; }
+h2 { font-size: var(--fs-h5); margin: var(--sp-7) 0 var(--sp-3); font-weight: 700; }
+.ng-lead { font-size: var(--fs-body); color: var(--ent-text-2); max-width: 60ch; margin: 0; }
+.ng-note { margin-top: var(--sp-4); display: inline-flex; gap: var(--sp-2); align-items: center; font-size: var(--fs-xs); color: var(--ent-primavera-text); background: var(--ent-primavera-dim); border: 1px solid var(--ent-primavera-line); border-radius: var(--r-sm); padding: var(--sp-1) var(--sp-3); }
+.ng-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--sp-3); }
+.ng-grp { grid-column: 1 / -1; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ent-text-2); margin-top: var(--sp-3); }
+.ng-card { display: flex; flex-direction: column; gap: var(--sp-1); text-align: left; background: var(--ent-surface); border: 1px solid var(--ent-border); border-radius: var(--r-md); padding: var(--sp-4); color: inherit; font: inherit; cursor: pointer; box-shadow: var(--ent-shadow-sm); }
+.ng-card:hover { border-color: var(--ent-border-control); }
+.ng-card:focus-visible { outline: 2px solid var(--ent-focus-ring); outline-offset: 2px; }
+.ng-card b { font-size: var(--fs-body); }
+.ng-card .rol { font-size: var(--fs-xs); font-weight: 600; color: var(--ent-text-2); }
+.ng-card .que { font-size: var(--fs-xs); color: var(--ent-text-2); margin-top: var(--sp-1); }
+.ng-steps { margin: 0; padding-left: var(--sp-5); color: var(--ent-text-2); }
+.ng-steps li { margin-bottom: var(--sp-2); }
+.ng-steps b { color: var(--ent-text); }
+.ng-foot { margin-top: var(--sp-7); font-size: var(--fs-xs); color: var(--ent-text-2); border-top: 1px solid var(--ent-border); padding-top: var(--sp-4); }
+</style>
+</head>
+<body>
+<main class="ng">
+  <div class="ng-head">
+    <img class="on-light" src="assets/img/logo-dark.svg" alt="MultiMoney">
+    <img class="on-dark" src="assets/img/logo.svg" alt="MultiMoney">
+    <span class="ng-tag">Prototipo</span>
+  </div>
+
+  <h1>Así va a funcionar Moni para Atención a clientes y Ampliaciones</h1>
+  <p class="ng-lead">Es una maqueta navegable de la nueva versión del back office: bandeja por equipo, asignar y tomar conversaciones, tipificar y cerrar, respuestas rápidas, plantillas de WhatsApp, reportes y administración. Elige una persona para ver Moni como la vería ella; desde la barra «Prototipo» (abajo a la derecha) puedes cambiar de persona en cualquier momento.</p>
+  <p class="ng-note">Todos los datos son ficticios. Nada de lo que hagas aquí envía mensajes ni cambia información real.</p>
+
+  <h2>Elige con quién entrar</h2>
+  <div class="ng-grid" id="ng-personas"></div>
+
+  <h2>Qué probar (15 minutos)</h2>
+  <ol class="ng-steps">
+    <li><b>Bandeja de tu equipo.</b> Como supervisora de Atención a clientes, revisa el orden por prioridad: arriba lo que lleva más tiempo esperando respuesta.</li>
+    <li><b>Asignar.</b> Como supervisora, asigna una conversación sin dueño a un asesor o reasígnala a otro.</li>
+    <li><b>Atender.</b> Como ejecutivo, toma una conversación que atiende Moni, contesta con una respuesta rápida (escribe «/») y luego tipifica y cierra.</li>
+    <li><b>Fuera de las 24 horas.</b> Abre una conversación donde el cliente escribió hace más de un día: WhatsApp solo permite responder con una plantilla aprobada.</li>
+    <li><b>Reportes.</b> Compara lo que ve una supervisora (todo su equipo) con lo que ve un ejecutivo (solo sus números).</li>
+    <li><b>Administración.</b> Como supervisora, propone una tipificación o una respuesta rápida; como directora, apruébala.</li>
+  </ol>
+
+  <p class="ng-foot">Cuando veas un aviso «Simulado», esa acción en la versión real se conecta con otro sistema. Si algo no se entiende o no se comporta como esperas, anótalo con la pantalla y la persona que estabas usando.</p>
+</main>
+<script>
+(function () {
+  var P = [
+    ['Atención a clientes', [
+      ['u-diana', 'Diana Ríos', 'Supervisora de Atención a clientes', 'Bandeja del equipo, asignar, reportes del equipo, tipificaciones', 'p-bandeja-c.html?linea=sac'],
+      ['u-ivan', 'Iván Reyes', 'Asesor de Atención a clientes', 'Su bandeja, tomar, responder, tipificar y cerrar, sus números', 'p-bandeja-c.html?linea=sac']
+    ]],
+    ['Ampliaciones', [
+      ['u-sara', 'Sara Mora', 'Supervisora de Ampliaciones', 'Bandeja del equipo, asignar, reportes del equipo, plantillas', 'p-bandeja-c.html?linea=ampliaciones'],
+      ['u-elena', 'Elena Paz', 'Ejecutiva de Ampliaciones', 'Su bandeja, tomar, responder, plantillas de 24 h, sus números', 'p-bandeja-c.html?linea=ampliaciones']
+    ]],
+    ['Atiende ambos equipos', [
+      ['u-fer', 'Fer Soto', 'Asesor en Atención a clientes y Ampliaciones', 'Cambia entre las bandejas de los dos equipos', 'p-bandeja-c.html?linea=sac']
+    ]],
+    ['Dirección y administración', [
+      ['u-patricia', 'Patricia Lozano', 'Directora de Atención a clientes', 'Consulta conversaciones, aprueba cambios y altas, reportes', 'p-bandeja-c.html?linea=sac'],
+      ['u-monica', 'Mónica Vidal', 'Directora de Ampliaciones', 'Consulta conversaciones, aprueba cambios y altas, reportes', 'p-bandeja-c.html?linea=ampliaciones'],
+      ['u-oscar', 'Óscar Gil', 'Administrador de la plataforma', 'Usuarios, perfiles, equipos y configuración', 'p-admin.html']
+    ]]
+  ];
+  var h = '';
+  P.forEach(function (g) {
+    h += '<div class="ng-grp">' + g[0] + '</div>';
+    g[1].forEach(function (p) {
+      h += '<button type="button" class="ng-card" data-id="' + p[0] + '" data-go="' + p[4] + '"><b>' + p[1] + '</b><span class="rol">' + p[2] + '</span><span class="que">' + p[3] + '</span></button>';
+    });
+  });
+  var box = document.getElementById('ng-personas');
+  box.innerHTML = h;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-id]'); if (!b) return;
+    try { localStorage.setItem('mmproto.persona', b.getAttribute('data-id')); localStorage.setItem('mmproto.mode', 'personas'); } catch (er) {}
+    location.href = b.getAttribute('data-go');
+  });
+})();
+</script>
+</body>
+</html>
