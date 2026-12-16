@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moni · Prototipo para Atención a clientes y Ampliaciones</title>
+<title>Moni · Prototipo para Atención a clientes, Ampliaciones y Ventas</title>
 <script>/* Tema guardado por el prototipo */(function(){try{var t=localStorage.getItem('mmproto.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/mm-tokens/core-vars.css">
@@ -55,8 +55,8 @@ h2 { font-size: var(--fs-h5); margin: var(--sp-7) 0 var(--sp-3); font-weight: 70
     <span class="ng-tag">Prototipo</span>
   </div>
 
-  <h1>Así va a funcionar Moni para Atención a clientes y Ampliaciones</h1>
-  <p class="ng-lead">Es una maqueta navegable de la nueva versión del back office: bandeja por equipo, asignar y tomar conversaciones, tipificar y cerrar, plantillas de WhatsApp y administración. Elige una persona para ver Moni como la vería ella; desde la barra «Prototipo» (abajo a la derecha) puedes cambiar de persona en cualquier momento.</p>
+  <h1>Así va a funcionar Moni para Atención a clientes, Ampliaciones y Ventas</h1>
+  <p class="ng-lead">Es una maqueta navegable de la nueva versión del back office: bandeja por equipo, asignar y tomar conversaciones, tipificar y cerrar, plantillas de WhatsApp y administración. Ventas (el equipo comercial) conserva las funciones que ya usa hoy, con la nueva experiencia. Elige una persona para ver Moni como la vería ella; desde la barra «Prototipo» (abajo a la derecha) puedes cambiar de persona en cualquier momento.</p>
   <p class="ng-note">Todos los datos son ficticios. Nada de lo que hagas aquí envía mensajes ni cambia información real.</p>
 
   <h2>Qué validar para el 28 de febrero de 2027</h2>
@@ -83,6 +83,18 @@ h2 { font-size: var(--fs-h5); margin: var(--sp-7) 0 var(--sp-3); font-weight: 70
     </div>
   </div>
 
+  <div class="ng-box" style="margin-top:var(--sp-3)">
+    <h3>Ventas (equipo comercial): lo mismo que hace hoy, con la nueva experiencia</h3>
+    <p style="margin:0 0 var(--sp-2);color:var(--ent-text-2)">Ventas ya trabaja en Moni y el 28 de febrero no le cambia nada. Lo que se ve aquí es cómo se verán sus pantallas de siempre con el nuevo diseño de la bandeja.</p>
+    <ul>
+      <li>Bandeja de prospectos ordenada por prioridad: arriba lo que lleva más tiempo esperando y los prospectos más calientes.</li>
+      <li>Filtros en el embudo de la lista: estado del prospecto (Aprobado, Pre Perfilado, En revisión, Atención humana, Sin respuesta, Rechazado, No interesado), calidez, fecha y canal.</li>
+      <li>Supervisión: reasignar, asignación aleatoria, cambiar el estatus del prospecto y exportar el reporte.</li>
+      <li>Ejecutivo: «Mis chats» y «Mis prospectos», tomar la conversación, llamar con el agente de voz y devolverla a Moni.</li>
+      <li>Campañas comerciales, flujos de campaña y métricas de prospectos.</li>
+    </ul>
+  </div>
+
   <h2>Elige con quién entrar</h2>
   <div class="ng-grid" id="ng-personas"></div>
 
@@ -94,6 +106,13 @@ h2 { font-size: var(--fs-h5); margin: var(--sp-7) 0 var(--sp-3); font-weight: 70
     <li><b>Fuera de las 24 horas.</b> Abre una conversación donde el cliente escribió hace más de un día: WhatsApp solo permite responder con una plantilla aprobada.</li>
     <li><b>Administración.</b> Como supervisora, propone una tipificación; como directora, apruébala.</li>
     <li><b>Opcional, después del 28 feb.</b> En Reportes, compara lo que ve una supervisora (todo su equipo) con lo que ve un ejecutivo (solo sus números). <span class="ng-fuera"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>Después del 28 feb</span></li>
+  </ol>
+  <p style="margin:var(--sp-4) 0 var(--sp-2);font-weight:700">Para Ventas</p>
+  <ol class="ng-steps">
+    <li><b>Bandeja de prospectos.</b> Como supervisora de Ventas, abre el embudo de la lista y filtra por estado (por ejemplo, Pre Perfilado) y por calidez.</li>
+    <li><b>Repartir.</b> Reasigna una conversación a una ejecutiva o usa la asignación aleatoria; cambia el estatus de un prospecto.</li>
+    <li><b>Atender.</b> Como ejecutiva de Ventas, entra a «Mis chats», toma una conversación, contesta y devuélvela a Moni cuando termines.</li>
+    <li><b>Campañas y métricas.</b> Como supervisora, revisa las campañas comerciales y las métricas de prospectos.</li>
   </ol>
 
   <p class="ng-foot">Cuando veas un aviso «Simulado», esa acción en la versión real se conecta con otro sistema. Si algo no se entiende o no se comporta como esperas, anótalo con la pantalla y la persona que estabas usando.</p>
@@ -112,9 +131,14 @@ h2 { font-size: var(--fs-h5); margin: var(--sp-7) 0 var(--sp-3); font-weight: 70
     ['Atiende ambos equipos', [
       ['u-fer', 'Fer Soto', 'Asesor en Atención a clientes y Ampliaciones', 'Cambia entre las bandejas de los dos equipos', 'p-bandeja-c.html?linea=sac']
     ]],
+    ['Ventas (equipo comercial)', [
+      ['u-beatriz', 'Beatriz Luna', 'Supervisora de Ventas', 'Bandeja de prospectos, filtros por estado, reasignar, campañas', 'p-bandeja-v.html'],
+      ['u-carla', 'Carla Méndez', 'Ejecutiva de Ventas', 'Mis chats, tomar, responder, llamar con el agente de voz', 'p-bandeja-v.html']
+    ]],
     ['Dirección y administración', [
       ['u-patricia', 'Patricia Lozano', 'Directora de Atención a clientes', 'Consulta conversaciones, aprueba cambios y altas', 'p-bandeja-c.html?linea=sac'],
       ['u-monica', 'Mónica Vidal', 'Directora de Ampliaciones', 'Consulta conversaciones, aprueba cambios y altas', 'p-bandeja-c.html?linea=ampliaciones'],
+      ['u-rodrigo', 'Rodrigo Campos', 'Director de Ventas', 'Consulta conversaciones y métricas de prospectos, aprueba cambios', 'p-bandeja-v.html'],
       ['u-oscar', 'Óscar Gil', 'Administrador de la plataforma', 'Usuarios, perfiles, equipos y configuración', 'p-admin.html']
     ]]
   ];

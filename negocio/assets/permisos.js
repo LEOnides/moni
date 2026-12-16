@@ -197,12 +197,13 @@
 
   /* Selector "Prototipo › Personas (spec 05)": quiénes aparecen y en qué grupo (trazabilidad 4.3).
      Altas pendientes y suspendidos no inician sesión: quedan fuera del selector. */
-  /* NEGOCIO (2026-12-16): personas de Atención a clientes y Ampliaciones primero; sin Ventas. */
+  /* NEGOCIO (2026-12-16): Atención a clientes y Ampliaciones primero; Ventas (equipo comercial) como referencia. */
   var SELECTOR = [
     { grupo: 'Atención a clientes', ids: ['u-diana', 'u-ivan'] },
     { grupo: 'Ampliaciones', ids: ['u-sara', 'u-elena'] },
     { grupo: 'Atiende ambos equipos', ids: ['u-fer'] },
-    { grupo: 'Dirección', ids: ['u-patricia', 'u-monica'] },
+    { grupo: 'Ventas (equipo comercial)', ids: ['u-beatriz', 'u-carla'] },
+    { grupo: 'Dirección', ids: ['u-patricia', 'u-monica', 'u-rodrigo'] },
     { grupo: 'Administración', ids: ['u-oscar', 'u-ana'] }
   ];
   var PERSONA_DEFAULT = 'u-diana';
