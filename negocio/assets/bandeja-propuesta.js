@@ -48,7 +48,8 @@
   })();
 
   /* ---------------- Controles de prueba (panel "Prototipo · Bandeja") ---------------- */
-  var CTRL_DEF = { fail: false, line: true, state: true, ctx: true, catBackend: false, threadClose: true, quickReplies: true, templates24h: true, serverToday: false };
+  /* develop 18cd0f9: tipificaciones y respuestas rápidas ya vienen del backend (CRUD en Configuración) → catBackend encendido */
+  var CTRL_DEF = { fail: false, line: true, state: true, ctx: true, catBackend: true, threadClose: true, quickReplies: true, templates24h: true, serverToday: false };
   var CTRL = (function () { var o = {}; try { o = JSON.parse(localStorage.getItem('mmproto.bandeja') || '{}') || {}; } catch (e) {} var r = {}; Object.keys(CTRL_DEF).forEach(function (k) { r[k] = k in o ? !!o[k] : CTRL_DEF[k]; }); return r; })();
   function saveCtrl() { try { localStorage.setItem('mmproto.bandeja', JSON.stringify(CTRL)); } catch (e) {} }
 
@@ -316,6 +317,24 @@
   function isClient(c) { return window.MMBandejaC ? window.MMBandejaC.list.indexOf(c) >= 0 : MODE === 'c'; }
   function chip(color, icon, label, extra) { return '<span class="mm-chip mm-chip--' + color + ' prop-mark' + (extra ? ' ' + extra : '') + '">' + I(icon) + '<span>' + esc(label) + '</span></span>'; }
   function stateChip(src, c) { var s = STATE[stateOf(src, c)]; return chip(s.color, s.icon, s.label, 'prop-state'); }
+  /* develop 18cd0f9 · ConversationStatusControl: el asesor cambia el estado a mano (abierto, pendiente asesor, pendiente cliente).
+     Aquí, en la cabecera del hilo, solo si puede responder y la conversación ya no está con Moni ni cerrada. */
+  var STATE_MANUAL = ['abierto', 'pendiente_asesor', 'pendiente_cliente'];
+  function stateControl(src, c, ro) {
+    var st = stateOf(src, c);
+    if (!personaOn() || ro || !allowed('PERM-03', src, c) || STATE_MANUAL.indexOf(st) < 0) return stateChip(src, c);
+    return '<label class="prop-state prop-state-ctl mm-chip mm-chip--' + STATE[st].color + '" title="Cambiar estado de la conversación">' + I(STATE[st].icon) +
+      '<span class="prop-sr">Estado de la conversación</span><select data-prop-state-sel="' + src + '" aria-label="Estado de la conversación">' +
+      STATE_MANUAL.map(function (k) { return '<option value="' + k + '"' + (k === st ? ' selected' : '') + '>' + esc(STATE[k].label) + '</option>'; }).join('') +
+      '</select></label>';
+  }
+  document.addEventListener('change', function (e) {
+    var sel = e.target.closest && e.target.closest('[data-prop-state-sel]'); if (!sel) return;
+    var src = sel.getAttribute('data-prop-state-sel'), c = api(src).selected(); if (!c) return;
+    ACT[src + ':' + c.id] = sel.value;
+    refreshAll(src);
+    P.toast({ title: 'Estado actualizado', description: STATE[sel.value].label, color: 'success', icon: 'check-circle-2' });
+  });
   function lineChip(src, c) { var l = src === 'c' ? lineOf('c', c) : null; return src === 'c' ? chip('neutral', 'briefcase', 'Clientes' + (l ? ' · ' + LINE_LABEL[l] : ''), 'prop-line') : chip('neutral', 'users', 'Ventas', 'prop-line'); }
   function subChip(c) { var l = lineOf('c', c); return l ? chip('neutral', 'briefcase', LINE_LABEL[l], 'prop-line') : ''; }
   function showsLine() { return MODE === 'todas' && UI.line === 'todas'; }
@@ -625,7 +644,7 @@
     }
     var tip = CTRL.threadClose && allowed('PERM-05', src, c) && stateOf(src, c) !== 'cerrado';
     headRow.insertAdjacentHTML('afterend', '<div class="prop-head-row prop-mark">' + NEW_TAG +
-      lineOrSubChip(src, c) + stateChip(src, c) + (ro ? chip('neutral', 'eye', 'Solo lectura', 'prop-ro') : '') + '<span class="prop-head-row__sp"></span>' +
+      lineOrSubChip(src, c) + stateControl(src, c, ro) + (ro ? chip('neutral', 'eye', 'Solo lectura', 'prop-ro') : '') + '<span class="prop-head-row__sp"></span>' +
       '<button type="button" class="mm-btn mm-btn--sm mm-btn--ghost mm-btn--rounded-xl prop-md-only" data-prop-drawer aria-expanded="' + UI.drawer + '" aria-controls="' + chat.id + '">' + I('panel-right-open') + '<span>Ver datos del contacto</span></button>' +
       (tip ? '<button type="button" class="mm-btn mm-btn--sm mm-btn--soft mm-btn--rounded-xl" style="font-weight:600" data-prop-close aria-label="Tipificar la conversación">' + I('clipboard-check') + '<span>Tipificar</span></button>' : '') + '</div>');
     // AP: cada apertura queda en la bitácora (ROL-RF-15, P-ROL-10)
@@ -694,7 +713,7 @@
     var wrap = $(src === 'c' ? 'cx-composer' : 'pb-composer'); if (!wrap) return;
     var a = api(src), c = a.selected(); if (!c) return;
     var hc = wrap.closest('.mm-thread') && wrap.closest('.mm-thread').querySelector('.prop-head-row .prop-state');
-    if (hc) hc.outerHTML = stateChip(src, c); // el robot de prod solo repinta el compositor
+    if (hc) hc.outerHTML = stateControl(src, c, !allowed('PERM-03', src, c)); // el robot de prod solo repinta el compositor
     var body = wrap.closest('.mm-thread__body');
     // Sin PERM-03 (director, administrador de la plataforma): solo lectura, sin compositor (tabla 3.1)
     if (!allowed('PERM-03', src, c)) {

@@ -40,7 +40,14 @@ if (!window.__mmErrHook) {
       + '#mm-shell-sidebar .ng-fuera,.prop-qr__head .ng-fuera{padding:2px;margin-left:auto;flex:none}.prop-qr__head .ng-fuera{margin-left:.35rem}#mm-shell-sidebar .ng-fuera__t,.prop-qr__head .ng-fuera__t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'
       + '.ng-fuera-banner{display:flex;gap:.6rem;align-items:flex-start;margin:0 0 1rem;padding:.75rem 1rem;border-radius:8px;color:var(--ent-lago-text);background:var(--ent-lago-dim);border:1px solid var(--ent-lago-line);font-size:14px;line-height:1.45}'
       + '.ng-fuera-banner .mm-icon{flex:none;width:18px;height:18px;margin-top:1px}'
-      + '.ng-fuera-banner b{display:block}';
+      + '.ng-fuera-banner b{display:block}'
+      + '.ng-pronto{display:inline-flex;align-items:center;gap:.25rem;vertical-align:middle;margin-left:.4rem;padding:1px .45rem;border-radius:999px;font-size:11px;font-weight:600;line-height:1.5;white-space:nowrap;color:var(--ent-primavera-text);background:var(--ent-primavera-dim);border:1px solid var(--ent-primavera-line)}'
+      + '.ng-pronto .mm-icon{width:12px;height:12px}'
+      + '.ng-pronto--dot{padding:2px;margin-left:.3rem}.ng-pronto__t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'
+      + '#mm-shell-sidebar .ng-pronto{margin-left:auto;flex:none}'
+      + '.ng-pronto-banner{display:flex;gap:.6rem;align-items:flex-start;margin:0 0 1rem;padding:.75rem 1rem;border-radius:8px;color:var(--ent-primavera-text);background:var(--ent-primavera-dim);border:1px solid var(--ent-primavera-line);font-size:14px;line-height:1.45}'
+      + '.ng-pronto-banner .mm-icon{flex:none;width:18px;height:18px;margin-top:1px}'
+      + '.ng-pronto-banner b{display:block}';
     (document.head || document.documentElement).appendChild(st);
   })();
 
@@ -112,6 +119,7 @@ if (!window.__mmErrHook) {
     'p-mi-cuenta':        { file: 'p-mi-cuenta.html',        path: '/mi-cuenta',        propuesta: true, persona: true },
     'p-login-google':     { file: 'p-login-google.html',     path: '/login',            propuesta: true, persona: true, publica: true },
     'p-reportes':         { file: 'p-reportes.html',         path: '/reports',          propuesta: true, persona: true },
+    'p-supervision':      { file: 'p-supervision.html',      path: '/supervision',      propuesta: true, persona: true }, /* develop 18cd0f9: pages/supervision.vue */
     'index':       { file: 'index.html',       path: null, persona: true }
   };
 
@@ -149,7 +157,8 @@ if (!window.__mmErrHook) {
     '/admin/bitacora': 'p-bitacora.html',
     '/mi-cuenta': 'p-mi-cuenta.html',
     '/login/google': 'p-login-google.html',
-    '/reports': 'p-reportes.html'
+    '/reports': 'p-reportes.html',
+    '/supervision': 'p-supervision.html'
   };
 
   /* ---------- Roles del selector (valores crudos) ----------
@@ -554,6 +563,8 @@ if (!window.__mmErrHook) {
       metV: inLine('PERM-20', 'ventas') && { id: 'metricas-ventas', path: '/', icon: 'users' },
       metC: inLine('PERM-20', 'clientes') && { id: 'metricas-clientes', path: '/clients/metrics', icon: 'briefcase' },
       rep: hasReportes() && { id: 'reportes-whatsapp', name: 'Reportes WhatsApp', path: '/reports', icon: 'pie-chart' },
+      /* develop 18cd0f9 (navigation.ts): Supervisión = inbox:read con alcance de equipo o total; aquí, quien ve la cola sin asignar (PERM-02) */
+      sup: !!can('PERM-02') && { id: 'supervision', name: 'Supervisión', path: '/supervision', icon: 'eye' },
       conV: inLine('PERM-01', 'ventas') && { id: 'conversaciones-ventas', path: '/messages', icon: 'message-square' },
       /* Leo 2026-12-06: una vista por equipo (SAC y Ampliaciones); alcance total ve las dos */
       conS: inLine('PERM-01', 'clientes') && (can('PERM-01') === 'T' || persona.equipos.indexOf('sac') >= 0) && { id: 'conversaciones-sac', name: 'Atención a clientes', path: '/clients/messages?linea=sac', icon: 'headset' },
@@ -584,6 +595,7 @@ if (!window.__mmErrHook) {
       var out = [
         acc('Métricas', 'bar-chart-3', [E.metV, E.metC, E.rep]),
         acc('Conversaciones', 'message-square', [E.conV, E.conS, E.conA, E.todas]),
+        ok(E.sup) ? E.sup : null,
         acc('Campañas', 'megaphone', [E.camV, E.camC]),
         ok(E.auto) ? E.auto : null,
         acc('Auditoría QA', 'shield-alert', [E.qaV, E.qaC, E.sim, E.con]),
@@ -603,8 +615,8 @@ if (!window.__mmErrHook) {
     if (E.qaV) E.qaV.name = 'Auditoría QA';
     if (E.qaC) E.qaC.name = 'Auditoría QA';
     var list = ventas
-      ? [E.prosp, E.metV, E.conV, E.camV, E.auto, E.qaV, E.sim, E.con, E.adm]
-      : (ej ? [E.metC, E.conS, E.conA, E.rep, E.camC, E.auto, E.qaC, E.sim, E.con, E.adm] : [E.metC, E.rep, E.conS, E.conA, E.camC, E.auto, E.qaC, E.sim, E.con, E.adm]);
+      ? [E.prosp, E.metV, E.conV, E.sup, E.camV, E.auto, E.qaV, E.sim, E.con, E.adm]
+      : (ej ? [E.metC, E.conS, E.conA, E.rep, E.camC, E.auto, E.qaC, E.sim, E.con, E.adm] : [E.metC, E.rep, E.conS, E.conA, E.sup, E.camC, E.auto, E.qaC, E.sim, E.con, E.adm]);
     if (ventas && E.rep) list.splice(2, 0, E.rep); /* hoy ninguna persona de Ventas tiene reportería (R00 §5.2) */
     return keep(list.filter(Boolean));
   }
@@ -683,6 +695,7 @@ if (!window.__mmErrHook) {
     var id = it.id || '', n = it.name || '';
     if (n === 'Conversaciones' || /^conversaciones-/.test(id)) return 0;
     if (id === 'prospectos-propios') return 0.5;
+    if (id === 'supervision') return 0.8;
     if (it.group === 'campanas' || n === 'Campañas') return 1;
     if (id === 'automatizaciones-ia') return 2;
     if (it.group === 'metricas' || n === 'Métricas') return 3;
@@ -1567,8 +1580,52 @@ if (!window.__mmErrHook) {
       }
     }
   }
+
+  /* ======================================================================
+     ESTADO EN DEVELOP (moni-bo-app develop @ 18cd0f9, 2026-12-22)
+     Lo que este prototipo muestra y develop todavía no tiene lleva la marca «Próximamente».
+     No se borra: sigue visible para validar hacia dónde va Moni.
+     Fuente: inventario de app/ y server/ en develop 18cd0f9 (ver README de negocio/).
+     ====================================================================== */
+  var PRONTO_TIP = 'Todavía no está en la versión en desarrollo de Moni (develop, 22 dic 2026). Se muestra como adelanto.';
+  var PRONTO_PANTALLA = {
+    'p-mi-cuenta.html': ['«Mi cuenta» es próximamente.', 'Hoy el menú de usuario muestra tu correo, tu disponibilidad y «Cerrar sesión».'],
+    'p-login-google.html': ['Entrar con Google es próximamente.', 'Hoy se entra con correo y contraseña.'],
+    'p-admin-catalogos.html': ['Proponer y aprobar cambios de catálogo es próximamente.', 'Hoy quien tiene permiso crea, edita y desactiva tipificaciones y respuestas rápidas directamente, sin aprobación de la dirección.'],
+    'p-admin-equipos.html': ['Horario de la cola y cupo por persona son próximamente.', 'Hoy se crean los grupos, se elige la regla de reparto (carga mínima, rotación o manual) y cada asesor marca su disponibilidad.'],
+    'p-usuarios.html': ['El alta con aprobación de la dirección es próximamente.', 'Hoy el alta es directa (una por una o con carga masiva) y la cuenta se puede suspender o reactivar.'],
+    'p-admin-plantillas.html': ['Solicitar y aprobar plantillas dentro de Moni es próximamente.', 'Hoy Moni muestra el catálogo de plantillas ya aprobadas por Meta y permite enviarlas desde la conversación.']
+  };
+  function prontoBadge(compact) {
+    return '<span class="ng-pronto' + (compact ? ' ng-pronto--dot' : '') + '" title="' + PRONTO_TIP + '"><svg class="mm-icon" aria-hidden="true"><use href="#i-clock"/></svg>' +
+      (compact ? '<span class="ng-pronto__t">Próximamente</span>' : '<span>Próximamente</span>') + '</span>';
+  }
+  function addPronto(el, compact) {
+    if (!el || el.querySelector('.ng-pronto') || el.closest('#mm-proto-switch')) return;
+    el.insertAdjacentHTML('beforeend', prontoBadge(compact));
+  }
+  function markPronto(root) {
+    root = root || document;
+    var as = root.querySelectorAll('#mm-shell-sidebar a[href], #mm-shell-topbar a[href], #mm-shell-sidebar a[data-ng-href]');
+    for (var i = 0; i < as.length; i++) {
+      var h = as[i].getAttribute('href') || as[i].getAttribute('data-ng-href') || '';
+      var m = h.match(/^([\w.-]+\.html)/); if (m && (m[1] === 'p-mi-cuenta.html')) addPronto(as[i], true);
+    }
+    /* Bandejas: orden por prioridad con grupos (Atiende ya, Siguiente, Cierra o recupera). Hoy: más reciente primero. */
+    var pr = root.querySelectorAll('[data-prop-sort="prioridad"]');
+    for (var j = 0; j < pr.length; j++) addPronto(pr[j], true);
+    var f = (location.pathname.split('/').pop() || 'index.html');
+    if (PRONTO_PANTALLA[f] && !document.getElementById('ng-pronto-banner')) {
+      var c = document.getElementById('mm-shell-content');
+      if (c) {
+        var b = document.createElement('div'); b.id = 'ng-pronto-banner'; b.className = 'ng-pronto-banner'; b.setAttribute('role', 'note');
+        b.innerHTML = '<svg class="mm-icon" aria-hidden="true"><use href="#i-clock"/></svg><span><b>' + PRONTO_PANTALLA[f][0] + '</b>' + PRONTO_PANTALLA[f][1] + '</span>';
+        c.insertBefore(b, c.firstChild);
+      }
+    }
+  }
   var guardT = null;
-  new MutationObserver(function () { if (guardT) return; guardT = setTimeout(function () { guardT = null; guardLinks(); markFuera(); }, 120); })
+  new MutationObserver(function () { if (guardT) return; guardT = setTimeout(function () { guardT = null; guardLinks(); markFuera(); markPronto(); }, 120); })
     .observe(document.documentElement, { childList: true, subtree: true });
   function renderRedirectNotice() {
     var old = document.getElementById('mm-proto-redirect'); if (old) old.parentNode.removeChild(old);
@@ -1797,7 +1854,7 @@ if (!window.__mmErrHook) {
   renderSidebar();
   renderTopbar();
   if (screenId !== 'p-login') renderSwitcher();
-  renderRedirectNotice(); guardLinks(); markFuera();
+  renderRedirectNotice(); guardLinks(); markFuera(); markPronto();
   parityCheck();
   applyMarks(false);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { applyMarks(false); });
