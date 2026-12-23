@@ -223,3 +223,8 @@
 .mm-conv.is-selected::before { content: ''; position: absolute; left: -1px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 var(--r-xs) var(--r-xs) 0; background: var(--brand-cta); }
 .mm-conv.is-selected .mm-conv__name { color: var(--ui-text-highlighted); }
 .dark .mm-conv.is-selected, .dark .mm-conv.is-selected:hover { background: color-mix(in oklab, var(--brand-cta) 18%, var(--ui-bg)); border-color: color-mix(in oklab, var(--brand-cta) 55%, transparent); }
+
+/* develop 18cd0f9 · control de estado del hilo (ConversationStatusControl) */
+.prop-state-ctl { cursor: pointer; padding-right: 4px; }
+.prop-state-ctl select { appearance: auto; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; padding: 0 2px; cursor: pointer; }
+.prop-state-ctl select:focus-visible { outline: 2px solid var(--ent-focus-ring); outline-offset: 2px; border-radius: 4px; }

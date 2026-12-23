@@ -53,6 +53,12 @@ h2 { font-size: var(--fs-h5); margin: var(--sp-7) 0 var(--sp-3); font-weight: 70
 .ng-fuera { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: var(--r-pill); font-size: 11px; font-weight: 600; white-space: nowrap; color: var(--ent-lago-text); background: var(--ent-lago-dim); border: 1px solid var(--ent-lago-line); }
 .ng-fuera svg { width: 12px; height: 12px; }
 .ng-steps .ng-fuera { margin-left: var(--sp-1); vertical-align: middle; }
+.ng-pronto { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: var(--r-pill); font-size: 11px; font-weight: 600; white-space: nowrap; color: var(--ent-primavera-text); background: var(--ent-primavera-dim); border: 1px solid var(--ent-primavera-line); }
+.ng-pronto svg { width: 12px; height: 12px; }
+.ng-steps .ng-pronto { margin-left: var(--sp-1); vertical-align: middle; }
+.ng-box--pronto { background: var(--ent-primavera-dim); border-color: var(--ent-primavera-line); }
+.ng-ya { margin: 0; padding-left: var(--sp-5); color: var(--ent-text-2); }
+.ng-ya li { margin-bottom: var(--sp-1); }
 .ng-foot { margin-top: var(--sp-7); font-size: var(--fs-xs); color: var(--ent-text-2); border-top: 1px solid var(--ent-border); padding-top: var(--sp-4); }
 </style>
 </head>
@@ -92,6 +98,37 @@ h2 { font-size: var(--fs-h5); margin: var(--sp-7) 0 var(--sp-3); font-weight: 70
     </div>
   </div>
 
+  <h2>Qué ya funciona en la versión en desarrollo</h2>
+  <p style="color:var(--ent-text-2);margin:0 0 var(--sp-3)">Comparado con la versión en desarrollo de Moni del 22 de diciembre de 2026. Lo que ves aquí y todavía no está construido lleva la marca <span class="ng-pronto"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>Próximamente</span>. No se quitó: sigue visible para que lo valides.</p>
+  <div class="ng-scope">
+    <div class="ng-box">
+      <h3>Ya está construido</h3>
+      <ul class="ng-ya">
+        <li>Una bandeja para Atención a clientes y otra para Ampliaciones, con filtros por etapa, grupo, tipificación, canal, temperatura y asesor.</li>
+        <li>Moni pasa la conversación con un resumen; el asesor la toma, contesta y cambia el estado (abierto, pendiente asesor, pendiente cliente).</li>
+        <li>Tipificar es obligatorio para cerrar.</li>
+        <li>Plantilla aprobada para escribir después de 24 horas o iniciar una conversación, desde el mismo chat.</li>
+        <li>Supervisión: el equipo en vivo (activas, sin asignar, pendientes, con asesor y con Moni), la carga por asesor y reasignar.</li>
+        <li>Transferir entre grupos y asesores, y disponibilidad de cada asesor.</li>
+        <li>Campañas: pausar, reanudar, reintentos y seguimiento (entregados, interactuaron, llamadas contestadas, bienvenida).</li>
+        <li>Administración: usuarios (también carga masiva), roles y permisos a la medida, grupos, regla de reparto, tipificaciones, respuestas rápidas y bitácora de auditoría.</li>
+      </ul>
+    </div>
+    <div class="ng-box ng-box--pronto">
+      <h3>Todavía no está <span class="ng-pronto"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>Próximamente</span></h3>
+      <ul class="ng-ya">
+        <li>Orden por prioridad con grupos (Atiende ya, Siguiente, Cierra o recupera). Hoy la lista va por el mensaje más reciente.</li>
+        <li>Proponer y aprobar cambios de tipificaciones y respuestas rápidas. Hoy se editan directo.</li>
+        <li>Horario de la cola y cupo por persona.</li>
+        <li>Alta de usuarios con aprobación de la dirección.</li>
+        <li>Solicitar y aprobar plantillas de WhatsApp dentro de Moni.</li>
+        <li>Entrar con Google y la pantalla «Mi cuenta».</li>
+        <li>Reportes de Atención a clientes y Ampliaciones con datos reales (hoy son de ejemplo y están apagados).</li>
+        <li>Respuestas rápidas con «/» en la bandeja de clientes (construidas, pero apagadas).</li>
+      </ul>
+    </div>
+  </div>
+
   <div class="ng-box" style="margin-top:var(--sp-3)">
     <h3>Ventas (equipo comercial): su bandeja de hoy, renovada</h3>
     <p style="margin:0 0 var(--sp-2);color:var(--ent-text-2)">Ventas ya trabaja en su bandeja de Moni. Aquí se ve la actualización: nuevo diseño y buena parte de sus funciones renovadas, con la misma base que usan Atención a clientes y Ampliaciones.</p>
@@ -125,11 +162,12 @@ h2 { font-size: var(--fs-h5); margin: var(--sp-7) 0 var(--sp-3); font-weight: 70
 
   <h2>Qué probar (15 minutos)</h2>
   <ol class="ng-steps">
-    <li><b>Bandeja de tu equipo.</b> Como supervisora de Atención a clientes, revisa el orden por prioridad: arriba lo que lleva más tiempo esperando respuesta.</li>
+    <li><b>Bandeja de tu equipo.</b> Como supervisora de Atención a clientes, revisa el orden por prioridad: arriba lo que lleva más tiempo esperando respuesta. <span class="ng-pronto"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>Próximamente</span></li>
+    <li><b>Supervisión.</b> Como supervisora, abre «Supervisión»: ve a tu equipo en vivo y asigna una conversación sin asesor.</li>
     <li><b>Asignar.</b> Como supervisora, asigna una conversación sin dueño a un asesor o reasígnala a otro.</li>
     <li><b>Atender.</b> Como ejecutivo, toma una conversación que atiende Moni, contesta y luego tipifica y cierra.</li>
     <li><b>Fuera de las 24 horas.</b> Abre una conversación donde el cliente escribió hace más de un día: WhatsApp solo permite responder con una plantilla aprobada.</li>
-    <li><b>Administración.</b> Como supervisora, propone una tipificación; como directora, apruébala.</li>
+    <li><b>Administración.</b> Como supervisora, propone una tipificación; como directora, apruébala. <span class="ng-pronto"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>Próximamente</span></li>
     <li><b>Opcional, después del 28 feb.</b> En Reportes, compara lo que ve una supervisora (todo su equipo) con lo que ve un ejecutivo (solo sus números). <span class="ng-fuera"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>Después del 28 feb</span></li>
   </ol>
   <p style="margin:var(--sp-4) 0 var(--sp-2);font-weight:700">Para Ventas</p>
